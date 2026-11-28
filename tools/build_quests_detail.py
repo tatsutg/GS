@@ -133,6 +133,13 @@ BOSS_FIX = {
     1001512: [600000001],
 }
 
+# Boss mechanics the game battle-messages / enemy lua do not carry (stage settings, e.g. the Free Practice
+# dummy's super-recovery). Keyed by enemy id; appended to the boss row's `mech`. Format: [en, 0, [], jp].
+MECH_ADD = {
+    600000001: [["Super Recovery: heals continuously and never dies — this is a damage test. Deal as much as you can before the timer ends.",
+                 0, [], "超回復（タイマーが切れるまでのダメージテスト）"]],
+}
+
 
 def load(name):
     hits = glob.glob(os.path.join(DB, '*', name + '.json'))
@@ -299,7 +306,8 @@ def main():
         row = {'n': name, 'u': e['unit_id'], 'img': unit_thumb(e['unit_id']),
                'el': num(u.get('element')), 'lv': num(e.get('level')), 'hp': num(e.get('hp')), 'atk': num(e.get('attack')),
                'def': num(e.get('deffence')), 'brk': num(e.get('break_capacity'))}
-        mech = TEXTS.mechanics([num(e.get('id')), num(e['unit_id'])], name)
+        mech = TEXTS.mechanics([num(e.get('id')), num(e['unit_id'])], name) or []
+        mech = MECH_ADD.get(e['id'], []) + mech   # manual stage mechanics first (e.g. super-recovery)
         if mech:
             row['mech'] = mech
         # exact per-enemy ailment resistance % (enemy_master.resistant_*_base), the values Altema lists;
