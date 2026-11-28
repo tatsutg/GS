@@ -174,6 +174,7 @@ def main():
     relations = load('skill_relation_master')
     fevo = load('unit_fantasy_evo_master')
     limitbreak = load('unit_limitbreak_master')
+    special = {r['unit_id']: r for r in load('special_arts_master')}
     # effect rows per skill (skill_effect_master.skill_id), for the admin id tags
     fx = {}
     for row in load('skill_effect_master'):
@@ -227,7 +228,7 @@ def main():
             d['ATK Enhance'] = e.get('buff_attack') or 0
             d['DEF Enhance'] = e.get('buff_defence') or 0
 
-        def put(prefix, sid, ct=False):
+        def put(prefix, sid, ct=None):
             s = skills.get(sid) if sid else None
             if not s:
                 return
@@ -239,12 +240,22 @@ def main():
             d[prefix + ' BREAK'] = num(s.get('break_value'))
             if ct and num(s.get('cooltime')):
                 ctv = num(s.get('cooltime')) / 100
-                d['Skill CT'] = int(ctv) if ctv == int(ctv) else ctv
+                d[ct] = int(ctv) if ctv == int(ctv) else ctv
 
-        put('Skill', u.get('chargearts_skill_id'), ct=True)
+        put('Skill', u.get('chargearts_skill_id'), ct='Skill CT')
         put('Arts', u.get('full_chargearts_skill_id'))
         put('True Arts', u.get('full_chargearts_skill_id2'))
         put('Super Arts', u.get('super_full_chargearts_skill_id'))
+        # Phantom Bullet / Origin Bullet / Albion Blaze (special_arts_master, per unit form):
+        # type 2 takes the True Arts slot, 1 and 3 the Super Arts slot
+        sp = special.get(u['id'])
+        if sp:
+            put('Special TA' if sp['type'] == 2 else 'Special SA', sp['skill_id'])
+        # Ex-Force and other timed transforms (unit_master.trans_*): own Skill / Arts / True Arts
+        put('Special Skill', u.get('trans_skill_id'), ct='Special Skill CT')
+        put('Special Arts', u.get('trans_arts_id'))
+        if not sp:
+            put('Special TA', u.get('trans_true_arts_id'))
 
         # passives: per family (name without "Lv N"), keep the highest one this form's max level unlocks
         lvmax = num(u.get('level_max')) or 999
