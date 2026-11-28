@@ -149,6 +149,18 @@ def magia(units):
     return out
 
 
+def links(units):
+    """unit id -> [pair skeleton, its animations to play together] for units with a "linkskill" move."""
+    pairs = {}
+    for f in ANIM.glob('link_' + '[0-9]' * 6 + '.json'):
+        if (ANIM / f'{f.stem}.atlas').exists():
+            anims = json.loads(f.read_bytes().decode('utf-8', 'replace')).get('animations', {})
+            play = sorted(n for n, a in anims.items() if n.startswith('linkSkill_') and not re.search(r'_(origin|all|damage)$', n) and duration(a) > 0)
+            for base in (int(f.stem[5:8]), int(f.stem[8:11])):
+                pairs[base] = [f.stem, play]
+    return {uid: pairs[int(uid[1:5])] for uid, names in units.items() if 'linkskill' in names and int(uid[1:5]) in pairs}
+
+
 def main():
     units, bad = {}, []
     for f in sorted(ANIM.glob('1' + '[0-9]' * 8 + '.json')):
@@ -167,8 +179,9 @@ def main():
     ef = effects(units)
     trans = trans_forms(units)
     md = magia(units)
-    OUT.write_text(json.dumps({'v': 2, 'units': units, 'ef': ef, 'trans': trans, 'md': md}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
+    link = links(units)
+    OUT.write_text(json.dumps({'v': 2, 'units': units, 'ef': ef, 'trans': trans, 'md': md, 'link': link}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive, {len(link)} Cross Arts -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
     for b in bad:
         print('  skipped', b)
     assert units.get('100016111', [None])[0] == 'idle', 'Clyde (100016111) should start with idle'
@@ -176,6 +189,7 @@ def main():
     assert md.get('102676212', [])[:2] == ['MD_2', {'md2Start': 'in'}] and md['102676212'][2]['before'] == ['fullarts_cutin_b_01', 'se_battle_012_fullarts_shoot2'], 'Awoken Rosetta Magia Drive'
     assert md.get('103446312', [0, {}])[1] == {'mdStart': 'in', 'md2Start': 'in2'}, 'Foliage Carver Rosetta Magia Unlimited'
     assert ef.get('100016111') == ['10001ef', '5'] and ef.get('100012111') == ['10001ef', '1'], 'Clyde effect prefixes'
+    assert link.get('102996112') == ['link_298299', ['linkSkill_298', 'linkSkill_299', 'linkSkill_ef']], 'Awoken Radak Cross Arts'
 
 
 if __name__ == '__main__':
