@@ -247,10 +247,10 @@ def main():
         put('True Arts', u.get('full_chargearts_skill_id2'))
         put('Super Arts', u.get('super_full_chargearts_skill_id'))
         # Phantom Bullet / Origin Bullet / Albion Blaze (special_arts_master, per unit form):
-        # type 2 takes the True Arts slot, 1 and 3 the Super Arts slot
+        # it takes the Super Arts slot when the form has a Super Arts, else the True Arts slot
         sp = special.get(u['id'])
         if sp:
-            put('Special TA' if sp['type'] == 2 else 'Special SA', sp['skill_id'])
+            put('Special SA' if skills.get(u.get('super_full_chargearts_skill_id')) else 'Special TA', sp['skill_id'])
         # Ex-Force and other timed transforms (unit_master.trans_*): own Skill / Arts / True Arts
         put('Special Skill', u.get('trans_skill_id'), ct='Special Skill CT')
         put('Special Arts', u.get('trans_arts_id'))
