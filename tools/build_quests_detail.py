@@ -128,6 +128,9 @@ BOSS_FIX = {
     993002: [500061209],
     993003: [500061409],
     993004: [99300019],
+    # Free Practice (Training dungeon 1001500, in NO_ID_RULE so nothing is auto-placed): the practice dummy shown
+    # in-game is Fallen Beast God Valzandeth. Enemy 600000xxx practice pool; Lv10 = 7.5M HP, DEF 700, Dark.
+    1001512: [600000001],
 }
 
 
