@@ -303,6 +303,9 @@ def main():
     def boss_row(e):
         u = unit_rows.get(e['unit_id'], {})
         name = clean(e.get('name')) or clean(u.get('name')) or f"Enemy {e['unit_id']}"
+        # training/practice pool (600000xxx) names carry an internal "Lv3/Lv10" the game never shows; drop it
+        if 600000000 <= num(e.get('id')) <= 600000099:
+            name = re.sub(r'\s*Lv\d+$', '', name)
         row = {'n': name, 'u': e['unit_id'], 'img': unit_thumb(e['unit_id']),
                'el': num(u.get('element')), 'lv': num(e.get('level')), 'hp': num(e.get('hp')), 'atk': num(e.get('attack')),
                'def': num(e.get('deffence')), 'brk': num(e.get('break_capacity'))}
