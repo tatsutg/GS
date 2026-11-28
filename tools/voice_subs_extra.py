@@ -203,10 +203,14 @@ def skill_names():
     """base -> [(jp, en)] for every unit form of that base (base = unit id digits 2-5)."""
     gl = {r['id']: r['name'] for r in rows('Global', 'skill_master')}
     jp = {r['id']: r['name'] for r in rows('Japan', 'skill_master')}
-    site = {}   # JP-only units: the site's translated names (units.json: English column + JP name column for Arts)
-    for u in json.load(open(os.path.join(GS, 'units.json'), encoding='utf-8')):
-        if u.get('JP Arts') and u.get('Arts'):
-            site[u['JP Arts'].strip()] = u['Arts'].split('\n')[0].strip()
+    site = {}   # JP-only units: the site's English skill names (JP unitsv2_detail + its unitsv2_en overlay)
+    oth = os.path.join(GS, 'dlc', 'Japan', '_DATABASE', 'others')
+    jd = json.load(open(os.path.join(oth, 'unitsv2_detail.json'), encoding='utf-8'))
+    en = json.load(open(os.path.join(oth, 'unitsv2_en.json'), encoding='utf-8')).get('units', {})
+    for b, e in en.items():
+        for k in ('Skill', 'Arts', 'True Arts', 'Super Arts'):
+            if (jd.get(b) or {}).get(k) and e.get(k):
+                site[jd[b][k].strip()] = e[k].strip()
     cols = ('chargearts_skill_id', 'chargearts_skill_id2', 'full_chargearts_skill_id', 'full_chargearts_skill_id2', 'super_full_chargearts_skill_id')
     out = {}
     for u in rows('Japan', 'unit_master'):

@@ -20,7 +20,8 @@ on:
       - 'dlc/unit/sp_manifest.json'
       - 'tools/build_sp_manifest.py'
       - 'tools/build_unitsv2_detail.py'
-      - 'units.json'
+      - 'dlc/Global/_DATABASE/others/special_arts_master.json'
+      - 'dlc/Global/_DATABASE/others/item_master.json'
       - '.github/workflows/build-unitsv2.yml'
   workflow_dispatch: # manual "Run workflow" button
 

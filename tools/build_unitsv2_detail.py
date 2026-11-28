@@ -127,21 +127,30 @@ def rerun_only(out):
             item['rel'] = '~' + str(g)[:10]
 
 
-def sheet_equips(out):
-    """Copy 'True Equip' / 'Rec Equip' from the Units sheet (units.json) onto each record.
-    Match by Unit ID; else by the base id inside it (digits 2-5 of the unit id, e.g. an EX form)."""
-    with open(os.path.join(GS, 'units.json'), encoding='utf-8') as f:
-        rows = json.load(f)
-    by_uid = {r['Unit ID']: r for r in out.values()}
-    for row in rows:
-        vals = {k: str(row.get(k) or '').strip() for k in ('True Equip', 'Rec Equip')}
-        if not any(vals.values()):
+def true_equips(out):
+    """'True Equip' on each record from item_master.true_unit_ids (base unit ids): the equip's top-stage
+    picture, item_thumbnail_<image_id>.png, comma-separated in item id order."""
+    top = {}   # equip family (item id // 1000) -> its highest-stage row that names true units
+    for r in load('item_master'):
+        if not r or r.get('true_unit_ids') in (None, '', 'None', '[]'):
             continue
-        uid = row.get('Unit ID') or ''
-        m = re.search(r'\d{9}', uid)
-        rec = by_uid.get(uid) or (m and out.get(str(int(m.group()[1:5]))))
-        if rec:
-            rec.update({k: v for k, v in vals.items() if v})
+        fam = r['id'] // 1000
+        if fam not in top or r['evolution_stage'] > top[fam]['evolution_stage']:
+            top[fam] = r
+    by_base = {}
+    for fam in sorted(top):
+        r = top[fam]
+        try:
+            bases = json.loads(r['true_unit_ids'])
+        except (TypeError, ValueError):
+            continue
+        for b in bases:
+            pic = f"item_thumbnail_{r['image_id']}.png"
+            if pic not in by_base.setdefault(str(b), []):
+                by_base[str(b)].append(pic)
+    for b, pics in by_base.items():
+        if b in out:
+            out[b]['True Equip'] = ', '.join(pics)
 
 
 def num(v):
@@ -356,7 +365,7 @@ def main():
 
         out[str(base)] = item
 
-    sheet_equips(out)
+    true_equips(out)
     if REGION == 'Japan':
         rerun_only(out)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
