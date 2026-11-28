@@ -481,6 +481,14 @@ LUA = lambda r: os.path.join(GS, 'dlc', r, 'additional_lua')
 TEXTS = Texts([LUA('Global'), LUA(REGION)], [LUA(REGION), LUA('Japan')])
 
 
+# Boss mechanics the game battle-messages don't carry (stage settings). Keep in sync with
+# build_quests_detail.py MECH_ADD. Keyed by enemy id; prepended to the row's mechanics.
+MECH_ADD = {
+    600000001: [["Super Recovery: heals continuously and never dies — this is a damage test. Deal as much as you can before the timer ends.",
+                 0, [], "超回復（タイマーが切れるまでのダメージテスト）"]],
+}
+
+
 def boss_row(b):
     uid, hp = num(b.get('u')), num(b.get('hp'))
     e = enemies.get((uid, hp)) or {}
@@ -492,7 +500,7 @@ def boss_row(b):
             num(e.get('need_sp'), 100), num(e.get('drop_sp'), 4), num(u.get('attribute'), 1), res,
             num(e.get('size'), 1), num(u.get('race')), hp_markers(num(e.get('id'))) if e else [],
             boss_look(num(e.get('id')) if e else 0, uid),
-            TEXTS.mechanics([num(e.get('id')) if e else 0, uid], b.get('n') or '') or 0,
+            (MECH_ADD.get(num(e.get('id')) if e else 0, []) + (TEXTS.mechanics([num(e.get('id')) if e else 0, uid], b.get('n') or '') or [])) or 0,
             enemy_passives(num(e.get('id'))) if e else [],
             [num(u.get('range_min')), num(u.get('range_max')), num(e.get('weight'))]]
 
