@@ -65,6 +65,37 @@ Showcase model (no enemy on the site):
 | Awoken Simon | 104306512 / 104307512 | 155 (stays) | 150 | Lua `Library_PB_back` (inherits 104307512) |
 | Rayas AB | 104247412 | none | 100 | none |
 
+## 3b. Orbit overlays: fog, fills, text banners (example: Ashe Toto Arts)
+
+A move's `addOrbitSystem[Camera]{-,_}<anim>` events play extra animations from the unit's **effect file**.
+Find them by listing the effect file's animations (non-prefixed names are orbit layers) and grepping the body moves'
+events. Parameterised spawns (`addOrbitSystemShot(...)`, `Insight`, `WithFile`) are projectiles / other files: not these.
+
+Ashe Toto (101194312 4★ / 101195312 5★ / 101196312 6★), effect file `10119ef`:
+
+| Form | `skill2` (Arts) events |
+|---|---|
+| 4★ | 0.53 `addOrbitSystem-s2orbit1` |
+| 5★, 6★ | 0.40 `addOrbitSystem-s2orbit` (explosions), 0.50 `addOrbitSystemCamera-mist` (fog), 0.53 `addOrbitSystem-mist_s` (int -1) |
+
+How the site plays them (`unitsprite.js` onEvent / orbFill):
+- **Text banners** `skill<N>word*` / `skill<N>font*` (Marzex, Ryuko Matoi): on the main effect skeleton, in front of the
+  unit, one track each (track 0 = the move's own effect).
+- **Fills** (`mist`, `mist_s`, `s2orbit`, BG, orbit discs …): authored full-screen, so they play on a **2nd copy of the
+  effect skeleton drawn behind the unit** (`S.ef.bg`), one track each, so the fog does not hide the unit.
+  - Keep that copy's event listener: fill anims carry the move's sounds and hits (s2orbit fires the explosion SE,
+    `shakeGround`, `setHitSound`, the gun bursts).
+  - `Camera` layers are screen-fixed: x = y = 0.
+- `remove*Orbit` clears all orbit layers. Starting a new move also clears them.
+- Screen fades in the same events: section 4 (`blackOut*` / `whiteOut*`).
+
+Open points (NEEDS CONFIRMATION):
+- `s2orbit` has its own `setPosition-Target` event at t=0: in game the explosion layer moves itself to the target. The
+  site only moves world layers to the target on PB moves (section 3), so Ashe's explosion stays on the unit.
+- All fill layers share one bg skeleton, so they share one x/y. A world layer at the target and a camera layer cannot
+  sit apart. They would need one skeleton copy per layer, like Cross Arts (section 4).
+- Meaning of the int `-1` on `mist_s` (also `PB_back_<n>` on Vultee-Lr): probably draw order (behind). Not used.
+
 ## 4. Cross Arts (`linkskill` button)
 
 Pairs: Grad & Nier (110), Cestina & Radak (298/299), Liza & Cygnet (300/301), Orvell & Virago (302/303),
