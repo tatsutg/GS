@@ -123,6 +123,19 @@ Confirmed against the user's in-game preview recording (2026-11-29).
 Site: `libOf(name)` plays the library body animation and its effect for the move's button. The button keeps the
 plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
 
+## 2e. When a hit lands (`DAMAGEAREA` + `Hit` events), the site's test dummy
+
+- Unit skeletons have two bounding boxes: `HITBOX` (the body, what gets hit) and `DAMAGEAREA` (the attack box).
+- `DAMAGEAREA` has an attachment timeline in each attacking move: it shows for a few frames at each impact.
+- The `Hit` events (string `resetHitList`) clear the list of enemies already hit, so the still-showing box can hit again.
+- So a move lands Hit events + 1 hits: the first when `DAMAGEAREA` first shows, then one per `Hit`.
+  - Awoken Vox `102516212`: Attack box 0.27 s, Hits 0.57 / 1.17 = 3. Skill box 0.40, 5 Hits = 6. Arts box 1.10, no Hit = 1.
+    True Arts (skill3-library) box 0.60, 6 Hits = 7.
+  - This matches the per-hit numbers from game recordings (War Hero Fen: total / (Hits + 1); both Isliids' normal attack).
+- Not checked: whether the box reaches the target (its bone is scaled / moved per impact). Moves with no `DAMAGEAREA`
+  key: the site lands the extra hit when the animation ends (NEEDS CONFIRMATION).
+- Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
+
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
 Showcase model (no enemy on the site):
