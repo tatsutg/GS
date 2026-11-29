@@ -139,6 +139,12 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   `setDamageRate(500 + 500 x (n - 1))` (800 steps when FantasyEvolutionType 5). That layer has its own box and Hits, so the
   dummy counts them (first box show + each Hit), with no number: the rate is Lua-only. How the game splits the shot
   over its hits: NEEDS CONFIRMATION.
+- Lua orbit layers (manifest `orb`, from the unit Lua `run()`: `if event.spineEvent == "<name>" then addOrbitSystem(...)`)
+  fire on the event name alone, in any move. Awoken Hart-Xi `103286512` Arts (index 2) fires `runScript_shot` x3, and
+  each spawns a `shot` projectile: own box, `setHitCountMax(1)`, `setDamageRateOffset(0.25)`, end anim `skill2_hit`.
+  Dummy: 3 body hits + 3 shots = 6. The body also gets `setDamageRateOffset(0.25)` in takeSkill index 2.
+  What DamageRateOffset does to each hit's number: NEEDS CONFIRMATION (ask for in-game per-hit numbers).
+  Other examples: 103436212 `card1-4` (0.25 each), `iceSword` (0.8). The site plays names with `#` only on PB moves.
 - Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
 
 ### Test dummy settings and code map (WEB-DEV, added 2026-11-30)
