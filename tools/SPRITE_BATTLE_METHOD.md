@@ -136,6 +136,41 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   key: the site lands the extra hit when the animation ends (NEEDS CONFIRMATION).
 - Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
 
+### Test dummy settings and code map (WEB-DEV, added 2026-11-30)
+
+- Turn it on or off: Settings › Dummy (on by default). Settings › DEF / element / race (shown while the dummy is on).
+- localStorage keys:
+  - `gs_unit_battle_dummy`: '0' = off, anything else = on.
+  - `gs_unit_battle_dummy_cfg`: JSON `{def, el, race}`. Defaults are 0 / 0 / 0.
+  - Element ids: 0 none, 1 Fire, 2 Water, 3 Earth, 4 Light, 5 Dark.
+  - Race ids: 0 none, 1 Human, 2 Beast, 3 Spirit, 4 Giant, 5 Machine, 6 Dragon, 7 God, 8 Demon.
+- Where it stands: x = -range_max (manifest `rng`), on the ground; height = the unit's body height, capped at 160 world units.
+  This is the stand-in target spot that `setPosition_Target` uses.
+- js/unitsprite.js:
+  - Markup: `.usp-dummy` (an SVG post) holds `.usp-dhit` (the counter), `.usp-dtag` (the stat tag) and `.usp-dnum` (the
+    popups). The settings controls are `.usp-dbtn` and `.usp-dset`.
+  - `dummyPlan(name)` runs at the top of `fxStart`, so it runs for the main unit and for squad guests.
+    It sets `S.dp = {anim, left: Hits + 1, share, first}`. `dp` is in ACT_KEYS, so each actor keeps its own plan.
+  - The first hit fires in `stepBody` when the `DAMAGEAREA` slot gets an attachment.
+  - `dummyHit` runs on `Hit` events from the body (makeForm listener) and from orbit layers (orbFill listener).
+  - `dummyEnd` runs on the body's `complete`. It lands any shares that are still left.
+  - `dummyReset` runs in `play()` (main unit only).
+- js/dmgcalc.js `window.gsDummyDmg(base, kind, {def, el, race}, hitEvents)` returns `{share, guess}`, or null when there
+  is no damaging move.
+  - `base` = uid digits 2-5. `kind` = KIND(): `atk` / `skill` / `arts` / `ta` / `sa`.
+  - It uses `damage()` with zeroed mods and the unit's top-form base ATK.
+  - Passives: rows with an ALLY_T type on a self / team target, not in OFF_SC, plus LUA_P rows marked `on`.
+    These go through `kitSum()`, so Killers count only against the dummy's race.
+  - No crits. No equips, crests or buffs.
+  - Normal attack: each share = the calc's per-hit rate (`guess` = true when nh is unknown).
+    Other moves: total / (Hit events + 1).
+- Quick check in the console: `await gsDummyDmg(251, 'arts', {def: 1000, el: 1, race: 6}, 0)`.
+  Expected: Vox Arts 76,053 at DEF 0 / no element; DEF 1000 + Fire gives the same number (x 5/6 x 1.2).
+- Test timing: record `gsUnitSprite.state().dhits` every 16 ms after clicking a move.
+  Expected Vox: Attack 0.25 / 0.55 / 1.14 s; Arts 1.15 s.
+- Ideas not done: a check that the box reaches the target; numbers for the shown form instead of the top form;
+  equips / buffs / crits.
+
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
 Showcase model (no enemy on the site):
