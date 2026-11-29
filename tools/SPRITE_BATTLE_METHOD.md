@@ -125,6 +125,10 @@ How the site plays them (`unitsprite.js` onEvent / orbFill):
 - **Fills** (`mist`, `mist_s`, `s2orbit`, BG, orbit discs …): authored full-screen, so they play behind the unit,
   **each on its own copy of the effect skeleton** (`S.ef.bg.layers`), so the fog does not hide the unit and each layer
   sits at its own spot (section 2b).
+  - **Draw them slot by slot together** (`orbDraw`), in the effect file's draw order, as one skeleton would. Layers
+    interleave: Vultee-Lr's `PB_Hit_<n>` chains use slots 0-203 and `PB_back_<n>`'s dark backdrop sits at 19-43 in
+    between. Drawn one layer after another, the backdrop covered the chains. Effect files have no clipping
+    attachments, so single-slot draws are safe.
   - Keep that copy's event listener: fill anims carry the move's sounds and hits (s2orbit fires the explosion SE,
     `shakeGround`, `setHitSound`, the gun bursts).
   - `Camera` layers are screen-fixed: x = y = 0.
