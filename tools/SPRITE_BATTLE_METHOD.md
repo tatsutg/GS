@@ -65,12 +65,46 @@ Showcase model (no enemy on the site):
 | Awoken Simon | 104306512 / 104307512 | 155 (stays) | 150 | Lua `Library_PB_back` (inherits 104307512) |
 | Rayas AB | 104247412 | none | 100 | none |
 
-## 4. Manifest keys (`sprite_manifest.json`)
+## 4. Cross Arts (`linkskill` button)
+
+Pairs: Grad & Nier (110), Cestina & Radak (298/299), Liza & Cygnet (300/301), Orvell & Virago (302/303),
+Luahn & Chloe (304/305). Built into manifest `link` by `links()`.
+
+- **Skeleton**: the pair's own file `link_<baseA><baseB>` (Orvell & Virago `link_302303`) holds both units, the effects,
+  voices and sounds. Play `linkSkill_<baseA>`, `linkSkill_<baseB>`, `linkSkill_ef` together (skip `_origin` / `_all` /
+  `_damage`: editor unions / empty).
+- **One skeleton copy per animation.** As tracks of one skeleton, later tracks blank the slots earlier ones show.
+  This hid Virago for the first second of Jugement Dernier. With one copy each, Virago stands there from frame 1
+  and Orvell jumps onto it.
+- The unit's own `linkskill` animation is only the standby pose before the move.
+- Load the pair file with the unit (up to 5 MB), so the move starts at once with no blank lead-in.
+- **Camera**: frame the box the pair moves through, not the one unit. Sample every 0.1 s and take the 10-90% of the
+  `Chara*` / `Link_<n>` slot bone positions. Orvell & Virago fly up to ~750 units right / ~540 up; Roy & Fen stay low.
+- **Screen fades** (Spine events): `blackOutBack` / `whiteOutBack` darken / whiten the field behind the units; `whiteOut`
+  covers everything. Args read as (fade in, hold, fade out) s: NEEDS CONFIRMATION (fits Orvell & Virago: black field
+  from the start, white flash at the end fading ~1.5 s).
+- **Cut-in** (Battle.csb `cutin_link`): both units' `unit/battle_cutin/link_cutin_<pair>_<id>.png` side by side, the
+  pair's first unit on the left. No True Arts cut-ins before it, and no chain cut-in.
+  - Element art swap from unit_master.element (1 Fire, 2 Water, 3 Earth, 4 Light, 5 Dark): `link_burst_effect_line_<e>` /
+    `lightning_<e>` per side, and `bg_0<e>` split, left colour on one half and right on the other
+    (Orvell gold / Virago blue, Cestina green / Radak red).
+  - Name: modal.js `CROSS_ARTS` by base id (JP text on JP server, else EN).
+- **Voices**: cut-in cue `FULLARTS_LINK_CUTIN_A` is two lines, one per unit, said one after the other. It lives in one
+  unit's bank:
+  - Gap from line 1 to line 2: `LINK_CUT` = { 298: 0.74, 300: 0.9, 302: 1.3, 304: 0.98 } s (Virago then Orvell = 302,
+    timed from game videos). Grad & Nier has one line: NEEDS CONFIRMATION.
+  - The 2nd line may land after the cut-in ends (Orvell at 1.3 s): keep that timer alive into the move.
+  - Shared clips are stored once in GS-voice under the first cue's name: per-bank alias table `VALIAS` (298 / 300 /
+    302 / 303 / 304) maps `linkcut1`, `linkcut2` and `fullarts_link_now_*` to the real clip names.
+  - Takes rotate in turn, not random.
+- **BREAK** on the Unit Info card: from skill_master, e.g. Jugement Dernier 2350 / 2350. Chloe's own BREAK is 0 in the data.
+
+## 5. Manifest keys (`sprite_manifest.json`)
 
 `units` (animation order), `ef` (effect file + prefix), `trans`, `md`, `link`,
 `orb` = `{"<unit id>": {"<runScript event>": ["<anim>", ...]}}`, `rng` = `{"<unit id>": range_max}` (PB/AB units).
 
-## 5. Verify on the site
+## 6. Verify on the site
 
 1. Load the local manifest: GS animation folder served on `127.0.0.1:8781`, the site on `localhost:8765`.
 2. Log the positions while the move plays:
