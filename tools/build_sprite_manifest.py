@@ -25,6 +25,8 @@ Output: dlc/Japan/unit/animation/sprite_manifest.json
             unit:addOrbitSystem("<anim>") in it plays <anim> of the unit's effect file at the target (Phantom Bullet bursts).
             "#" = a number the script works out (Vultee-Lr: bullets loaded); the site uses the move's own _<n>.
             Units whose script only inherits (class:inheritFromUnit) take their parent's.
+        dro: {"<unit id>": {"b": {"<takeSkill event.index>" | "a" (takeAttack) | "*" (default): offset}, "o": {"<orbit anim>": offset}}}
+            the share of a move's damage the unit's own hits / each script orbit carry (setDamageRateOffset), see rate_offsets.
         rng: {"<unit id>": range_max} from unit_master (how far from its target the unit attacks). The site's showcase
             target stands this far in front of the unit: effect layers with their own setPosition_Target / _TargetMain
             event land there, and a Phantom Bullet's setPosition_Target(N) puts the unit N from it.
@@ -192,6 +194,67 @@ def orbits(units):
     return res
 
 
+def num_expr(x):
+    """a Lua number or plain fraction ("0.25", "1/3", "2 * 0.5"); None for anything else (variables, calls)."""
+    x = x.strip()
+    if not re.fullmatch(r'[\d.\s/*]+', x):
+        return None
+    try:
+        return round(eval(x, {'__builtins__': {}}), 6)  # noqa: S307 - digits and / * only, checked above
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def rate_offsets(units):
+    """unit id -> {"b": {move index: offset}, "o": {orbit anim: offset}}: the share of a move's damage that the unit's own
+    hits ("b", set in class:takeSkill per event.index, "a" = takeAttack, "*" = before any index check) and each orbit layer
+    its script spawns ("o") carry (setDamageRateOffset). Hart-Xi Arts (index 2): body 0.25 over its 3 hits, each "shot"
+    0.25 in one hit, checked in game. Offsets set from variables are left out (the site shows no number for those)."""
+    def src(uid):
+        return next((d / f'{uid}.lua' for d in reversed(LUA) if (d / f'{uid}.lua').exists()), None)
+
+    def fn(lua, name):
+        m = re.search(r'function\s+class:' + name + r'\s*\(.*?\n(.*?)\nend', lua, re.S)
+        return m.group(1) if m else ''
+
+    def read(uid, seen=()):
+        f = src(uid)
+        if not f or uid in seen:
+            return {}
+        lua = f.read_text(encoding='utf-8', errors='replace')
+        body, orb = {}, {}
+        sk = fn(lua, 'takeSkill')
+        first = re.split(r'\n\s*if\s+event\.index', sk, maxsplit=1)[0]
+        for v in re.findall(r'(?:event\.unit|self\.gameUnit|unit):setDamageRateOffset\(([^)]*)\)', first):
+            if num_expr(v) is not None:
+                body['*'] = num_expr(v)
+        for m in re.finditer(r'if\s+event\.index\s*==\s*(\d)\s+then(.*?)\n\s*end', sk, re.S):
+            for v in re.findall(r'(?:event\.unit|self\.gameUnit|unit):setDamageRateOffset\(([^)]*)\)', m.group(2)):
+                if num_expr(v) is not None:
+                    body[m.group(1)] = num_expr(v)
+        for v in re.findall(r'(?:event\.unit|self\.gameUnit|unit):setDamageRateOffset\(([^)]*)\)', fn(lua, 'takeAttack')):
+            if num_expr(v) is not None:
+                body['a'] = num_expr(v)
+        for m in re.finditer(r'local\s+(\w+)\s*=\s*[\w.:]*addOrbitSystem\(\s*"(\w+)"', lua):
+            v = re.search(re.escape(m.group(1)) + r':setDamageRateOffset\(([^)]*)\)', lua[m.end():m.end() + 600])
+            if v and num_expr(v.group(1)) is not None:
+                orb.setdefault(m.group(2), num_expr(v.group(1)))
+        out = {k: v for k, v in (('b', body), ('o', orb)) if v}
+        par = re.search(r'inheritFromUnit\(\s*"(\d+)"', lua)
+        if par:
+            for k, v in read(par.group(1), seen + (uid,)).items():
+                for kk, vv in v.items():
+                    out.setdefault(k, {}).setdefault(kk, vv)
+        return out
+
+    res = {}
+    for uid in units:
+        o = read(uid)
+        if o:
+            res[uid] = o
+    return res
+
+
 def links(units):
     """unit id -> [pair skeleton, its animations to play together, cut-in art ids] for units with a "linkskill" move."""
     pairs, element = {}, {}
@@ -247,8 +310,9 @@ def main():
     link = links(units)
     orb = orbits(units)
     rng = ranges(units)
-    OUT.write_text(json.dumps({'v': 2, 'units': units, 'ef': ef, 'trans': trans, 'md': md, 'link': link, 'orb': orb, 'rng': rng}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive, {len(link)} Cross Arts, {len(orb)} script orbits, {len(rng)} ranges -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
+    dro = rate_offsets(units)
+    OUT.write_text(json.dumps({'v': 2, 'units': units, 'ef': ef, 'trans': trans, 'md': md, 'link': link, 'orb': orb, 'rng': rng, 'dro': dro}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive, {len(link)} Cross Arts, {len(orb)} script orbits, {len(rng)} ranges, {len(dro)} damage offsets -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
     for b in bad:
         print('  skipped', b)
     assert units.get('100016111', [None])[0] == 'idle', 'Clyde (100016111) should start with idle'
@@ -260,6 +324,7 @@ def main():
     assert orb.get('104306512', {}).get('Library_PB_back') == ['PB_back'], 'Awoken Simon PB_back (inherited from 104307512)'
     assert orb.get('103316312', {}).get('PB') == ['PB_Hit_#'], 'Vultee-Lr PB_Hit_<bullets>'
     assert orb.get('103827212', {}).get('Library_PB_Hit') == ['PB_Hit'], 'Ultimate Paladin Roy PB_Hit'
+    assert dro.get('103286512') == {'b': {'*': 1, '2': 0.25, 'a': 1}, 'o': {'shot': 0.25}}, 'Hart-Xi DamageRateOffset (in game)'
     assert link.get('102996112') == ['link_298299', ['linkSkill_298', 'linkSkill_299', 'linkSkill_ef'], ['102986312', '102996112'], [3, 1]], 'Awoken Radak Cross Arts'
 
 

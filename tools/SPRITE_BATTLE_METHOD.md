@@ -150,6 +150,12 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - the body (offset 0.25) carries 25% over its 3 hits (box + 2 Hit events), about 8.33% each;
   - each shot (offset 0.25, one hit) carries 25%.
   Sum: 0.25 + 3 x 0.25 = 100%. Default offset = 1 (takeSkill / takeAttack reset it to 1).
+  Site: tools/build_sprite_manifest.py `rate_offsets` -> manifest `dro` {uid: {"b": {index | "a" | "*": offset},
+  "o": {orbit anim: offset}}}. Numeric values / plain fractions only (variables skipped). 70 units (2026-11-30).
+  event.index = the move: 1 Skill, 2 Arts, 3 True Arts, 4 Phantom Bullet, 5 Super Arts (Hart-Xi 2 = Arts; 103436212
+  index 3 True Arts body 0.2 + iceSword 0.8 = 1). The dummy: body share = total x b-offset / (Hits + 1);
+  layer share = total x o-offset / (1 + layer Hits); no o-offset = no number. Hart-Xi site check: 3 x 8,287 then
+  3 x 24,861 (1 : 3, same as the game).
   Other examples: 103436212 `card1-4` (0.25 each), `iceSword` (0.8). The site plays names with `#` only on PB moves.
 - Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
 
