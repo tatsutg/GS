@@ -161,10 +161,17 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
 
 ### Test dummy settings and code map (WEB-DEV, added 2026-11-30)
 
-- Turn it on or off: Settings › Dummy (on by default). Settings › DEF / element / race (shown while the dummy is on).
+- Turn it on or off: Settings › Dummy (on by default). Settings › Dummy setup opens the panel `.usp-dmpick`
+  (shown while the dummy is on). Tabs: Dummy and Damage. The footer `.usp-dmsum` shows ATK and each move's total;
+  Reset tab clears the open tab only.
+  - Dummy tab: DEF, element, race, Break, debuffs on it (DEF down %, DMG taken %, element resist %; resist is negated
+    when passed on, so +20 = takes 20% more).
+  - Damage tab (per unit): In-Game ATK (blank = Auto), Dream Awakening path (`s.da` from build_battle_sim.py), 3 equips,
+    the unit's crest slots, hit Normal / Critical / Super critical, buffs received (ATK %, DMG %, crit DMG %, DEF ignore %).
 - localStorage keys:
   - `gs_unit_battle_dummy`: '0' = off, anything else = on.
-  - `gs_unit_battle_dummy_cfg`: JSON `{def, el, race}`. Defaults are 0 / 0 / 0.
+  - `gs_unit_battle_dummy_cfg`: JSON `{def, el, race, brk, defDown, taken, elRes}`. Defaults are all 0.
+  - `gs_unit_battle_dummy_lo`: JSON `{uid: {atk, da, eq: [ids], cr: [ids], crit, mods: {atkPct, dmgPct, critDmg, defIgnore}}}`.
   - Element ids: 0 none, 1 Fire, 2 Water, 3 Earth, 4 Light, 5 Dark.
   - Race ids: 0 none, 1 Human, 2 Beast, 3 Spirit, 4 Giant, 5 Machine, 6 Dragon, 7 God, 8 Demon.
 - Where it stands: x = -range_max (manifest `rng`), on the ground; height = the unit's body height, capped at 160 world units.
@@ -178,13 +185,21 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - `dummyHit` runs on `Hit` events from the body (makeForm listener) and from orbit layers (orbFill listener).
   - `dummyEnd` runs on the body's `complete`. It lands any shares that are still left.
   - `dummyReset` runs in `play()` (main unit only).
-- js/dmgcalc.js `window.gsDummyDmg(base, kind, {def, el, race}, hitEvents)` returns `{share, guess}`, or null when there
-  is no damaging move.
-  - `base` = uid digits 2-5. `kind` = KIND(): `atk` / `skill` / `arts` / `ta` / `sa`.
-  - It uses `damage()` with zeroed mods and the unit's top-form base ATK.
-  - Passives: rows with an ALLY_T type on a self / team target, not in OFF_SC, plus LUA_P rows marked `on`.
-    These go through `kitSum()`, so Killers count only against the dummy's race.
-  - No crits. No equips, crests or buffs.
+  - Panel code: `loOf` / `loFor(uid)` (merges the Dummy tab's Break and debuffs into the loadout), `dmRender`,
+    `dmDummyHtml`, `dmDmgHtml`, `dmSummary` (also sets the ATK placeholder "Auto N").
+- js/dmgcalc.js `window.gsDummyDmg(base, kind, dummyCfg, hitEvents, lo)` returns `{share, total, guess, atk}`, or null
+  when there is no damaging move.
+  - `base` = uid digits 2-5. `kind` = KIND(): `atk` / `skill` / `arts` / `ta` / `sa`. `lo` = loFor(uid), optional.
+  - ATK: `lo.atk`, else base ATK + limit break ATK (the DA row when a path is set) + equip ATK `e[3]` + crest flat ATK.
+  - Passives: the unit's (ALLY_T type, self / team target, not OFF_SC; LUA_P rows marked `on`), the DA path's, the
+    equips' (UNIT_SC ones only for their unit, e.g. True "Hero Belt" One-Hit Wonder: script 35, sv1 707 = Saitama) and
+    the crests' (flat ATK left out, it is in the ATK). One per effect group (highest priority, then value).
+    All go through `kitSum()`, so Killers count only against the dummy's race.
+  - ATK % goes through the game's soft cap (ATK x CAP / (CRITICALPOINT + ATK)), so +50% ATK is far less than x1.5 damage.
+    Saitama 707 Arts vs a plain dummy: 104,397 (ATK 3,460); + Hero Belt 132,140 (ATK 3,960 x1.5 = x1.185 damage).
+  - Not counted: equips' active skills (put their buff in DMG up), Arts gauge effects, form changes.
+- `window.gsDummyKit` (panel data): load, unit, baseAtk, eqSlots, crSlots, equip(id), crest(id), equips(q, base, k, have),
+  crests(q, have).
   - Normal attack: each share = the calc's per-hit rate (`guess` = true when nh is unknown).
     Other moves: total / (Hit events + 1).
 - Quick check in the console: `await gsDummyDmg(251, 'arts', {def: 1000, el: 1, race: 6}, 0)`.
@@ -192,7 +207,7 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
 - Test timing: record `gsUnitSprite.state().dhits` every 16 ms after clicking a move.
   Expected Vox: Attack 0.25 / 0.55 / 1.14 s; Arts 1.15 s.
 - Ideas not done: a check that the box reaches the target; numbers for the shown form instead of the top form;
-  equips / buffs / crits.
+  timed buffs (equip skills, ally skills) on a timeline.
 
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
