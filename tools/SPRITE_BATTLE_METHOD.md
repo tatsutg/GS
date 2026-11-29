@@ -107,6 +107,22 @@ Files in `dlc/Japan/unit/battle_cutin/`. The form is the 6th digit of the unit i
 
 Site: `unitsprite.js` `cutArt` (CUT_FORM) and `battlesim.js` `artOf`.
 
+## 2d. Library moves (`<move>-library`): what the in-game unit preview plays
+
+166 JP unit skeletons have `<move>-library` (or `<move>library`) animations. Counts: skill3 67, skill2 58, skill1 53,
+attack1 28, skill5 21. Their effect file has `<prefix>-<move>-library` to go with them.
+They are the whole move as the in-game unit preview (Library) shows it. They do not hand off to battle Lua.
+Example: Awoken Naofumi 107256411.
+- `skill1`: only `runScript_reflectStart` / `End`. The counter (`skill1_2`) runs from Lua when he is hit.
+- `skill1-library`: skill1 plus the counter, with its voice (`skill_all`) and the pink burst.
+- `skill3`: `runScript_ShieldPrisonStart`.
+- `skill3-library`: the Shield Prison (`EF_ShieldPrison_start`, `judgment`, rank6 voice, full SE).
+
+Confirmed against the user's in-game preview recording (2026-11-29).
+
+Site: `libOf(name)` plays the library body animation and its effect for the move's button. The button keeps the
+plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
+
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
 Showcase model (no enemy on the site):
