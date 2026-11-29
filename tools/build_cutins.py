@@ -8,6 +8,8 @@ Reads the game's own cut-in scenes from a JP dlc dump and writes
   ta    Battle.csb  cutin_node2 + name bar,             animation list "cutin2" (305..381)
   link  Battle.csb  cutin_node3 + name bar,             animation list "cutin_link" (390..466)  Cross Arts
   sa    Battle/SuperArts/SuperArtsCutin.csb,            animation list "SuperArtsCutin" (305..389)
+  pb    Battle/PhantomBullet/PhantomBulletCutin.csb,    animation list "PhantomBulletCutin" (305..389)  Phantom Bullet
+  pb_roy / pb_roy2  SuperPhantomBulletCutin(_2).csb, same list   Holy Knight Roy's own (SP art 1 / 2)
 
 The unit's art goes into these nodes (the game adds it in code): arts cutin_layout (battle_cutin_<id>),
 ta cutin_layout2 (battle_cutin_512_<id>),
@@ -270,13 +272,17 @@ def image(res):
     if not res or not res.get('path') or res['path'].startswith('Default/'):
         return None
     name = os.path.basename(res['path'])
+    # ph_bullet.plist has its own bg_04.png (dark red) next to Battle/resource/bg_04.png (Cross Arts Light streaks)
+    if os.path.basename(res.get('plist') or '').startswith('ph_bullet'):
+        name = 'ph_' + name
     dst = os.path.join(IMG, name)
     if os.path.exists(dst):
         return name
     if res.get('plist'):
         pl = os.path.join(COCO, res['plist'])
-        if os.path.exists(pl) and name in sheet_frames(pl)[0]:
-            cut_frame(pl, name, dst)
+        frame = name[3:] if name.startswith('ph_') and name[3:] in sheet_frames(pl)[0] else name
+        if os.path.exists(pl) and frame in sheet_frames(pl)[0]:
+            cut_frame(pl, frame, dst)
             return name
     direct = os.path.join(COCO, res['path'])
     if os.path.exists(direct):
@@ -371,6 +377,16 @@ def main():
     attach(tree, lines, lo, hi)
     resolve(tree, particles)
     out['cutins']['sa'] = {'start': lo, 'end': hi, 'root': tree}
+
+    # Phantom Bullet: PhantomBulletCutin.csb (the unit's battle_cutin_pb_<id> in pb_cutin_unit); Holy Knight Roy (382)
+    # has his own blue ones: SuperPhantomBulletCutin (unit_sp_cutin_382_pb_1) and _2 (SP art 2: unit_sp_cutin_382_pb_2 +
+    # its two extra pieces). The game hangs them like the Super Arts one (in-game recordings 2026-11-29)
+    for key, f in (('pb', 'PhantomBulletCutin'), ('pb_roy', 'SuperPhantomBulletCutin'), ('pb_roy2', 'SuperPhantomBulletCutin_2')):
+        tree, lines, lists = load(os.path.join(COCO, 'Battle', 'PhantomBullet', f + '.csb'))
+        lo, hi = lists['PhantomBulletCutin']
+        attach(tree, lines, lo, hi)
+        resolve(tree, particles)
+        out['cutins'][key] = {'start': lo, 'end': hi, 'root': tree}
 
     with open(os.path.join(OUT, 'cutins.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, separators=(',', ':'))
