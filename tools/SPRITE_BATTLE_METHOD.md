@@ -38,20 +38,61 @@ Rebuild the manifest after adding animation files or Lua. Its asserts must pass.
    - `class:inheritFromUnit("<id>")`: take the parent's blocks (Simon 104306512 takes 104307512).
 4. **Range**: `unit_master.range_min` / `range_max` = how far from its target the unit attacks (target HITBOX edge).
    The PB skill rows and `addOrbitSystem(anim, 0)` carry **no position**.
-5. **Position events** (Spine event strings):
-   - `setPosition_Target` (int N): the unit moves to N from its target.
-   - `addOrbitSystem_<anim>`: a world layer at the target (PB moves) or on the unit (other moves).
-   - `addOrbitSystemCamera_<anim>`: a camera / screen layer. It stays on the unit's spot and is never moved to the target.
+5. **Position events**: see section 2b. Also:
+   - `addOrbitSystem_<anim>`: a world layer (effect-file animation), starts on the unit's spot.
+   - `addOrbitSystemCamera_<anim>`: a camera / screen layer, screen-fixed; ignores position events.
    - `runScript_<event>`: runs the Lua block above (manifest `orb`).
-6. **Height**: the game puts an orbit on the target's body, not its feet. The site draws world PB layers at the
-   unit's mid-body height (`(ib.foot + ib.y1) / 2`; the sprite's HITBOX centre is the same, ~62 for Hart-Xi).
+
+## 2b. Position events (`setPosition*`): where a body or a layer goes
+
+Survey of the JP files (2026-11-29). Count = event occurrences.
+
+| Event | In orbit layers (`1<base>ef`, unprefixed anims) | In unit body moves |
+|---|---|---|
+| `setPosition_Target` (also `-Target`, `-target`, `(0,50,0)` args) | 232 + 8 + 3 | 399 (int N = distance from target) + 6 on PB moves |
+| `setPosition_TargetMain` | 224 | 20 |
+| `setPosition_Center` | 110 | 115 |
+| `setPositionX_Target` / `setPositionY_Target` | 14 / 18 | 32 / 15 |
+| `setPositionX` / `setPositionY` (no target) | 5 / 5 | 14 / 17 |
+| `setPosition_Default` (back home) | 0 | 64 (+ `-default`) |
+
+189 effect files have self-positioning orbit layers (meteors, eruptions, vortexes, arrow rain, PB bursts …).
+Find them:
+```py
+# python -I -X utf8, in dlc/Japan/unit/animation
+import json, glob, re
+for f in glob.glob('1*ef.json'):
+    d = json.loads(open(f, 'rb').read().decode('utf-8', 'replace'))
+    for n, an in d['animations'].items():
+        if not re.match(r'^\d-', n):   # unprefixed = orbit layer
+            ev = [e.get('string') for e in an.get('events', []) if 'setPosition' in str(e.get('string'))]
+            if ev: print(f, n, ev)
+```
+
+Meaning (from the names; the stand-in target on the site = `range_max` in front, the unit's own size):
+- `Target`: the target's position (feet): x = -range_max, y = 0.
+- `TargetMain`: the target's MAIN bone (body): x = -range_max, y = the unit's MAIN bone world y in setup pose
+  (Hart-Xi 70, Vultee-Lr 62, Simon 74, Ashe 45). All PB bursts use this.
+- `X_Target` / `Y_Target`: that axis only.
+- `Center`: the field centre. On the site, halfway (x = -range_max / 2): NEEDS CONFIRMATION.
+- `(a,b,c)` args (3 layers): read as plain Target; the args' meaning is NEEDS CONFIRMATION.
+- No position event = the layer stays where it spawned: on the unit (Simon's full-screen `PB_back`, ±1440 wide).
+
+Site (`unitsprite.js`):
+- **Orbit layers**: `orbFill` gives every layer its own skeleton copy, and `orbPos` reads the layer's own event and
+  moves only that layer. The event is not passed on, so a layer's `setPosition_Target` never moves the unit.
+- **Body moves**: only Phantom Bullet / Albion Blaze moves act on their `setPosition_Target N` (unit x = N - range_max).
+  The other ~600 body events (dash-ins to N from the target, `Center`, `Default` back home) are not played yet.
+  Their camera framing would need the target in view.
+- Known limit: on a phone the camera frames the unit, so a far target (Ashe 450) is off screen.
 
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
 Showcase model (no enemy on the site):
 - Target = `range_max` in front (left) of the unit (manifest `rng`).
 - `setPosition_Target N` gives unit x = `N - range_max` (positive = back, to the right).
-- World orbit layers: x = `-range_max`, y = mid-body. Camera layers: x = y = 0.
+- Bursts go to the target by their own `setPosition_TargetMain` (section 2b): x = `-range_max`, y = MAIN bone.
+  Camera layers: x = y = 0.
 - On return to idle, the unit goes back to x = 0.
 - The real showcase dummy spot is NEEDS CONFIRMATION (the data has none; recordings land further out than range_max).
 
@@ -62,7 +103,7 @@ Showcase model (no enemy on the site):
 | Vultee-Lr | 103315312 / 103316312 | none | 250 | `runScript_PB` gives Lua `PB_Hit_<n>` (103316312 only); event `PB_back_<n>` |
 | Priscilla-Is | 103415212 / 103416212 | none | 260 | Lua `Library_PB_Hit` gives `PB_Hit` (103416212 only) |
 | Holy Knight Roy | 103826212 / 103827212 | 240 (stays) | 220 | Lua `Library_PB_Hit` + `Library_PB_back` (inherits 103827212) |
-| Awoken Simon | 104306512 / 104307512 | 155 (stays) | 150 | Lua `Library_PB_back` (inherits 104307512) |
+| Awoken Simon | 104306512 / 104307512 | 155 (stays) | 150 | Lua `Library_PB_back` (inherits 104307512); `PB_back` is full-screen with no position event: stays on the stage |
 | Rayas AB | 104247412 | none | 100 | none |
 
 ## 3b. Orbit overlays: fog, fills, text banners (example: Ashe Toto Arts)
@@ -81,66 +122,19 @@ Ashe Toto (101194312 4★ / 101195312 5★ / 101196312 6★), effect file `10119
 How the site plays them (`unitsprite.js` onEvent / orbFill):
 - **Text banners** `skill<N>word*` / `skill<N>font*` (Marzex, Ryuko Matoi): on the main effect skeleton, in front of the
   unit, one track each (track 0 = the move's own effect).
-- **Fills** (`mist`, `mist_s`, `s2orbit`, BG, orbit discs …): authored full-screen, so they play on a **2nd copy of the
-  effect skeleton drawn behind the unit** (`S.ef.bg`), one track each, so the fog does not hide the unit.
+- **Fills** (`mist`, `mist_s`, `s2orbit`, BG, orbit discs …): authored full-screen, so they play behind the unit,
+  **each on its own copy of the effect skeleton** (`S.ef.bg.layers`), so the fog does not hide the unit and each layer
+  sits at its own spot (section 2b).
   - Keep that copy's event listener: fill anims carry the move's sounds and hits (s2orbit fires the explosion SE,
     `shakeGround`, `setHitSound`, the gun bursts).
   - `Camera` layers are screen-fixed: x = y = 0.
 - `remove*Orbit` clears all orbit layers. Starting a new move also clears them.
 - Screen fades in the same events: section 4 (`blackOut*` / `whiteOut*`).
 
+Ashe on the site: `s2orbit` (arrow rain, `setPosition-Target`) at -450 (his range_max), `mist` on screen,
+`mist_s` (`setPosition_Center`) at -225.
+
 Open points (NEEDS CONFIRMATION):
-- `s2orbit` has its own `setPosition-Target` event at t=0: in game the explosion layer moves itself to the target. The
-  site only moves world layers to the target on PB moves (section 3), so Ashe's explosion stays on the unit.
-- All fill layers share one bg skeleton, so they share one x/y. A world layer at the target and a camera layer cannot
-  sit apart. They would need one skeleton copy per layer, like Cross Arts (section 4).
-- Meaning of the int `-1` on `mist_s` (also `PB_back_<n>` on Vultee-Lr): probably draw order (behind). Not used.
-
-## 4. Cross Arts (`linkskill` button)
-
-Pairs: Grad & Nier (110), Cestina & Radak (298/299), Liza & Cygnet (300/301), Orvell & Virago (302/303),
-Luahn & Chloe (304/305). Built into manifest `link` by `links()`.
-
-- **Skeleton**: the pair's own file `link_<baseA><baseB>` (Orvell & Virago `link_302303`) holds both units, the effects,
-  voices and sounds. Play `linkSkill_<baseA>`, `linkSkill_<baseB>`, `linkSkill_ef` together (skip `_origin` / `_all` /
-  `_damage`: editor unions / empty).
-- **One skeleton copy per animation.** As tracks of one skeleton, later tracks blank the slots earlier ones show.
-  This hid Virago for the first second of Jugement Dernier. With one copy each, Virago stands there from frame 1
-  and Orvell jumps onto it.
-- The unit's own `linkskill` animation is only the standby pose before the move.
-- Load the pair file with the unit (up to 5 MB), so the move starts at once with no blank lead-in.
-- **Camera**: frame the box the pair moves through, not the one unit. Sample every 0.1 s and take the 10-90% of the
-  `Chara*` / `Link_<n>` slot bone positions. Orvell & Virago fly up to ~750 units right / ~540 up; Roy & Fen stay low.
-- **Screen fades** (Spine events): `blackOutBack` / `whiteOutBack` darken / whiten the field behind the units; `whiteOut`
-  covers everything. Args read as (fade in, hold, fade out) s: NEEDS CONFIRMATION (fits Orvell & Virago: black field
-  from the start, white flash at the end fading ~1.5 s).
-- **Cut-in** (Battle.csb `cutin_link`): both units' `unit/battle_cutin/link_cutin_<pair>_<id>.png` side by side, the
-  pair's first unit on the left. No True Arts cut-ins before it, and no chain cut-in.
-  - Element art swap from unit_master.element (1 Fire, 2 Water, 3 Earth, 4 Light, 5 Dark): `link_burst_effect_line_<e>` /
-    `lightning_<e>` per side, and `bg_0<e>` split, left colour on one half and right on the other
-    (Orvell gold / Virago blue, Cestina green / Radak red).
-  - Name: modal.js `CROSS_ARTS` by base id (JP text on JP server, else EN).
-- **Voices**: cut-in cue `FULLARTS_LINK_CUTIN_A` is two lines, one per unit, said one after the other. It lives in one
-  unit's bank:
-  - Gap from line 1 to line 2: `LINK_CUT` = { 298: 0.74, 300: 0.9, 302: 1.3, 304: 0.98 } s (Virago then Orvell = 302,
-    timed from game videos). Grad & Nier has one line: NEEDS CONFIRMATION.
-  - The 2nd line may land after the cut-in ends (Orvell at 1.3 s): keep that timer alive into the move.
-  - Shared clips are stored once in GS-voice under the first cue's name: per-bank alias table `VALIAS` (298 / 300 /
-    302 / 303 / 304) maps `linkcut1`, `linkcut2` and `fullarts_link_now_*` to the real clip names.
-  - Takes rotate in turn, not random.
-- **BREAK** on the Unit Info card: from skill_master, e.g. Jugement Dernier 2350 / 2350. Chloe's own BREAK is 0 in the data.
-
-## 5. Manifest keys (`sprite_manifest.json`)
-
-`units` (animation order), `ef` (effect file + prefix), `trans`, `md`, `link`,
-`orb` = `{"<unit id>": {"<runScript event>": ["<anim>", ...]}}`, `rng` = `{"<unit id>": range_max}` (PB/AB units).
-
-## 6. Verify on the site
-
-1. Load the local manifest: GS animation folder served on `127.0.0.1:8781`, the site on `localhost:8765`.
-2. Log the positions while the move plays:
-   ```js
-   const s = gsUnitSprite.state(); [s.sk.x, s.ef.bg.on, s.ef.bg.sk.x, s.ef.bg.sk.y]
-   ```
-3. Take screenshots on desktop and mobile (375x812), then reset the viewport. Restore the cut-in toggle.
-4. Replay the exact moment in the recording and on the site side by side to compare.
+- `setPosition_Center` = field centre in game; the site's halfway spot is a stand-in.
+- Meaning of the int `-1` on `mist_s` (also `PB_back_<n>` on Vultee-Lr), and of `addOrbitSystem(anim, 0|1|2)`'s 2nd
+  argument in Lua: probably draw order / layer. Not used.

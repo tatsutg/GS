@@ -25,9 +25,9 @@ Output: dlc/Japan/unit/animation/sprite_manifest.json
             unit:addOrbitSystem("<anim>") in it plays <anim> of the unit's effect file at the target (Phantom Bullet bursts).
             "#" = a number the script works out (Vultee-Lr: bullets loaded); the site uses the move's own _<n>.
             Units whose script only inherits (class:inheritFromUnit) take their parent's.
-        rng: Phantom Bullet / Albion Blaze units: {"<unit id>": range_max} from unit_master (how far from its target the
-            unit attacks). The site's showcase target stands this far in front of the unit: the move's bursts land there
-            and setPosition_Target(N) puts the unit N from it.
+        rng: {"<unit id>": range_max} from unit_master (how far from its target the unit attacks). The site's showcase
+            target stands this far in front of the unit: effect layers with their own setPosition_Target / _TargetMain
+            event land there, and a Phantom Bullet's setPosition_Target(N) puts the unit N from it.
 
 The site plays the files straight from this folder with spine-ts 3.6 (js/unitsprite.js renames the 3.0-only
 mesh types the same way js/battlesim.js does), so nothing is converted here.
@@ -214,14 +214,14 @@ def links(units):
 
 
 def ranges(units):
-    """unit id -> unit_master.range_max for units with a Phantom Bullet / Albion Blaze move."""
+    """unit id -> unit_master.range_max (every unit with a sprite)."""
     rng = {}
     csv.field_size_limit(10 ** 8)
     for db in DBS:
         if db.exists():
             with db.open(encoding='utf-8') as fh:
                 for r in csv.DictReader(fh):
-                    if r['id'] in units and r['id'] not in rng and any(re.search(r'_(PB|AB)(_\d+)?$', n) for n in units[r['id']]):
+                    if r['id'] in units and r['id'] not in rng:
                         rng[r['id']] = int(float(r['range_max'] or 0))
     return rng
 
@@ -248,14 +248,14 @@ def main():
     orb = orbits(units)
     rng = ranges(units)
     OUT.write_text(json.dumps({'v': 2, 'units': units, 'ef': ef, 'trans': trans, 'md': md, 'link': link, 'orb': orb, 'rng': rng}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive, {len(link)} Cross Arts, {len(orb)} script orbits, {len(rng)} PB ranges -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
+    print(f'{len(units)} units, {len(ef)} with effects, {len(trans)} transform, {len(md)} Magia Drive, {len(link)} Cross Arts, {len(orb)} script orbits, {len(rng)} ranges -> {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)')
     for b in bad:
         print('  skipped', b)
     assert units.get('100016111', [None])[0] == 'idle', 'Clyde (100016111) should start with idle'
     assert 'skill3' in trans.get('101016411', [[]])[0] and trans['101016411'][1:] == ['101016411transef', '5'], 'Awoken Rayas trans'
     assert md.get('102676212', [])[:2] == ['MD_2', {'md2Start': 'in'}] and md['102676212'][2]['before'] == ['fullarts_cutin_b_01', 'se_battle_012_fullarts_shoot2'], 'Awoken Rosetta Magia Drive'
     assert md.get('103446312', [0, {}])[1] == {'mdStart': 'in', 'md2Start': 'in2'}, 'Foliage Carver Rosetta Magia Unlimited'
-    assert rng.get('104307512') == 150 and rng.get('103286512') == 120, 'PB range_max (Simon, Hart-Xi)'
+    assert rng.get('104307512') == 150 and rng.get('103286512') == 120, 'range_max (Simon, Hart-Xi)'
     assert ef.get('100016111') == ['10001ef', '5'] and ef.get('100012111') == ['10001ef', '1'], 'Clyde effect prefixes'
     assert orb.get('104306512', {}).get('Library_PB_back') == ['PB_back'], 'Awoken Simon PB_back (inherited from 104307512)'
     assert orb.get('103316312', {}).get('PB') == ['PB_Hit_#'], 'Vultee-Lr PB_Hit_<bullets>'
