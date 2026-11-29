@@ -360,8 +360,8 @@ def main():
             item[f'{p} Name'] = u['name']
             item[f'{p} Thumb'] = f"{RAW}unit/thumbnail/unit_thumbnail_{u['id']}.png"
             item[f'{p} Art'] = f"{RAW}unit/detail/unit_detail_{u['id']}.png"
-            # GL fills not-yet-written lore with a "Coming soon!" placeholder (Luana 103336412 / 103337412): no lore then
-            if u.get('description') and not re.fullmatch(r'\s*coming soon!?\s*', u['description'], re.I):
+            # GL fills not-yet-written lore with a "Coming soon!" placeholder (Luana 103336412 / 103337412), JP "後日反映予定！": no lore then
+            if u.get('description') and not re.fullmatch(r'\s*(coming soon!?|後日反映予定[!！]?)\s*', u['description'], re.I):
                 item[f'{p} Lore'] = u['description']
 
         out[str(base)] = item
