@@ -91,6 +91,17 @@ Site (`unitsprite.js`):
 - Camera: a move path too big for the stage runs out of view; the unit keeps its spot (Sonic's Arts swings ~2000 across).
 - Known limit: on a phone the camera frames the unit, so a far target (Ashe 450) is off screen.
 
+## 2c. Cut-in art: which form's file (confirmed in game by the user, 2026-11-30)
+
+Files in `dlc/Japan/unit/battle_cutin/`. The form is the 6th digit of the unit id (`10251 6 212`).
+- **Arts**: the **5★** form's `battle_cutin_<id with 5>.png` (512 x 256). Awoken Vox `102516212` -> `battle_cutin_102515212.png`
+  (water art). The Awoken id's own 512 x 256 file is only a crop of its True Arts art.
+- **True Arts**: the **Awoken** form's `battle_cutin_512_<id with 6>.png`.
+- **Super Arts**: the **Ascension** form's `battle_cutin_sa_<id with 7>.png`; an active SP art's `sp_cutin` replaces it.
+- No file for that form: the unit's own id, then another tier's art (site fallback).
+
+Site: `unitsprite.js` `cutArt` (CUT_FORM) and `battlesim.js` `artOf`.
+
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
 
 Showcase model (no enemy on the site):
