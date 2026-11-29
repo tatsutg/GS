@@ -164,6 +164,9 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
 - Turn it on or off: Settings › Dummy (on by default). Settings › Dummy setup opens the panel `.usp-dmpick`
   (shown while the dummy is on). Tabs: Dummy and Damage. The footer `.usp-dmsum` shows ATK and each move's total;
   Reset tab clears the open tab only.
+  Wide desktop (`(min-width: 1600px) and (hover: hover)`, `DOCK` in unitsprite.js): `dmDock()` adds `.dock` and keeps
+  the panel open on the right of the stage while the dummy is on (no close button, no Dummy setup button). It re-renders
+  when the unit / form changes (`setUnit`). The `.usp-bar` gets `max-width: min(58%, 100% - 940px)` so it stays clear.
   - Dummy tab: DEF, element, race, Break, debuffs on it (DEF down %, DMG taken %, element resist %; resist is negated
     when passed on, so +20 = takes 20% more).
   - Damage tab (per unit): In-Game ATK (blank = Auto), Dream Awakening path (`s.da` from build_battle_sim.py), 3 equips,
