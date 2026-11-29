@@ -94,10 +94,15 @@ Site (`unitsprite.js`):
 ## 2c. Cut-in art: which form's file (confirmed in game by the user, 2026-11-30)
 
 Files in `dlc/Japan/unit/battle_cutin/`. The form is the 6th digit of the unit id (`10251 6 212`).
-- **Arts**: the **5★** form's `battle_cutin_<id with 5>.png` (512 x 256). Awoken Vox `102516212` -> `battle_cutin_102515212.png`
-  (water art). The Awoken id's own 512 x 256 file is only a crop of its True Arts art.
-- **True Arts**: the **Awoken** form's `battle_cutin_512_<id with 6>.png`.
-- **Super Arts**: the **Ascension** form's `battle_cutin_sa_<id with 7>.png`; an active SP art's `sp_cutin` replaces it.
+
+| Unit | Arts (`battle_cutin_`, 512 x 256) | True Arts (`battle_cutin_512_`) | Super Arts (`battle_cutin_sa_`) |
+|---|---|---|---|
+| Awoken (6) | **5★** form's art | Awoken, or the **SP art** if equipped | - |
+| Ascension (7) | **Awoken** form's art | Awoken | Ascension, or the **SP art** if equipped |
+
+- Awoken Vox `102516212` Arts -> `battle_cutin_102515212.png` (water art). The Awoken id's own 512 x 256 file is only a
+  crop of its True Arts art.
+- SP art = `sp_cutin/unit_sp_cutin_<key>.png` of the SP art selected in the popup.
 - No file for that form: the unit's own id, then another tier's art (site fallback).
 
 Site: `unitsprite.js` `cutArt` (CUT_FORM) and `battlesim.js` `artOf`.
