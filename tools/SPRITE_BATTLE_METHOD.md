@@ -144,6 +144,9 @@ Ashe on the site: `s2orbit` (arrow rain, `setPosition-Target`) at -450 (his rang
 `mist_s` (`setPosition_Center`) at -225.
 
 Open points (NEEDS CONFIRMATION):
+- Body `setPositionY_Target(N)` read as y = N above the ground: a guess.
+- `blackOutBack` in the showcase: Sonic's True Arts recording (2026-11-29) keeps the arena visible, while the site turns the
+  field black. Orvell & Virago's recording showed a black field. Maybe the showcase skips it: unknown.
 - `setPosition_Center` = field centre in game; the site's halfway spot is a stand-in.
 - Meaning of the int `-1` on `mist_s` (also `PB_back_<n>` on Vultee-Lr), and of `addOrbitSystem(anim, 0|1|2)`'s 2nd
   argument in Lua: probably draw order / layer. Not used.
