@@ -177,8 +177,10 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
 - Where it stands: x = -range_max (manifest `rng`), on the ground; height = the unit's body height, capped at 160 world units.
   This is the stand-in target spot that `setPosition_Target` uses.
 - js/unitsprite.js:
-  - Markup: `.usp-dummy` (an SVG post) holds `.usp-dhit` (the counter), `.usp-dtag` (the stat tag) and `.usp-dnum` (the
-    popups). The settings controls are `.usp-dbtn` and `.usp-dset`.
+  - Markup: `.usp-dummy` (an SVG post) holds `.usp-dhit` (the counter) and `.usp-dtag` (the stat tag).
+    The `.usp-dnum` popups go in `.usp-dfx`, a twin box after the canvas (z-index 2), so they show over the unit.
+    The dummy's `translate` makes its own stacking layer, so popups inside it stay under the canvas.
+    Popup class by the Damage tab hit: none = normal (white), `c1` = Critical (red), `c2` = Super critical (light blue). The settings controls are `.usp-dbtn` and `.usp-dset`.
   - `dummyPlan(name)` runs at the top of `fxStart`, so it runs for the main unit and for squad guests.
     It sets `S.dp = {anim, left: Hits + 1, share, first}`. `dp` is in ACT_KEYS, so each actor keeps its own plan.
   - The first hit fires in `stepBody` when the `DAMAGEAREA` slot gets an attachment.
