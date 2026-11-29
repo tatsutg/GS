@@ -81,9 +81,14 @@ Meaning (from the names; the stand-in target on the site = `range_max` in front,
 Site (`unitsprite.js`):
 - **Orbit layers**: `orbFill` gives every layer its own skeleton copy, and `orbPos` reads the layer's own event and
   moves only that layer. The event is not passed on, so a layer's `setPosition_Target` never moves the unit.
-- **Body moves**: only Phantom Bullet / Albion Blaze moves act on their `setPosition_Target N` (unit x = N - range_max).
-  The other ~600 body events (dash-ins to N from the target, `Center`, `Default` back home) are not played yet.
-  Their camera framing would need the target in view.
+- **Body moves** (`bodyPos`, only events from the unit's own skeleton): target T = -range_max.
+  `Target(N)` / `TargetMain(N)` put the unit at x = T + N (no N: onto the target; negative N: past it). `X_Target(N)` sets x only,
+  `Y_Target(N)` sets y = N, `Center` puts it at x = T / 2, and `Default` sends it home. The animation then plays from there,
+  with its effect skeleton following. Back home on Idle or a new move. Layers with no position event spawn where the unit stands.
+  Not read: `setPositionX` / `setPositionY` without a target (meaning unknown). Sonic True Arts: 0, then 150
+  (Target 400), then -125 (Center), then -250 (Target), then 100 (Target 350), then home.
+  Effect-skeleton `setPosition*` events never move the unit.
+- Camera: a move path too big for the stage runs out of view; the unit keeps its spot (Sonic's Arts swings ~2000 across).
 - Known limit: on a phone the camera frames the unit, so a far target (Ashe 450) is off screen.
 
 ## 3. Phantom Bullet / Albion Blaze (moves `*_PB`, `*_PB_<n>`, `*_AB`)
