@@ -132,8 +132,13 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - Awoken Vox `102516212`: Attack box 0.27 s, Hits 0.57 / 1.17 = 3. Skill box 0.40, 5 Hits = 6. Arts box 1.10, no Hit = 1.
     True Arts (skill3-library) box 0.60, 6 Hits = 7.
   - This matches the per-hit numbers from game recordings (War Hero Fen: total / (Hits + 1); both Isliids' normal attack).
-- Not checked: whether the box reaches the target (its bone is scaled / moved per impact). Moves with no `DAMAGEAREA`
-  key: the site lands the extra hit when the animation ends (NEEDS CONFIRMATION).
+- Not checked: whether the box reaches the target (its bone is scaled / moved per impact).
+- No `DAMAGEAREA` key in the animation = no damage, even with `Hit` events. Awoken Vultee-Lr `103316312` `skill3_PB_<n>`
+  (bullet load) has a stray `Hit` at 0 s and no box; in game it does not hit the boss (user, 2026-11-30).
+  Its damage is the `PB_Hit_<n>` orbit layer that the unit Lua `run()` spawns on spine event `PB` (4.3 s), at
+  `setDamageRate(500 + 500 x (n - 1))` (800 steps when FantasyEvolutionType 5). That layer has its own box and Hits, so the
+  dummy counts them (first box show + each Hit), with no number: the rate is Lua-only. How the game splits the shot
+  over its hits: NEEDS CONFIRMATION.
 - Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
 
 ### Test dummy settings and code map (WEB-DEV, added 2026-11-30)
