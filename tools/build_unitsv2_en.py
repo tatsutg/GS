@@ -605,8 +605,8 @@ def main():
                         en = ' '.join(x if re.search(r'[.!?]$', x) else x + '.' for x in es_)
             elif UNIT_NAME.match(k) or LORE.match(k) or k == 'V.A':
                 gv = (gl_unit or {}).get(k) or (top or {}).get(k)
-                if gv and (JPCHR.search(gv) or re.fullmatch(r'\s*coming soon!?\s*', gv, re.I)):
-                    gv = None   # GL DB holds some units early with JP text (not released on GL yet) or a "Coming soon!" lore
+                if gv and JPCHR.search(gv):
+                    gv = None   # GL DB holds some units early with JP text (not released on GL yet)
                 if k == 'V.A' and not gv:
                     gv = va.get(v) or gloss.get('_va', {}).get(v)
                 if gv:
