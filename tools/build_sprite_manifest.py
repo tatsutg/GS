@@ -15,6 +15,10 @@ Output: dlc/Japan/unit/animation/sprite_manifest.json
         md: Magia Drive units (Knights of Blood …): {"<unit id>": ["MD_2", {"md2Start": "in"}]}. The unit's battle script
             (additional_lua/unit/<unit id>.lua) puts the aura skeleton MD_n on the unit when a move fires the Spine event
             "runScript_<event>": "in" = Magia Drive (MD_in, then MD_loop), "in2" = Magia Unlimited (MD_in2, then MD_loop2).
+        link: Cross Arts units: {"<unit id>": ["link_298299", ["linkSkill_298", "linkSkill_299", "linkSkill_ef"], ["102986312", "102996112"]]}.
+            The pair's own skeleton link_<baseA><baseB> holds both units, the effects, voices and sounds; the site plays
+            these tracks together for the unit's "linkskill" button ("origin" / "all" = editor unions, "damage" = empty).
+            The last list: the unit ids of the pair's cut-in arts (battle_cutin/link_cutin_<pair>_<id>.png), first base first.
 
 The site plays the files straight from this folder with spine-ts 3.6 (js/unitsprite.js renames the 3.0-only
 mesh types the same way js/battlesim.js does), so nothing is converted here.
@@ -31,6 +35,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parent.parent
 ANIM = ROOT / 'dlc' / 'Japan' / 'unit' / 'animation'
 OUT = ANIM / 'sprite_manifest.json'
+CUTIN = ROOT / 'dlc' / 'Japan' / 'unit' / 'battle_cutin'
 LUA = [ROOT / 'dlc' / s / 'additional_lua' / 'unit' for s in ('Global', 'Japan')]
 DBS = [ROOT / 'dlc' / s / '_DATABASE' / 'others' / 'unit_master.csv' for s in ('Japan', 'Global')]
 
@@ -150,14 +155,16 @@ def magia(units):
 
 
 def links(units):
-    """unit id -> [pair skeleton, its animations to play together] for units with a "linkskill" move."""
+    """unit id -> [pair skeleton, its animations to play together, cut-in art ids] for units with a "linkskill" move."""
     pairs = {}
     for f in ANIM.glob('link_' + '[0-9]' * 6 + '.json'):
         if (ANIM / f'{f.stem}.atlas').exists():
             anims = json.loads(f.read_bytes().decode('utf-8', 'replace')).get('animations', {})
             play = sorted(n for n, a in anims.items() if n.startswith('linkSkill_') and not re.search(r'_(origin|all|damage)$', n) and duration(a) > 0)
-            for base in (int(f.stem[5:8]), int(f.stem[8:11])):
-                pairs[base] = [f.stem, play]
+            bases = (int(f.stem[5:8]), int(f.stem[8:11]))
+            cut = {int(c.stem.split('_')[-1][1:5]): c.stem.split('_')[-1] for c in CUTIN.glob(f'{f.stem.replace("link_", "link_cutin_")}_*.png')}
+            for base in bases:
+                pairs[base] = [f.stem, play, [cut.get(b, '') for b in bases]]
     return {uid: pairs[int(uid[1:5])] for uid, names in units.items() if 'linkskill' in names and int(uid[1:5]) in pairs}
 
 
@@ -189,7 +196,7 @@ def main():
     assert md.get('102676212', [])[:2] == ['MD_2', {'md2Start': 'in'}] and md['102676212'][2]['before'] == ['fullarts_cutin_b_01', 'se_battle_012_fullarts_shoot2'], 'Awoken Rosetta Magia Drive'
     assert md.get('103446312', [0, {}])[1] == {'mdStart': 'in', 'md2Start': 'in2'}, 'Foliage Carver Rosetta Magia Unlimited'
     assert ef.get('100016111') == ['10001ef', '5'] and ef.get('100012111') == ['10001ef', '1'], 'Clyde effect prefixes'
-    assert link.get('102996112') == ['link_298299', ['linkSkill_298', 'linkSkill_299', 'linkSkill_ef']], 'Awoken Radak Cross Arts'
+    assert link.get('102996112') == ['link_298299', ['linkSkill_298', 'linkSkill_299', 'linkSkill_ef'], ['102986312', '102996112']], 'Awoken Radak Cross Arts'
 
 
 if __name__ == '__main__':

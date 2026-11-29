@@ -6,10 +6,12 @@ Reads the game's own cut-in scenes from a JP dlc dump and writes
 
   arts  Battle.csb  cutin_node + name bar (cutin_bg), animation list "cutin"  (128..214)
   ta    Battle.csb  cutin_node2 + name bar,             animation list "cutin2" (305..381)
+  link  Battle.csb  cutin_node3 + name bar,             animation list "cutin_link" (390..466)  Cross Arts
   sa    Battle/SuperArts/SuperArtsCutin.csb,            animation list "SuperArtsCutin" (305..389)
 
 The unit's art goes into these nodes (the game adds it in code): arts cutin_layout (battle_cutin_<id>),
-ta cutin_layout2 (battle_cutin_512_<id>), sa sa_cutin_unit (battle_cutin_sa_<id>).
+ta cutin_layout2 (battle_cutin_512_<id>),
+link cutin_layout3_left / cutin_layout3_right (link_cutin_<pair>_<id> of each unit), sa sa_cutin_unit (battle_cutin_sa_<id>).
 The Arts cut-in only keys its name bar; the game moves the rest in code (see js/battlesim.js).
 
 usage: python tools/build_cutins.py [dlc dir]   (default G:/game data/JP GRAND SUMMONERS/dlc, or GS_JP_DLC)
@@ -345,7 +347,7 @@ def main():
     # the name bar is the ImageView cutin_bg directly under "bottom" (other cutin_bg nodes are Sprites)
     bottom = find(tree, 'bottom')
     bar = next(ch for ch in bottom['ch'] if ch.get('n') == 'cutin_bg' and ch['c'] == 'ImageView')
-    for key, sub, lst in (('arts', 'cutin_node', 'cutin'), ('ta', 'cutin_node2', 'cutin2')):
+    for key, sub, lst in (('arts', 'cutin_node', 'cutin'), ('ta', 'cutin_node2', 'cutin2'), ('link', 'cutin_node3', 'cutin_link')):
         lo, hi = lists[lst]
         root = json.loads(json.dumps({'c': 'Node', 'n': key, 'p': [0, 0], 's': [1, 1], 'r': [0, 0], 'a': [0, 0], 'z': [640, 1136],
                                       'o': 255, 'v': 1, 'ch': [find(tree, sub), bar]}))
