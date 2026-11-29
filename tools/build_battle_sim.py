@@ -55,7 +55,7 @@ A skill is 0 (none) or [damage %, break, element, attribute, CT s, arts cost, ef
   flags: 1 damage only during the unit's mode, 2 damage x2 during the mode
 Some Arts (modes, "Increases ATK & DMG ...") are scripted in the game, not in skill_effect_master:
 those effects are read from the English skill text.
-Units also carry "race" (unit_master), "lv" (level_max) and "p": [[passive name, effects], ...].
+Units also carry "race" (unit_master), "lv" (level_max) and "p": [[passive name, effects], ...]. Dream Awakening paths: "da": [[unit_fantasy_evo_master dest type, [[passive name, effects], ...]], ...].
 "c": game constants from initial/setting_master; "o": tools/battle_overrides.json (Lua-only unit rules by base).
 Equip CT: item_master min_limitbreak_cooltime (the MLB value), centiseconds.
 Boss stats: enemy_master row of the quest boss (unit id + HP), attack delay from unit_master.
@@ -203,6 +203,10 @@ lb_levels = {}
 for r in load('../data1/unit_limitbreak_exp_master.json'):
     lb_levels.setdefault(str(r['exp_id']), []).append((num(r['level']), num(r['rarity'])))
 dream_units = {str(r['unit_id']) for r in load('unit_fantasy_evo_master.json')}
+# Dream Awakening paths by top unit id: [[fantasy_evo_dest_type, skill1..3 ids], ...] (the game's GetFantasyEvolutionType)
+dream_paths = {}
+for r in sorted(load('unit_fantasy_evo_master.json'), key=lambda r: num(r.get('fantasy_evo_dest_type'))):
+    dream_paths.setdefault(str(r['unit_id']), []).append([num(r.get('fantasy_evo_dest_type'))] + [r.get(k) for k in ('skill1_id', 'skill2_id', 'skill3_id')])
 
 
 def lb_stats(u, top):
@@ -357,6 +361,10 @@ for base, rec in units.items():
         tid = f'{top}trans'
         stats[base]['tf'] = {'n': mode[0] if mode else 'Transform', 'secs': num(u.get('trans_time')), 'sk': tsk,
                              'nh': normal_hits(tid), 'ad': attack_secs(tid), 'mh': move_hits(tid)}
+    # Dream Awakening: "da": [[path type, [[passive name, effects], ...]], ...] (unit_fantasy_evo_master skill1-3)
+    da = [[t, [[p[8], p[6]] for p in (skill(x) for x in sids if num(x) > 0) if p]] for t, *sids in dream_paths.get(str(top), [])]
+    if da:
+        stats[base]['da'] = da
     uid_base[str(top)] = base
     for form in obj(rec.get('_forms')).values():
         fid = ''.join(c for c in str(obj(form).get('Unit ID') or '') if c.isdigit())
