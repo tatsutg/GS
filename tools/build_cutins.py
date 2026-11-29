@@ -356,6 +356,16 @@ def main():
         resolve(root, particles)
         out['cutins'][key] = {'start': lo, 'end': hi, 'root': root}
 
+    # Cross Arts: the game swaps each side's line / lightning / streak background for its unit's element (1..7)
+    res = os.path.join(COCO, 'Battle', 'resource')
+    for i in range(1, 8):
+        for k in ('line', 'lightning'):
+            n = f'link_burst_effect_{k}_{i}.png'
+            if not os.path.exists(os.path.join(IMG, n)):
+                cut_frame(os.path.join(res, 'Link_Burst_Effect.plist'), n, os.path.join(IMG, n))
+        if not os.path.exists(os.path.join(IMG, f'bg_0{i}.png')):
+            shutil.copyfile(os.path.join(res, f'bg_0{i}.png'), os.path.join(IMG, f'bg_0{i}.png'))
+
     tree, lines, lists = load(os.path.join(COCO, 'Battle', 'SuperArts', 'SuperArtsCutin.csb'))
     lo, hi = lists['SuperArtsCutin']
     attach(tree, lines, lo, hi)
