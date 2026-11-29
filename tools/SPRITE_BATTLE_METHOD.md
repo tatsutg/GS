@@ -143,7 +143,13 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   fire on the event name alone, in any move. Awoken Hart-Xi `103286512` Arts (index 2) fires `runScript_shot` x3, and
   each spawns a `shot` projectile: own box, `setHitCountMax(1)`, `setDamageRateOffset(0.25)`, end anim `skill2_hit`.
   Dummy: 3 body hits + 3 shots = 6. The body also gets `setDamageRateOffset(0.25)` in takeSkill index 2.
-  What DamageRateOffset does to each hit's number: NEEDS CONFIRMATION (ask for in-game per-hit numbers).
+  DamageRateOffset, CONFIRMED in game (user recording 2026-11-30, Free Practice, damage monitor, all crits):
+  Hart-Xi Arts total went 0 -> 28,628 -> 57,256 -> 85,884 (3 body hits) -> 171,768 -> 257,652 -> 343,536 (3 shots).
+  Body hit = 28,628 = total / 12. Shot = 85,884 = total / 4 (exactly 3 x a body hit).
+  So each skeleton carries offset x the move's damage, split over its own hits:
+  - the body (offset 0.25) carries 25% over its 3 hits (box + 2 Hit events), about 8.33% each;
+  - each shot (offset 0.25, one hit) carries 25%.
+  Sum: 0.25 + 3 x 0.25 = 100%. Default offset = 1 (takeSkill / takeAttack reset it to 1).
   Other examples: 103436212 `card1-4` (0.25 each), `iceSword` (0.8). The site plays names with `#` only on PB moves.
 - Site: js/unitsprite.js `dummyPlan` / `dummyHit` / `stepBody`; damage from js/dmgcalc.js `gsDummyDmg`.
 
