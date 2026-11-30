@@ -177,6 +177,11 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     big, no RES; shows WEAK for Light, so keep Dark) with Hero Belt + Hae-In's Gauntlets worn, In-Game ATK 3,960
     (the unit screen ATK with equips). Equip skills not used: game 41,976, site 41,967. Both equip skills used
     (ATK +80 %, DMG +20 %): game 56,570, site 56,558. Auto ATK (4,035) runs ~1 % high; enter the in-game ATK.
+    CONFIRMED 2026-11-30: Radiant Spear God Reyon LB5 (base 140, ATK 3,899) Skill, same boss, True "Komplettes Trio" +
+    Chrono Dominator worn. Skill = 9 hits (sprite shows 9). Its ATK +3 % a use (type 13, script 41, max 10) is already on
+    the 1st cast: casts 1-3 = ATK up 3 / 6 / 9 %. Game per hit 1,673 / 1,695 / 1,717, site 1,672 / 1,694 / 1,716. Equip
+    skills used (DMG +40 % Light moves + DMG +34 %, DMG up 74 %): game 2,360 / 2,392 / 2,422, site 2,360 / 2,391 / 2,422.
+    No Dark killer needed; "WEAK" = Light vs Dark x1.2.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
     rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
     A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
