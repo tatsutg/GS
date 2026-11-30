@@ -225,6 +225,9 @@ def main():
             'HP': u.get('hitpoint_max') or 0,
             'ATK': u.get('offence_max') or 0,
             'DEF': u.get('defence_max') or 0,
+            # luck cap (unit_master.fortune_level_max): the site's Unit Box Luck Stat goal
+            'Luck Max': u.get('fortune_level_max') or 0,
+            'Luck Max DA': u.get('fantasy_evo_fortune_level_max') or 0,   # luck cap after Dream Awakening (0 = no change)
             'Unit ID': f"unit_thumbnail_{u['id']}.png",
             '_ids': {'unit': u['id'], 'base': base},
         }
