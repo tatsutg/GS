@@ -188,8 +188,12 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     of 2,267 % on the same pool: 10,633 / crit 13,554 each (damage monitor +10,633, +13,554, +10,633).
   - Equip skill damage on the dummy: `gsDummyDmg(base, 'eq:<id>', …)` = the sum of type 67 rows in battle_sim e[6][6]
     (element e[6][2], attr e[6][3]), ctx type 3 (no Skill / Arts only bonuses), no Super crit. The `.usp-eqsk` row
-    shows worn equips that fit and deal damage; a click lands 3 hits of 1/3 each (dummyHit(L) with L.dp). Site per hit
-    10,630 / crit 13,553 vs game 10,633 / 13,554. 3 hits for every equip: NEEDS CONFIRMATION.
+    shows worn equips that fit and deal damage. Site per hit 10,630 / crit 13,553 vs game 10,633 / 13,554.
+  - Equip skill effect: skill_effect_master `animation_id` (battle_sim e[6][6] type 67 row field 8, `gsDummyKit.eqAnim`)
+    = file `dlc/ASSETS/battle/effect/itemskill/itemskill<id / 10>`, animation `attack<id % 10>` (10961 = itemskill1096
+    attack1). 390 files; animation ids end in 1 (9,775 rows), 2, 3 or 6. The sprite plays it on the unit's spot
+    (`S.eqfx`, same scale) and its hits follow the move rule: DAMAGEAREA first show + Hit events (1096 attack1: box +
+    2 Hit = 3, matches the game). No file: 3 hits without an animation. Hit count for other equips: NEEDS CONFIRMATION.
   - Equip passives (e[7]) are all target 1 (holder) or 2 (team): unit buffs. Grandeus Dark Killer Lv4 counted on Amane's
     normal attack, Skill and the equip skill hits alike. Whether an equip skill's own buff (e[6][6] non-67 rows) lands
     before its own damage: NEEDS CONFIRMATION.
