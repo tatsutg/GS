@@ -170,11 +170,23 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - Dummy tab: DEF, element, race, Break, debuffs on it (DEF down %, DMG taken %, element resist %; resist is negated
     when passed on, so +20 = takes 20% more).
   - Damage tab (per unit): In-Game ATK (blank = Auto), Dream Awakening path (`s.da` from build_battle_sim.py), 3 equips,
-    the unit's crest slots, hit Normal / Critical / Super critical, buffs received (ATK %, DMG %, crit DMG %, DEF ignore %).
+    the unit's crest slots, Hit (By rate / Normal / Critical / Super critical), CRI rate up %, Super CRI rate up %,
+    buffs received (ATK %, DMG %, crit DMG %, DEF ignore %).
+  - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
+    rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
+    A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
+  - Equip slots: js/dmgcalc.js `gameSlots` from `dlc/<region>/_DATABASE/others/unit_upgrade.json` `lb[base]`
+    (types [slot 1, slot 2, slot 3, slot 3's 2nd type], rarities from the top LB row). LB7 Ascension units get a dual slot 3
+    (Saitama the Hero 815: Phys / Def). The site's unit sheet slots are only the fallback. Saved equips that no longer fit
+    are dropped (`gsDummyKit.fits`).
+  - Icon rows: `.usp-ubuf` over the unit (Idle bounds top) shows the Damage tab buffs; `.usp-dbuf` (inside `.usp-dfx`)
+    over the dummy shows its debuffs. They use the game's condition icons (`gsDummyKit.icon(n)`): 3 ATK, 26 DMG and CRI DMG,
+    11 CRI rate, 229 Super CRI, 89 DEF ignore, 6 DEF down, 139 DMG taken, 42 + element = element RES down.
 - localStorage keys:
   - `gs_unit_battle_dummy`: '0' = off, anything else = on.
   - `gs_unit_battle_dummy_cfg`: JSON `{def, el, race, brk, defDown, taken, elRes}`. Defaults are all 0.
-  - `gs_unit_battle_dummy_lo`: JSON `{uid: {atk, da, eq: [ids], cr: [ids], crit, mods: {atkPct, dmgPct, critDmg, defIgnore}}}`.
+  - `gs_unit_battle_dummy_lo`: JSON `{uid: {atk, da, eq: [ids], cr: [ids], hit: 'r' | 0 | 1 | 2,
+    mods: {atkPct, dmgPct, critDmg, defIgnore, critRate, supRate}}}`. An old `crit` key is dropped on load.
   - Element ids: 0 none, 1 Fire, 2 Water, 3 Earth, 4 Light, 5 Dark.
   - Race ids: 0 none, 1 Human, 2 Beast, 3 Spirit, 4 Giant, 5 Machine, 6 Dragon, 7 God, 8 Demon.
 - Where it stands: x = -range_max (manifest `rng`), on the ground; height = the unit's body height, capped at 160 world units.
@@ -192,8 +204,9 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - `dummyReset` runs in `play()` (main unit only).
   - Panel code: `loOf` / `loFor(uid)` (merges the Dummy tab's Break and debuffs into the loadout), `dmRender`,
     `dmDummyHtml`, `dmDmgHtml`, `dmSummary` (also sets the ATK placeholder "Auto N").
-- js/dmgcalc.js `window.gsDummyDmg(base, kind, dummyCfg, hitEvents, lo)` returns `{share, total, guess, atk}`, or null
-  when there is no damaging move.
+- js/dmgcalc.js `window.gsDummyDmg(base, kind, dummyCfg, hitEvents, lo)` returns `{share, total, guess, atk, tot, rate}`,
+  or null when there is no damaging move. `tot` = the move as [normal, crit, Super crit]; `rate` = {c, s} %.
+  The sprite keeps `tot` and rolls each hit (`dummyHit`); a layer hit = tot[type] x L.off / L.hits.
   - `base` = uid digits 2-5. `kind` = KIND(): `atk` / `skill` / `arts` / `ta` / `sa`. `lo` = loFor(uid), optional.
   - ATK: `lo.atk`, else base ATK + limit break ATK (the DA row when a path is set) + equip ATK `e[3]` + crest flat ATK.
   - Passives: the unit's (ALLY_T type, self / team target, not OFF_SC; LUA_P rows marked `on`), the DA path's, the
