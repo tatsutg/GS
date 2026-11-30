@@ -173,9 +173,10 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     the unit's crest slots, Hit (By rate / Normal / Critical / Super critical), CRI rate up %, Super CRI rate up %,
     buffs received (ATK %, DMG %, crit DMG %, DEF ignore %).
   - Dummy Size: Normal / Big boss (`dcfg.size` 0 / 3, passed as `boss.size`; condition script 56 = vs big boss).
-    Check: Saitama LB5 Skill vs Free Practice Valzandeth (DEF 100, Dark, Dragon, big) with Hero Belt + Hae-In's Gauntlets
-    used, ATK +80 %: game 56,570, site 56,906 with Gauntlets DMG +20 % counted, 53,350 without. No equips: game 41,976,
-    site 39,726 (5 % low; in-game ATK not known). NEEDS CONFIRMATION.
+    CONFIRMED 2026-11-30: Saitama LB5 (Crimson Dream) Skill vs Valzandeth Training (enemy 100151201: DEF 100, Dragon,
+    big, no RES; shows WEAK for Light, so keep Dark) with Hero Belt + Hae-In's Gauntlets worn, In-Game ATK 3,960
+    (the unit screen ATK with equips). Equip skills not used: game 41,976, site 41,967. Both equip skills used
+    (ATK +80 %, DMG +20 %): game 56,570, site 56,558. Auto ATK (4,035) runs ~1 % high; enter the in-game ATK.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
     rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
     A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
