@@ -186,6 +186,16 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     Sacred Sword "Grandeus" with Dark Killer Lv4 +20 %). Normal 188 / crit 240 (site 188 / 239). Skill = 7 hits of 1,140,
     crit 1,453 (site total 7,972 / 7 = 1,139; crit 10,165 / 7 = 1,452). Grandeus equip skill (type 67, 6,800 %) = 3 hits
     of 2,267 % on the same pool: 10,633 / crit 13,554 each (damage monitor +10,633, +13,554, +10,633).
+    CONFIRMED 2026-11-30: Kingsoul Orvell (base 406, Light, ATK 5,477; 6,477 with True "Cross of Gran Verge" 112711 +
+    True "Mirage Kimono" 107031), Valzandeth Training (DEF 100, Dark, Dragon, Big boss). Passive "Steel Successor" =
+    type 17 +80 %, script 307, value 1 = 4, value 2 = 0. Lua script 307 multiplies by the team's Light units only when
+    value 2 >= 1, so here it is a flat +80 % (the calc had `sv2 >= 0` and gave 0 on the dummy; Orvell is the only
+    script 307 row with value 2 = 0). Skill = 3 hits. No equips: normal 905 / Skill per hit 18,092, site 904 / 18,088.
+    Equips worn (Two Kingdom Blades DMG +50 % for 406, ATK +5 %): 1,251 / 25,015, site 1,251 / 25,011. Equip skills
+    used (Kimono DMG +30 % self, Gran Verge DMG taken +35 % on the enemy): 1,909 / 38,175, site (DMG % 30, DMG taken
+    35) 1,908 / 38,169. Open, NEEDS CONFIRMATION: after one Arts (ATK +30 % team) normal and Skill rise only x1.149
+    (905 > 1,040, 18,092 > 20,794), not the x1.3 an ATK +30 % gives; Arts 30,036 per hit (site total 217,057, hit
+    count unknown).
   - Equip skill damage on the dummy: `gsDummyDmg(base, 'eq:<id>', …)` = the sum of type 67 rows in battle_sim e[6][6]
     (element e[6][2], attr e[6][3]), ctx type 3 (no Skill / Arts only bonuses), no Super crit. The `.usp-eqsk` row
     shows worn equips that fit and deal damage. Site per hit 10,630 / crit 13,553 vs game 10,633 / 13,554.
