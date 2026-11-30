@@ -185,8 +185,14 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     CONFIRMED 2026-11-30 (video, Takedown Battle Demon Wing Valzandeth, DEF 100): Awoken Amane LB1 (base 286, ATK 3,161,
     Sacred Sword "Grandeus" with Dark Killer Lv4 +20 %). Normal 188 / crit 240 (site 188 / 239). Skill = 7 hits of 1,140,
     crit 1,453 (site total 7,972 / 7 = 1,139; crit 10,165 / 7 = 1,452). Grandeus equip skill (type 67, 6,800 %) = 3 hits
-    of 2,267 % on the same pool: 10,633 / crit 13,554 each (damage monitor +10,633, +13,554, +10,633). The dummy does not
-    play equip skill damage.
+    of 2,267 % on the same pool: 10,633 / crit 13,554 each (damage monitor +10,633, +13,554, +10,633).
+  - Equip skill damage on the dummy: `gsDummyDmg(base, 'eq:<id>', …)` = the sum of type 67 rows in battle_sim e[6][6]
+    (element e[6][2], attr e[6][3]), ctx type 3 (no Skill / Arts only bonuses), no Super crit. The `.usp-eqsk` row
+    shows worn equips that fit and deal damage; a click lands 3 hits of 1/3 each (dummyHit(L) with L.dp). Site per hit
+    10,630 / crit 13,553 vs game 10,633 / 13,554. 3 hits for every equip: NEEDS CONFIRMATION.
+  - Equip passives (e[7]) are all target 1 (holder) or 2 (team): unit buffs. Grandeus Dark Killer Lv4 counted on Amane's
+    normal attack, Skill and the equip skill hits alike. Whether an equip skill's own buff (e[6][6] non-67 rows) lands
+    before its own damage: NEEDS CONFIRMATION.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
     rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
     A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
