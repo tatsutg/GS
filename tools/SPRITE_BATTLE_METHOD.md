@@ -193,17 +193,19 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     script 307 row with value 2 = 0). Skill = 3 hits. No equips: normal 905 / Skill per hit 18,092, site 904 / 18,088.
     Equips worn (Two Kingdom Blades DMG +50 % for 406, ATK +5 %): 1,251 / 25,015, site 1,251 / 25,011. Equip skills
     used (Kimono DMG +30 % self, Gran Verge DMG taken +35 % on the enemy): 1,909 / 38,175, site (DMG % 30, DMG taken
-    35) 1,908 / 38,169. Open, NEEDS CONFIRMATION: after one Arts (ATK +30 % team) normal and Skill rise only x1.149
-    (905 > 1,040, 18,092 > 20,794), not the x1.3 an ATK +30 % gives; Arts 30,036 per hit (site total 217,057, hit
-    count unknown).
-    Video 2026-11-30, equips worn, equip skills never used: Arts "Hirondelle du Chaleur" (24,000 %) = 9 hits (skill2:
-    box + 8 Hit, = mh[1]), all equal. Site per hit 300,129 / 9 = 33,348. The Arts carries type 13 ATK +50 %, script 173
-    (stage stack, value 1 = 6 max, value 2 = condition 20406701; Lua: 1st cast 50, then 50 x stage). Game:
-      normal 1,251 / Skill 25,015 > Arts #1 39,903 (x1.197) > normal 1,405 / Skill 28,095 (x1.123) > Arts #2 42,588
-      (x1.277) > normal 1,500 (x1.199).
-    Each Arts hits one stage above the normals that follow the previous Arts. In ATK pool terms (base 1.05) the
-    stages read +0.129, +0.209, +0.289 (+0.08 a stage), not +0.5 / +1.0. No equips: +0.149 after one Arts. The rule
-    behind it: NEEDS CONFIRMATION. The calc does not count this stack (it was 0 in all the checks above).
+    35) 1,908 / 38,169.
+    Arts "Hirondelle du Chaleur" (24,000 %) = 9 equal hits (skill2: box + 8 Hit, = mh[1]). It adds ATK +50 % a cast
+    (type 13, script 173, stack max 6, portrait shows 1-5 then MAX); each cast gets its own new stage before its damage.
+    The in-game rise looks small (x1.123, x1.199 …) only because of the ATK curve atk x CAP / (CRITICALPOINT + atk) in
+    damage(): plain ATK +50 % x stage gives the game's normal-hit ratios to 0.1 % at all 6 stages. Crest "Promise of
+    Funeral God" Lv4 = DMG +15 % Arts only (script 58) and "ATK UP" Lv4 = ATK +750 (in the screen ATK): enter the
+    unit's crests or the Arts runs 6-8 % low. CONFIRMED 2026-11-30 (Valzandeth Training, crests in, ATK % = 50 x stage):
+      no equips: Arts #1 30,036 / normal after 1,040 / Skill after 20,794; site 30,030 / 1,040 / 20,790.
+      equips worn, unused: Arts #1 39,903, normal after 1,405; Arts #2 42,588, normal after 1,500;
+      site 39,895 / 1,404 / 42,580 / 1,499.
+    Free Practice Fallen Beast God Valzandeth (no element, DEF not known): Arts #1-6 per hit 33,253 / 35,490 / 37,004 /
+    38,096 / 38,921 / 39,567, normals 1,043 > 1,393; all 1.9 % under the site at DEF 0 (= that boss's DEF).
+    The dummy does not stack the Arts ATK on its own: set Buffs received ATK % = 50 x stage.
   - Equip skill damage on the dummy: `gsDummyDmg(base, 'eq:<id>', …)` = the sum of type 67 rows in battle_sim e[6][6]
     (element e[6][2], attr e[6][3]), ctx type 3 (no Skill / Arts only bonuses), no Super crit. The `.usp-eqsk` row
     shows worn equips that fit and deal damage. Site per hit 10,630 / crit 13,553 vs game 10,633 / 13,554.
