@@ -182,6 +182,11 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     the 1st cast: casts 1-3 = ATK up 3 / 6 / 9 %. Game per hit 1,673 / 1,695 / 1,717, site 1,672 / 1,694 / 1,716. Equip
     skills used (DMG +40 % Light moves + DMG +34 %, DMG up 74 %): game 2,360 / 2,392 / 2,422, site 2,360 / 2,391 / 2,422.
     No Dark killer needed; "WEAK" = Light vs Dark x1.2.
+    CONFIRMED 2026-11-30 (video, Takedown Battle Demon Wing Valzandeth, DEF 100): Awoken Amane LB1 (base 286, ATK 3,161,
+    Sacred Sword "Grandeus" with Dark Killer Lv4 +20 %). Normal 188 / crit 240 (site 188 / 239). Skill = 7 hits of 1,140,
+    crit 1,453 (site total 7,972 / 7 = 1,139; crit 10,165 / 7 = 1,452). Grandeus equip skill (type 67, 6,800 %) = 3 hits
+    of 2,267 % on the same pool: 10,633 / crit 13,554 each (damage monitor +10,633, +13,554, +10,633). The dummy does not
+    play equip skill damage.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
     rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
     A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
