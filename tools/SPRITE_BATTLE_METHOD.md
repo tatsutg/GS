@@ -172,6 +172,10 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - Damage tab (per unit): In-Game ATK (blank = Auto), Dream Awakening path (`s.da` from build_battle_sim.py), 3 equips,
     the unit's crest slots, Hit (By rate / Normal / Critical / Super critical), CRI rate up %, Super CRI rate up %,
     buffs received (ATK %, DMG %, crit DMG %, DEF ignore %).
+  - Dummy Size: Normal / Big boss (`dcfg.size` 0 / 3, passed as `boss.size`; condition script 56 = vs big boss).
+    Check: Saitama LB5 Skill vs Free Practice Valzandeth (DEF 100, Dark, Dragon, big) with Hero Belt + Hae-In's Gauntlets
+    used, ATK +80 %: game 56,570, site 56,906 with Gauntlets DMG +20 % counted, 53,350 without. No equips: game 41,976,
+    site 39,726 (5 % low; in-game ATK not known). NEEDS CONFIRMATION.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
     rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
     A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
