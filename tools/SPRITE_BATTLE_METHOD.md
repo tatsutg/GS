@@ -182,6 +182,9 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
   - Icon rows: `.usp-ubuf` over the unit (Idle bounds top) shows the Damage tab buffs; `.usp-dbuf` (inside `.usp-dfx`)
     over the dummy shows its debuffs. They use the game's condition icons (`gsDummyKit.icon(n)`): 3 ATK, 26 DMG and CRI DMG,
     11 CRI rate, 229 Super CRI, 89 DEF ignore, 6 DEF down, 139 DMG taken, 42 + element = element RES down.
+  - Tips (bottom of both tabs, `.usp-dtips`): `gsDummyKit.tips()` = the Damage Calc's `RULES` (checked in game, see
+    docs/battle-mechanics.md), `up` false for the indexes in `RULE_NO` (crits ignore DEF, ATK soft cap, one equip skill
+    buff of a kind, recast refreshes). Add new rules to `RULES` in dmgcalc.js, not to the sprite.
 - localStorage keys:
   - `gs_unit_battle_dummy`: '0' = off, anything else = on.
   - `gs_unit_battle_dummy_cfg`: JSON `{def, el, race, brk, defDown, taken, elRes}`. Defaults are all 0.
