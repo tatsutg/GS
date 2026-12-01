@@ -218,8 +218,8 @@ plain name. Odd names are not mapped: `skill3-library2`, `skill2counterlibrary`.
     normal attack, Skill and the equip skill hits alike. Whether an equip skill's own buff (e[6][6] non-67 rows) lands
     before its own damage: NEEDS CONFIRMATION.
   - By rate: each hit rolls CRI rate (kit type 22 + CRI rate up), then on a crit rolls Super CRI rate (type 142 + Super CRI
-    rate up, Arts / True Arts only). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
-    A fixed Super critical on Attack / Skill / Super Arts counts as Critical.
+    rate up, Arts / True Arts / Super Arts; skill texts raise it 「自身の超奥義中」). Rolling Super only on crits: NEEDS CONFIRMATION. The footer totals are then averages.
+    A fixed Super critical on Attack / Skill counts as Critical.
   - Equip slots: js/dmgcalc.js `gameSlots` from `dlc/<region>/_DATABASE/others/unit_upgrade.json` `lb[base]`
     (types [slot 1, slot 2, slot 3, slot 3's 2nd type], rarities from the top LB row). LB7 Ascension units get a dual slot 3
     (Saitama the Hero 815: Phys / Def). The site's unit sheet slots are only the fallback. Saved equips that no longer fit
