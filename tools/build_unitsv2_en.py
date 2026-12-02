@@ -340,8 +340,9 @@ class Translator:
         """JP field -> (EN, source) or (None, 'miss'). hint = GL text of the same skill / unit field."""
         if not jp:
             return None, ''
-        if self.hand(jp):
-            return self.hand(jp), 'hand'
+        hand = self.hand(jp)
+        if hand and detail:
+            return hand, 'hand'   # descriptions: hand lines fix GL text that drops numbers or names another unit
         gl_fx = None
         if hint and not re.search(r'[ぁ-んァ-ヶ一-龯]', hint):
             # per sentence first: a JP value in one sentence (CRI 100%) must not let a stale GL value pass
@@ -352,6 +353,9 @@ class Translator:
             if fx and nums_ok(jp, fx):
                 return fx, 'gl' if fx == hint else 'gl#'
             gl_fx = fx   # GL wording keeps a number JP does not have: try JP-built text first
+        # names: GL's own name first, so once GL ships a JP-first unit its official names replace ours
+        if hand:
+            return hand, 'hand'
         whole = self.mem.get(jp)
         if whole:
             return whole, 'tm'
