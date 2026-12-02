@@ -60,6 +60,8 @@ def run(rk, cutoff):
             continue
         top = rel_dir.split(os.sep)[0] if rel_dir else ''
         for fn in files:
+            if fn.lower().endswith('.zip'):      # game's download packs; unpacked copies are synced
+                continue
             rel = os.path.join(rel_dir, fn)
             s = os.path.join(root, fn)
             d = os.path.join(dst_root, rel)
