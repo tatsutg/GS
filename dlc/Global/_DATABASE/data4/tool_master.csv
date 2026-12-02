@@ -125,6 +125,7 @@ id,name,description,type,effect1,effect1_type,effect2,effect2_type,start_at,end_
 110050008,Pumpkin Cake,Restore 50% of maximum Energy. Good Until: 11/30 23:59(PST),1,50,1,0,0,2023-10-19 18:00:00-08:00,2023-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110050009,Pumpkin Cake,Restore 50% of maximum Energy. Good Until: 11/30 23:59(PST),1,50,1,0,0,2024-10-01 04:00:00-08:00,2024-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110050010,Pumpkin Cake,Restore 50% of maximum Energy. Good Until: 11/30 23:59(PST),1,50,1,0,0,2025-10-29 04:00:00-08:00,2025-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
+110050011,Pumpkin Cake,Restore 50% of maximum Energy.,1,50,1,0,0,2026-11-30 04:00:00-08:00,2027-01-31 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110100000,L Potion,Restore 100% of maximum Energy.,1,100,1,0,0,None,None,1,2,9999,40000,0,0,0,0
 110100100,Mikyuon Cupcake,A special cupcake themed after a Mikyuon. Probably restores 100% of max Energy.,1,100,1,0,0,2024-03-31 23:00:00-08:00,None,0,2,9999,39000,0,0,0,0
 110100200,Rekyuon Cupcake,A special cupcake themed after a Rekyuon. Almost certainly restores 100% of max Energy.,1,100,1,0,0,2026-03-31 23:00:00-08:00,None,0,2,9999,39000,0,0,0,0

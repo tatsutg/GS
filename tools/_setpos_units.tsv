@@ -1,0 +1,315 @@
+100015111	Clyde, Supreme Blade	skill2: Center; skill2-library: Center
+100016111	Clyde, the Crimson Sword God	skill2-origin: Center
+100032311	Twinblade Arth	skill2: Target(120)
+100033311	Twinlord Arth	skill2: Target(120) Target(170)
+100034311	Blade Savant Arth	skill2: Target(150) Target(170)
+100035311	Arth, of the Jade Blade	skill2: Default
+100036311	Arth, the Emerald Sword Emperor	skill2: Target(150) Target(170); skill2-origin: Default
+100045411	Feena, Knight of Heaven	skill2: Center Target
+100046411	Holy Knight Goddess Feena	skill1: Target(130); skill3: Target; skill2-original: Center Target
+100242411	Vaala	skill2: Target(50)
+100243411	Mel-Vaala	skill2: Target(50)
+100282311	Crowe, the Bandit	skill2: Target(300)
+100283311	Crowe, the King of Thieves	skill2: Target(300)
+100292411	Skyknight Elsa	skill2: Target(150)
+100293411	Heavenly Knight Elsa	skill2: Target(150)
+100352511	Wyvern	skill2: Target(345)
+100353511	Fafnir	skill2: Target(345)
+100372211	Gunman Void	skill2: Target(280)
+100373211	Gunlord Void	skill2: Target(280)
+100374211	Void, Bullet Emperor	skill2: Target(280)
+100382311	Heavy Armor Gradis	skill2: Target(150)
+100383311	Forest Shield Gradis	skill2: Target(150)
+100384311	Gradis, Aegis of the Tree	skill2: Target(150)
+100443412	Terror Blade Rizer	skill1: Target(350); skill2: Target(164)
+100444412	Roaring Blade Rizer	skill1: Target(350); skill2: Target(164)
+100463112	Phoenix	skill2: Center
+100464112	Phoenixion	skill2: Center
+100553512	Swordsman Orochi	skill1: XTarget(200); skill2: Center Target(110)
+100554512	Blade Master Orochi	skill1: XTarget(300); skill2: Center Target(150)
+100585312	Branches of God Valhalla	skill3: Center
+100586312	Phantasmic Creator Tree Valhalla	skill3: Center
+100603512	Mad Knight Abaddon	skill1: Target(234)
+100604512	Oblivion Blade Abaddon	skill1: Target(234)
+100605512	Nightmare Sword Abaddon	skill1: Target(234); skill3: Target(234) Target
+100606512	God Destroyer Abaddon	skill1: Target(234); skill3: Target(234) Target
+100624212	Torrent Slasher Yomi	skill2: Target(340)
+100625212	Aqua Lord Yomi	skill2: Target(340)
+100626212	Aquarias Empress Yomi	skill2: Target(340)
+101046111	Awoken Mira	skill3: Target(250)
+101074511	Melia	skill1: Target(380); skill2: Target(440)
+101075511	Melia	skill1: Target(380); skill2: Target(440)
+101076511	Awoken Melia	skill1: Target(380); skill2: Target(440); skill3: Target(440)
+101093511	[LB Unit] Grad	1lances: Target
+101094511	Grad	1lances: Target
+101096511	Awoken Grad	2lances: Target
+101175112	Dragon Ruler Arosdea	cage: XTarget(150); skill3: Default
+101176112	Blazing Dragon Rider Arosdea	cage: XTarget(150); skill3: Default
+101225112	Scarlet Striker Soleil	skill3: Center
+101226112	Conflagrative Annihilator Soleil	skill3: Center
+101244312	Funereal Bloom Pola	skill2: XTarget(250)
+101245312	Cryptflower Pola	skill2: XTarget(250)
+101246312	Hadean Flower Empress Pola	skill2: XTarget(250)
+101254512	Yearning Darkness Leon	skill2: XTarget(100)
+101255512	Dark Destroyer Leon	skill2: XTarget(100)
+101256512	Raging Annihilator Leon	skill2: XTarget(100)
+101284512	Dark Gunslinger Zecht	skill1: Target XTarget(50)
+101285512	Oblivion Gun Zecht	skill1: Target XTarget(50)
+101286512	Maximum Force Zecht	skill1: Target XTarget(50)
+101314412	Dragonsmith Rhodia	skill2: XTarget
+101315412	Holy Slasher Rhodia	skill2: XTarget
+101316412	Holy Dragoness Rhodia	skill2: XTarget; skill3: XTarget
+101334512	Ignoble Demoness Riffili	skill1: Default
+101335512	Indulgent Destroyer Riffili	skill1: Default
+101336512	Noble Demon Queen Riffili	skill1: Default; skill3: Target(100)
+101394112	Lion Fire Mercenary Lione	skill2: XTarget(100) YTarget
+101395112	Lion Flame Princess Lione	skill2: XTarget(100) YTarget
+101396112	Blazing Flame Empress Lione	skill2: XTarget(100) YTarget; skill3: Target
+101404412	Flashspear Reyon	skill2: Default
+101405412	Divine Spear Reyon	skill2: Default
+101406412	Radiant Spear God Reyon	skill2: Default
+101414312	Jade Protector Nerim	attack1: Target(400)
+101415312	Dragon Aegis Nerim	attack1: Target(400)
+101416312	Dragon Guardian Empress Nerim	attack1: Target(400)
+101595312	Twinbreak Master Catilou	skill3: Target
+101596312	Twingavel Empress Catilou	skill3: Target
+101604112	Swordsman Rasaou	attack1: Target(180); skill1: Target(220); zcloneNattack1: Target(180); zcloneNskill1: Target(220)
+101605112	Ultimate Swordsman Rasaou	attack1: Target(180); skill1: Target(220); zcloneNattack1: Target(180); zcloneNskill1: Target(220)
+101606112	Ultimate Swordsman God Rasaou	attack1: Target(180); skill1: Target(220); zcloneNattack1: Target(180); zcloneNskill1: Target(220)
+101615212	Titan Fist Yumii	skill3: Center
+101616212	巨神愛姫ユミィ	skill3: Center Default
+101634111	?	skill2: Target(300)
+101635111	?	skill2: Target(300)
+101655512	Magical Warrior Mizyna	skill3: Target
+101656512	Dark Magical Empress Mizyna	skill3: Target
+101671393	?	skill2: Target(50)
+101684412	Goddess General Platina	skill1: Target(250)
+101685412	Shining Goddess Princess Platina	skill1: Target(250)
+101686412	Shining Divine Warrior Platina	skill1: Target(250); skill3: Target(100)
+101711493	?	skill2: Target(300)
+101721393	?	skill2: Target(150)
+101724112	Magi Spy Millenia	skill1: Target(170); skill2: Target(300)
+101725112	Devil Spy Millenia	skill1: Target(170); skill2: Target(300)
+101726112	Bloody Devil Spy Millenia	skill1: Target(170); skill2: Target(300); skill3: Target(300)
+101754111	Blademaster Gran Brave	skill2: Target(300)
+101755111	Sword Savior Gran Brave	skill2: Target(300)
+101756111	Peerless Pyreblade Gran Brave	skill2: Target(300); skill3: Target
+101775412	Fatal Savior Marzex	attack1: Target(80) Default; skill1: Target; skill2: Target; skill2-library: Target
+101776412	Benevolent Annilhator Marzex	attack1: Target(80) Default; skill1: Target; skill2: Target(550) Target(100) Target Default; skill3: Target; skill3-library: Target
+101781193	?	skill2: Target(345)
+101785512	Number 2	skill1: Target(100); skill2: Target(150)
+101786512	Awoken Number 2	skill1: Target(100); skill2: Target(150)
+101795112	Sword Princess Lian	skill2: Target(400)
+101796112	Flame Spirit Empress Lian	skill2: Target(400); skill3: Target(400)
+101814312	Magical Blossom Musse	skill2: Center Default
+101815312	Spirit Sorceress Musse	skill2: Center Default; skill3: Center Default
+101816312	Regal Fragrance Musse	skill2: Center Default; skill3: Center Default
+101826412	Emperor of Gods Freed	skill2: Center Default
+101846112	Blazing Axe Empress Rishley	skill3: Target(300)
+101921293	?	skill2: Target(50)
+101926112	Inferno Guardian Goddess Anna	skill3: XTarget YTarget(-100) Default
+101961293	?	skill2: Target(300)
+101971193	?	skill2: Target(150)
+102016212	Sealed Fox Princess Zeela	skill3: Target
+102025312	Demon God of Destruction Fosly	skill2: Target(200)
+102026312	Sealed Demon of Destruction Fosly	skill2: Target(200)
+102031393	?	skill2: Target(345)
+102046412	Awoken Celia	skill3: Center
+102055512	Ashe	attack2: Target Target(200); idle2: Target(100); skill2: Center
+102056512	Awoken Ashe	skill2: Center; skill3: Target
+102175312	Kane	attack8: X; skill3: X
+102176312	Awoken Kane	attack8: X; skill3: X
+102186512	Elusive Cannon Princess Courtney	skill3: Center
+102195512	Eternal Rage Marzex	attack1: Target(80) Default; skill1: Target; skill2: Target; skill2-library: Target
+102196512	Harbinger of Armageddon Marzex	attack1: Target(80) Default; skill1: Target; skill2: Target(80); skill3: Target; skill3-library: Target
+102226112	Ryuko Matoi	skill3: Target(350); skill3-library: Target(350)
+102345412	Holy Light Sorcerer Daki	inForSpecialQuest: Y X
+102356512	Dark Winged Swordsman Raki	skill3: Target(-50)
+102396312	Sakura Itto-Ryu Mira	skill3: Target(300) Target(200)
+102535212	Aqua Twin Blades Melia	skill2: Target(-140)
+102536212	Illusory Twin Blades Melia	skill2: Target(-140); skill3: Targetmain
+102545512	Nightfall Empress Celia	skill2: X; skill3: Center; skill2-library: X
+102546512	Ruthless Demon Divine Celia	skill2: X; skill3: Center; skill2-library: X
+102566312	Maquiness, Affectionate Grace	skill3: Center Default
+102576412	Eternia, Blades of Dawn	skill3: Center
+102593312	[LB Unit] Aesis	skill2: Target
+102595312	Venom Draco Warrior Aesis	skill2: Target
+102596312	Venom Queen Dragoness Aesis	skill2: Target; skill3: Target; skill4: Target
+102615512	Evil Prodigy Lygor	inForSpecialQuest: Default
+102616512	Sealed Terrible Tyrant Lygor	inForSpecialQuest: Default
+102685412	Leone	skill3_2: Center Default
+102686412	Awoken Leone	skill3-library: Center Default; skill3_2: Center Default
+102706112	Ruby Ninja Empress Honoka	skill3: Target(300)
+102776512	冥鎌貴神シビル	skill3: Target(300)
+102786212	迅勇幻神サイ	skill3: Target
+102795212	Beastly Bruiser Cynthia	skill2: Center
+102796212	Ferocious Pulverizer Cynthia	skill2: Center
+102806412	Luminous Dragoon Melissa	skill3: Target
+102825212	Mizuki	skill2: Target(300); skill3b: Center
+102825213	?	skill2: Target(300); skill3b: Center
+102826212	Awoken Mizuki	skill2: Target(300); skill3-library: Center; skill3b: Center
+102846412	Awoken Shiki	skill3-library: Center Target; skill3b: Center Target
+102855512	Shuri	skill3_2: X
+102856512	Awoken Shuri	skill3_2: X
+102876112	Awoken Kisaragi	skill3-library: Target(250); skill3_2: Target(250)
+102885312	Saku	skill1: Target Default
+102886312	Awoken Saku	skill1: Target Default; skill3-library: Target Default; skill3_2: Target Default
+102895112	Tamae	skill3: Center; skill3_old: Center
+102896112	Awoken Tamae	skill3: Center; skill3_old: Center
+102966212	Dancing Scythe Reaper Veronica	skill3: Target(400)
+102975112	Blazing Bullet Roy	skill1: Target
+102976112	Bullet Hell Roy	skill1: Target; skill3: Target(100); skill3_Boss: Target(100)
+102985312	Cestina	skill2: Target; skill3: Target(100)
+102986312	Awoken Cestina	skill2: Target; skill3: Target(100)
+103016512	Awoken Cygnet	skill3: Target(220)
+103033212	[LB Unit] Virago	skill3: Target Default
+103035212	Virago	skill3: Target Default
+103036212	Awoken Virago	skill3: Target Default
+103045512	Luahn	skill3: Target(200)
+103046512	Awoken Luahn	skill3: Target(200)
+103065112	Angelas	skill3: Target; skill31: Target; skill32: Target; skill33: Target; skill34: Target; skill35: Target
+103066112	Awoken Angelas	skill3: Target; skill31: Target; skill32: Target; skill33: Target; skill34: Target; skill35: Target
+103085512	Bakoo	skill3: Target(400)
+103086512	Awoken Bakoo	skill3: Target(400)
+103116112	Divine Fox Painter Sumire	skill3: Center; skill3raid: Center
+103125512	Arcana	skill1: Target(200); skill2: Target(400)
+103126512	Awoken Arcana	skill1: Target(200); skill2: Target(400)
+103235512	Junior Private Eye Liese	skill1: Center; skill1-library: Center; skill1_2: Center; skill1_3: Center
+103236512	Black Cat Detective Liese	skill1: Center; skill1-library: Center; skill1_2: Center; skill1_3: Center
+103255312	Groitz	skill2: Target
+103256312	Awoken Groitz	skill2: Target
+103285512	Hart-Xi	skill2: Target(275); skill3: Target(180); skill3_PB: Target(550)
+103286512	Awoken Hart-Xi	skill2: Target(275); skill3: Target(180); skill3_PB: Target(550)
+103345412	Serah	skill2: Center
+103346412	Awoken Serah	skill2: Center
+103375212	Beach Majesty Juno	skill2: Targetmain; skill3: Center
+103376212	Awoken Beach Majesty Juno	skill2: Targetmain; skill3: Center
+103465412	Star Lancer Cestina	skill2: Target Default; skill3: Center; skill2-library: Target Default; skill2_2: Target Default; skill3-library: Center
+103466412	Stellar Wing Cestina	skill2: Target Default; skill3: Center; skill2-library: Target Default; skill2_2: Target Default; skill3-library: Center
+103515312	Sakuya	shin_skill2: Target(100); shin_skill3b: Target(-50) Target(50); skill1: Target(400); skill2: Target(100); skill1-library: Target(300); skill3-library: Target(-50) Target(50); skill3b: Target(-50) Target(50)
+103516312	Awoken Sakuya	shin_skill2: Target(100); shin_skill3b: Target(-50) Target(50); skill1: Target(400); skill2: Target(100); skill1-library: Target(300); skill3-library: Target(-50) Target(50); skill3b: Target(-50) Target(50)
+103536112	Bewitching Vixen Kokuri	skill2: Target
+103537112	Bewitching Vixen Kokuri	skill2: Target
+103556212	Calamity Bringer Long	skill2: Target(150); skill3: Target; skill5: Target Target(150)
+103557212	Calamity Bringer Long	skill2: Target(150); skill3: Target; skill5: Target Target(150)
+103585412	Kongou Thetis	skill3: Targetmain(100); skill3_MD1: Targetmain(100); skill3_MD2: Targetmain(100)
+103586412	Tenchi Thetis	skill3: Targetmain(100); skill3_MD1: Targetmain(100); skill3_MD2: Targetmain(100)
+103636112	Demon Edge Berwick	skill2: Targetmain; skill5: Targetmain; skill2MD2Begin: Targetmain
+103637112	Demon Edge Berwick	skill2: Targetmain; skill5: Targetmain; skill2MD2Begin: Targetmain
+103646412	God Astron Liza	skill5old: Target(500)
+103647412	Sublime Supernova Liza	skill5old: Target(500)
+103656112	Searing Petal Mira	skill5: Target(400)
+103657112	Noble Flare Mira	skill5: Target(400)
+103696512	Demon Lord Vox	skill5: Target
+103697512	Demon Lord Vox	skill5: Target
+103706212	Quickfang Jay	skill5: Target
+103707212	Quickfang Jay	skill5: Target
+103716212	Canaria, Skulking Tracer	skill3: Target; skill5: Target YTarget; skill3-library: Target; skill3_G: Target; skill3_R: Target; skill5-library: Center YTarget; skill5_G: Target YTarget; skill5_R: Target YTarget
+103717212	Canaria, Skulking Tracer	skill3: Target; skill5: Target YTarget; skill3-library: Target; skill3_G: Target; skill3_R: Target; skill5-library: Center YTarget; skill5_G: Target YTarget; skill5_R: Target YTarget
+103736212	Tide Turner Fen	skill2: Center Y; skill5: Center Y Default; skill2-library: Center Y; skill5-library: Center Y Default
+103737212	Wave Master Fen	skill2: Center Y; skill5: Center Y Default; skill2-library: Center Y; skill5-library: Center Y Default
+103766412	Celia the Ordained 	skill5: Default
+103767412	Celia the Exalted	skill5: Default
+103806412	Isliid, Defier of Fate	skill5: Default
+103807412	Isliid, Human Pinnacle	skill5: Default
+103826212	Sainted Garb Roy	skill3: Target(190); skill5_PB: Target(240)
+103827212	Ultimate Paladin Roy	skill3: Target(190); skill5_PB: Target(240)
+103846512	Hollow Sniper Hart	skill3: Target(300)
+103847512	Hart the Fabricator	skill3: Target(300)
+103856312	Valentine Witch Liza	skill3: Center
+103857312	Cute Confectioner Liza	skill3: Center
+103877112	Scarlet Enforcer Lark	skill5: YTarget
+103916112	Buccaneer Captain Azel	skill1: Target; skill2: Target; skill3: Target; skill5: Target Center
+103917112	Buccaneer Captain Azel	skill1: Target; skill2: Target; skill3: Target; skill5: Target Center
+104046412	Devout Upholder Platina	skill3: Target
+104047412	Godspeed Crusader Platina	skill3: Target; skill5: Target
+104076112	Hotheaded Student Menas	skill3: Target
+104077112	High-Soaring Menas	skill3: Target; skill5: Target
+104086212	Star Crest Rosetta	skill3: Target(200)
+104087212	Rosetta, Forger of Fortitude	skill3: Target(200); skill5: Center
+104166112	体育会統一王者ハイランダー	skill5: Target(100)
+104167112	体育会統一王者ハイランダー	skill5: Target(100)
+104177412	ワールドエンド・レオーネ	skill5: Center Default
+104206412	聖麗生徒会長エチカ	skill5: Center
+104207412	聖麗生徒会長エチカ	skill5: Center; skill5_2: Center
+104216212	海賊司令フィリル	skill3: Target Target(75); skill3boss: Target XTarget(250)
+104217212	海賊司令フィリル	skill3: Target Target(75); skill5: Center Default; skill3boss: Target XTarget(250)
+104246412	ギルドマスター・レイアス	skill3: YTarget XTarget(200)
+104247412	ギルドマスター・レイアス	skill3: YTarget XTarget(200)
+104256112	精霊王ジエン	skill3: Default
+104257112	精霊王ジエン	skill3: Default; skill5: Center
+104306512	Gravedigger Simon	skill5_PB: Target(155)
+104307512	Simon the Eradicator	skill5_PB: Target(155)
+104316212	魔眼怪盗アズライト	skill3: Target
+104317212	魔眼怪盗アズライト	skill3: Target; skill5: Target
+104327112	爆走記者セレスタ	skill5: Default
+104396512	赤月王ヴォックス（ハロウィンver）	skill2: Target(180); skill3: Target(120) Default
+104397512	赤月王ヴォックス（ハロウィンver）	skill2: Target(180); skill3: Target(120) Default
+105131393	Dulah	skill2: Target(50)
+105171493	Guardman "Reight"	skill2: Target(300)
+105181393	Fairy Knight "Meyer"	skill2: Target(150)
+105241193	Flamedrake	skill2: Target(345)
+105381293	Kohla	skill2: Target(50)
+105421293	Water Bandit Jeegr	skill2: Target(300)
+105431193	Crimson Knight Mirza	skill2: Target(150)
+105491393	Lindblum	skill2: Target(345)
+107026412	レイアR・イリス	skill3: Center Default
+107075412	Saitama	skill1: Target(150); skill2: Target(150)
+107076412	Saitama	skill1: Target(150); skill2: Target(150); skill3: Target(150)
+107103511	[LB Unit] Boros	skill2: Targetmain Target
+107105511	Boros	skill2: Targetmain Target
+107106511	Boros	skill2: Targetmain Target; skill3: Target(500)
+107143212	[LB Unit] Rimuru (Slime-form)	skill2: Center
+107145212	Rimuru (Slime-form)	skill2: Center
+107146212	Rimuru (Slime-form)	skill2: Center
+107166112	Milim	skill3: Target(550); skill3-library: Target(400)
+107185512	Goblin Slayer	skill1: Target; skill3: Target
+107186512	Goblin Slayer	skill1: Target; skill3: Target
+107215512	Speed-o'-Sound Sonic	skill1: Target(300) Target(320); skill2: Center Target
+107216512	Speed-o'-Sound Sonic	skill1: Target(300) Target(320); skill2: Center Target; skill3: Target(400) Center Target Target(350)
+107246112	Awoken Crunchyroll-Hime	skill3: Center
+107265412	Raphtalia	skill2: Target(50)
+107266412	Raphtalia	skill2: Target(50); skill3: Target(225)
+107276312	Filo	skill3: Targetmain
+107325512	Hiei	skill1: Target(120); skill2: Target
+107326512	Hiei	skill1: Target(120); skill2: Target
+107396212	Santa Rimuru	skill3: Center; skill3-library: Center
+107405112	Santa Milim	skill3: Target
+107406112	Santa Milim	skill3: Target
+107456212	Hatsune Miku	skill3: Center Y Default; skill3-library: Center; skill3_old: Center Y
+107466312	Sakura Miku	skill3: Center Default; skill3-library: Center Default
+107546112	Eris	skill3: Target
+107595512	Nui Harime	attack1: Target Default; skill3: Target Default
+107596512	Nui Harime	attack1: Target Default; skill3: Target Default
+107665212	Empress [Black Rock Shooter]	skill3: Center
+107666212	Empress [Black Rock Shooter]	skill3: Center
+107685112	Strength	skill3: Target
+107686112	Strength	skill3: Target
+107726412	Narberal	attack1: Target(220); skill2: Target(350); skill3: Target(250); skill5: Target(350); skill2-library: Target(350); skill3-library: Target(250); skill5-library: Target(350)
+107727412	Narberal	attack1: Target(220); skill2: Target(350); skill3: Target(250); skill5: Target(350); skill2-library: Target(350); skill3-library: Target(250); skill5-library: Target(350)
+107746512	Miyu	skill5: Center; skill5-library: Center
+107747512	Miyu	skill5: Center; skill5-library: Center
+107797112	Gabimaru	skill5: Target
+107977212	Summer Illya	skill5: X
+108097312	Veldora	skill5: Default
+108156412	Saitama the Hero	skill3: Center
+108157412	Saitama the Hero	skill3: Center
+108207412	Frieren	skill5: Target; skill5_Boss: Target
+108246312	Okarun	skill1: XTarget(80); skill2: XTarget(100); skill3: XTarget(100)
+108247312	Okarun	skill1: XTarget(80); skill2: XTarget(100); skill3: XTarget(100); skill5: XTarget(500)
+108296512	Homura Akemi	skill3: Target(450); skill5: Center
+108297512	Homura Akemi	skill3: Target(450); skill5: Center
+108326112	Kyoko Sakura	skill3: Target
+108327112	Kyoko Sakura	skill3: Target
+108356312	Youmu Konpaku	skill3: Target
+108357312	Youmu Konpaku	skill3: Target
+108366512	Yuyuko Saigyouji	skill5: X Y
+108367512	Yuyuko Saigyouji	skill5: X Y; skill5-library: Y
+108396512	Sung Jinwoo	skill3: Center Target Default
+108397512	Sung Jinwoo	skill3: Center Target Default; skill5: Center Target
+108486412	Divine Form Miyu	skill5: Target Y
+108487412	Divine Form Miyu	skill5: Target Y
+108497212	Templar Form Chloe	skill5: Center
+108506112	Heroic Spirit Emiya	skill3: Target
+108507112	Heroic Spirit Emiya	skill3: Target
+108537212	ザンカ	skill5: Center

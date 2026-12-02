@@ -1,0 +1,118 @@
+
+104417412idle.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+CaneLine/CaneLine_A/CaneLine_A_idle_00
+  rotate: false
+  xy: 521, 26
+  size: 38, 98
+  orig: 512, 512
+  offset: 282, 214
+  index: -1
+CaneLine/CaneLine_A/CaneLine_A_idle_01
+  rotate: false
+  xy: 521, 26
+  size: 38, 98
+  orig: 512, 512
+  offset: 282, 212
+  index: -1
+CaneLine/CaneLine_A/CaneLine_A_idle_02
+  rotate: false
+  xy: 521, 26
+  size: 38, 98
+  orig: 512, 512
+  offset: 282, 214
+  index: -1
+CaneLine/CaneLine_A/CaneLine_A_idle_03
+  rotate: false
+  xy: 521, 26
+  size: 38, 98
+  orig: 512, 512
+  offset: 282, 216
+  index: -1
+CaneLine/CaneLine_idle_00
+  rotate: false
+  xy: 560, 42
+  size: 22, 82
+  orig: 512, 512
+  offset: 290, 222
+  index: -1
+CaneLine/CaneLine_idle_01
+  rotate: false
+  xy: 560, 42
+  size: 22, 82
+  orig: 512, 512
+  offset: 290, 220
+  index: -1
+CaneLine/CaneLine_idle_02
+  rotate: false
+  xy: 560, 42
+  size: 22, 82
+  orig: 512, 512
+  offset: 290, 222
+  index: -1
+CaneLine/CaneLine_idle_03
+  rotate: false
+  xy: 560, 42
+  size: 22, 82
+  orig: 512, 512
+  offset: 290, 224
+  index: -1
+SphereEF/SphereEF_idle_00
+  rotate: false
+  xy: 1, 1
+  size: 10, 10
+  orig: 512, 512
+  offset: 292, 288
+  index: -1
+SphereEF/SphereEF_idle_01
+  rotate: false
+  xy: 1, 1
+  size: 10, 10
+  orig: 512, 512
+  offset: 292, 286
+  index: -1
+SphereEF/SphereEF_idle_02
+  rotate: false
+  xy: 1, 1
+  size: 10, 10
+  orig: 512, 512
+  offset: 292, 288
+  index: -1
+SphereEF/SphereEF_idle_03
+  rotate: false
+  xy: 1, 1
+  size: 10, 10
+  orig: 512, 512
+  offset: 292, 290
+  index: -1
+idle_00
+  rotate: true
+  xy: 263, 12
+  size: 112, 128
+  orig: 512, 512
+  offset: 216, 188
+  index: -1
+idle_01
+  rotate: true
+  xy: 1, 12
+  size: 112, 130
+  orig: 512, 512
+  offset: 216, 186
+  index: -1
+idle_02
+  rotate: true
+  xy: 392, 12
+  size: 112, 128
+  orig: 512, 512
+  offset: 216, 188
+  index: -1
+idle_03
+  rotate: true
+  xy: 132, 12
+  size: 112, 130
+  orig: 512, 512
+  offset: 216, 188
+  index: -1

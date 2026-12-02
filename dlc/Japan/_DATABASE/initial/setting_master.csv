@@ -664,10 +664,10 @@ HOME_INFORMATION_LINK_BUTTON_INFO,"{
   ""buttons"": [
     {
       ""id"": 1,
-      ""start_time"": ""2026-10-30 15:00:00"",
-      ""end_time"": ""2026-11-21 23:59:59"",
+      ""start_time"": ""2026-11-23 15:00:00"",
+      ""end_time"": ""2026-12-06 23:59:59"",
       ""image_name"": ""home_button_event_10th_00.png"",
-      ""url"": ""info/20261030_3_tlo7rc3xhzkq/index.html"",
+      ""url"": ""info/20261123_2_1mau41bqjo4e/index.html"",
       ""x"": 73,
       ""y"": 638
     }
@@ -705,7 +705,7 @@ ITEM_BULKLIMITBREAK_ITEM_USAGE_LIMIT,100,超神具の素材にできる装備の
 ITEM_BULKLIMITBREAK_MATERIAL_USAGE_LIMIT,1000,超神具の素材にできる精錬石の上限
 ITEM_BULKLIMITBREAK_USAGE_LIMIT,1000,超神具の素材にできる装備と精錬石の数の上限
 ITEM_BULKLIMITBREAK_VIEW_KEEP_NUM_LIMIT,99999,所持素材の表示数上限
-ITEM_EXTEND_MAX,3000,装備枠増加上限
+ITEM_EXTEND_MAX,4000,装備枠増加上限
 ITEM_LIMITBREAK_COIN_BASE,1000,アイテム限界突破必要コイン
 ITEM_LIMITBREAK_EXP,1,アイテム限界突破経験値
 ITEM_LIMITBREAK_MAX_LEVEL,5,アイテム限界突破のMAXレベル
@@ -745,10 +745,7 @@ MESSAGE_BOX_CONTENT_RAID_DESTROY_REWARD,"レイド討伐数報酬
 {item_name}で商品名
 {item_num}で商品個数"
 MESSAGE_BOX_CONTENT_TWITTER_FOLLOW,クリスタル1個,アンケート用プレゼントBOX内容
-MESSAGE_BOX_TITLE_RAID_DESTROY_REWARD,{item_name}×{item_num},"レイドの討伐数による報酬で送られるプレゼントタイトル
-{num}で討伐数を文字列に組み込める
-{item_name}で商品名
-{item_num}で商品個数"
+MESSAGE_BOX_TITLE_RAID_DESTROY_REWARD,{item_name}×{item_num},レイドの討伐数による報酬で送られるプレゼントタイトル{num}で討伐数を文字列に組み込める{item_name}で商品名{item_num}で商品個数
 MESSAGE_BOX_TITLE_TWITTER_FOLLOW,アンケートのお礼です,アンケート用プレゼントBOXタイトル
 MINE_AUTO_PROGRESS_FLOOR,21,一度でもこの階に到達すれば鉱山自動進行を表示する
 MINE_AUTO_PROGRESS_WAIT_TIME,5,鉱山自動進行のドロップ画面表示時間
@@ -873,9 +870,9 @@ TITLE_CALL_SETTING,"{
     ""events"" :
     [
         {
-            ""cue_name"" : ""unit_440"",
-            ""start_time"" : ""2026-11-16 15:00:00"",
-            ""end_time"" : ""2026-11-30 14:59:59""
+            ""cue_name"" : ""10th_anniv"",
+            ""start_time"" : ""2026-11-30 15:00:00"",
+            ""end_time"" : ""2027-12-30 14:59:59""
         }
     ]
 }",

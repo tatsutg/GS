@@ -9,6 +9,8 @@
 #   - copy NEW files ONLY if mtime >= cutoff (this update); older "new" files are
 #     the full-drive mirror gap the repo never wanted -> skip.
 # Skips db/ (handled by decrypt_db.py) and audio/adx2 raw banks (~1.8GB).
+# Global keeps only GL-exclusive files: a GL file byte-identical to the same path in
+# dlc/Japan is skipped (JP runs first so its new files count).
 import os, sys, hashlib, shutil, datetime, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,10 +47,11 @@ def run(rk, cutoff):
     if not src:
         print('[%s] dlc not found' % rk); return
     dst_root = os.path.join(REPO, 'dlc', region)
+    jp_root = os.path.join(REPO, 'dlc', 'Japan') if rk == 'GL' else None
     tops = tracked_tops(region)
     print('[%s] %s -> %s  (tracked tops: %d, new-file cutoff %s)'
           % (rk, src, dst_root, len(tops), cutoff.date()))
-    same = changed = new = skip_gap = skip_untracked = 0
+    same = changed = new = skip_gap = skip_untracked = skip_jp = 0
     newfiles = []
     for root, _, files in os.walk(src):
         rel_dir = os.path.relpath(root, src)
@@ -60,6 +63,10 @@ def run(rk, cutoff):
             rel = os.path.join(rel_dir, fn)
             s = os.path.join(root, fn)
             d = os.path.join(dst_root, rel)
+            if jp_root:                          # GL: same bytes already in Japan -> not GL-exclusive
+                j = os.path.join(jp_root, rel)
+                if os.path.exists(j) and os.path.getsize(j) == os.path.getsize(s) and md5(j) == md5(s):
+                    skip_jp += 1; continue
             if os.path.exists(d):               # tracked asset: overwrite if changed
                 if md5(s) == md5(d):
                     same += 1; continue
@@ -72,8 +79,9 @@ def run(rk, cutoff):
                 new += 1; newfiles.append(rel)
             os.makedirs(os.path.dirname(d), exist_ok=True)
             shutil.copy2(s, d)
-    print('[%s] same %d / changed %d / new %d  (skipped: %d untracked-dir, %d old-gap)'
-          % (rk, same, changed, new, skip_untracked, skip_gap))
+    print('[%s] same %d / changed %d / new %d  (skipped: %d untracked-dir, %d old-gap%s)'
+          % (rk, same, changed, new, skip_untracked, skip_gap,
+             ', %d same-as-Japan' % skip_jp if jp_root else ''))
     for f in newfiles[:60]:
         print('   + ' + f)
     if len(newfiles) > 60:
@@ -89,5 +97,5 @@ if __name__ == '__main__':
             cutoff = datetime.datetime.strptime(a, '%Y-%m-%d')
         except ValueError:
             pass
-    for rk in (['GL', 'JP'] if arg == 'BOTH' else [arg]):
+    for rk in (['JP', 'GL'] if arg == 'BOTH' else [arg]):
         run(rk, cutoff)

@@ -3879,7 +3879,7 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
         ""unit/with_animation_103206412_500_60_skill2.png"",
         ""unit/with_animation_103206412_500_60_skill3.png""
     ]
-}",2026-05-13 22:00:00-08:00,2026-06-01 17:59:59-08:00,,0
+}",2026-05-13 23:00:00-08:00,2026-06-01 17:59:59-08:00,,0
 10604,Hero Summon,106041,106042,106043,1,0,summon/banner/10604_summon_banner.png,,"{
     ""information_image_list"": [ 
         ""unit/unit_summon_10604.png"", 
@@ -4785,6 +4785,23 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
         ""unit/with_animation_108457512_500_60_skill5.png""
     ]
 }",2026-11-22 00:00:00-08:00,2026-11-24 23:59:59-08:00,,0
+10644,Hero Summon,106441,106442,106443,1,0,summon/banner/10644_summon_banner.png,,"{
+    ""information_image_list"": [     
+       ""unit/with_animation_104387412_500_60_bg.png"",
+        ""unit/unit_summon_438_p_d.png"",
+        ""unit/unit_summon_369_l.png"",
+        ""unit/unit_summon_250_l.png"",
+        ""unit/unit_summon_248_l.png"",
+        ""unit/unit_summon_252_l.png""
+    ],
+    ""optional_images"": [
+        ""unit/with_animation_104387412_500_60_name.png"",
+        ""unit/with_animation_104387412_500_60_skill1.png"",
+        ""unit/with_animation_104387412_500_60_skill2.png"",
+        ""unit/with_animation_104387412_500_60_skill3.png"",
+        ""unit/with_animation_104387412_500_60_skill5.png""
+    ]
+}",2026-11-30 18:00:00-08:00,2026-12-24 17:59:59-08:00,,0
 10883,Hero Summon,108831,108832,108833,1,0,summon/banner/10066_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_20190605.png"",""unit/unit_summon_718_I.png"",""unit/unit_summon_719_I.png"",""unit/unit_summon_720_I.png"",""unit/unit_summon_107_l.png"",""unit/unit_summon_108_l.png"",""unit/unit_summon_204_l.png""] }",2019-07-03 18:00:00-08:00,2019-07-31 17:59:59-08:00,,0
 10884,Hero Summon,108841,108842,108843,1,0,summon/banner/10884_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_20190731.png"",""unit/unit_summon_707_p_d.png"",""unit/unit_summon_709_p_d.png"",""unit/unit_summon_178_l.png"",""unit/unit_summon_187_l.png"",""unit/unit_summon_104_l.png"",""unit/unit_summon_105_l.png"",""unit/unit_summon_106_l.png"",""unit/unit_summon_107_l.png"",""unit/unit_summon_114_l.png""] }",2019-07-31 18:00:00-08:00,2019-09-04 17:59:59-08:00,,0
 10885,Hero Summon,108851,108852,108853,1,0,summon/banner/10885_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_20190828.png"",""unit/unit_summon_724_r.png"",""unit/unit_summon_224_p.png"",""unit/unit_summon_245_p.png"",""unit/unit_summon_180_l.png"",""unit/unit_summon_186_l.png"",""unit/unit_summon_202_l.png"",""unit/unit_summon_182_l.png"",""unit/unit_summon_183_l.png""] }",2019-08-28 18:00:00-08:00,2019-10-02 17:59:59-08:00,,0
@@ -5614,6 +5631,10 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 20814,Equip Summon,208141,208142,0,2,0,summon/banner/equip_summon_banner_Defense.png,,"{""information_image_list"":[""item/item_summon_59_p.png"",""item/item_summon_249_p.png"",""item/item_summon_125_p.png"",""item/item_summon_126_p.png""] }",2026-11-17 18:00:00-08:00,2026-11-24 17:59:59-08:00,,0
 20815,Equip Summon,208151,208152,0,2,0,summon/banner/equip_summon_banner_Support.png,,"{""information_image_list"":[""item/item_summon_168_p.png"",""item/item_summon_398_p.png"",""item/item_summon_105_p.png"",""item/item_summon_28_p.png""] }",2026-11-24 18:00:00-08:00,2026-12-01 17:59:59-08:00,,0
 20816,Equip Summon,208161,208162,0,2,0,summon/banner/equip_summon_banner_Heal.png,,"{""information_image_list"":[""item/item_summon_38_p.png"",""item/item_summon_396_p.png"",""item/item_summon_104_p.png"",""item/item_summon_34_p.png""] }",2026-12-01 18:00:00-08:00,2026-12-08 17:59:59-08:00,,0
+20817,Equip Summon,208171,208172,0,2,0,summon/banner/20817_summon_banner.png,,"{""information_image_list"":[""item/item_summon_20817.png"",""item/item_summon_1432_l_d.png"",""item/item_summon_1433_l_d.png"",""item/item_summon_1434_l_d.png"",""item/item_summon_1435_l_d.png"",""item/item_summon_1436_l_d.png""]}
+",2026-11-30 18:00:00-08:00,2026-12-24 17:59:59-08:00,,0
+20818,Equip Summon,208181,208182,0,2,0,summon/banner/equip_summon_banner_Magic.png,,"{""information_image_list"":[""item/item_summon_140_p.png"",""item/item_summon_164_p.png"",""item/item_summon_397_p.png"",""item/item_summon_114_p.png""] }",2026-12-08 18:00:00-08:00,2026-12-15 17:59:59-08:00,,0
+20819,Equip Summon,208191,208192,0,2,0,summon/banner/equip_summon_banner_Physical.png,,"{""information_image_list"":[""item/item_summon_122_p.png"",""item/item_summon_58_p.png"",""item/item_summon_395_p.png"",""item/item_summon_121_p.png""] }",2026-12-15 18:00:00-08:00,2026-12-22 17:59:59-08:00,,0
 30001,Alch Summon,300011,300012,0,3,0,summon/banner/30001_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_173.png"",""unit/unit_summon_175.png"",""unit/unit_summon_005.png"",""unit/unit_summon_004.png"",""unit/unit_summon_1.png"",""unit/unit_summon_2.png"",""unit/unit_summon_3.png""] }",2018-01-01 07:00:00-08:00,2020-09-17 17:59:59-08:00,,0
 30002,Alch Summon,300021,0,0,3,0,summon/banner/30002_summon_banner.png,summon/banner/30002_summon_banner_last.png,"{""information_image_list"" : [""unit/unit_summon_705_p.png"",""unit/unit_summon_706_p.png"",""unit/unit_summon_707_p.png""] }
 ",2018-04-18 17:00:00-08:00,2018-05-16 17:59:59-08:00,,0
@@ -5869,6 +5890,8 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 [""unit/unit_summon_30262.png"",""unit/unit_summon_406_l.png"",""unit/unit_summon_363_l.png"",""unit/unit_summon_298_l.png"",""unit/unit_summon_349_l.png"",""unit/unit_summon_200_l.png"",""unit/unit_summon_251_l.png"",""unit/unit_summon_206_l.png""] }",2026-10-26 18:00:00-08:00,2026-11-17 17:59:59-08:00,,0
 30263,ALL STAR Alch Summon,302631,302632,0,3,0,summon/banner/30263_summon_banner.png,,"{""information_image_list"" : [""unit/alch_summon_30263.png"",""unit/unit_summon_846.png"",""unit/unit_summon_843.png"",""unit/unit_summon_734.png"",""unit/unit_summon_735.png"",""unit/unit_summon_736.png"",""unit/unit_summon_737.png""] }",2026-11-05 18:00:00-08:00,2026-11-17 17:59:59-08:00,,0
 30265,ALL STAR Alch Summon,302651,302652,0,3,0,summon/banner/30265_summon_banner.png,,"{""information_image_list"" : [""unit/alch_summon_30265.png"",""unit/unit_summon_844.png"",""unit/unit_summon_845.png"",""unit/unit_summon_846.png"",""unit/unit_summon_843.png"",""unit/unit_summon_734.png"",""unit/unit_summon_735.png"",""unit/unit_summon_736.png"",""unit/unit_summon_737.png""] }",2026-11-17 18:00:00-08:00,2026-12-24 17:59:59-08:00,,0
+30267,Deluxe Alch Summon,302671,0,0,3,0,summon/banner/30267_summon_banner.png,,"{""information_image_list"" :
+[""unit/unit_summon_30267.png"",""unit/unit_summon_438_l.png"",""unit/unit_summon_369_l.png"",""unit/unit_summon_250_l.png"",""unit/unit_summon_248_l.png"",""unit/unit_summon_252_l.png"",""unit/unit_summon_332_l.png"",""unit/unit_summon_282_l.png""] }",2026-11-30 18:00:00-08:00,2026-12-24 17:59:59-08:00,,0
 40001,★5 Evolved unit Summon,400011,400012,0,6,0,summon/banner/40001_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_105.png"",""unit/unit_summon_108.png"",""unit/unit_summon_116.png"",""unit/unit_summon_166.png"",""unit/unit_summon_167.png"",""unit/unit_summon_168.png"",""unit/unit_summon_004.png"",""unit/unit_summon_005.png""] }",2018-01-01 07:00:00-08:00,2030-05-05 22:59:59-08:00,,0
 40003,Hero Summon,400031,400032,0,6,0,summon/banner/40003_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_714_l.png"",""unit/unit_summon_712_l.png"",""unit/unit_summon_103_l.png"",""unit/unit_summon_104_l.png"",""unit/unit_summon_105_l.png"",""unit/unit_summon_114_l.png"",""unit/unit_summon_177_l.png"",""unit/unit_summon_178_l.png""] }",2018-08-29 18:00:00-08:00,2018-10-04 03:59:59-08:00,,0
 40004,Hero Summon,400041,400042,0,6,0,summon/banner/40004_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_705_p.png"",""unit/unit_summon_706_p.png"",""unit/unit_summon_707_p.png"",""unit/unit_summon_103_l.png"",""unit/unit_summon_104_l.png"",""unit/unit_summon_114_l.png"",""unit/unit_summon_204_l.png"",""unit/unit_summon_107_l.png""] }",2018-10-03 23:00:00-08:00,2018-11-29 03:59:59-08:00,,0

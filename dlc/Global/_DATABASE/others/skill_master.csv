@@ -1570,6 +1570,16 @@ Increases Arts gauge by 20 x current battle number.",,,,0,0,0,Arts gauge UP,0,0,
 Increases Arts gauge by 80.",,,,0,0,0,Arts gauge UP,0,0,0,
 10433700,Flaresword Duet,1,0,0,4000,400,100,1,2,None,2200,None,None,"4000% Fire DMG (Magic).
 Increases Arts gauge by 100.",,,,0,0,0,Arts gauge UP,0,0,0,
+10438600,Ritual Star,1,0,0,3000,400,100,4,1,None,1500,None,None,"3000% Light DMG (Physical).
+Increases Arts gauge by 20.",,,,0,0,0,Arts Gauge UP,0,0,0,
+10438700,Ritual Star,1,0,0,5000,700,100,4,1,None,1400,None,None,"5000% Light DMG (Physical).
+Increases Arts gauge by 30.",,,,0,0,0,Arts Gauge UP,0,0,0,
+10439600,Darkest Technique,1,0,0,3000,400,100,5,2,None,1400,None,None,"3000% Dark DMG (Magic).
+Increases Arts gauge by 15.
+Last wave: 15 more.",,,,0,0,0,Arts Gauge UP,0,0,0,
+10439700,Darkest Technique,1,0,0,4000,600,100,5,2,None,1300,None,None,"4000% Dark DMG (Magic).
+Increases Arts gauge by 25.
+Last wave: 25 more.",,,,0,0,0,Arts Gauge UP,0,0,0,
 10501100,Wave of Flame,1,-1,0,1000,1000,100,1,2,0,800,0,None,1000% DMG (Magic). ,0,,,0,0,0,,0,0,0,
 10502100,Rabak Rush,1,-1,0,1000,1000,100,1,1,0,800,0,None,1000% DMG (Physical). ,0,,,0,0,0,,0,0,0,
 10503100,Shine Blow,1,-1,0,1000,1000,100,1,2,0,800,0,None,1000% DMG (Magic). ,0,,,0,0,0,,0,0,0,
@@ -5242,6 +5252,33 @@ DEF UP",0,0,0,
 Increases all allies' ATK & DEF by 100% for 30s.",,,,0,0,0,"ATK UP
 DEF UP",0,0,0,
 20434000,Emotional Ultra Burst,2,0,0,150000,1500,100,1,2,300,None,None,None,"150000% x current battle number Fire DMG (Magic, MAX 600000%).",,,,0,0,0,,0,0,0,
+20438600,Big Iron Crusher,2,3104,30,20000,800,100,4,1,100,None,None,None,"20000% Light DMG (Physical).
+Reduces enemy's Light resistance by 30% for 20s.
+Increases single True Arts Physical DMG by 70% after this Arts is used (Once per effect).",,,,0,0,0,,0,0,0,
+20438700,Big Iron Crusher,2,3104,50,25000,1300,100,4,1,100,None,None,None,"25000% Light DMG (Physical).
+Reduces enemy's Light resistance by 50% for 20s.
+Increases single True Arts & Super Arts Physical DMG by 100% after this Arts is used (Once per effect).",,,,0,0,0,,0,0,0,
+20438800,Overswing Impact,2,2067,80,80000,1600,100,4,1,200,None,None,None,"80000% Light DMG (Physical).
+Last wave: Reduces enemy's Physical resistance by 80% for 20s. Other waves: Increases Arts gauge by 150.",,,,0,0,0,,0,0,0,
+20438900,Overswing Impact,2,2067,100,120000,2100,100,4,1,200,None,None,None,"120000% Light DMG (Physical).
+Last wave: Reduces enemy's Physical resistance by 100% for 20s. Other waves: Increases Arts gauge by 200.",,,,0,0,0,,0,0,0,
+20439000,Ultima Saint Buster,2,1029,150,180000,2700,100,4,1,300,None,None,None,"180000% Light DMG (Physical).
+Increases all allies' DMG, Light units' DMG, & Demon units' DMG by 150% for 30s.",,,,0,0,0,DMG UP,0,0,0,
+20439600,Bat Scramble,2,0,0,12000,700,100,5,2,100,None,None,None,"12000% Dark DMG (Magic).
+Increases all allies' (Except ownself) Arts gauge by 30.
+Negates all allies' DMG for a total of 7000 for 35s.",,,,0,0,0,,0,0,0,
+20439700,Bat Scramble,2,0,0,17000,1000,100,5,2,100,None,None,None,"17000% Dark DMG (Magic).
+Increases all allies' (Except ownself) Arts gauge by 50.
+Negates all allies' DMG for a total of 12000 for 35s.",,,,0,0,0,,0,0,0,
+20439800,Deadly Dakk Execution,2,2017,50,75000,1300,100,5,2,200,None,None,None,"75000% Dark DMG (Magic).
+80% chance of Blinding enemy for 25s.
+Reduces enemy's Magic resistance by 80% for 25s.",,,,0,0,0,,0,0,0,
+20439900,Deadly Dakk Execution,2,2017,50,80000,1800,100,5,2,200,None,None,None,"80000% Dark DMG (Magic).
+100% chance of Blinding enemy for 25s.
+Reduces enemy's Magic resistance by 120% for 25s.",,,,0,0,0,,0,0,0,
+20440000,Draclair Saber,2,3207,1,150000,2700,100,5,2,300,None,None,None,"150000% Dark DMG (Magic).
+Grants all allies 1% HP Lifesteal from DMG for 10s.
+Reduces enemy's Status Alment resistance & Dark resistance by 60% for 40s.",,,,0,0,0,,0,0,0,
 20501100,Erupting Great Flame,2,-1,0,2000,1000,100,1,2,100,0,0,None,2000% DMG (Magic). ,0,,,0,0,0,,0,0,0,
 20502100,Haat Quake,2,-1,0,2000,1000,100,1,1,100,0,0,None,2000% DMG (Physical). ,0,,,0,0,0,,0,0,0,
 20503100,Light Bloom,2,0,0,0,0,100,1,2,100,0,0,None,Heals HP. ,0,,,0,0,0,,0,0,0,
@@ -8212,6 +8249,8 @@ If Beatrice is not in Status Ailment, Equipment CT speed 20% UP.",,ability_beato
 40251900,Lifesteal Resistance Lv2,4,3543,20,0,0,100,0,0,None,None,None,None,Lifesteal resistance 20% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
 40252000,Lifesteal Resistance Lv3,4,3543,30,0,0,100,0,0,None,None,None,None,Lifesteal resistance 30% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
 40252100,Lifesteal Resistance Lv4,4,3543,40,0,0,100,0,0,None,None,None,None,Lifesteal resistance 40% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
+40252400,Lifesteal Resistance Lv7,4,3543,70,0,0,100,0,0,None,None,None,None,Lifesteal resistance 70% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
+40252500,Lifesteal Resistance Lv8,4,3543,80,0,0,100,0,0,None,None,None,None,Lifesteal resistance 80% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
 40252700,Lifesteal Resistance Lv10,4,3543,100,0,0,100,0,0,None,None,None,None,Lifesteal resistance 100% UP.,,ability_nerimu01.png,,0,0,0,,0,0,0,
 40252800,Holy Star,4,3551,30,0,0,100,0,0,None,None,None,None,Water & Demon units' DMG 30%UP  (Only Once).,,ability_rimuru.png,,0,0,0,,0,0,0,
 40252900,Demon Lord of the Holy Night,4,0,0,0,0,100,0,0,None,None,None,None,"Duration of Arts & True Arts 2x, when HP is 50% or more.",,ability_mirimu.png,,0,0,0,,0,0,0,
@@ -8884,6 +8923,10 @@ Revives Leader unit with 100% HP when they are knocked out (one-time only, Only 
 DMG 50% UP x number of God units.",,ability_miyu_godking.png,,0,0,0,,0,0,0,
 40373500,Demonblood Projection,4,3976,30,0,0,100,0,0,None,None,None,None,Super CRI rate 30% UP during Magia Drive.,,ability_chloe_vox.png,,0,0,0,,0,0,0,
 40373600,Guardian of Mankind,4,3979,100,0,0,100,0,0,None,None,None,None,Ignores enemy's DEF by 100% & Human units' DMG taken 25% DOWN (Only Once).,,ability_sirou_emiya.png,,0,0,0,,0,0,0,
+40375300,Hallowed Halloween,4,3999,100,0,0,100,0,0,None,None,None,None,CRI rate 100% & Super CRI rate 25% x number of Demon units (MAX 100%) UP when HP is 80% or more.,,ability_kaias02.png,,0,0,0,,0,0,0,
+40375500,Revitalize Lv2,4,4000,2,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 2 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
+40375600,Revitalize Lv3,4,4000,3,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 3 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
+40376400,Halloween Vampire,10,4001,50,0,0,100,0,0,None,None,None,None,Dark units' Arts gauge 50 UP when battle starts (Only Once).,,ability_nyanta02.png,,0,0,0,,0,0,0,
 50000300,Poison Resistance Lv1,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 10% UP.,,ability_anti_poison.png,,0,0,0,,0,0,0,
 50000400,Poison Resistance Lv2,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 20% UP.,,ability_anti_poison.png,,0,0,0,,0,0,0,
 50000500,Poison Resistance Lv3,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 30% UP.,0,ability_anti_poison.png,,0,0,0,,0,0,0,
@@ -10658,6 +10701,8 @@ Makes this Equip usable.",,ability_marusekusu01.png,,0,0,0,,0,0,0,
 50333000,Violet Scepter,4,50730,30,0,0,100,0,0,None,None,None,None,"When equipped by Divine Form Miyu, DMG 30% UP & auto-fills Arts gauge by 2 (Only Once).",,ability_t_miyu_godking.png,,0,0,0,,0,0,0,
 50333100,Doubled Judgment,4,50733,10,0,0,100,0,0,None,None,None,None,"When equipped by Templar Form Chloe, Super CRI rate 10% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_chloe_vox.png,,0,0,0,,0,0,0,
 50333200,One for One,4,50734,50,0,0,100,0,0,None,None,None,None,"When equipped by Heroic Spirit Emiya, ATK 50% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_sirou_emiya.png,,0,0,0,,0,0,0,
+50335300,Costumed Order,4,50763,3,0,0,100,0,0,None,None,None,None,"When equipped by Glorified Demolisher Juno, auto-fills Arts gauge by 3 (Only Once).",,ability_t_hwjuno.png,,0,0,0,,0,0,0,
+50335400,Curse of the Red Moon,4,50767,30,0,0,100,0,0,None,None,None,None,"When equipped by Diabolical Nocturne Vox, DMG 30% UP & Status Ailment (Except Faint) resistance 50% UP (Only Once).",,ability_t_vox.png,,0,0,0,,0,0,0,
 60000100,攻撃力100％UP,4,10011,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60000200,燃焼時攻撃力アップ,4,10012,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60000300,燃焼回避率40％　燃焼短縮-50％,4,0,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
@@ -11032,6 +11077,7 @@ HP50%以下のユニットに対してのクリティカル率200%UP",,,,0,0,0,,
 60042300,ボス用：クリティカル率50%UP,4,99,1,0,0,100,0,0,None,None,None,None,ボス用：クリティカル率50%UP（アイコン表示あり）,,,,0,0,0,,0,0,0,
 60043300,氷結耐性-30%,4,60043300,1,0,0,100,0,0,None,None,None,None,氷結耐性-30%,,,,0,0,0,,0,0,0,
 60043700,人族ユニットからの被ブレイクダメージ50%アップ（データ）,4,100,0,0,0,100,0,0,None,None,None,None,人族ユニットからの被ブレイクダメージ50%アップ（データ）,,,,0,0,0,,0,0,0,
+60044400,HP80％以下のユニットへのダメージを50％UP,4,0,0,0,0,100,0,0,None,None,None,None,HP80％以下のユニットへのダメージを50％UP,,,,0,0,0,,0,0,0,
 70000300,Poison Resistance Lv1,7,804,10,0,0,100,0,0,0,0,0,None,Poison Time Reduction & Poison Evasion rate 10% UP,,rune_level_1.png,,0,0,0,,0,0,0,
 70000400,Poison Resistance Lv1+,7,804,12,0,0,100,0,0,0,0,0,None,Poison Time Reduction & Poison Evasion rate 12% UP,,rune_level_1_plus.png,,0,0,0,,0,0,0,
 70000500,Poison Resistance Lv2,7,804,15,0,0,100,0,0,0,0,0,None,Poison Time Reduction & Poison Evasion rate 15% UP,,rune_level_2.png,,0,0,0,,0,0,0,
@@ -16946,6 +16992,34 @@ HITに関わらず永続で敵に継続ダメージ（100ダメージ/秒）を�
 88787800,Sonic Polar Dance,1,-1,0,12000,2000,100,2,1,None,None,None,None,12000%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
 88787900,Sengoku Resonance,1,-1,0,8000,2000,100,5,2,None,None,None,None,8000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
 88788000,Violent Shaking,1,-1,0,9000,2000,100,5,2,None,None,None,None,9000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88812200,Big Iron Crusher,1,-1,0,3000,2000,100,4,1,None,None,None,None,3000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+88812300,Overswing Impact,1,-1,0,4500,2000,100,4,1,None,None,None,None,4500%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+88812400,Big Iron Crusher,1,-1,0,7000,2000,100,4,1,None,None,None,None,7000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+88812500,Overswing Impact,1,-1,0,9000,2000,100,4,1,None,None,None,None,9000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+88812600,Big Iron Crusher,1,91,1,20000,2000,100,4,1,None,None,None,None,"20000%の光属性物理ダメージ
+100%の確率で、20秒間、敵の光属性耐性20%DOWN",,,,0,0,0,,0,0,0,
+88812700,Overswing Impact,1,92,1,26000,2000,100,4,1,None,None,None,None,"26000%の光属性物理ダメージ
+100%の確率で、10秒間、敵の被ダメージ20%UP",,,,0,0,0,,0,0,0,
+88812800,Ultima Saint Buster,1,93,1,32000,2000,100,4,1,None,None,None,None,"32000%の光属性物理ダメージ
+10秒間、自身のダメージ50%UP。",,,,0,0,0,,0,0,0,
+88812900,Gale Breath,1,-1,0,22000,2000,100,3,2,None,None,None,None,"22000%の樹属性魔法ダメージ
+40%の確率で、60秒間、敵の樹属性耐性10%DOWN（重複あり）",,,,0,0,0,,0,0,0,
+88813000,Gaia Grief,1,91,1,28000,2000,100,3,2,None,None,None,None,"28000%の樹属性魔法ダメージ
+100%の確率で、10秒間、敵を毒状態（秒間500）にする",,,,0,0,0,,0,0,0,
+88813100,Reverse Origin,1,92,1,38000,2000,100,3,2,None,None,None,None,"38000%の樹属性魔法ダメージ
+100%の確率で、20秒間、敵の命中率50%DOWN",,,,0,0,0,,0,0,0,
+88813200,Earthquaker,1,94,1,20000,2000,100,3,1,None,None,None,None,"20000%の樹属性物理ダメージ
+100%の確率で、15秒間、敵のクリティカル耐性50%DOWN",,,,0,0,0,,0,0,0,
+88813300,Giga Grand Slam,1,95,1,30000,2000,100,3,1,None,None,None,None,"30000%の樹属性物理ダメージ
+この奥義中、自身のスーパークリティカル率30%UP",,,,0,0,0,,0,0,0,
+88813400,Igniting Bellows,1,91,1,35000,2000,100,1,2,None,None,None,None,"35000%の炎属性魔法ダメージ
+HITに関係なく、敵全体を猛炎状態（effect_value=300、script_value1=1、script_value2=5）にする　この奥義中、庇う無効",,,,0,0,0,,0,0,0,
+88813500,Flame Cry,1,92,1,40000,2000,100,1,2,None,None,None,None,"40000%の炎属性魔法ダメージ
+この奥義中、庇う無効",,,,0,0,0,,0,0,0,
+88813600,Inferno Vision,1,93,1,55000,2000,100,1,2,None,None,None,None,"55000%の炎属性魔法ダメージ
+100%の確率で20秒間、敵に継続ダメージ（秒間500）を付与　この奥義中、庇う無効",,,,0,0,0,,0,0,0,
+88813700,Inferno Vision,1,93,1,65000,2000,100,1,2,None,None,None,None,"65000%の炎属性魔法ダメージ
+100%の確率で20秒間、敵に継続ダメージ（秒間500）を付与　この奥義中、庇う無効",,,,0,0,0,,0,0,0,
 90010100,3 Consecutive Strikes,5,-1,0,6000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
 90010200,Circling Spin Attack,5,-1,0,11000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
 90010300,Rough Strike,5,-1,0,6000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
@@ -23236,6 +23310,25 @@ HITに関係なく、敵を猛毒状態にする（effect_value=600、script_val
 98865100,サイス二連斬り,5,-1,0,3500,1000,100,5,1,None,None,None,None,3500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
 98865200,怨念,5,-1,0,4000,1000,100,5,2,None,None,None,None,4000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
 98865300,地面衝撃,5,-1,0,4500,1000,100,5,2,None,None,None,None,4500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98902200,通常攻撃,5,-1,0,1000,1000,100,4,1,None,None,None,None,1000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902300,Ritual Star,5,-1,0,1500,1000,100,4,1,None,None,None,None,1500%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902400,通常攻撃,5,-1,0,1600,1000,100,4,1,None,None,None,None,1600%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902500,Ritual Star,5,-1,0,3000,1000,100,4,1,None,None,None,None,3000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902600,通常攻撃,5,90,1,2500,1000,100,4,1,None,None,None,None,2500%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902700,Ritual Star,5,-1,0,3500,1000,100,4,1,None,None,None,None,"3500%の光属性物理ダメージ
+自身の奥義ゲージ10UP",,,,0,0,0,,0,0,0,
+98902800,火球,5,-1,0,3000,1000,100,3,1,None,None,None,None,3000%の樹属性物理ダメージ,,,,0,0,0,,0,0,0,
+98902900,踏み潰し,5,90,1,4000,1000,100,3,2,None,None,None,None,"4000%の樹属性魔法ダメージ
+50%の確率で、10秒間、敵を毒状態（秒間300）にする",,,,0,0,0,,0,0,0,
+98903000,通常攻撃,5,-1,0,3000,1000,100,3,1,None,None,None,None,3000%の樹属性物理ダメージ,,,,0,0,0,,0,0,0,
+98903100,Arc Slash,5,93,1,4500,1000,100,3,1,None,None,None,None,"4500%の樹属性物理ダメージ
+40%の確率で、15秒間、敵の被ダメージ15%UP",,,,0,0,0,,0,0,0,
+98903200,火球,5,90,1,6000,1000,100,1,2,None,None,None,None,"6000%の炎属性魔法ダメージ
+40%の確率で20秒間、敵を燃焼状態（秒間200）にする",,,,0,0,0,,0,0,0,
+98903300,叩きつけ,5,-1,0,9000,1000,100,1,1,None,None,None,None,9000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98903400,かみつき,5,-1,0,8000,1000,100,1,1,None,None,None,None,8000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98903500,衝撃波,5,91,1,5000,1000,100,1,1,None,None,None,None,"5000%の炎属性物理ダメージ
+HITに関係なく、敵全体を猛炎状態（effect_value=300、script_value1=1、script_value2=5）にする",,,,0,0,0,,0,0,0,
 210101600,Lumina Slash,1,0,0,2000,800,100,4,1,None,1000,None,None,"2000% Light DMG (Physical).
 Increases Arts gauge by 30.",,,,0,0,0,,0,0,0,
 210324600,Calm Disaster,1,0,0,35000,800,100,5,2,None,1500,None,None,35000% Dark DMG (Magic).,,,,0,0,0,,0,0,0,
@@ -58323,6 +58416,413 @@ Arts gauge UP. User Fire: All Status UP.",,,0,0,0,,0,0,0,
 Increases Arts gauge by 15.
 If the user is a Fire unit, increases all status by 15% for 10s.","Fire DMG 5000%.
 Arts gauge UP. User Fire: All Status UP.",,,0,0,0,,0,0,0,
+301430000,"True ""Ritual Robe E-Custom""",3,2030,10,0,500,100,4,1,None,None,None,None,"4000% Light DMG (Physical).
+Increases DMG to enemy by 10% for 10s.
+If the user is Light or Demon unit, 1% more (If Light Demon unit, 2% more).","Light DMG 4000%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430010,"True ""Ritual Robe E-Custom""",3,2030,11,0,500,100,4,1,None,None,None,None,"4400% Light DMG (Physical).
+Increases DMG to enemy by 11% for 10s.
+If the user is Light or Demon unit, 2% more (If Light Demon unit, 4% more).","Light DMG 4400%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430020,"True ""Ritual Robe E-Custom""",3,2030,12,0,500,100,4,1,None,None,None,None,"4800% Light DMG (Physical).
+Increases DMG to enemy by 12% for 10s.
+If the user is Light or Demon unit, 3% more (If Light Demon unit, 6% more).","Light DMG 4800%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430030,"True ""Ritual Robe E-Custom""",3,2030,13,0,500,100,4,1,None,None,None,None,"5200% Light DMG (Physical).
+Increases DMG to enemy by 13% for 10s.
+If the user is Light or Demon unit, 4% more (If Light Demon unit, 8% more).","Light DMG 5200%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430040,"True ""Ritual Robe E-Custom""",3,2030,14,0,500,100,4,1,None,None,None,None,"5600% Light DMG (Physical).
+Increases DMG to enemy by 14% for 10s.
+If the user is Light or Demon unit, 5% more (If Light Demon unit, 10% more).","Light DMG 5600%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430050,"True ""Ritual Robe E-Custom""",3,2030,15,0,500,100,4,1,None,None,None,None,"6000% Light DMG (Physical).
+Increases DMG to enemy by 15% for 10s.
+If the user is Light or Demon unit, 6% more (If Light Demon unit, 12% more).","Light DMG 6000%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430060,"True ""Ritual Robe E-Custom""",3,2030,16,0,500,100,4,1,None,None,None,None,"6400% Light DMG (Physical).
+Increases DMG to enemy by 16% for 10s.
+If the user is Light or Demon unit, 7% more (If Light Demon unit, 14% more).","Light DMG 6400%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430070,"True ""Ritual Robe E-Custom""",3,2030,17,0,500,100,4,1,None,None,None,None,"6800% Light DMG (Physical).
+Increases DMG to enemy by 17% for 10s.
+If the user is Light or Demon unit, 8% more (If Light Demon unit, 16% more).","Light DMG 6800%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430080,"True ""Ritual Robe E-Custom""",3,2030,18,0,500,100,4,1,None,None,None,None,"7200% Light DMG (Physical).
+Increases DMG to enemy by 18% for 10s.
+If the user is Light or Demon unit, 9% more (If Light Demon unit, 18% more).","Light DMG 7200%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430090,"True ""Ritual Robe E-Custom""",3,2030,19,0,500,100,4,1,None,None,None,None,"7600% Light DMG (Physical).
+Increases DMG to enemy by 19% for 10s.
+If the user is Light or Demon unit, 10% more (If Light Demon unit, 20% more).","Light DMG 7600%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301430100,"True ""Ritual Robe E-Custom""",3,2030,20,0,500,100,4,1,None,None,None,None,"8000% Light DMG (Physical).
+Increases DMG to enemy by 20% for 10s.
+If the user is Light or Demon unit, 10% more (If Light Demon unit, 20% more).","Light DMG 8000%.
+DMG to enemy UP.
+User Light or Demon: Effect UP.",,,0,0,0,DMG to enemy UP,0,0,0,
+301431000,Ritual Robe E-Custom,3,2069,30,0,400,100,4,1,None,None,None,None,"3000% Light DMG (Physical).
+Increases Physical DMG by 30% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 1 for 10s.","Light DMG 3000%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431010,Ritual Robe E-Custom,3,2069,32,0,400,100,4,1,None,None,None,None,"3300% Light DMG (Physical).
+Increases Physical DMG by 32% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 1 for 10s.","Light DMG 3300%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431020,Ritual Robe E-Custom,3,2069,34,0,400,100,4,1,None,None,None,None,"3600% Light DMG (Physical).
+Increases Physical DMG by 34% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 1 for 10s.","Light DMG 3600%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431030,Ritual Robe E-Custom,3,2069,36,0,400,100,4,1,None,None,None,None,"3900% Light DMG (Physical).
+Increases Physical DMG by 36% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 1 for 10s.","Light DMG 3900%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431040,Ritual Robe E-Custom,3,2069,38,0,400,100,4,1,None,None,None,None,"4200% Light DMG (Physical).
+Increases Physical DMG by 38% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 1 for 10s.","Light DMG 4200%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431050,Ritual Robe E-Custom,3,2069,40,0,400,100,4,1,None,None,None,None,"4500% Light DMG (Physical).
+Increases Physical DMG by 40% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 4500%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431060,Ritual Robe E-Custom,3,2069,42,0,400,100,4,1,None,None,None,None,"4800% Light DMG (Physical).
+Increases Physical DMG by 42% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 4800%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431070,Ritual Robe E-Custom,3,2069,44,0,400,100,4,1,None,None,None,None,"5100% Light DMG (Physical).
+Increases Physical DMG by 44% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 5100%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431080,Ritual Robe E-Custom,3,2069,46,0,400,100,4,1,None,None,None,None,"5400% Light DMG (Physical).
+Increases Physical DMG by 46% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 5400%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431090,Ritual Robe E-Custom,3,2069,48,0,400,100,4,1,None,None,None,None,"5700% Light DMG (Physical).
+Increases Physical DMG by 48% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 5700%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301431100,Ritual Robe E-Custom,3,2069,50,0,400,100,4,1,None,None,None,None,"6000% Light DMG (Physical).
+Increases Physical DMG by 50% for 10s.
+If the user is a Demon unit, auto-fills Arts gauge by 2 for 10s.","Light DMG 6000%.
+Physical DMG UP.
+User Demon: Arts gauge auto-fill.",,,0,0,0,Physical DMG UP,0,0,0,
+301432000,Reanimated Duke,3,53,20,0,3000,100,5,1,None,None,None,None,"3500% Dark DMG (Physical).
+Increases Break power by 20% for 10s.
+If the user is a Dark unit, 20% more.","Dark DMG 3500%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432010,Reanimated Duke,3,53,22,0,3000,100,5,1,None,None,None,None,"3850% Dark DMG (Physical).
+Increases Break power by 22% for 10s.
+If the user is a Dark unit, 22% more.","Dark DMG 3850%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432020,Reanimated Duke,3,53,24,0,3000,100,5,1,None,None,None,None,"4200% Dark DMG (Physical).
+Increases Break power by 24% for 10s.
+If the user is a Dark unit, 24% more.","Dark DMG 4200%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432030,Reanimated Duke,3,53,26,0,3000,100,5,1,None,None,None,None,"4550% Dark DMG (Physical).
+Increases Break power by 26% for 10s.
+If the user is a Dark unit, 26% more.","Dark DMG 4550%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432040,Reanimated Duke,3,53,28,0,3000,100,5,1,None,None,None,None,"4900% Dark DMG (Physical).
+Increases Break power by 28% for 10s.
+If the user is a Dark unit, 28% more.","Dark DMG 4900%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432050,Reanimated Duke,3,53,30,0,3000,100,5,1,None,None,None,None,"5250% Dark DMG (Physical).
+Increases Break power by 30% for 10s.
+If the user is a Dark unit, 30% more.","Dark DMG 5250%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432060,Reanimated Duke,3,53,32,0,3000,100,5,1,None,None,None,None,"5600% Dark DMG (Physical).
+Increases Break power by 32% for 10s.
+If the user is a Dark unit, 32% more.","Dark DMG 5600%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432070,Reanimated Duke,3,53,34,0,3000,100,5,1,None,None,None,None,"5950% Dark DMG (Physical).
+Increases Break power by 34% for 10s.
+If the user is a Dark unit, 34% more.","Dark DMG 5950%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432080,Reanimated Duke,3,53,36,0,3000,100,5,1,None,None,None,None,"6300% Dark DMG (Physical).
+Increases Break power by 36% for 10s.
+If the user is a Dark unit, 36% more.","Dark DMG 6300%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432090,Reanimated Duke,3,53,38,0,3000,100,5,1,None,None,None,None,"6650% Dark DMG (Physical).
+Increases Break power by 38% for 10s.
+If the user is a Dark unit, 38% more.","Dark DMG 6650%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301432100,Reanimated Duke,3,53,40,0,3000,100,5,1,None,None,None,None,"7000% Dark DMG (Physical).
+Increases Break power by 40% for 10s.
+If the user is a Dark unit, 40% more.","Dark DMG 7000%.
+Break power UP.
+User Dark: Effect UP.",,,0,0,0,Break power UP,0,0,0,
+301433000,Berdeus the Burier,3,50765,6,0,500,100,1,2,None,None,None,None,"2500% Fire DMG (Magic).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Fire unit, 1 more.","Fire DMG 2500%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433010,Berdeus the Burier,3,50765,6,0,500,100,1,2,None,None,None,None,"2750% Fire DMG (Magic).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Fire unit, 1 more.","Fire DMG 2750%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433020,Berdeus the Burier,3,50765,6,0,500,100,1,2,None,None,None,None,"3000% Fire DMG (Magic).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Fire unit, 1 more.","Fire DMG 3000%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433030,Berdeus the Burier,3,50765,6,0,500,100,1,2,None,None,None,None,"3250% Fire DMG (Magic).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Fire unit, 1 more.","Fire DMG 3250%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433040,Berdeus the Burier,3,50765,6,0,500,100,1,2,None,None,None,None,"3500% Fire DMG (Magic).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Fire unit, 1 more.","Fire DMG 3500%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433050,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"3750% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 3750%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433060,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"4000% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 4000%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433070,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"4250% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 4250%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433080,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"4500% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 4500%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433090,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"4750% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 4750%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301433100,Berdeus the Burier,3,50765,12,0,500,100,1,2,None,None,None,None,"5000% Fire DMG (Magic).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Fire unit, 2 more.","Fire DMG 5000%.
+Arts gauge auto-fill.
+User Fire: Effect UP.",,,0,0,0,Arts Gauge Auto-fill,0,0,0,
+301434000,Thetis Under Wraps,3,2069,20,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 20% & reduces all allies' Magic DMG taken by 10% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434010,Thetis Under Wraps,3,2069,22,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 22% & reduces all allies' Magic DMG taken by 11% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434020,Thetis Under Wraps,3,2069,24,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 24% & reduces all allies' Magic DMG taken by 12% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434030,Thetis Under Wraps,3,2069,26,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 26% & reduces all allies' Magic DMG taken by 13% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434040,Thetis Under Wraps,3,2069,28,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 28% & reduces all allies' Magic DMG taken by 14% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434050,Thetis Under Wraps,3,2069,30,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 30% & reduces all allies' Magic DMG taken by 15% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434060,Thetis Under Wraps,3,2069,32,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 32% & reduces all allies' Magic DMG taken by 16% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434070,Thetis Under Wraps,3,2069,34,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 34% & reduces all allies' Magic DMG taken by 17% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434080,Thetis Under Wraps,3,2069,36,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 36% & reduces all allies' Magic DMG taken by 18% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434090,Thetis Under Wraps,3,2069,38,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 38% & reduces all allies' Magic DMG taken by 19% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301434100,Thetis Under Wraps,3,2069,40,0,0,100,0,0,None,None,None,None,Increases Physical DMG by 40% & reduces all allies' Magic DMG taken by 20% for 15s.,"Physical DMG UP.
+Magic DMG taken DOWN.",,,0,0,0,Magic DMG taken DOWN,0,0,0,
+301435000,Riviera's House Call,3,1052,10,0,2000,100,3,1,None,None,None,None,"4000% Earth DMG (Physical).
+Increases all allies' Physical DMG by 10% & Earth DMG by 10% for 12s.","Earth DMG 4000%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435010,Riviera's House Call,3,1052,12,0,2000,100,3,1,None,None,None,None,"4400% Earth DMG (Physical).
+Increases all allies' Physical DMG by 12% & Earth DMG by 11% for 12s.","Earth DMG 4400%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435020,Riviera's House Call,3,1052,14,0,2000,100,3,1,None,None,None,None,"4800% Earth DMG (Physical).
+Increases all allies' Physical DMG by 14% & Earth DMG by 12% for 12s.","Earth DMG 4800%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435030,Riviera's House Call,3,1052,16,0,2000,100,3,1,None,None,None,None,"5200% Earth DMG (Physical).
+Increases all allies' Physical DMG by 16% & Earth DMG by 13% for 12s.","Earth DMG 5200%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435040,Riviera's House Call,3,1052,18,0,2000,100,3,1,None,None,None,None,"5600% Earth DMG (Physical).
+Increases all allies' Physical DMG by 18% & Earth DMG by 14% for 12s.","Earth DMG 5600%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435050,Riviera's House Call,3,1052,20,0,2000,100,3,1,None,None,None,None,"6000% Earth DMG (Physical).
+Increases all allies' Physical DMG by 20% & Earth DMG by 15% for 12s.","Earth DMG 6000%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435060,Riviera's House Call,3,1052,22,0,2000,100,3,1,None,None,None,None,"6400% Earth DMG (Physical).
+Increases all allies' Physical DMG by 22% & Earth DMG by 16% for 12s.","Earth DMG 6400%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435070,Riviera's House Call,3,1052,24,0,2000,100,3,1,None,None,None,None,"6800% Earth DMG (Physical).
+Increases all allies' Physical DMG by 24% & Earth DMG by 17% for 12s.","Earth DMG 6800%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435080,Riviera's House Call,3,1052,26,0,2000,100,3,1,None,None,None,None,"7200% Earth DMG (Physical).
+Increases all allies' Physical DMG by 26% & Earth DMG by 18% for 12s.","Earth DMG 7200%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435090,Riviera's House Call,3,1052,28,0,2000,100,3,1,None,None,None,None,"7600% Earth DMG (Physical).
+Increases all allies' Physical DMG by 28% & Earth DMG by 19% for 12s.","Earth DMG 7600%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301435100,Riviera's House Call,3,1052,30,0,2000,100,3,1,None,None,None,None,"8000% Earth DMG (Physical).
+Increases all allies' Physical DMG by 30% & Earth DMG by 20% for 12s.","Earth DMG 8000%.
+Physical & Earth DMG UP.",,,0,0,0,"Physical DMG UP
+Earth DMG UP",0,0,0,
+301436000,Ritual Robe Mini,3,40589,20,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 20% for 12s.
+If the user is a Light unit, 30% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436010,Ritual Robe Mini,3,40589,25,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 25% for 12s.
+If the user is a Light unit, 32% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436020,Ritual Robe Mini,3,40589,30,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 30% for 12s.
+If the user is a Light unit, 34% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436030,Ritual Robe Mini,3,40589,35,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 35% for 12s.
+If the user is a Light unit, 36% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436040,Ritual Robe Mini,3,40589,40,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 40% for 12s.
+If the user is a Light unit, 38% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436050,Ritual Robe Mini,3,40589,45,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 45% for 12s.
+If the user is a Light unit, 40% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436060,Ritual Robe Mini,3,40589,50,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 50% for 12s.
+If the user is a Light unit, 42% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436070,Ritual Robe Mini,3,40589,55,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 55% for 12s.
+If the user is a Light unit, 44% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436080,Ritual Robe Mini,3,40589,60,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 60% for 12s.
+If the user is a Light unit, 46% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436090,Ritual Robe Mini,3,40589,65,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 65% for 12s.
+If the user is a Light unit, 48% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301436100,Ritual Robe Mini,3,40589,70,0,0,100,0,0,None,None,None,None,"Increases all allies' CRI DMG by 70% for 12s.
+If the user is a Light unit, 50% more.","CRI DMG UP.
+User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
+301437000,"True ""Draclair Mantle""",3,2008,20,0,1000,100,5,2,None,None,None,None,"5000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 20% for 10s.
+If the user is a Demon unit, additional 20%.","Dark DMG 5000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437010,"True ""Draclair Mantle""",3,2008,21,0,1000,100,5,2,None,None,None,None,"5500% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 21% for 10s.
+If the user is a Demon unit, additional 21%.","Dark DMG 5500%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437020,"True ""Draclair Mantle""",3,2008,22,0,1000,100,5,2,None,None,None,None,"6000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 22% for 10s.
+If the user is a Demon unit, additional 22%.","Dark DMG 6000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437030,"True ""Draclair Mantle""",3,2008,23,0,1000,100,5,2,None,None,None,None,"6500% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 23% for 10s.
+If the user is a Demon unit, additional 23%.","Dark DMG 6500%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437040,"True ""Draclair Mantle""",3,2008,24,0,1000,100,5,2,None,None,None,None,"7000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 24% for 10s.
+If the user is a Demon unit, additional 24%.","Dark DMG 7000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437050,"True ""Draclair Mantle""",3,2008,25,0,1000,100,5,2,None,None,None,None,"7500% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 25% for 10s.
+If the user is a Demon unit, additional 25%.","Dark DMG 7500%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437060,"True ""Draclair Mantle""",3,2008,26,0,1000,100,5,2,None,None,None,None,"8000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 26% for 10s.
+If the user is a Demon unit, additional 26%.","Dark DMG 8000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437070,"True ""Draclair Mantle""",3,2008,27,0,1000,100,5,2,None,None,None,None,"8500% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 27% for 10s.
+If the user is a Demon unit, additional 27%.","Dark DMG 8500%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437080,"True ""Draclair Mantle""",3,2008,28,0,1000,100,5,2,None,None,None,None,"9000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 28% for 10s.
+If the user is a Demon unit, additional 28%.","Dark DMG 9000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437090,"True ""Draclair Mantle""",3,2008,29,0,1000,100,5,2,None,None,None,None,"9500% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 29% for 10s.
+If the user is a Demon unit, additional 29%.","Dark DMG 9500%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301437100,"True ""Draclair Mantle""",3,2008,30,0,1000,100,5,2,None,None,None,None,"10000% Dark DMG (Magic).
+Reducces enemy's Dark resistance by 30% for 10s.
+If the user is a Demon unit, additional 30%.","Dark DMG 10000%.
+Dark resistance DOWN.
+Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+301438000,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"2750% Dark DMG (Magic).
+Lifesteal 1% of DMG for 10s.","Dark DMG 2750%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438010,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3025% Dark DMG (Magic).
+Lifesteal 1% of DMG for 10s.","Dark DMG 3025%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438020,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3300% Dark DMG (Magic).
+Lifesteal 1% of DMG for 10s.","Dark DMG 3300%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438030,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3575% Dark DMG (Magic).
+Lifesteal 1% of DMG for 10s.","Dark DMG 3575%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438040,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3850% Dark DMG (Magic).
+Lifesteal 1% of DMG for 10s.","Dark DMG 3850%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438050,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4125% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 4125%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438060,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4400% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 4400%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438070,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4675% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 4675%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438080,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4950% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 4950%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438090,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"5225% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 5225%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
+301438100,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"5500% Dark DMG (Magic).
+Lifesteal 2% of DMG for 10s.","Dark DMG 5500%.
+Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 304001000,"Ultra Relic ""Petraskia""",3,49644,30,0,600,100,1,2,None,None,None,None,"4000% Fire DMG (Magic).
 Increases ATK by 30% for 15s.",Fire DMG 4000% & ATK 30% UP.,,,0,0,0,,0,0,0,
 304001010,"Ultra Relic ""Petraskia""",3,49644,32,0,600,100,1,2,None,None,None,None,"4400% Fire DMG (Magic).
