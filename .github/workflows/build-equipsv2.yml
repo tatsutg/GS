@@ -54,7 +54,7 @@ jobs:
 
       - name: Commit if changed
         # retries if another build pushed first (see tools/ci_commit_push.sh)
-        run: bash tools/ci_commit_push.sh "Auto-build Equips V2 detail from GL DB [skip ci]" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json"
+        run: bash tools/ci_commit_push.sh "Auto-build Equips V2 detail from GL DB [skip ci]" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json" "dlc/v2_servers.json"
 
       # Always purge: the built file may also arrive in your own push (then "No changes" above),
       # and jsDelivr would keep serving the old copy for up to 12 hours.
