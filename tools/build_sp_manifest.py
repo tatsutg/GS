@@ -1,5 +1,5 @@
 """
-Build dlc/unit/sp_manifest.json: every SP art (Special Art) and SP art animation the repo has.
+Build dlc/Japan/unit/sp_manifest.json: every SP art (Special Art) and SP art animation the repo has.
 
 The website uses it to
   - show SP Art / SP Art 2 on any unit (Units V2 has no sheet columns for them)
@@ -7,9 +7,9 @@ The website uses it to
   - filter Units V2 to the units with an SP animation
 
 Files (base = the unit's base_unit_id, n = SP number):
-  dlc/unit/sp_detail/unit_sp_detail_<base>_<n>.png
-  dlc/unit/sp_icon/unit_sp_icon_<base>_<n>.png
-  dlc/unit/sp_detail_animation/unit_sp_detail_animation_<base>_<n>.{atlas,json} (+ the .png pages the atlas names)
+  dlc/Japan/unit/sp_detail/unit_sp_detail_<base>_<n>.png
+  dlc/Japan/unit/sp_icon/unit_sp_icon_<base>_<n>.png
+  dlc/Japan/unit/sp_detail_animation/unit_sp_detail_animation_<base>_<n>.{atlas,json} (+ the .png pages the atlas names)
 Names / descriptions come from the GL DB unit_sp_image_master when the art is in Global.
 
 Output:
@@ -26,7 +26,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GS = os.path.dirname(HERE)
-UNIT = os.path.join(GS, 'dlc', 'unit')
+UNIT = os.path.join(GS, 'dlc', 'Japan', 'unit')  # dlc/unit moved here 2026-11-11 (dff72de1)
 DB = os.path.join(GS, 'dlc', 'Global', '_DATABASE')
 OUT = os.path.join(UNIT, 'sp_manifest.json')
 

@@ -53,18 +53,8 @@ jobs:
         run: python tools/build_equipsv2_detail.py
 
       - name: Commit if changed
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json"
-          if git diff --staged --quiet; then
-            echo "No changes in equipsv2_detail.json / ability_icons.json / gl_items.json."
-          else
-            git commit -m "Auto-build Equips V2 detail from GL DB [skip ci]"
-            # another workflow (Sheets sync / Units V2) may have pushed meanwhile
-            git pull --rebase origin main
-            git push
-          fi
+        # retries if another build pushed first (see tools/ci_commit_push.sh)
+        run: bash tools/ci_commit_push.sh "Auto-build Equips V2 detail from GL DB [skip ci]" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json"
 
       # Always purge: the built file may also arrive in your own push (then "No changes" above),
       # and jsDelivr would keep serving the old copy for up to 12 hours.
