@@ -12,7 +12,7 @@ small .m4a files in the GS-voice repo and writes the name -> file list the site 
 Cue names in the sprites are matched case-insensitively; names the bank does not have (typos like
 "se_bettle_charge_long", cues from other banks) are listed in the output and stay silent on the site.
 
-Run: python -I tools/build_battle_se.py [--acb "F:/game data/GL GRAND SUMMONERS/dlc/audio/adx2/se.acb"] [--jobs 8]
+Run: python -I tools/build_battle_se.py [--acb "<path>/se.acb"]  (default: found on any drive, or GS_GAME_DATA) [--jobs 8]
 """
 import argparse
 import glob
@@ -31,7 +31,14 @@ ROOT = Path(__file__).resolve().parent.parent
 ANIM = ROOT / 'dlc' / 'Japan' / 'unit' / 'animation'
 OUT = ROOT.parent / 'GS-voice' / 'se'
 VGM = os.environ.get('VGMSTREAM', r'C:\Users\noora\Downloads\Compressed\vgmstream-win64\vgmstream-cli.exe')
-ACB = r'F:\game data\GL GRAND SUMMONERS\dlc\audio\adx2\se.acb'
+# Game data folder: GS_GAME_DATA env (the folder holding "GL GRAND SUMMONERS" / "JP GRAND SUMMONERS"),
+# else "<any drive>:\game data" (the removable drive letter changes).
+def game_dir(rel):
+    roots = [os.environ['GS_GAME_DATA']] if os.environ.get('GS_GAME_DATA') else [d + r':\game data' for d in 'GFEDCHIJKLMNOPQRSTUVWXYZ']
+    return next((os.path.join(r, rel) for r in roots if os.path.exists(os.path.join(r, rel))), os.path.join(roots[0], rel))
+
+
+ACB = game_dir(r'GL GRAND SUMMONERS\dlc\audio\adx2\se.acb')
 
 
 def cue_of(event_string):

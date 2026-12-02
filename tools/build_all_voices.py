@@ -31,8 +31,15 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANKS = [os.environ.get('GS_VOICE_DIR', r'G:\game data\JP GRAND SUMMONERS\dlc\audio\adx2\voice'),
-         r'G:\game data\GL GRAND SUMMONERS\dlc\audio\adx2\voice']
+# Game data folder: GS_GAME_DATA env (the folder holding "GL GRAND SUMMONERS" / "JP GRAND SUMMONERS"),
+# else "<any drive>:\game data" (the removable drive letter changes).
+def game_dir(rel):
+    roots = [os.environ['GS_GAME_DATA']] if os.environ.get('GS_GAME_DATA') else [d + r':\game data' for d in 'GFEDCHIJKLMNOPQRSTUVWXYZ']
+    return next((os.path.join(r, rel) for r in roots if os.path.exists(os.path.join(r, rel))), os.path.join(roots[0], rel))
+
+
+BANKS = [os.environ.get('GS_VOICE_DIR', game_dir(r'JP GRAND SUMMONERS\dlc\audio\adx2\voice')),
+         game_dir(r'GL GRAND SUMMONERS\dlc\audio\adx2\voice')]
 VGM = os.environ.get('VGMSTREAM', r'C:\Users\noora\Downloads\Compressed\vgmstream-win64\vgmstream-cli.exe')
 META_CACHE = os.path.join(tempfile.gettempdir(), 'gs_voice_meta.json')
 

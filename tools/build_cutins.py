@@ -16,7 +16,7 @@ ta cutin_layout2 (battle_cutin_512_<id>),
 link cutin_layout3_left / cutin_layout3_right (link_cutin_<pair>_<id> of each unit), sa sa_cutin_unit (battle_cutin_sa_<id>).
 The Arts cut-in only keys its name bar; the game moves the rest in code (see js/battlesim.js).
 
-usage: python tools/build_cutins.py [dlc dir]   (default G:/game data/JP GRAND SUMMONERS/dlc, or GS_JP_DLC)
+usage: python tools/build_cutins.py [dlc dir]   (default <any drive>:/game data/JP GRAND SUMMONERS/dlc, or GS_JP_DLC / GS_GAME_DATA)
 """
 import json
 import os
@@ -30,7 +30,14 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GS = os.path.dirname(HERE)
-DLC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('GS_JP_DLC', r'G:\game data\JP GRAND SUMMONERS\dlc')
+# Game data folder: GS_GAME_DATA env (the folder holding "GL GRAND SUMMONERS" / "JP GRAND SUMMONERS"),
+# else "<any drive>:\game data" (the removable drive letter changes).
+def game_dir(rel):
+    roots = [os.environ['GS_GAME_DATA']] if os.environ.get('GS_GAME_DATA') else [d + r':\game data' for d in 'GFEDCHIJKLMNOPQRSTUVWXYZ']
+    return next((os.path.join(r, rel) for r in roots if os.path.exists(os.path.join(r, rel))), os.path.join(roots[0], rel))
+
+
+DLC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('GS_JP_DLC', game_dir(r'JP GRAND SUMMONERS\dlc'))
 COCO = os.path.join(DLC, 'CocoStudio')
 OUT = os.path.join(GS, 'dlc', 'ASSETS', 'battle', 'cutin')
 IMG = os.path.join(OUT, 'img')

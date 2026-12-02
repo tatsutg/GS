@@ -81,7 +81,14 @@ REGION = os.environ.get('GS_REGION', 'Global')
 OTHERS = os.path.join(GS, 'dlc', REGION, '_DATABASE', 'others')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OTHERS, 'battle_sim.json')
 # mode icons (ai_cond_icon_<id>.png) are copied from the game dump when it is present
-ICON_SRC = os.environ.get('GS_AI_COND_ICONS', r'G:\game data\GL GRAND SUMMONERS\dlc\ai_cond_icon')
+# Game data folder: GS_GAME_DATA env (the folder holding "GL GRAND SUMMONERS" / "JP GRAND SUMMONERS"),
+# else "<any drive>:\game data" (the removable drive letter changes).
+def game_dir(rel):
+    roots = [os.environ['GS_GAME_DATA']] if os.environ.get('GS_GAME_DATA') else [d + r':\game data' for d in 'GFEDCHIJKLMNOPQRSTUVWXYZ']
+    return next((os.path.join(r, rel) for r in roots if os.path.exists(os.path.join(r, rel))), os.path.join(roots[0], rel))
+
+
+ICON_SRC = os.environ.get('GS_AI_COND_ICONS', game_dir(r'GL GRAND SUMMONERS\dlc\ai_cond_icon'))
 ICON_DST = os.path.join(GS, 'dlc', 'ASSETS', 'battle', 'mode')
 
 

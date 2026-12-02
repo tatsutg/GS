@@ -27,7 +27,14 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GS = os.path.dirname(HERE)
-SRC = sys.argv[1] if len(sys.argv) > 1 else r'G:\game data\GL GRAND SUMMONERS\dlc\effect'
+# Game data folder: GS_GAME_DATA env (the folder holding "GL GRAND SUMMONERS" / "JP GRAND SUMMONERS"),
+# else "<any drive>:\game data" (the removable drive letter changes).
+def game_dir(rel):
+    roots = [os.environ['GS_GAME_DATA']] if os.environ.get('GS_GAME_DATA') else [d + r':\game data' for d in 'GFEDCHIJKLMNOPQRSTUVWXYZ']
+    return next((os.path.join(r, rel) for r in roots if os.path.exists(os.path.join(r, rel))), os.path.join(roots[0], rel))
+
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else game_dir(r'GL GRAND SUMMONERS\dlc\effect')
 DST = os.path.join(GS, 'dlc', 'ASSETS', 'battle', 'effect')
 UI_SRC = os.path.join(os.path.dirname(SRC), 'CocoStudio', 'Battle', 'resource')
 UI_DST = os.path.join(GS, 'dlc', 'ASSETS', 'battle', 'ui')
