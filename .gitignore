@@ -1,2 +1,4 @@
 # Exempt "New Folder" from Git commits
 New Folder/
+# Game download packs (.zip) - the game unpacks them; the unpacked files are what we keep
+dlc/**/*.zip
