@@ -196,6 +196,7 @@ def main():
             add(src, ('food', num(r['created_food_id'])), 'craft', 'Cooking', ', '.join(parts) + f" ({r['success_rate']}% success)")
 
     out = []
+    full = {}   # "kind:id" -> the whole src / use list, only for lists longer than CAP (items_full.json)
 
     def row(kind, i, name, rarity, desc, picture, sub='', extra=None):
         order = {'drop': 0, 'shop': 1, 'craft': 2, 'quest': 3}
@@ -205,8 +206,10 @@ def main():
              'src': s[:CAP], 'use': u[:CAP]}
         if len(s) > CAP:
             r['srcN'] = len(s)
+            full.setdefault(f'{kind}:{i}', {})['src'] = s
         if len(u) > CAP:
             r['useN'] = len(u)
+            full.setdefault(f'{kind}:{i}', {})['use'] = u
         if extra:
             r.update(extra)
         out.append(r)
@@ -354,6 +357,11 @@ def main():
     for r in out:
         by[r['k']] += 1
     print(dict(by), f"-> {OUT} ({os.path.getsize(OUT) // 1024} KB)")
+    # the long lists in full, for the site's "Show all" panel (loaded only when it opens)
+    full_out = os.path.join(os.path.dirname(OUT), 'items_full.json')
+    with open(full_out, 'w', encoding='utf-8') as f:
+        json.dump(full, f, ensure_ascii=False, separators=(',', ':'))
+    print(f"{len(full)} long lists -> {full_out} ({os.path.getsize(full_out) // 1024} KB)")
 
 
 if __name__ == '__main__':
