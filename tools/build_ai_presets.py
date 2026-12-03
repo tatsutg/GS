@@ -4,7 +4,7 @@
 #   GS_REGION=Global GS_GAME="G:/game data/GL GRAND SUMMONERS/dlc" python tools/build_ai_presets.py
 #   GS_REGION=Japan  GS_GAME="G:/game data/JP GRAND SUMMONERS/dlc" python tools/build_ai_presets.py
 # Out: dlc/<Region>/_DATABASE/others/ai_presets.json  {units: {base: [preset keys]}, presets: {key: [name, icon, steps]}}
-#      step = [action icon, action text, [[condition icon, condition text], ...]]; icons copied to dlc/<Region>/ai_icons/
+#      step = [action icon, action text, [[condition icon, condition text], ...]]; .. = a value the player can change; icons copied to dlc/<Region>/ai_icons/
 import csv, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,8 +49,9 @@ def fill(desc, types, vals):
     s = parts[0]
     for i, rest in enumerate(parts[1:]):
         v = vals[i] if i < len(vals) else None
-        s += (sep + ptxt(v, types[i] if i < len(types) else 0) + sep if v is not None else sep) + rest
-    return s.strip() if JP else re.sub(r'\s+', ' ', s).replace(" 's", "'s").strip()
+        # ... marks a value the player can change in game (the site shows it as a highlighted chip)
+        s += (sep + '' + ptxt(v, types[i] if i < len(types) else 0) + '' + sep if v is not None else sep) + rest
+    return s.strip() if JP else re.sub(r'\s+', ' ', s).replace(" 's", "'s").strip()
 
 
 def types(r):
