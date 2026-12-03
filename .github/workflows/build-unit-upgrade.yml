@@ -1,0 +1,62 @@
+name: Build Unit upgrade
+
+# Rebuilds dlc/Global/ and dlc/Japan/_DATABASE/others/unit_upgrade.json (the unit modal's equip slots,
+# limit-break stats and evolve materials) whenever the DB tables it reads are pushed, so new units
+# get their slots without a manual run. Then clears the jsDelivr cache for them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dlc/*/_DATABASE/**/unit_master.json'
+      - 'dlc/*/_DATABASE/**/unit_evolution_master.json'
+      - 'dlc/*/_DATABASE/**/material_master.json'
+      - 'dlc/*/_DATABASE/**/unit_limitbreak_master.json'
+      - 'dlc/*/_DATABASE/**/unit_limitbreak_exp_master.json'
+      - 'dlc/*/_DATABASE/others/unit_upgrade.json'
+      - 'tools/build_unit_upgrade.py'
+      - '.github/workflows/build-unit-upgrade.yml'
+  workflow_dispatch: # manual "Run workflow" button
+
+concurrency:
+  group: build-unit-upgrade
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build unit_upgrade.json (Japan)
+        run: GS_REGION=Japan python tools/build_unit_upgrade.py
+
+      - name: Build unit_upgrade.json (Global)
+        run: python tools/build_unit_upgrade.py
+
+      - name: Commit if changed
+        # retries if another build pushed first (see tools/ci_commit_push.sh)
+        run: bash tools/ci_commit_push.sh "Auto-build Unit upgrade from DB [skip ci]" "dlc/Global/_DATABASE/others/unit_upgrade.json" "dlc/Japan/_DATABASE/others/unit_upgrade.json"
+
+      # Always purge: the built file may also arrive in your own push (then "No changes" above),
+      # and jsDelivr would keep serving the old copy for up to 12 hours.
+      - name: Purge jsDelivr cache
+        run: |
+          for f in "dlc/Global/_DATABASE/others/unit_upgrade.json" "dlc/Japan/_DATABASE/others/unit_upgrade.json"; do
+            for i in 1 2 3; do
+              if curl -fsS "https://purge.jsdelivr.net/gh/tatsutg/GS@main/$f" > /dev/null; then
+                echo "Purged $f"; break
+              fi
+              echo "Purge $f failed (try $i), retrying..."; sleep 5
+            done
+          done
