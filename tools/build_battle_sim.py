@@ -32,6 +32,8 @@ Build dlc/<Region>/_DATABASE/others/battle_sim.json for the website's Simulator 
                   enemy (tools/lua_boss_text.py: immunities to physical / magic / an element / critical ...), 0 none
        range / weight (field 22): unit_master range_min / range_max (how close it gets to its target's HITBOX to attack)
                   and enemy_master weight (10000 for big bosses: never pushed back)
+       pos (field 23): [x, y] battle placement from the enemy Lua setDefaultPosition (game coords, same system as the
+                  Battle.csb enemy slots), overriding the default slot; 0 = use the default slot
        race: unit_master race, 1 Human, 2 Beast, 3 Spirit, 4 Giant, 5 Machine, 6 Dragon, 7 God, 8 Demon (0 none)
        resist (field 21): [[passive name, effects], ...] the enemy's passives (skill_relation_master relation_type 4)
                   with a damage-taken effect: 14 / 15 DEF, 21 DMG taken (script 2 physical, 3 magic, 14 attacker element,
@@ -492,6 +494,19 @@ def boss_look(eid, uid):
     return 0
 
 
+def boss_pos(eid, uid):
+    """the enemy's battle placement override from its Lua setDefaultPosition(x, y) (game coords, same system as
+    the Battle.csb slots); [x, y] or 0. Only literal constants (self.posX forms are computed in-script, skipped)."""
+    for name, dirs in ((eid, LUA_DIRS), (uid, UNIT_LUA_DIRS)):
+        for d in dirs:
+            f = os.path.join(d, f'{name}.lua')
+            if os.path.exists(f):
+                with open(f, encoding='utf-8', errors='replace') as h:
+                    m = re.search(r'setDefaultPosition\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)', h.read())
+                    return [int(m.group(1)), int(m.group(2))] if m else 0
+    return 0
+
+
 LUA = lambda r: os.path.join(GS, 'dlc', r, 'additional_lua')
 TEXTS = Texts([LUA('Global'), LUA(REGION)], [LUA(REGION), LUA('Japan')])
 
@@ -517,7 +532,8 @@ def boss_row(b):
             boss_look(num(e.get('id')) if e else 0, uid),
             (MECH_ADD.get(num(e.get('id')) if e else 0, []) + (TEXTS.mechanics([num(e.get('id')) if e else 0, uid], b.get('n') or '') or [])) or 0,
             enemy_passives(num(e.get('id'))) if e else [],
-            [num(u.get('range_min')), num(u.get('range_max')), num(e.get('weight'))]]
+            [num(u.get('range_min')), num(u.get('range_max')), num(e.get('weight'))],
+            boss_pos(num(e.get('id')) if e else 0, uid)]
 
 
 quests = []
