@@ -205,6 +205,17 @@ def main():
     dungeons = load('dungeon_master')
     # map_master: map_id -> region/chapter name (the world-map chapter a Story dungeon belongs to)
     maps = {num(r.get('id')): clean(r.get('name')) for r in load('map_master')}
+    # world-map pin: [x %, y %, world] on tools/build_story_map.py's pictures (1 = sea world, stage 2350x2048;
+    # 2 = sky world area_type 2, stage 2750x2032). icon_position is bottom-up; the game draws the 'Chapter N'
+    # text 66 units above it (matched against an in-game recording on both worlds)
+    STAGE = {1: (2350, 2048), 2: (2750, 2032)}
+    map_xy = {}
+    for r in load('map_master'):
+        w = num(r.get('area_type'))
+        if w in STAGE and num(r.get('icon_position_x')):
+            sw, sh = STAGE[w]
+            map_xy[num(r.get('id'))] = [round(num(r.get('icon_position_x')) / sw * 100, 2),
+                                        round((sh - 66 - num(r.get('icon_position_y'))) / sh * 100, 2), w]
     quests = load('quest_master')
     launch = defaultdict(list)
     for x in load('dungeon_launcher_master'):
@@ -506,6 +517,8 @@ def main():
                 row['cn'] = maps[mid]
                 row['cord'] = num(d.get('dungeon_no'))
                 row['cimg'] = img(f"{REGION}/worldmap/icon/map_icon_{mid // 10000:03d}.png")
+                if mid in map_xy:
+                    row['cxy'] = map_xy[mid]
         foes = roster(d['id'])
         if foes:
             row['foes'] = foes   # [name, unit id, thumb, element, level, HP, is boss]
