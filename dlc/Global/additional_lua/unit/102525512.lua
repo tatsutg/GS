@@ -140,19 +140,19 @@ function class:findUnit(cond)
 end
 
 function class:execute(unit)
-   local boss = megast.Battle:getInstance():getTeam(false):getBoss()
-   if megast.Battle:getInstance():isRaid() then
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - this.REDUCE_BREAKPOINT_CONSTANT_CORSS));
-      boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT);
-      RaidControl:get():addBreakPool(self.REDUCE_BREAKPOINT_CONSTANT);
-   elseif megast.Battle:getInstance():isCrossBattle() then
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - this.REDUCE_BREAKPOINT_CONSTANT));
-      boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT_CROSS);
-   else
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint()/2));
-      boss:setBreakPoint(boss:getBreakPoint()/2);
-   end
-   self:execShowMessage({MESSAGE = self.TEXT.MESSAGE1 or "威圧効果発動",DURATION = 5,COLOR = Color.magenta})
+    local boss = megast.Battle:getInstance():getTeam(false):getBoss()
+    if megast.Battle:getInstance():isRaid() then
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT));
+        boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT);
+        RaidControl:get():addBreakPool(self.REDUCE_BREAKPOINT_CONSTANT);
+    elseif megast.Battle:getInstance():isCrossBattle() then
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT));
+        boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT_CROSS);
+    else
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint()/2));
+        boss:setBreakPoint(boss:getBreakPoint()/2);
+    end
+    self:execShowMessage({MESSAGE = self.TEXT.MESSAGE1 or "威圧効果発動",DURATION = 5,COLOR = Color.yellow})
 end
 
 function class:execShowMessage(messageBox)

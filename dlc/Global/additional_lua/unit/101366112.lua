@@ -4,17 +4,17 @@ function class:setBuffBox(value)
     self.BUFF_BOX = {
         ID = 1013661121,
         BUFF_ID = 13, -- 攻撃力
-        VALUE = value * 25,
-        DURATION = 40,
+        VALUE = value * 50,
+        DURATION = 50,
         ICON = 3,
         GROUP_ID = 1006,
-        PRIORITY = value * 25
+        PRIORITY = value * 50
     }
     self.BUFF_BOX2 = {
         ID = -1,
         BUFF_ID = 17, -- ダメージ
-        VALUE = 50,
-        DURATION = 40,
+        VALUE = 100,
+        DURATION = 50,
         ICON = 26
     }
 end

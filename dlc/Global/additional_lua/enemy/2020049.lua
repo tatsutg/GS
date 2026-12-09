@@ -113,9 +113,11 @@ function class:setTriggerList()
    }
 
    self.HP_TRIGGERS = {}
+   self.hpMarkers = {}
    for index,trigger in pairs(self.TRIGGERS) do
       if trigger.tag == "HP_FLG" then
          self.HP_TRIGGERS[index] = trigger
+         self.hpMarkers[self.TRIGGERS[index].HP] = self.gameUnit:addNumHpMarker(self.TRIGGERS[index].HP * 0.01)
       end
    end
 end
@@ -285,6 +287,9 @@ function class:execTrigger(index,receiveNumber)
 
    self.TRIGGERS[index].action(action)
    self.TRIGGERS[index].used = true
+   if self.TRIGGERS[index].tag == "HP_FLG" then
+      self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].HP])
+   end
 
    if receiveNumber ~= 0 then
       megast.Battle:getInstance():sendEventToLua(self.scriptID,receiveNumber,index)
@@ -297,6 +302,9 @@ end
 
 function class:receive3(args)
    self.TRIGGERS[args.arg].action("use3")
+   if self.TRIGGERS[args.arg].tag == "HP_FLG" then
+      self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[args.arg].HP])
+   end
    return 1
 end
 

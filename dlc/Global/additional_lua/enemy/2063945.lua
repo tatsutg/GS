@@ -1,3 +1,4 @@
+--@additionalItem,160052500
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
 local class = summoner.Bootstrap.createEnemyClass({label="神族の遺跡7層(HARD)_蒼凰フレイダル", version=2.0, id=2063945});
 class:inheritFromUnit("unitBossBase");

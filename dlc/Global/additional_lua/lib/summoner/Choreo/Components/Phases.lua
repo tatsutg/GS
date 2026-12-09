@@ -13,6 +13,7 @@
 --         { at = 40, stop = true, actions = { Invincible{2} } },              -- スキップ不可
 --         { at = 20, stop = true, breakthrough = true, actions = {...} },     -- ブレイク中はスルー
 --         { at = 10, stop = true, deferWhileBreak = true, actions = {...} },  -- ブレイク中は保留→明けに発火
+--         { at = 25, stop = true, deferWhileSkill = true, actions = {...} },  -- 奥義中は保留→撃ち終わりに発火
 --     })
 --
 -- フェーズ定義（配列の各要素）:
@@ -22,9 +23,21 @@
 --     stop            bool    スキップ不可: 一撃でラインを割る時 HP をラインで固定（既定 false=スキップ可）
 --     breakthrough    bool    stop=true でも、ブレイク中(m_breaktime>0)なら固定せず通過させる
 --     deferWhileBreak bool    ブレイク中は発火を保留し、ブレイク明け最初の update で発火（既定 false）
+--     deferWhileSkill bool    奥義中(getUnitState()==kUnitState_skill)は発火を保留し、撃ち終わり最初の
+--                             update で発火（既定 false）
 --
 -- ⚠ breakthrough と deferWhileBreak は別の軸。breakthrough は「ブレイク中に HP を固定するか」、
 --    deferWhileBreak は「ブレイク中に発火するか」を決める（両立するが用途は普通どちらか一方）。
+--
+-- ⚠ deferWhileBreak / deferWhileSkill は **stop との併用が必須**。保留中は HP が境界に張り付いていて
+--    `getHP() > border` が成立せず、継続クランプ（下の pinned）が無いと以降のヒットが素通りして
+--    ラインを割る＝「スキップ不可」が破れる。
+--
+-- ⚠ deferWhileSkill が必要な理由: UseSkill は forceSmash + addSP(100) でエンジンに撃たせる方式
+--    （Smash.lua）なので、奥義が始まるのは現モーション終了後。奥義中に発火させると「トリガー発火」と
+--    「奥義開始」の間に前の奥義の残り時間ぶんのズレが生まれ、その間 HP が踏みとどまらない。
+--    旧式ボスが update で `getUnitState() ~= kUnitState_skill` を挟んでいるのと同じ対処
+--    （例 enemy/2004556.lua:575 の hpTriggersCheck 呼び出し。慣用は 156 ファイル）。
 ------
 local _NAME = 'summoner.Choreo.Components.Phases'
 local _G = _G
@@ -38,6 +51,13 @@ local Utility = require('summoner.Utility')
 -- （実ボス慣用も `unit.m_breaktime > 0`。例: 500741513 の DPSチェックトリガー）。
 local function isBreaking(unit)
     return unit.m_breaktime ~= nil and unit.m_breaktime > 0
+end
+
+-- 奥義中判定。旧式ボス慣用の `update に getUnitState() ~= kUnitState_skill を挟む』と同じ形
+-- （例 enemy/2004556.lua:575）。Choreo 内の先例は Smash.lua / ExtraTimer.lua(speedRules.smashing)。
+local function isSmashing(unit)
+    return unit ~= nil and unit.getUnitState ~= nil and kUnitState_skill ~= nil
+       and unit:getUnitState() == kUnitState_skill
 end
 
 local function Phases(list)
@@ -110,12 +130,17 @@ local function Phases(list)
         end
         local hp = Utility.getUnitHealthRate(event.unit) * 100
         for i = 1, #phases do
-            if not self._phaseFired[i] and (phases[i].at or 0) >= hp then
+            local p = phases[i]
+            if not self._phaseFired[i] and (p.at or 0) >= hp then
                 -- deferWhileBreak: ブレイク中は発火を保留し、ブレイク明けの update で発火する。
-                -- 判定は毎フレーム走るので、ブレイクが明けた最初の update で自動的に成立する
-                -- （実ボス慣用の「update の条件に m_breaktime <= 0 を並べる」と同じ形）。
+                -- deferWhileSkill: 奥義中は発火を保留し、撃ち終わりの update で発火する。
+                -- 判定は毎フレーム走るので、ブレイク/奥義が明けた最初の update で自動的に成立する
+                -- （実ボス慣用の「update の条件に m_breaktime <= 0 / getUnitState() ~= kUnitState_skill
+                --   を並べる」と同じ形）。保留中の HP は onDamageValue の pinned が境界に留める。
                 -- ホスト限定＋hostDecide 経由なので、保留してもゲストとの同期は崩れない。
-                if not (phases[i].deferWhileBreak and isBreaking(event.unit)) then
+                local hold = (p.deferWhileBreak and isBreaking(event.unit))
+                          or (p.deferWhileSkill and isSmashing(event.unit))
+                if not hold then
                     self:hostDecide('phase', i)   -- firePhase を全端末で実行（配信）
                 end
             end
@@ -132,12 +157,13 @@ local function Phases(list)
             if p.stop and not self._phaseFired[i] then
                 local border = unit:getCalcHPMAX() * (p.at or 0) * 0.01
                 -- crossing: ライン上から、この一撃で割る場合
-                -- pinned:   deferWhileBreak の発火保留中（HP がライン上に張り付いている間）。
+                -- pinned:   deferWhileBreak / deferWhileSkill の発火保留中
+                --           （HP がライン上に張り付いている間）。
                 --           このとき getHP() > border は成立しないので crossing では拾えず、
                 --           放置すると以降のヒットが素通りしてラインを割る＝スキップ不可が破れる。
                 --           原典 bossPreparation.adjustHpFlg も HP<=border の間ずっと境界で止め続ける。
                 local crossing = unit:getHP() > border and border >= afterHp
-                local pinned = p.deferWhileBreak and unit:getHP() <= border
+                local pinned = (p.deferWhileBreak or p.deferWhileSkill) and unit:getHP() <= border
                 if crossing or pinned then
                     if p.breakthrough and isBreaking(unit) then
                         -- ブレイク中: 固定せず通過。マーカーを breakthrough で割る。

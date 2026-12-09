@@ -109,8 +109,7 @@ function class:setMessageBoxList()
     }
     self.HP30_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP30_MESSAGE1 or "この幻惑は霊魂に効く", COLOR = Color.magenta}),
-        self:setMessageInfo({MESSAGE = self.TEXT.HP30_MESSAGE2 or "through the soul.", COLOR = Color.magenta}),
-        self:setMessageInfo({MESSAGE = self.TEXT.HP30_MESSAGE3 or "最大HPの多いユニットのHP半減", COLOR = Color.red, isPlayer = true}),
+        self:setMessageInfo({MESSAGE = self.TEXT.HP30_MESSAGE2 or "最大HPの多いユニットのHP半減", COLOR = Color.red, isPlayer = true}),
     }
     self.HP0_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP0_MESSAGE1 or "真の反魂と真の死が顕現するわ", COLOR = Color.magenta}),

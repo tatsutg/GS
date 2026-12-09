@@ -47,7 +47,7 @@ function class:teamAddBuff(unit,buffBox,flg)
         if myTeamUnit ~= nil then
             local cond = myTeamUnit:getTeamUnitCondition():findConditionWithID(buffBox.ID)
             if flg then
-                if myTeamUnit:getElementType() == 1 then
+                if myTeamUnit:hasElement(1) then
                     if cond == nil then
                         buffBox.DURATION = self.abilityTime - BattleControl:get():getTime()
                         local buff = self:execAddBuff(myTeamUnit,buffBox)

@@ -16,7 +16,7 @@ class.BIRD_EX = "2-birdEx"
 -- 移動速度
 class.SPEED = 10
 -- 基礎回復量（0~1の割合）
-class.BASE_HEAL_PROP = 0.03
+class.BASE_HEAL_PROP = 0.05
 
 ---------------------------------------------------------------------------------
 -- start 

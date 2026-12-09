@@ -42,7 +42,7 @@ function class:setBuffBoxList()
             ID = 10408701,
             BUFF_ID = 21,  --魔法耐性
             VALUE = 70,
-            DURATION = 15,
+            DURATION = 18,
             ICON = 175,
             GROUP_ID = 2056,
             PRIORITY = 70,
@@ -53,8 +53,8 @@ function class:setBuffBoxList()
         [2] = {
             ID = 10408702,
             BUFF_ID = 21,  --魔法耐性
-            VALUE = 140,
-            DURATION = 15,
+            VALUE = 170,
+            DURATION = 18,
             ICON = 175,
             GROUP_ID = 2056,
             PRIORITY = 140,
@@ -67,7 +67,7 @@ function class:setBuffBoxList()
         [1] = {
             ID = 10408703,
             BUFF_ID = 17,  --魔法ダメージ
-            VALUE = 100,
+            VALUE = 120,
             DURATION = 9999999,
             ICON = 29,
             SCRIPT = {
@@ -126,7 +126,7 @@ function class:start(event)
     self.skill2FLG = false
     self.skill3FLG = false
     self.skill5FLG = false
-    self.skill3AddBP = 40
+    self.skill3AddBP = 50
     self.skill5AddBP = 150
     self:setBuffBoxList()
 
@@ -443,6 +443,7 @@ function class:setAura(unit)
     end
 
     self.aura = unit:addOrbitSystemWithFile("MD_2","MD_in");
+    self.aura:setOrbitType(4)
     self.aura:takeAnimation(0,"MD_in",true);
     self:auraPosition(unit)
     self.loopStart1FLG = false
@@ -474,6 +475,7 @@ function class:setAura2(unit)
     end
 
     self.aura = unit:addOrbitSystemWithFile("MD_2","MD_in2");
+    self.aura:setOrbitType(4)
     self.aura:takeAnimation(0,"MD_in2",true);
     self:auraPosition(unit)
     self.md2Flg = false

@@ -123,7 +123,7 @@
 
   ]]
 
-function addCondition(script_id,caster,target,condition,value,value1,value2,value3,value4,value5)
+function addCondition(script_id,caster,target,condition,value,value1,value2,value3,value4,value5,skill)
     local pvpCorrectionValue = 1
     if condition ~= nil then
         pvpCorrectionValue = megast.Battle:getInstance():getPvpCorrectionValue(condition:getConditionTypeAsInt(),1);
@@ -477,6 +477,12 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         return 0;
     end
 
+    if script_id == 88 then
+        if value1 == 1 then
+            condition:setRemoveOnResetState(true);
+        end
+    end
+
     if script_id == 93 then
         if target:getElementType() == value1 then
             return value;
@@ -503,8 +509,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
         local point = target:getBurstPoint() * value * 0.01 * pvpCorrectionValue;
 
-        caster:addSP(point);
-        target:setBurstPoint(target:getBurstPoint() - point);
+        -- 先に減らし、実際に減った量だけ吸収する。
+        -- 主人公化(天命型)の奥義ゲージ下限で減少が止まった分は奪えない（下限なしの通常時は従来と同値）
+        local before = target:getBurstPoint();
+        target:setBurstPoint(before - point);
+        caster:addSP(before - target:getBurstPoint());
 
         return 0;
     end
@@ -546,6 +555,13 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         end
 
         return 0;
+    end
+
+    if script_id == 105 then
+        if value3 == 1 then
+            condition:setRemoveOnResetState(true);
+        end
+        return value;
     end
 
     if script_id == 114 then
@@ -602,13 +618,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 			sp_percent = 0;
 		end
 		value = value * sp_percent * pvpCorrectionValue;
-        if target:getBurstPoint() > value then
-            caster:addSP(value);
-            target:setBurstPoint(target:getBurstPoint() - value);
-        else
-            caster:addSP(target:getBurstPoint());
-            target:setBurstPoint(0);
-        end
+        -- 先に減らし、実際に減った量だけ吸収する。
+        -- 主人公化(天命型)の奥義ゲージ下限で減少が止まった分は奪えない（下限なしの通常時は従来と同値）
+        local before = target:getBurstPoint();
+        target:setBurstPoint(before - value);
+        caster:addSP(before - target:getBurstPoint());
         return 0;
     end
 
@@ -644,13 +658,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 		end
 		value = value * sp_percent * pvpCorrectionValue;
 
-        if target:getBurstPoint() > value then
-            caster:addSP(value);
-            target:setBurstPoint(target:getBurstPoint() - value);
-        else
-            caster:addSP(target:getBurstPoint());
-            target:setBurstPoint(0);
-        end
+        -- 先に減らし、実際に減った量だけ吸収する。
+        -- 主人公化(天命型)の奥義ゲージ下限で減少が止まった分は奪えない（下限なしの通常時は従来と同値）
+        local before = target:getBurstPoint();
+        target:setBurstPoint(before - value);
+        caster:addSP(before - target:getBurstPoint());
         return 0;
     end
 
@@ -1222,6 +1234,8 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     --value1 属性に対して付与　value2属性に対して発動　物理か魔法か全部か選べる
     if script_id == 169 then
+        --local useCount = caster:getActiveItemSkill():getUseCount()
+        --summoner.Utility.messageByEnemy(useCount);
         if target:getElementType() == value1 then
             return value;
         end
@@ -2308,6 +2322,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 278 then
+        if value5 ~= 0 then
+            if caster:getFantasyEvolutionType() == value5 then
+                return 0;
+            end
+        end
         return value;
     end
 
@@ -2407,7 +2426,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             if priority < 0 then
                 priority = priority * -1
             end
-            condition:setPriority(priority * count)
+            --無効化の場合は優先度をセットしない
+            if condition:getConditionTypeAsInt() == 98 then
+                priority = 0;
+            end
+            condition:setPriority(priority * count);
         end
         megast.Battle:getInstance():updateConditionView();
         return value * count;
@@ -2446,6 +2469,16 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         end
     end
 
+    if script_id == 290 then
+        if value2 ~= 0 then
+            if caster:getBaseID3() == value2 then
+                return value;
+            end
+            return 0;
+        end
+        return value;
+    end
+
     if script_id == 291 then
         local conditionSize = target:getTeamUnitCondition():getAllConditionsSize();
         if conditionSize == 0 then return 0 end
@@ -2476,8 +2509,15 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 292 then
-        if target:getRaceType() == value1 then
-            return value;
+        if value5 ~= 1 then
+            if target:getRaceType() == value1 then
+                return value;
+            end
+        else
+            ---value5に1で反転（value1族以外に付与）
+            if target:getRaceType() ~= value1 then
+                return value;
+            end
         end
         return 0;
     end
@@ -2799,6 +2839,13 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         ---自然回復割合FLG
         condition:setValue4(2004349)
         local unit = getAncestorUnit(caster)
+        local targetUnit = getAncestorUnit(target)
+        if value2 ~= 0 then
+            if targetUnit:getRaceType() == value2 then
+                return value;
+            end
+        end
+
         if unit:getRaceType() == value1 or value1 == 0 then
             return value;
         end
@@ -3181,8 +3228,13 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             return 0
         end
 
-        local value = id_16(target,target,condition,value,value1,value2,value3);
-        if value == 0 then
+        local isRace = id_16(target,target,condition,value,value1,value2,value3) ~= 0;
+        --value4が0以外の場合は判定を逆にする（X族ではない時）
+        if value4 ~= nil and value4 ~= 0 then
+            isRace = not isRace;
+        end
+        
+        if not isRace then
             return 0;
         end
         return value;
@@ -3375,6 +3427,10 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 359 then
         local unit = getAncestorUnit(caster)
+        if value4 == 1 then
+            unit = getAncestorUnit(target)
+        end
+
         if unit:getElementType() == value1 then
             if value5 == 0 then
                 if (unit:getHPPercent() * 100) >= value2 and (unit:getHPPercent() * 100) <= value3 then
@@ -3883,8 +3939,9 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                         end
                         ---即時回復
                         if c:getConditionTypeAsInt() == 3 then
-                            local rate = (100 + teamUnit:getTeamUnitCondition():findConditionValue(110)) / 100;
-                            teamUnit:takeHeal(condValue * rate,caster,c:getItemTypeAsInt())
+                            local rate110 = (100 + teamUnit:getTeamUnitCondition():findConditionValue(110)) / 100;
+                            local rate115 = (100 + caster:getTeamUnitCondition():findConditionValue(115)) / 100;
+                            teamUnit:takeHeal(condValue * rate110 * rate115,caster,c:getItemTypeAsInt())
                             addConditionFLG = false
                         end
                         if addConditionFLG then
@@ -3938,6 +3995,159 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                             buff:setScriptID(value1 -4);
                             buff:setThumbnailID(value1 + 15)
                             --summoner.Utility.messageByEnemy("物理魔法"..value1)
+                        end
+                        ---value4の判定（物理・魔法・クリティカル）は id_392 が行うので、配ったバフにも script_id と value4 を持たせる
+                        if value4 ~= 0 and buff:getScriptID() == 0 then
+                            buff:setScriptID(392);
+                            buff:setValue4(value4);
+                        end
+                    end
+                end
+            end
+        end
+        megast.Battle:getInstance():updateConditionView()
+        return 0;
+    end
+
+    if script_id == 545 then
+        ---全ステータスアップ専用（392の複製）。392との違いは以下の2点のみ
+        ---・付与ディスパッチャは対象ごとに呼ばれるため、使用者(target==caster)の1回だけ処理し、IDも常に固定して重複させない
+        ---・同グループの上書き判定は同じ効果種別のバフとだけ行い、同じ発動のHP/攻撃/防御を共存させる
+        local c = condition
+        local team = caster:getTeam()
+        local condValue = condition:getValue()
+        local GroupID = c:getGroupID()
+        local ID = 54500000 + (c:getConditionTypeAsInt()*100) + (value1*10) + value3
+        ---対象に付与
+        if value2 <= 0 then
+            ---属性判定
+            if value1 >= 1 and value1 <= 5 then
+                if c:getConditionTypeAsInt() == 17 or c:getConditionTypeAsInt() == 21 then
+                    condition:setScriptID(70);
+                    condition:setValue1(value1);
+                end
+            end
+            ---物理魔法判定
+            if value1 >= 6 and value1 <= 7 then
+                condition:setScriptID(value1 -4);
+                condition:setThumbnailID(value1 + 15)
+            end
+            return value;
+        end
+        ---使用者以外の呼び出しでは何もしない
+        if target ~= caster then
+            return 0;
+        end
+        ---回復用処理
+        if c:getConditionTypeAsInt() == 7 then
+            local rate = 1
+            local conditionSize = caster:getTeamUnitCondition():getAllConditionsSize();
+            if conditionSize == 0 then
+                return
+            end
+            for i = 0,(conditionSize - 1) do
+                local cond = caster:getTeamUnitCondition():getAllConditionsAt(i);
+                if cond ~= nil and cond:getConditionTypeAsInt() == 115 then
+                    rate = rate + (cond:getValue() / 100)
+                end
+            end
+            condValue = condValue * rate
+        end
+        ---自身に付与 or 全体付与
+        for i = 0,7 do
+            local teamUnit = team:getTeamUnit(i);
+            if teamUnit ~= nil then
+                ---自身に付与 or 全体付与 判定
+                if (value2 == 1 and teamUnit == caster) or value2 == 2 then
+                    local buff = nil
+                    ---属性制限
+                    local flg = true
+                    ---17と21をのぞいてvalue1に属性制限がかかっている場合
+                    if c:getConditionTypeAsInt() ~= 17 and c:getConditionTypeAsInt() ~= 21 and value1 >= 1 and value1 <= 5 then
+                        ---状態異常回避用
+                        if teamUnit:getElementType() ~= value1 then
+                            flg = false
+                        end
+                    end
+                    ---種族制限
+                    if value3 >= 1 then
+                        if teamUnit:getRaceType() ~= value3 then
+                            flg = false
+                        end
+                    end
+                    ---同グループの上書き判定（C++のgroupIDCheckと同じ条件。パッシブと別の効果種別は対象外）
+                    if flg and GroupID > 0 then
+                        local tuc = teamUnit:getTeamUnitCondition()
+                        local removeList = {}
+                        for k = 0, tuc:getAllConditionsSize() - 1 do
+                            local cur = tuc:getAllConditionsAt(k);
+                            if cur ~= nil and not cur:getIsPassive() and cur:getGroupID() == GroupID and cur:getConditionTypeAsInt() == c:getConditionTypeAsInt() then
+                                if cur:getPriority() > c:getPriority() then
+                                    ---自分の優先度が低かったら付与しない
+                                    flg = false
+                                else
+                                    table.insert(removeList, cur)
+                                end
+                            end
+                        end
+                        if flg then
+                            for _, cur in ipairs(removeList) do
+                                tuc:removeCondition(cur);
+                            end
+                        end
+                    end
+                    if flg then
+                        local addConditionFLG = true;
+                        ---奥義ゲージアップ
+                        if c:getConditionTypeAsInt() == 8 then
+                            teamUnit:addSPWithPvpCorrection(condValue);
+                            addConditionFLG = false
+                        end
+                        ---状態異常回復
+                        if c:getConditionTypeAsInt() >= 43 and c:getConditionTypeAsInt() <= 51 then
+                            local badCond = teamUnit:getTeamUnitCondition():findConditionWithType(c:getConditionTypeAsInt() + 46);
+                            if badCond ~= nil then
+                                teamUnit:getTeamUnitCondition():removeCondition(badCond);
+                            end
+                            addConditionFLG = false
+                        end
+                        ---即時回復
+                        if c:getConditionTypeAsInt() == 3 then
+                            local rate110 = (100 + teamUnit:getTeamUnitCondition():findConditionValue(110)) / 100;
+                            local rate115 = (100 + caster:getTeamUnitCondition():findConditionValue(115)) / 100;
+                            teamUnit:takeHeal(condValue * rate110 * rate115,caster,c:getItemTypeAsInt())
+                            addConditionFLG = false
+                        end
+                        if addConditionFLG then
+                            ---上書きしない付与（グループ判定は上で実施済み・同じIDは置き換え）
+                            if condition:getAnimationID() > 0 then
+                                buff = teamUnit:getTeamUnitCondition():addConditionWithGroupIDWeight(ID,c:getConditionTypeAsInt(),condValue,c:getTime(),c:getThumbnailID(),0,0,100,nil,c:getAnimationID());
+                            else
+                                buff = teamUnit:getTeamUnitCondition():addCondition(ID,c:getConditionTypeAsInt(),condValue,c:getTime(),c:getThumbnailID());
+                            end
+                            if buff ~= nil then
+                                buff:setGroupID(GroupID);
+                                buff:setPriority(c:getPriority());
+                            end
+                        end
+                    end
+                    if buff ~= nil then
+                        buff:setItemType(c:getItemTypeAsInt())
+                        buff:setCasterByLua(caster)
+                        if megast.Battle:getInstance():isPvp() or caster:getisPlayer() then
+                            buff:setIsCasterPlayer(true)
+                        end
+                        ---属性判定
+                        if value1 >= 1 and value1 <= 5 then
+                            if c:getConditionTypeAsInt() == 17 or c:getConditionTypeAsInt() == 21 then
+                                buff:setScriptID(70);
+                                buff:setValue1(value1);
+                            end
+                        end
+                        ---物理魔法判定
+                        if value1 >= 6 and value1 <= 7 then
+                            buff:setScriptID(value1 -4);
+                            buff:setThumbnailID(value1 + 15)
                         end
                     end
                 end
@@ -4304,8 +4514,43 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         return condValue;
     end
 
+    if script_id == 435 then
+        value = (value / 100) + caster:getTeamUnitCondition():findConditionValue(32)
+        --summoner.Utility.messageByEnemy("435"..value);
+        return value;
+    end
+
+    if script_id == 436 then
+        value = value / 100;
+        -- 「ダメージ倍率を変更」用
+        -- クエスト中、value2 回までダメージ倍率を value に変更する。
+        -- value  : ダメージ倍率（CHANGE_DAMAGE_RATE。戻り値が skill:setDamageRate に渡る）
+        -- value2 : クエスト中の適用回数上限
+        local key = "scriptID" .. script_id .. "c" .. caster:getIndex();
+        local str = caster:getParameter(key);
+        local cnt = 0;
+        if str ~= "" and str ~= nil then
+            cnt = tonumber(str);
+        end
+        -- 上限に達していたら付与拒否（return 0 で useSkillEffect が早期 return し、
+        -- skill:setDamageRate が呼ばれない＝倍率は変更されず通常ダメージになる）
+        if cnt >= value2 then
+            return value;
+        end
+        caster:setParameter(key, "" .. (cnt + 1));
+        return value * value1
+    end
+
     if script_id == 442 then
         if target:getElementType() == value3 or value3 == 0 then
+
+            -- value4が1のとき、自分は対象外
+            if value4 == 1 then
+                if caster == target then
+                    return 0;
+                end
+            end
+
             local time = BattleControl:get():getTime()
             if value2 == 0 then
                 -- 以下
@@ -4508,10 +4753,43 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     -- 自身の次に使用する奥義系統の付与重複回数判定
+    -- value3に存在しないIDを記載すると、value1の技を使用中に付与された分はその技では消費せず、次のvalue1で消費する
     if script_id == 453 then
         local number = 1;
         --summoner.Utility.messageByEnemy("GroupID"..condition:getGroupID())
         local cond = target:getTeamUnitCondition():findConditionWithGroupID(condition:getGroupID());
+
+        ---value1の技を使用中か
+        local activeSkill = target:getActiveBattleSkill();
+        local isUsingSkill = value3 ~= 0 and value1 > 0 and activeSkill ~= nil;
+        if isUsingSkill then
+            if value1 == 1 then
+                isUsingSkill = activeSkill:getSkillType() == 1;
+            elseif value1 == 2 then
+                isUsingSkill = activeSkill:getSkillType() == 2;
+            elseif value1 == 7 then
+                isUsingSkill = activeSkill:isBurst2();
+            elseif value1 == 8 then
+                isUsingSkill = activeSkill:isPhantomBulletAny();
+            elseif value1 == 9 then
+                isUsingSkill = activeSkill:isBurst3();
+            elseif value1 == 10 then
+                isUsingSkill = activeSkill:isBurst2() or activeSkill:isBurst3();
+            end
+        end
+
+        ---使用中の技で最初の付与なら、その技が終わるまで消費を止めるFLG用バフを付与
+        ---付与済みの段階は使用中の技で消費する分としてFLG用バフに移し、付与する段階は1から数える
+        if isUsingSkill and target:getTeamUnitCondition():findConditionWithID(value3) == nil then
+            local flgBuff = target:getTeamUnitCondition():addCondition(value3,17,0,99999,0);
+            flgBuff:setRemoveOnResetState(true);
+            if cond ~= nil then
+                flgBuff:setValue2(cond:getValue());
+                target:getTeamUnitCondition():removeCondition(cond);
+                cond = nil;
+            end
+        end
+
         if cond ~= nil then
             number = cond:getNumber() + 1;
             if number > value2 then
@@ -5323,6 +5601,10 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             return value;
         end
 
+        if value5 == 1 then
+            condition:setRemoveOnResetState(true);
+        end
+
         local per =  targetUnit:getHPPercent() * 100;
         local hpRatio = per / 100;
         local inverseRatio = 1 - hpRatio;
@@ -5337,8 +5619,9 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             unit = getAncestorUnit(target);
         end
         --死亡時処理用バフタイプ：240付与
-        unit:getTeamUnitCondition():addCondition(49202,240,0,999999,0);
-        local deadFlg = unit:getTeamUnitCondition():findConditionWithID(49202);
+        local buffID = 49202000 + value3;
+        unit:getTeamUnitCondition():addCondition(buffID,240,0,999999,0);
+        local deadFlg = unit:getTeamUnitCondition():findConditionWithID(buffID);
         if deadFlg ~= nil then
             deadFlg:setScriptID(492);
             deadFlg:setValue3(value3);
@@ -5416,6 +5699,8 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 504 then
         if caster:getElementType() == value1 then
+            ---【MEGA_D-9599】味方（同属性）へのクリティカル率UPは、バフ無効化に当たるなら配らない（奥義ゲージUPは配る）
+            local critBlocked = isTeamConditionBlockedByLua(caster, 22, 11, false);
             for i = 0,7 do
                 local target = megast.Battle:getInstance():getTeam(caster:getisPlayer()):getTeamUnit(i);
                 if target ~= nil then
@@ -5423,7 +5708,9 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                         target:addSP(value5 * pvpCorrectionValue)
 
                         local cond = target:getTeamUnitCondition():findConditionWithGroupID(1024);
-                        if cond ~= nil then
+                        if critBlocked then
+                            ---配らないので、同じグループの既存バフにも触らない
+                        elseif cond ~= nil then
                             if cond:getPriority() > value4 then
 
                             --同一優先度で自分のバフよりも長時間持続するものには手を触れない
@@ -5511,7 +5798,910 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         return 0
     end
 
-	if script_id == 601 then
+    if script_id == 508 then
+        --value3を指定した場合は、発動者がそのconditionIDを持っている時だけ解除する（0なら従来どおり無条件）
+        if (value3 or 0) ~= 0 then
+            if caster == nil or not hasAnyConditionID(getAncestorUnit(caster),value3,0,0,0) then
+                return 0;
+            end
+        end
+        local conditionSize = target:getTeamUnitCondition():getAllConditionsSize();
+        if conditionSize == 0 then return 0 end
+        for i = 0,(conditionSize - 1) do
+            local cond = target:getTeamUnitCondition():getAllConditionsAt(i);
+            if cond ~= nil then
+                if cond:getConditionTypeAsInt() == value1 and cond:getThumbnailID() == value2 and cond:getNumber() <= 0 then
+                    cond:setThumbnailID(0);
+                    cond:setTime(0); --バフ除去
+                    break;
+                end
+            end
+        end
+        return 0
+    end
+
+    if script_id == 509 then
+        local ancestorCaster = getAncestorUnit(caster);
+        local ancestorTarget = getAncestorUnit(target);
+        local buffID = 50900 + ancestorTarget:getIndex();
+        local flg = ancestorCaster:getTeamUnitCondition():findConditionWithID(buffID);
+        if flg ~= nil then
+            return 0;
+        end
+
+        local cond = ancestorTarget:getTeamUnitCondition():findConditionWithID(value2);
+        if cond ~= nil and cond:getGroupID() == condition:getGroupID() then
+            local stage = cond:getValue5();
+            if stage == 0 then
+                stage = 1;
+            end
+            stage = stage + 1;
+            if stage > value1 then
+                stage = value1;
+            end
+
+            if  cond:getPriority() > condition:getPriority() * (stage - 1) then
+                return 0
+            end
+
+            if  cond:getPriority() < condition:getPriority() * (stage - 1) then
+                ancestorTarget:getTeamUnitCondition():removeCondition(cond);
+                condition:setID(value2);
+                condition:setNumber(1);
+                megast.Battle:getInstance():updateConditionView();
+                return value
+            end
+
+            cond:setMaxConditionIconNumber(value1)
+            if stage == value1 then
+                cond:setValue(value * stage);
+                cond:setNumber(value1);
+            else
+                cond:setValue(value * stage);
+                cond:setNumber(stage);
+            end
+
+            megast.Battle:getInstance():updateConditionView();
+            cond:setValue5(stage);
+            cond:setPriority(value * stage)
+            return 0;
+        end
+
+        --フラグ用バフ
+        local buffID = 50900 + ancestorTarget:getIndex();
+        local buff = ancestorCaster:getTeamUnitCondition():addCondition(buffID,0,0,9999,0);
+        buff:setRemoveOnResetState(true);
+
+        condition:setID(value2);
+        condition:setNumber(1);
+        megast.Battle:getInstance():updateConditionView();
+        return value;
+    end
+
+    if script_id == 510 then
+        return value;
+    end
+
+    if script_id == 513 then
+        if value1 == 0 then
+            local ancestorUnit = getAncestorUnit(caster);
+            if ancestorUnit == nil then
+                return value;
+            end
+
+            --スキル・奥義中のみ
+            if value1 == 2 then
+                condition:setRemoveOnResetState(true);
+            end
+            --スキル・奥義種別判定
+            if value3 > 0 then
+                local skill = ancestorUnit:getActiveBattleSkill();
+                if skill == nil then
+                    return 0;
+                elseif value3 == 1 then
+                    if skill:getSkillType() ~= 1 then
+                        return 0;
+                    end
+                elseif value3 == 2 then
+                    if skill:getSkillType() ~= 2 then
+                        return 0;
+                    end
+                elseif value3 == 7 then
+                    if not skill:isBurst2() then
+                        return 0;
+                    end
+                elseif value3 == 8 then
+                    if not skill:isPhantomBulletAny() then
+                        return 0;
+                    end
+                elseif value3 == 9 then
+                    if not skill:isBurst3() then
+                        return 0;
+                    end
+                elseif value3 == 10 then
+                    if not skill:isBurst2() and not skill:isBurst3() then
+                        return 0;
+                    end
+                end
+            end
+
+            ---HP1時が最大valueになるように調整
+            local maxHP = ancestorUnit:getCalcHPMAX() - 1
+            local nowHP = ancestorUnit:getHP() - 1
+            if nowHP < 0 then nowHP = 0 end
+            local rate = 1 - (nowHP / maxHP)
+            local valueCalc = value * rate
+            if valueCalc == 0 then
+                valueCalc = valueCalc + value4
+            end
+            return valueCalc;
+        end
+        return value;
+    end
+
+    --交互に付与
+    if script_id == 514 then
+        ---キー指定
+        local key = "48buffID"..tostring(condition:getID());
+        ---モード取得
+        local mode = caster:getParameter(key);
+        ---1フレームFLG処理
+        local cond = caster:getTeamUnitCondition():findConditionWithID(48);
+        if cond == nil then
+            ---1フレーム生存バフ付与
+            caster:getTeamUnitCondition():addCondition(48,0,0,0,1);
+            ---モード更新
+            if tonumber(mode) == 1 then
+                mode = 2;
+            else
+                mode = 1;
+            end
+            --summoner.Utility.messageByEnemy("モード更新"..mode);
+            caster:setParameter(key,mode);
+        end
+        if value1 == tonumber(mode) then
+            --summoner.Utility.messageByEnemy(value1.."かける"..mode);
+            local beforeBuff = target:getTeamUnitCondition():findConditionWithID(condition:getID());
+            if beforeBuff ~= nil then
+                target:getTeamUnitCondition():removeCondition(beforeBuff);
+            end
+            return value
+        end
+        --summoner.Utility.messageByEnemy(value1.."かけない"..mode);
+        return 0
+    end
+
+    if script_id == 515 then
+        --PvPは開始時奥義ゲージのルール設定に従うので発動しない
+        if megast.Battle:getInstance():isPvp() then
+            return 0;
+        end
+
+        if value2 ~= 0 and target:getRaceType() ~= value2 then
+            return 0;
+        end
+
+        if value3 ~= 0 and target:getElementType() ~= value3 then
+            return 0;
+        end
+
+        --wave更新されたら動く
+        local flg = false;
+        local nowWave = megast.Battle:getInstance():getWaveNum();
+        local flgBuff = target:getTeamUnitCondition():findConditionWithID(51500000);
+        if flgBuff ~= nil then
+            if nowWave ~= flgBuff:getValue1() then
+                flg = true;
+                flgBuff:setValue1(nowWave);
+            end
+        else
+            flgBuff = target:getTeamUnitCondition():addCondition(51500000,0,0,999999,0);
+            flgBuff:setValue1(nowWave);
+        end
+
+        local cond = target:getTeamUnitCondition():findConditionWithID(value1);
+        if cond ~= nil then
+            if not flg then
+                if cond:getValue() >= value then
+                    return 0;
+                end
+
+                target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+                target:setBurstPoint(target:getBurstPoint() - cond:getValue());
+            end
+        else
+            target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+        end
+        return value;
+    end
+
+    if script_id == 516 then
+        local myTeam = target:getTeam();
+        if megast.Battle:getInstance():isMultiPlay() or megast.Battle:getInstance():isRaid() or megast.Battle:getInstance():isCrossBattle() then
+            ---レイド、クロスバトル、マルチ処理
+            --一番左でない場合付与
+            local firstFlg = true;
+            local unitTbl = {};
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i,true);
+                if myTeamUnit ~= nil then
+                    if firstFlg then
+                        firstFlg = false;
+                        unitTbl[i] = false;
+                    else
+                        unitTbl[i] = true;
+                    end
+                end
+            end
+
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i,true);
+                if myTeamUnit ~= nil then
+                    if unitTbl[i] and myTeamUnit:getHP() > 0 and myTeamUnit == target then
+                        return value;
+                    end
+                end
+            end
+        else
+            ---通常処理
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i);
+                if myTeamUnit ~= nil then
+                    if not myTeamUnit:getIsLeader() then
+                        if myTeamUnit == target then
+                            return value;
+                        end
+                    end
+                end
+            end
+        end
+        return 0;
+    end
+
+    if script_id == 518 then
+        local targetUnit = getAncestorUnit(caster);
+        if value1 == 1 then
+            targetUnit = getAncestorUnit(target);
+        end
+
+        --フラグ用バフ
+        local ancestorCaster = getAncestorUnit(caster);
+        local ancestorTarget = getAncestorUnit(target);
+        local buffID = 51800 + ancestorTarget:getIndex();
+        local flg = ancestorCaster:getTeamUnitCondition():findConditionWithID(buffID);
+        if flg == nil then
+            --バフカウントを半分にする処理を続行
+        else
+            local cond = targetUnit:getTeamUnitCondition():findConditionWithID(value2);
+            if cond ~= nil then
+                --バフカウントよって効果量をセット
+                local level = flg:getValue5();
+                if level == 0 then
+                    level = cond:getNumber();
+                    if level == 0 then level = 1; end
+                end
+                local buffVal = condition:getValue();
+                condition:setPriority(setDisPriority(buffVal * level, condition));
+                condition:setNumber(level);
+                targetUnit:setParameter("422_Analysis",""..level);
+                return buffVal * level;
+            end
+            return 0;
+        end
+
+        local cond = targetUnit:getTeamUnitCondition():findConditionWithID(value2);
+        if cond ~= nil then
+            --バフカウントよって効果量をセット
+            local level = cond:getValue5();
+            if level == 0 then
+                level = cond:getNumber();
+                if level == 0 then level = 1; end
+            end
+            local buffVal = condition:getValue();
+            condition:setPriority(setDisPriority(buffVal * level, condition));
+            condition:setNumber(level);
+            local flgBuff = ancestorCaster:getTeamUnitCondition():addCondition(buffID,0,0,999,0)
+            flgBuff:setRemoveOnResetState(true);
+            flgBuff:setValue5(level);
+            --バフカウントを半分(切り捨て)にする
+            local baseValue = cond:getValue() / level;
+            local newLevel = math.floor(level / 2);
+            if newLevel == 0 then
+                targetUnit:getTeamUnitCondition():removeCondition(cond);
+            else
+                cond:setValue(newLevel * baseValue);
+                cond:setPriority(newLevel * baseValue);
+                cond:setNumber(newLevel);
+                cond:setValue5(newLevel);
+                megast.Battle:getInstance():updateConditionView();
+            end
+            targetUnit:setParameter("422_Analysis",""..newLevel);
+            return buffVal * level;
+        end
+        return 0;
+    end
+
+    if script_id == 520 then
+        local ID = 52000 + (caster:getIndex() * 10);
+        local buff = caster:getTeamUnitCondition():addCondition(ID,238,0,999999,0);
+        buff:setScriptID(520);
+        buff:setValue1(value1);
+        buff:setValue2(value2);
+        buff:setValue3(value3);
+        buff:setValue4(value4);
+        buff:setValue5(value5);
+        return value;
+    end
+
+    if script_id == 522 then--出血専用
+        local cond = target:getTeamUnitCondition():findConditionWithID(value2);
+        if cond ~= nil then return 0 end
+        return value;
+    end
+
+    if script_id == 523 then--出血専用
+        local cond = target:getTeamUnitCondition():findConditionWithID(value2);
+        if cond == nil then return 0 end
+        return value;
+    end
+
+    if script_id == 524 then
+        condition:setRemoveOnResetState(true);
+    end
+
+    if script_id == 526 then
+
+        local casterIndex = caster:getIndex();
+        local key1 = "scriptID"..script_id.."i"..casterIndex;
+
+        local param1 = caster:getParameter(key1)
+        if param1 == "" then
+            param1 = "0"
+        end
+
+        local count1 = tonumber(param1)
+        if count1 >= value1 then
+            return 0
+        end
+        count1 = count1 + 1
+        caster:setParameter(key1,""..count1);
+
+        local myTeam = target:getTeam();
+        if megast.Battle:getInstance():isMultiPlay() or megast.Battle:getInstance():isRaid() or megast.Battle:getInstance():isCrossBattle() then
+            ---レイド、クロスバトル、マルチ処理
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i,true);
+                if myTeamUnit ~= nil then
+                    if myTeamUnit:getHP() > 0 then
+                        if myTeamUnit ~= caster then
+                            myTeamUnit:addSPWithPvpCorrection(value)
+                        end
+                        break;
+                    end
+                end
+            end
+        else
+            ---通常処理
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i, true);
+                if myTeamUnit ~= nil then
+                    if myTeamUnit:getIsLeader() then
+                        if myTeamUnit ~= caster then
+                            myTeamUnit:addSPWithPvpCorrection(value)
+                        end
+                        break;
+                    end
+                end
+            end
+        end
+        return value;
+    end
+    
+    if script_id == 527 then
+        local myTeam = target:getTeam();
+        if megast.Battle:getInstance():isMultiPlay() or megast.Battle:getInstance():isRaid() or megast.Battle:getInstance():isCrossBattle() then
+            local FLG = false
+            ---レイド、クロスバトル、マルチ処理
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i,true);
+                if myTeamUnit ~= nil then
+                    if myTeamUnit:getHP() > 0 and myTeamUnit == target and not FLG then
+                        return value;
+                    elseif myTeamUnit:getHP() > 0 then
+                        FLG = true
+                        if myTeamUnit == caster and caster == target then
+                            return value;
+                        end
+                    end
+                end
+            end
+        else
+            ---通常処理
+            for i = 0,6 do
+                local myTeamUnit = myTeam:getTeamUnit(i);
+                if myTeamUnit ~= nil then
+                    if myTeamUnit:getIsLeader() then
+                        if myTeamUnit == target then
+                            return value;
+                        end
+                    end
+                    if myTeamUnit == caster and caster == target then
+                        return value;
+                    end
+                end
+            end
+        end
+        return 0;
+    end
+
+    if script_id == 528 then
+        if value3 == 1 or value3 == 3 then
+            condition:setRemoveOnResetState(true);
+        end
+
+        if value4 == 0 then
+            local ID = 52800 + (condition:getCaster():getIndex() * 10);
+            local buff = condition:getCaster():getTeamUnitCondition():addCondition(ID,238,0,99999,0);
+            buff:setScriptID(528);
+            buff:setValue1(value5);
+        end
+        return value;
+    end
+
+    if script_id == 529 then
+        local buffFlg = caster:getTeamUnitCondition():findConditionWithID(value4);
+        if buffFlg ~= nil then
+            --フラグ用バフがある場合はvalue2の更新判定を行う
+            if buffFlg:getValue() > value2 then
+                value2 = buffFlg:getValue()
+            elseif buffFlg:getValue() < value2 then
+                --フラグ用バフの書き換えを実行
+                local unitTeam = caster:getTeam();  --自分PTからみて味方PTを取る
+                local targetTeam = nil;
+                if unitTeam == megast.Battle:getInstance():getTeam(true) then
+                    targetTeam = megast.Battle:getInstance():getTeam(true);
+                else
+                    targetTeam = megast.Battle:getInstance():getTeam(false);
+                end
+
+                for i = 0,7 do
+                    local myTeamUnit = targetTeam:getTeamUnit(i);
+                    if myTeamUnit ~= nil then
+                        buffFlg = myTeamUnit:getTeamUnitCondition():findConditionWithID(value4);
+                        if buffFlg ~= nil then
+                            buffFlg:setValue(value2)
+                        end
+                    end
+                end
+            end
+        else
+            --フラグ用バフが無かった場合は自PTにフラグ用バフを付与する
+            local unitTeam = caster:getTeam();  --自分PTからみて味方PTを取る
+            local targetTeam = nil;
+            if unitTeam == megast.Battle:getInstance():getTeam(true) then
+                targetTeam = megast.Battle:getInstance():getTeam(true);
+            else
+                targetTeam = megast.Battle:getInstance():getTeam(false);
+            end
+
+            for i = 0,7 do
+                local myTeamUnit = targetTeam:getTeamUnit(i);
+                if myTeamUnit ~= nil then
+                    myTeamUnit:getTeamUnitCondition():addCondition(value4,0,value2,0.1,0);
+                end
+            end
+        end
+
+        megast.Battle:getInstance():updateConditionView()
+        if caster:getLevel() < value3 then
+            return 0
+        end
+
+        local level = 0
+        local conditionSize = target:getTeamUnitCondition():getAllConditionsSize();
+        if conditionSize ~= 0 then
+            for i = 0,(conditionSize - 1) do
+                local cond = target:getTeamUnitCondition():getAllConditionsAt(i);
+                if cond ~= nil then
+                    if cond:getScriptID() == 529 and condition:getConditionTypeAsInt() == cond:getConditionTypeAsInt() then
+                        level = cond:getValue1()
+                        if level >= value2 then
+                            break;
+                        end
+                        target:getTeamUnitCondition():removeCondition(cond)
+                        break;
+                    end
+                end
+            end
+        end
+
+        level = level + 1
+        if level > value2 then
+            return 0
+        end
+
+        condition:setValue1(level)
+        condition:setMaxConditionIconNumber(value2);
+        condition:setNumber(level)
+        --プライオリティセット
+        if condition:getGroupID() ~= 0 then
+            local priority = value
+            if priority < 0 then
+                priority = priority * -1
+            end
+            if condition:getConditionTypeAsInt() == 10 then
+                condition:setPriority(priority * level * condition:getTime())
+            else
+                condition:setPriority(priority * level)
+            end
+        end
+        return value * level
+    end
+
+    if script_id == 530 then
+        local unit = getAncestorUnit(target);
+        if unit == nil then return 0; end
+        local elementType = unit:getElementType();
+        local isMatch = elementType == value1 or elementType == value2 or elementType == value3;
+        if value4 == 0 then
+            if isMatch then
+                return value;
+            end
+        elseif value4 == 1 then
+            if not isMatch then
+                return value;
+            end
+        end
+        return 0;
+    end
+
+    if script_id == 531 then
+        if caster == target then
+            return 0;
+        end
+    end
+
+    --指定したバフが自身にかかっていれば付与（value5に1で反転）。条件に合わない側を付与しないことでアイコンの二重表示を防ぐ
+    if script_id == 532 then
+        if hasAnyConditionID(target,value1,value2,value3,value4) == (value5 == 1) then
+            return 0;
+        end
+    end
+
+    ---クエスト開始時、味方の value2 種族の数 × value 分だけ奥義ゲージを加算（重複なし・PvPでは発動しない）
+    ---value1 = 重複管理用の記録conditionID（script 159 と同じ方式）。パッシブ付与では戻り値が効果量に
+    ---反映されないため、ここで直接 addSP して return 0 する（付与はしない）
+    if script_id == 533 then
+        if megast.Battle:getInstance():getBattleState() == kBattleState_active then
+            return 0;
+        end
+        if megast.Battle:getInstance():isStart() == true then
+            return 0;
+        end
+        if megast.Battle:getInstance():isPvp() then
+            return 0;
+        end
+        if value1 ~= 0 and target:getTeamUnitCondition():findConditionWithID(value1) ~= nil then
+            return 0;
+        end
+        local count = 0;
+        for i = 0,6 do
+            local teamUnit = target:getTeam():getTeamUnit(i);
+            if teamUnit ~= nil then
+                if teamUnit:getRaceType() == value2 then
+                    count = count + 1;
+                end
+            end
+        end
+        if count <= 0 then
+            return 0;
+        end
+        if value1 ~= 0 then
+            target:getTeamUnitCondition():addCondition(value1,0,value * count,999999,0);
+        end
+        target:addSPWithPvpCorrection(value * count);
+        return 0;
+    end
+
+    if script_id == 534 then
+        if value4 == 0 or value4 == 1 then
+            local countUnit = getAncestorUnit(caster);
+            local targetTeam = countUnit:getTeam();
+            if targetTeam == nil then
+                return 0;
+            end
+            if value1 == 1 then
+                ---相手チームを取得
+                if targetTeam ~= megast.Battle:getInstance():getTeam(true) then
+                    targetTeam = megast.Battle:getInstance():getTeam(true);
+                else
+                    targetTeam = megast.Battle:getInstance():getTeam(false);
+                end
+                if targetTeam == nil then
+                    return 0;
+                end
+            end
+            local box = {};
+            for i = 0,7 do
+                ---getTeamUnit は force 省略で死亡ユニットに nil を返すため、これがそのまま生存判定になる
+                local teamUnit = targetTeam:getTeamUnit(i);
+                if teamUnit ~= nil then
+                    if value2 == 1 then
+                        box[teamUnit:getRaceType()] = true;
+                    else
+                        box[teamUnit:getElementType()] = true;
+                    end
+                end
+            end
+            local max = 5;
+            if value2 == 1 then
+                max = 8;
+            end
+            local count = 0;
+            for i = 1,max do
+                if box[i] then
+                    count = count + 1;
+                end
+            end
+            if count <= 0 then
+                return 0;
+            end
+            ---value4=0/1 はここで倍率を確定させる（id_534 は value4==2 のときしか掛けない）
+            value = value * count;
+        end
+        return value;
+    end
+
+    if script_id == 535 then
+        local owner = getAncestorUnit(caster);
+        if value1 == 1 then
+            owner = getAncestorUnit(target);
+        end
+        if value2 <= 0 then
+            ---回数無制限
+            return value;
+        end
+        ---パッシブ付与では condition が nil で渡ってくる
+        local conditionID = 0;
+        if condition ~= nil then
+            conditionID = condition:getID();
+        end
+        ---カウンタは本体に持たせる。scriptID・保持者・スキルでキーを分ける
+        local key = "scriptID" .. script_id .. "c" .. owner:getIndex() .. "s" .. conditionID;
+        local str = owner:getParameter(key);
+        local count = 0;
+        if str ~= "" and str ~= nil then
+            count = tonumber(str);
+        end
+        local markUnit = getAncestorUnit(caster);
+        local markID = 5350000 + markUnit:getIndex();
+        if markUnit:getTeamUnitCondition():findConditionWithID(markID) == nil then
+            count = count + 1;
+            owner:setParameter(key, "" .. count);
+            local mark = markUnit:getTeamUnitCondition():addCondition(markID,0,0,99999,0);
+            mark:setRemoveOnResetState(true);
+        end
+        if count > value2 then
+            if value3 > 0 then
+                ---倍率モードは上限を超えたら等倍で付与する
+                return value;
+            end
+            ---ゲートモードは上限を超えたら付与しない
+            return 0;
+        end
+        if value3 > 0 then
+            if condition ~= nil then
+                condition:setPriority(setDisPriority(value * value3, condition));
+            end
+            return value * value3;
+        end
+        return value;
+    end
+
+    if script_id == 536 then
+        if value1 == 0 then
+            ---属性判定なし
+            return value;
+        end
+        ---オービット・弾が caster に来る経路があるので本体までさかのぼる
+        local owner = getAncestorUnit(caster);
+        local team = owner:getTeam();
+        if team == nil then
+            return 0;
+        end
+        for i = 0,7 do
+            ---getTeamUnit は force 省略で死亡ユニットに nil を返すため、これがそのまま生存判定になる
+            local teamUnit = team:getTeamUnit(i);
+            if teamUnit ~= nil and (value3 == 1 or teamUnit ~= owner) then
+                if value2 == 1 then
+                    if teamUnit:getElementType() == value1 then
+                        return value;
+                    end
+                elseif teamUnit:getElementType() ~= value1 then
+                    return value;
+                end
+            end
+        end
+        return 0;
+    end
+
+    if script_id == 537 then
+        local waveNum = megast.Battle:getInstance():getWaveNum();
+        if value2 > 0 and waveNum > value2 then
+            waveNum = value2;
+        end
+        value = value + value1 * waveNum;
+        if condition ~= nil then
+            if value2 > 0 then
+                ---アイコンに何wave分乗っているかを出す（462 と同じ）
+                condition:setMaxConditionIconNumber(value2);
+                condition:setNumber(waveNum);
+            end
+            condition:setPriority(setDisPriority(value, condition));
+        end
+        return value;
+    end
+
+    if script_id == 538 then
+        local owner = getAncestorUnit(caster);
+        if value1 == 1 and getAncestorUnit(target) == owner then
+            return 0;
+        end
+        if value4 ~= 0 then
+            if value4 == 6 then
+                if target:getElementType() ~= 0 then
+                    return 0;
+                end
+            elseif target:getElementType() ~= value4 then
+                return 0;
+            end
+        end
+        if value5 ~= 0 and target:getRaceType() ~= value5 then
+            return 0;
+        end
+        if value2 <= 0 or value3 <= 0 then
+            ---回数無制限または倍率なし
+            return value;
+        end
+        local key = "scriptID" .. script_id .. "c" .. owner:getIndex() .. "n";
+        local str = owner:getParameter(key);
+        local count = 0;
+        if str ~= "" and str ~= nil then
+            count = tonumber(str);
+        end
+        local markID = 5380000 + owner:getIndex();
+        if owner:getTeamUnitCondition():findConditionWithID(markID) == nil then
+            count = count + 1;
+            owner:setParameter(key, "" .. count);
+            local mark = owner:getTeamUnitCondition():addCondition(markID,0,0,99999,0);
+            mark:setRemoveOnResetState(true);
+        end
+        if count <= value2 then
+            return value * value3;
+        end
+        return value;
+    end
+    if script_id == 539 then
+        ---value1: 加算値 / value2: 0か1=属性・2=種族 / value3: 属性IDまたは種族ID / value4: 発動判定用（0:判定無し 1:物理 2:魔法 3:クリティカル）
+        ---value5: 0=付与時に加算して固定（307と同じく付与後は変動しない） / 1=付与時は素通しで発動判定(id_539)が毎回数える
+        ---パッシブ（アビリティ）は付与判定の戻り値が反映されないので value5=1 で使う
+        if value5 == 1 then
+            ---付与判定の戻り値は付与するか否かのゲートにしか使われないので、効果量0でも付与されるよう加算値を返す
+            return value1;
+        end
+        local count = countTeamUnitsByKind(caster, value2, value3);
+        value = value + value1 * count;
+        if condition ~= nil then
+            if count > 0 then
+                ---アイコンに体数を出す。数字は Number < MaxConditionIconNumber のときだけ描画され、同値以上だと MAX 表示になるので上限は count+1 にする
+                condition:setMaxConditionIconNumber(count + 1);
+                condition:setNumber(count);
+            end
+            condition:setPriority(setDisPriority(value, condition));
+        end
+        return value;
+    end
+    if script_id == 540 then
+        ---value: 基準ダメージ%（例 80000） / value1: 1回あたりの加算% / value2: 加算の最大回数（0で上限なし）
+        ---発動するたびにダメージ%を value1 ずつ積み上げる（初回は基準値）。戻り値はダメージ%÷100（CHANGE_DAMAGE_RATE の絶対値）
+        ---回数は非表示のマーカーConditionのNumberに持つ。戦闘不能時に removeAllCondition で消えるので復活後はリセットされる（企画指示）
+        ---tumbnail_name にアイコンを設定すると、加算が乗った回数をそのアイコンで出す（2回目の発動から表示・value2 回で MAX）。245 は Condition を積まないので効果行のアイコンは出ない
+        local owner = getAncestorUnit(caster);
+        local markID = 5400000 + owner:getIndex();
+        local mark = owner:getTeamUnitCondition():findConditionWithID(markID);
+        local count = 0;
+        if mark ~= nil and mark:getNumber() > 0 then
+            count = mark:getNumber();
+        end
+        local stack = count;
+        if value2 > 0 and stack > value2 then
+            stack = value2;
+        end
+        if mark == nil then
+            mark = owner:getTeamUnitCondition():addCondition(markID,0,0,999999,0);
+        end
+        if mark ~= nil then
+            mark:setNumber(count + 1);
+        end
+        local icon = 0;
+        if condition ~= nil then
+            icon = condition:getThumbnailID();
+        end
+        if icon ~= 0 and stack > 0 then
+            ---表示はマーカーと別の Condition に出す（マーカーの Number は発動回数のままユニット Lua が読む）
+            local viewID = 5400100 + owner:getIndex();
+            local view = owner:getTeamUnitCondition():findConditionWithID(viewID);
+            if view == nil then
+                view = owner:getTeamUnitCondition():addCondition(viewID,0,0,999999,icon);
+            end
+            if view ~= nil then
+                ---Number が MaxConditionIconNumber 以上だと MAX 表示。上限なしは2桁まで数字で出す
+                local maxNumber = 100;
+                if value2 > 0 then
+                    maxNumber = value2;
+                end
+                view:setMaxConditionIconNumber(maxNumber);
+                view:setNumber(stack);
+                ---Number を書き換えただけでは表示が更新されない
+                megast.Battle:getInstance():updateConditionView();
+            end
+        end
+        return (value + value1 * stack) / 100;
+    end
+
+    if script_id == 542 then
+        ---value1: 倍率（0または1で等倍） / value2: 0=最終Waveでない時に倍率適用 / 1=最終Waveの時に適用
+        ---value3: 1=value2の条件に合わない時は付与しない
+        ---付与時に効果量を確定する（付与後は変動しない）
+        local battle = megast.Battle:getInstance();
+        local isLastWave = battle:getWaveNum() == battle:getWaveMax();
+        local apply = false;
+        if value2 == 1 then
+            apply = isLastWave;
+        else
+            apply = not isLastWave;
+        end
+        if not apply and value3 == 1 then
+            return 0;
+        end
+        if apply and value1 > 1 then
+            value = value * value1;
+        end
+        if condition ~= nil then
+            condition:setPriority(setDisPriority(value, condition));
+        end
+        return value;
+    end
+
+    if script_id == 547 then
+        ---value1: HP下限% / value2: 1体あたりの加算量 / value3: 種族IDまたは属性ID / value4: 合計の上限（0で上限なし） / value5: 0=種族 1=属性で数える
+        ---パッシブ（アビリティ）専用。付与判定の戻り値はゲートにしか使われないので、効果量0でも付与されるよう加算値を返す（数えるのは id_547）
+        return value2;
+    end
+
+    if script_id == 543 then
+        ---value = effect_value + value1 × 出血Lv（出血Lvは付与対象の出血を見る）
+        ---value1: 出血Lv1あたりの加算量 / value2: 0=付与時に確定 1=発動判定で毎回数える
+        ---value3: 攻撃タイプ判定（発動判定側で moveType） / value4: 出血Lvの上限（0で上限なし）
+        if value2 ~= 1 then
+            value = value + value1 * getBleedLevel(target, value4);
+        end
+        if condition ~= nil then
+            condition:setPriority(setDisPriority(value, condition));
+        end
+        return value;
+    end
+    if script_id == 544 then
+        ---【MEGA_D-9599】バフ無効化アビリティ（effect_type 179 とセットで使う）
+        ---無効化するかどうかの判定は下の isConditionBlock 側で行う。
+        ---ここはアビリティ自体の付与を通すだけ。
+        ---effect_value を 0 にされてもアビリティが付くようにしておく（0を返すと付与されないため）
+        if value == 0 then
+            return 1;
+        end
+        return value;
+    end
+    if script_id == 601 then
 		-- 上位状態異常、毒
         local cond = target:getTeamUnitCondition():findConditionWithType(condition:getConditionTypeAsInt());
         if cond ~= nil then
@@ -5576,6 +6766,180 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 end
 
 
+
+---【MEGA_D-9599】無効化の判定に使う「バフの効果対象」。データ側の target を基本に、
+---実際には味方チーム全員に効くものは「全体(2)」とみなす。
+---  target 8: 全体化（味方全員に効く。アビリティ由来は戦闘中に毎フレーム作り直される）
+---  168: 本来単体の効果を全体化する（対象選択装備に全体効果をつけたいとき）
+---  392: クラフト装備用。value2=2（味方チーム）のとき
+---  545: 392の全ステータスアップ専用版。value2=2（味方チーム）のとき
+---配る相手を属性・種族で絞っていても全体とみなす（データ側 target 2 で同じように絞っている効果と同じ扱い）。
+---同じ作りの script が増えたら isConditionBlockLuaDistribution に足す（C++ は付与処理の前に判定するので、ここを変えるだけで止まる）
+function getConditionBlockTarget(condition,masterTarget)
+    if masterTarget == 8 then
+        return 2;
+    end
+    if isConditionBlockLuaDistribution(condition) then
+        return 2;
+    end
+    return masterTarget;
+end
+
+---【MEGA_D-9599】Lua の付与処理の中で味方チーム全員に配る script か（168、392・545 の value2=2）。
+---これらは Lua が配ってから 0 を返すので、無効化するときは Lua を通す前に止める必要がある
+function isConditionBlockLuaDistribution(condition)
+    local scriptId = condition:getScriptID();
+    if scriptId == 168 then
+        return true;
+    end
+    if (scriptId == 392 or scriptId == 545) and condition:getValue2() == 2 then
+        return true;
+    end
+    return false;
+end
+
+---【MEGA_D-9599】無効化するバフについて、先に script の付与条件を通してよいか（1 で通す）。C++ の resolveGrantValue から呼ばれる。
+---付与条件（初回使用時のみ・ブレイク中のみ・属性条件など）を通し、本来付与されるときだけ止めて演出を出す
+---（通さないと、初回のみの装備を2回目以降に使っても割れる。回数などの script 側の状態も通常どおり進める）。
+---Lua の中で味方に配る script は、通すと配られてしまうので 0（通さずに止める）
+function isConditionBlockGrantFirst(condition)
+    if condition == nil or isConditionBlockLuaDistribution(condition) then
+        return 0;
+    end
+    return 1;
+end
+
+---【MEGA_D-9599】無効化ルールの本体（バフ無効化アビリティ側の script_id ごと）。非0で止める。
+---マスタ由来のバフ（isConditionBlock）と、Lua から直接配るバフ（isTeamConditionBlockedByLua）の両方から使う。
+---  effectType : 付与されようとしているバフの effect_type
+---  buffTarget : そのバフの効果対象（getConditionBlockTarget を通した値。Lua の全体配布は 2）
+---  isPlayer   : 付与先がプレイヤー側か
+---  value1..5  : 無効化アビリティ側の script_value_1..5
+function conditionBlockRule(script_id,effectType,buffTarget,isPlayer,value1,value2,value3,value4,value5)
+    if script_id == 544 then
+        ---value1 のバフID(effect_type)で、対象が全体の効果を無効化する
+        ---  value1: 無効化するバフID（effect_type）
+        ---  value2: 無効化する効果対象 target（0なら 2=全体 とみなす）
+        ---  value3: 付与先の限定（0=敵味方両方 / 1=味方のみ / 2=敵のみ）
+        if effectType ~= value1 then
+            return 0;
+        end
+        if value3 == 1 and not isPlayer then
+            return 0;
+        end
+        if value3 == 2 and isPlayer then
+            return 0;
+        end
+        local blockTarget = value2;
+        if blockTarget == 0 then
+            blockTarget = 2;
+        end
+        if buffTarget ~= blockTarget then
+            return 0;
+        end
+        return 1;
+    end
+
+    return 0;
+end
+
+---【MEGA_D-9599】バフ無効化アビリティ（ConditionType 179）の判定。
+---バフが付与されようとするたびに、無効化アビリティ1つにつき1回 C++ から呼ばれる。
+---非0を返すとそのバフは付与されない。0/未定義/エラーなら付与される。
+---  script_id : 無効化アビリティ側の script_id（ルールの種類）
+---  holder    : 無効化アビリティを持っているユニット
+---  target    : バフを付与されようとしているユニット
+---  condition : 付与されようとしているバフ
+---  value1..5 : 無効化アビリティ側の script_value_1..5
+---  dataTarget: バフ自身が持っている skill_effect の target（C++ が渡す。古いアプリでは nil）
+---              クラフト装備の効果はユーザーデータから来るので SkillDBID が 0 やマスタに無い値のことがあり、マスタからは引けない
+function isConditionBlock(script_id,holder,target,condition,value1,value2,value3,value4,value5,dataTarget)
+    if condition == nil or target == nil then
+        return 0;
+    end
+    ---データ側の効果対象を見る（skill_effectマスタ由来でないバフは target を持たないので対象外。
+    ---Lua から直接配ったものは、C++ が全体に配ったものと見分けたときに target 2 で渡される）
+    local masterTarget = 0;
+    if dataTarget ~= nil and dataTarget > 0 then
+        masterTarget = dataTarget;
+    else
+        local skillEffectId = condition:getSkillDBID();
+        if skillEffectId == 0 then
+            return 0;
+        end
+        masterTarget = megast.Battle:getInstance():getSkillEffectMaster(skillEffectId):getTarget();
+    end
+    local buffTarget = getConditionBlockTarget(condition, masterTarget);
+    return conditionBlockRule(script_id,condition:getConditionTypeAsInt(),buffTarget,target:getisPlayer(),value1,value2,value3,value4,value5);
+end
+
+---【MEGA_D-9599】割るアイコンの番号。0/nil なら効果種別の代表アイコン（C++ の Battle::resolveBlockedIconId と同じ）
+function getConditionBlockIcon(effectType,iconID)
+    if iconID ~= nil and iconID > 0 then
+        return iconID;
+    end
+    if effectType == 22 then
+        return 11;
+    end
+    if effectType == 23 then
+        return 13;
+    end
+    if effectType == 80 then
+        return 89;
+    end
+    if effectType == 142 then
+        return 229;
+    end
+    return 0;
+end
+
+---【MEGA_D-9599】ユニット Lua・script が味方チームへ直接バフを配る前に呼ぶ。
+---配る前に聞くので、止めるときはそもそも配らずに済む。
+---場にあるバフ無効化（179）に当たれば、配る人（caster）の頭上でアイコンを割って true を返す（呼び出し側はそのバフを配らない）。
+---  caster     : 配るユニット（配る先は caster の陣営）
+---  effectType : 配るバフの effect_type（22 クリティカル率 / 80 防御無視 / 142 スーパークリティカル率 など）
+---  iconID     : 割るアイコン番号（0/nil なら効果種別の代表アイコン）
+---  once       : true ならバトル中1回だけ演出（update などで何度も配り直すもの）
+function isTeamConditionBlockedByLua(caster,effectType,iconID,once)
+    if caster == nil then
+        return false;
+    end
+    local battle = megast.Battle:getInstance();
+    local isPlayer = caster:getisPlayer();
+    ---両チームを見る（update から毎フレーム呼ばれるものもあるので、配列は作らない）
+    for sideIndex = 1,2 do
+        local team = battle:getTeam(sideIndex == 1);
+        if team ~= nil then
+            for i = 0,7 do
+                ---倒れた保持者も見る（C++ の isConditionBlocked と同じ）
+                local holder = team:getTeamUnit(i, true);
+                ---179 を持っていない保持者は全バフをなめずに飛ばす（179 の無いバトルではここで全員飛ぶ）
+                local holderCondition = holder ~= nil and holder:getTeamUnitCondition() or nil;
+                if holderCondition ~= nil and holderCondition:findConditionWithType(179) ~= nil then
+                    for j = 0,(holderCondition:getAllConditionsSize() - 1) do
+                        local cond = holderCondition:getAllConditionsAt(j);
+                        if cond ~= nil and cond:getConditionTypeAsInt() == 179 and cond:getScriptID() ~= 0 then
+                            if conditionBlockRule(cond:getScriptID(),effectType,2,isPlayer,cond:getValue1(),cond:getValue2(),cond:getValue3(),cond:getValue4(),cond:getValue5()) ~= 0 then
+                                ---演出の関数が無い古いアプリでも止めることはできるようにする
+                                if megast.Battle.addBlockedConditionIcon ~= nil then
+                                    battle:addBlockedConditionIcon(caster, getConditionBlockIcon(effectType, iconID), once == true);
+                                end
+                                return true;
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    ---止めずに配るときは、この種別を味方全体に配ることを C++ に伝える。
+    ---味方が1体だけ（ソロ・最後の1体）で1体にしか付かなくても全体として扱われ、後から 179 が出たときに外れる
+    ---（2体以上に配ったものは、これが無くても C++ が見分ける）。関数の無い古いアプリでは何もしない
+    if megast.Battle.declareTeamConditionByLua ~= nil then
+        battle:declareTeamConditionByLua(effectType);
+    end
+    return false;
+end
 
 --condition付与成功失敗の判断が出来る。
 --isSuccessful が true で 成功。 isSuccessful が false で失敗。 基本的に 成功しても失敗しても通る。
@@ -6186,6 +7550,45 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
         return value
     end
 
+    if script_id == 519 then
+        local cond = target:getTeamUnitCondition():findConditionWithID(value2);
+        if cond ~= nil then
+            local stage = cond:getValue5();
+            if stage == 0 then
+                stage = 1;
+            end
+            stage = stage + 1;
+            if stage > value1 then
+                stage = value1;
+            end
+            local time = cond:getTime();
+            local thumb = cond:getThumbnailID();
+            target:getTeamUnitCondition():removeCondition(cond);
+            local newCond = target:getTeamUnitCondition():addCondition(value2,condition:getConditionTypeAsInt(),value * stage,time,thumb);
+            newCond:setValue(value * stage);
+            newCond:setNumber(stage);
+            newCond:setGroupID(value3);--指定グループID
+            newCond:setValue5(stage);
+            target:setParameter("422_Analysis",""..stage);
+            --元となったほうは効果をなくしたい
+            --上でやるとなんか下まで通ってくれなくなるのでそれぞれのifの末尾に書くよ
+            condition:setTime(0);
+            condition:setValue(0);
+            megast.Battle:getInstance():updateConditionView();
+            return 0;
+        end
+        local newCond = target:getTeamUnitCondition():addCondition(value2,condition:getConditionTypeAsInt(),value,condition:getTime(),condition:getThumbnailID());
+        newCond:setNumber(1);
+        newCond:setGroupID(value3);--指定グループID
+        newCond:setValue5(1);
+        target:setParameter("422_Analysis",""..1);
+        --元となったほうは効果をなくしたい
+        --上でやるとなんか下まで通ってくれなくなるのでそれぞれのifの末尾に書くよ
+        condition:setTime(0);
+        condition:setValue(0);
+        megast.Battle:getInstance():updateConditionView();
+    end
+
 	if script_id == 605 and isSuccessful then
         local ctype = condition:getConditionTypeAsInt();
 		local ntype = 0;
@@ -6209,17 +7612,29 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
 				buff:setNumber(1);
 				buff:setValue( condition:getValue() );
             	buff:setScriptID(603);
+                if ntype == 233 then
+                    target:setParameter("233_Sequelae_Paralyze",""..1)
+                end
+                if ntype == 234 then
+                    target:setParameter("234_Sequelae_Freeze",""..1)
+                end
 			end
 			dam = condition:getValue();
 		else
 			local num = cond:getNumber() + 1;
 			if num <= 10 then
 				cond:setNumber(num);
+                if ntype == 233 then
+                    target:setParameter("233_Sequelae_Paralyze",""..num)
+                end
+                if ntype == 234 then
+                    target:setParameter("234_Sequelae_Freeze",""..num)
+                end
 			end
 			dam = num * cond:getValue();
 		end
 
-		if ntype == 233 and dam > 0 then
+        if ntype == 233 and dam > 0 then
 			-- 麻痺後遺症のときダメージ
 			local dam2 = target:getBaseHP() * dam / 100;
 			target:setHP( target:getHP() - dam2 );
@@ -6228,9 +7643,74 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
         return value
 	end
 
+    --出血付与のみ
+    if script_id == 522 and isSuccessful then
+        local cond = target:getTeamUnitCondition():findConditionWithID(value2);
+        if cond == nil then
+            local newCond = target:getTeamUnitCondition():addCondition(value2,21,value,condition:getTime(),condition:getThumbnailID());
+            newCond:setNumber(1);
+            newCond:setGroupID(21011);--出血専用グループID
+            megast.Battle:getInstance():updateConditionView();
+            target:setParameter("304_Blood",""..1)
+            newCond:setValue5(1);
+
+            --元となったほうは効果をなくしたい
+            --上でやるとなんか下まで通ってくれなくなるのでそれぞれのifの末尾に書くよ
+            condition:setTime(0);
+            condition:setValue(0);
+        end
+    end
+
+    --出血レベルアップのみ
+    if script_id == 523 and isSuccessful then
+        local cond = target:getTeamUnitCondition():findConditionWithID(value2);
+        if cond ~= nil then
+            local stage = cond:getValue5();
+            if stage == 0 then
+                stage = 1;
+            end
+
+            stage = stage + 1;
+            if stage > value1 then
+                stage = value1;
+            end
+
+            local time = cond:getTime();
+            local thumb = cond:getThumbnailID();
+            target:getTeamUnitCondition():removeCondition(cond);
+            local newCond = target:getTeamUnitCondition():addCondition(value2,21,value * stage,time,thumb);
+            newCond:setValue(value * stage);
+            newCond:setNumber(stage);
+            newCond:setGroupID(21011);--出血専用グループID
+            target:setParameter("304_Blood",""..stage)
+            megast.Battle:getInstance():updateConditionView();
+            newCond:setValue5(stage);
+            --元となったほうは効果をなくしたい
+            --上でやるとなんか下まで通ってくれなくなるのでそれぞれのifの末尾に書くよ
+            condition:setTime(0);
+            condition:setValue(0);
+            return 0;
+        end
+    end
+
+    if script_id == 525 and isSuccessful then
+        local hpRate = summoner.Utility.getUnitHealthRate(caster) * 100;
+        if caster:getLevel() >= value1 and hpRate >= value2 then
+            condition:setTime(condition:getTime() * (value3 * 0.01));
+        end
+        return value;
+    end
+
     return 0;
 end
 
+function isRemoveCondition(script_id,caster,target,condition,value,value1,value2,value3,value4,value5,isRemoveCondition)
+    if script_id == 460 and isRemoveCondition then
+        summoner.Utility.messageByEnemy("isRemoveCondition"..script_id)
+        target:addSPWithPvpCorrection(value1)
+    end
+    return 0
+end
 
 
 function id_900(unit,other,condition,value,value1,value2,value3)
@@ -6673,7 +8153,10 @@ end
 
 --攻撃相手もしくは、攻撃してきた相手が不利属性
 function id_28(unit,other,condition,value,value1,value2,value3)
-    local element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
+    local element = 0;
+    if other then
+        element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
+    end
 
     if unit:getElementType() == 1 and element == 2 then
         return value;
@@ -7488,7 +8971,7 @@ function id_10179(unit,other,condition,value,value1,value2,value3)
         for i = 0,7 do
            local teamUnit = unit:getTeam():getTeamUnit(i);
            if teamUnit ~= nil then
-                local tmp = teamUnit:getParameter("hitCounter");
+                local tmp = teamUnit:getParameter("179_HitCounter");
                 if tmp ~= "" then
                     tmp = tonumber(tmp);
                         if tmp > param then
@@ -7504,7 +8987,7 @@ function id_10179(unit,other,condition,value,value1,value2,value3)
             return param * (value / 100) ;
         end
     elseif value1 == 1 then
-        local count = unit:getParameter("hitCounter");
+        local count = unit:getParameter("179_HitCounter");
         if count ~= "" then
             count = tonumber(count) + 1;
             if count >= 99 then
@@ -7711,6 +9194,9 @@ end
 
 --相手が状態異常のとき
 function id_97(unit,other,condition,value,value1,value2,value3)
+    if other == nil then
+        return 0;
+    end
     local cnt = 0
     for _,v in pairs(getBadStatusList()) do
         if other:getTeamUnitCondition():findConditionValue(v) > 0 then
@@ -7835,6 +9321,10 @@ end
 
 --value1のスキルタイプにのみ発動。かつ自動削除
 function id_105(unit,other,condition,value,value1,value2,value3)
+    if value2 == 1 then
+        condition:setRemoveOnResetState(true);
+    end
+    
     local skill = unit:getActiveBattleSkill();
     if skill == nil then
         return 0;
@@ -7848,11 +9338,6 @@ function id_105(unit,other,condition,value,value1,value2,value3)
     if value1 == 7 and (skill:isBurst2() == false or type ~= 2) then
         return 0;
     end
-
-    if value2 == 1 then
-        condition:setRemoveOnResetState(true);
-    end
-
     return value;
 end
 
@@ -10222,8 +11707,12 @@ function id_256(unit,other,condition,value,value1,value2,value3)
     return value;
 end
 
--- 出血レベル
+-- 出血レベル（相手の出血Lvがvalue1以上のとき）
+-- value2=1でクリティカル時のみ。クリティカル確定後に評価される与ダメ等で使う（クリティカル率は確定前に評価されるので使えない）
 function id_257(unit,other,condition,value,value1,value2,value3)
+    if value2 == 1 and not unit:getTeamUnitCondition():getDamageAffectInfo().critical then
+        return 0;
+    end
     local buff = other:getTeamUnitCondition():findConditionWithGroupID(21011)
     if buff ~= nil and buff:getValue5() >= value1 then
         return value
@@ -10772,7 +12261,10 @@ function id_288(unit,other,condition,value,value1,value2,value3)
     return value;
 end
 
-function id_289(unit,other,condition,value,value1,value2,value3)
+function id_289(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value1 ~= 0 then
+        return moveType(unit,value,value1);
+    end
     return value;
 end
 
@@ -10792,14 +12284,26 @@ function id_291(unit,other,condition,value,value1,value2,value3)
 end
 
 --効果対象がvalue1族かつvalue2攻撃のみ
-function id_292(unit,other,condition,value,value1,value2,value3)
-    if unit:getRaceType() == value1 then
-        return moveType(unit,value,value2)
+--効果対象がvalue1族かつvalue2攻撃のみ（value5に1で種族判定を反転）
+function id_292(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value5 ~= 1 then
+        if unit:getRaceType() == value1 then
+            return moveType(unit,value,value2)
+        end
+    else
+        ---value5に1で反転（value1族以外で発動）
+        if unit:getRaceType() ~= value1 then
+            return moveType(unit,value,value2)
+        end
     end
     return 0;
 end
 
 function id_293(unit,other,condition,value,value1,value2,value3)
+    --スキル・奥義中のみ
+    if value2 == 1 then
+        condition:setRemoveOnResetState(true);
+    end
     value = value * summoner.Utility.getUnitHealthRate(unit)
     return moveType(unit,value,value1)
 end
@@ -11358,14 +12862,19 @@ function id_343(unit,other,condition,value,value1,value2,value3)
     return moveType(unit,value,value3);
 end
 
---効果発動者がリーダーかつ効果対象がX族
-function id_344(unit,other,condition,value,value1,value2,value3)
+--効果発動者がリーダーかつ効果対象がX族（value4がある時は逆転）
+function id_344(unit,other,condition,value,value1,value2,value3,value4)
     if unit:getIsLeader() then
         return value;
     end
 
-    local value = id_16(unit,other,condition,value,value1,value2,value3);
-    if value == 0 then
+    local isRace = id_16(unit,other,condition,value,value1,value2,value3) ~= 0;
+    --value4が0以外の場合は判定を逆にする（X族ではない時）
+    if value4 ~= nil and value4 ~= 0 then
+        isRace = not isRace;
+    end
+
+    if not isRace then
         return 0;
     end
     return value;
@@ -11580,7 +13089,7 @@ function id_359(unit,other,condition,value,value1,value2,value3)
 end
 
 function id_360(unit,other,condition,value,value1,value2,value3)
-    if value2 == 0 then
+    if value2 == 0 and value3 ~= 1 then
         local raceBox = {}
         for i = 0,7 do
             local teamUnit = unit:getTeam():getTeamUnit(i);
@@ -11953,8 +13462,8 @@ function id_391(unit,other,condition,value,value1,value2,value3)
     return value;
 end
 
-function id_392(unit,other,condition,value,value1,value2,value3)
-    return value;
+function id_392(unit,other,condition,value,value1,value2,value3,value4)
+    return moveType(unit,value,value4);
 end
 
 function id_393(unit,other,condition,value,value1,value2,value3)
@@ -12151,6 +13660,9 @@ function id_412(unit,other,condition,value,value1,value2,value3,value4,value5)
         if enemyUnit:getRaceType() == v then
             flg = true
         end
+    end
+    if not flg then
+        value = 0;
     end
     return value
 end
@@ -12561,6 +14073,14 @@ end
 --自身の次に使用する奥義系統の付与重複回数判定(該当の系列使用時に解除)
 function id_453(unit,other,condition,value,value1,value2,value3)
 
+    ---value1の技を使用中に付与された場合は、その技では消費せず付与前の段階分だけを返す
+    if value3 ~= 0 then
+        local flgBuff = unit:getTeamUnitCondition():findConditionWithID(value3);
+        if flgBuff ~= nil then
+            return flgBuff:getValue2();
+        end
+    end
+
     if value1 > 0 then
         local skill = unit:getActiveBattleSkill();
 
@@ -12635,7 +14155,17 @@ function id_461(unit,other,condition,value,value1,value2,value3)
     return value;
 end
 
-function id_462(unit,other,condition,value,value1,value2,value3)
+function id_462(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value2 ~= 0 then
+        ---value2 : 物理／魔法／クリティカル判定
+        return moveType(unit,value,value2)
+    elseif value3 ~= 0 then
+        ---value3 : 保持者の属性で判定（旧実装は value4 を参照しており引数に無く nil のため常に0だった）
+        return elementType(unit,value,value3)
+    elseif value4 ~= 0 then
+        ---value4 : 攻撃の属性で判定（保持者が受けた／撃った攻撃の属性）
+        return attackElementType(unit,value,value4)
+    end
     return value;
 end
 
@@ -13100,6 +14630,10 @@ function id_491(unit,other,condition,value,value1,value2,value3,value4,value5)
             return value;
         end
 
+        if value5 == 1 then
+            condition:setRemoveOnResetState(true);
+        end
+
         local per =  targetUnit:getHPPercent() * 100;
         local hpRatio = per / 100;
         local inverseRatio = 1 - hpRatio;
@@ -13240,6 +14774,703 @@ function id_499(unit,other,condition,value,value1,value2,value3)
 end
 
 function id_506(unit,other,condition,value,value1,value2,value3)
+    return value;
+end
+
+function id_507(unit,other,condition,value,value1,value2,value3)
+    --相手が巨大ボス
+    local target = getAncestorUnit(other);
+    if target:getSize() == 3 then
+        --HP回復量アップを強制適用
+        local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
+        value = value * rate;
+        if unit:getHP() >= 1 then
+            return value;
+        end
+    end
+    return 0;
+end
+
+function id_508(unit,other,condition,value,value1,value2,value3)
+    return value;
+end
+
+function id_509(unit,other,condition,value,value1,value2,value3,value4)
+    local ancestorUnit = getAncestorUnit(unit);
+    local attribute = ancestorUnit:getTeamUnitCondition():getDamageAffectInfo().skillAttribute;
+    if attribute ~= value4 and value4 ~= 0 then
+        return 0;
+    end
+
+    --unitがなければエラーを避けるためにこの時点でもうOKしちゃう
+    if ancestorUnit == nil then
+        return value;
+    end
+
+    --スキル・奥義種別判定
+    if value3 > 0 then
+        local skill = ancestorUnit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value3 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value3 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value3 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value3 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value3 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value3 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+    return value;
+end
+
+function id_510(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value4 == 0 then
+        local ancestorUnit = getAncestorUnit(unit);
+        if ancestorUnit == nil then
+            return 0;
+        end
+
+        local caster = getAncestorUnit(condition:getCaster());
+        if caster == nil then
+            return 0;
+        end
+
+        local target = caster;
+        if value3 == 1 then
+            target = ancestorUnit;
+        end
+
+        --性別判定
+        if ancestorUnit:getSexuality() == value1 then
+            --瀕死判定
+            if summoner.Utility.getUnitHealthRate(target) < 0.4 then
+                local clacValue = value + value2;
+                return clacValue;
+            else
+                return value;
+            end
+        end
+        return 0;
+    end
+    return value;
+end
+
+function id_511(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local ancestorUnit = getAncestorUnit(unit);
+    local ancestorOther = getAncestorUnit(other);
+    --スキル・奥義中のみ
+    if value1 == 1 then
+        condition:setRemoveOnResetState(true);
+    end
+    --スキル・奥義種別判定
+    if value2 > 0 then
+        local skill = ancestorUnit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value2 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value2 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value2 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value2 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value2 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value2 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+    --HP%判定
+    if ancestorOther == nil then return 0; end
+    local per =  ancestorOther:getHPPercent() * 100;
+    if value4 == 0 then
+        if per >= value3 then
+            return value;
+        end
+    elseif value4 == 1 then
+        if per <= value3 then
+            return value;
+        end
+    end
+    return 0;
+end
+
+function id_512(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local ancestorUnit = getAncestorUnit(unit);
+    local ancestorOther = getAncestorUnit(other);
+    --スキル・奥義中のみ
+    if value1 == 1 then
+        condition:setRemoveOnResetState(true);
+    end
+    --スキル・奥義種別判定
+    if value2 > 0 then
+        local skill = ancestorUnit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value2 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value2 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value2 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value2 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value2 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value2 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+    --ブレイク判定
+    if ancestorOther == nil then return 0; end
+    if ancestorOther:isBreak() then
+        return value;
+    end
+    return 0;
+end
+
+function id_513(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local ancestorUnit = getAncestorUnit(unit);
+    if ancestorUnit == nil then
+        return value;
+    end
+
+    if value1 == 1 then
+        --スキル・奥義中のみ
+        if value1 == 2 then
+            condition:setRemoveOnResetState(true);
+        end
+        --スキル・奥義種別判定
+        if value3 > 0 then
+            local skill = ancestorUnit:getActiveBattleSkill();
+            if skill == nil then
+                return 0;
+            elseif value3 == 1 then
+                if skill:getSkillType() ~= 1 then
+                    return 0;
+                end
+            elseif value3 == 2 then
+                if skill:getSkillType() ~= 2 then
+                    return 0;
+                end
+            elseif value3 == 7 then
+                if not skill:isBurst2() then
+                    return 0;
+                end
+            elseif value3 == 8 then
+                if not skill:isPhantomBulletAny() then
+                    return 0;
+                end
+            elseif value3 == 9 then
+                if not skill:isBurst3() then
+                    return 0;
+                end
+            elseif value3 == 10 then
+                if not skill:isBurst2() and not skill:isBurst3() then
+                    return 0;
+                end
+            end
+        end
+
+        ---HP1時が最大valueになるように調整
+        local maxHP = ancestorUnit:getCalcHPMAX() - 1
+        local nowHP = ancestorUnit:getHP() - 1
+        if nowHP < 0 then nowHP = 0 end
+        local rate = 1 - (nowHP / maxHP)
+        local valueCalc = value * rate + value4
+        return moveType(ancestorUnit,valueCalc,value5);
+    end
+    return moveType(ancestorUnit,value,value5);
+end
+
+function id_514(unit,other,condition,value,value1,value2,value3)
+    return value;
+end
+
+function id_515(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_516(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value1 > 0 then
+        local skill = unit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value1 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value1 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value1 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value1 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value1 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value1 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+
+    if value2 ~= 0 then
+        return moveType(unit,value,value2);
+    elseif value3 ~= 0 then
+        return elementType(unit,value,value3);
+    elseif value4 ~= 0 then
+        return attackElementType(unit,value,value4);
+    elseif value5 ~= 0 then
+        return raceType(unit,value,value5);
+    end
+    return value;
+end
+
+function id_517(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local cond = unit:getTeamUnitCondition():findConditionWithID(value1);
+    if cond ~= nil then
+        return value;
+    end
+    return 0;
+end
+
+function id_518(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return moveType(unit,value,value3);
+end
+
+function id_519(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_520(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local ID = 52000 + (unit:getIndex() * 10);
+    local buff = unit:getTeamUnitCondition():addCondition(ID,238,0,999999,0);
+    buff:setScriptID(520);
+    buff:setValue1(value1);
+    buff:setValue2(value2);
+    buff:setValue3(value3);
+    buff:setValue4(value4);
+    buff:setValue5(value5);
+    return value;
+end
+
+--攻撃してきた相手がいずれかのbaseIDのとき
+function id_521(unit,other,condition,value,value1,value2,value3)
+    local ancestorUnit = getAncestorUnit(other);
+    if ancestorUnit == nil then
+        return value;
+    end
+
+    if ancestorUnit:getBaseID3() == value1 or ancestorUnit:getBaseID3() == value2 or ancestorUnit:getBaseID3() == value3 then
+        return value;
+    end
+    return 0;
+end
+
+function id_522(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_523(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+--この行動中かつ相手が状態異常のとき
+function id_524(unit,other,condition,value,value1,value2,value3)
+    local cnt = 0
+    for _,v in pairs(getBadStatusList()) do
+        if other:getTeamUnitCondition():findConditionValue(v) > 0 then
+            cnt = cnt + 1;
+        end
+    end
+    if cnt == 0 then
+        return 0;
+    end
+
+    return value;
+end
+
+function id_525(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_526(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_527(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value1 > 0 then
+        local skill = unit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value1 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value1 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value1 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value1 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value1 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value1 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+
+    if value2 ~= 0 then
+        return moveType(unit,value,value2);
+    elseif value3 ~= 0 then
+        return elementType(unit,value,value3);
+    elseif value4 ~= 0 then
+        return attackElementType(unit,value,value4);
+    elseif value5 ~= 0 then
+        return raceType(unit,value,value5);
+    end
+    return value;
+end
+
+function id_528(unit,other,condition,value,value1,value2,value3,value4,value5,skill)
+    if value3 == 2 or value3 == 3 then
+        condition:setRemoveOnResetState(true);
+    end
+
+    if value1 > 0 then
+        local skill = unit:getActiveBattleSkill();
+        if skill == nil then
+            return 0;
+        elseif value1 == 1 then
+            if skill:getSkillType() ~= 1 then
+                return 0;
+            end
+        elseif value1 == 2 then
+            if skill:getSkillType() ~= 2 then
+                return 0;
+            end
+        elseif value1 == 7 then
+            if not skill:isBurst2() then
+                return 0;
+            end
+        elseif value1 == 8 then
+            if not skill:isPhantomBulletAny() then
+                return 0;
+            end
+        elseif value1 == 9 then
+            if not skill:isBurst3() then
+                return 0;
+            end
+        elseif value1 == 10 then
+            if not skill:isBurst2() and not skill:isBurst3() then
+                return 0;
+            end
+        end
+    end
+
+    if value2 ~= 0 then
+        return moveType(unit,value,value2);
+    end
+    return 0;
+end
+
+function id_529(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_530(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return moveType(unit,value,value5);
+end
+
+function id_531(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value1 ~= 0 then
+        return moveType(unit,value,value1);
+    elseif value2 ~= 0 then
+        return elementType(unit,value,value2);
+    elseif value3 ~= 0 then
+        return attackElementType(unit,value,value3);
+    elseif value4 ~= 0 then
+        return raceType(unit,value,value4);
+    end
+    return value;
+end
+
+--value1〜value4のいずれかのconditionIDを持っているか（0は判定しない）。id_532 と addCondition の532分岐で共用
+function hasAnyConditionID(unit,value1,value2,value3,value4)
+    local cond = unit:getTeamUnitCondition();
+    if value1 ~= 0 and cond:findConditionWithID(value1) ~= nil then
+        return true;
+    end
+    if value2 ~= 0 and cond:findConditionWithID(value2) ~= nil then
+        return true;
+    end
+    if value3 ~= 0 and cond:findConditionWithID(value3) ~= nil then
+        return true;
+    end
+    if value4 ~= 0 and cond:findConditionWithID(value4) ~= nil then
+        return true;
+    end
+    return false;
+end
+
+--指定したバフが自身にかかっていれば発動（value5に1でバフ判定を反転＝かかっていなければ発動）。id_196 の付与判定あり版
+function id_532(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if hasAnyConditionID(unit,value1,value2,value3,value4) ~= (value5 == 1) then
+        return value;
+    end
+    return 0;
+end
+
+---クエスト開始時の種族数×加算（加算は addCondition 側で完了しているため発動判定は素通し）
+function id_533(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_534(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value4 == 0 or value4 == 2 then
+        local countBase = condition:getCaster();
+        if countBase == nil then
+            ---レイドのフィールド効果など caster が設定されない経路ではバフ保持者を基準にする
+            countBase = unit;
+        end
+        local countUnit = getAncestorUnit(countBase);
+        local targetTeam = countUnit:getTeam();
+        if targetTeam == nil then
+            return 0;
+        end
+        if value1 == 1 then
+            ---相手チームを取得
+            if targetTeam ~= megast.Battle:getInstance():getTeam(true) then
+                targetTeam = megast.Battle:getInstance():getTeam(true);
+            else
+                targetTeam = megast.Battle:getInstance():getTeam(false);
+            end
+            if targetTeam == nil then
+                return 0;
+            end
+        end
+        local box = {};
+        for i = 0,7 do
+            ---getTeamUnit は force 省略で死亡ユニットに nil を返すため、これがそのまま生存判定になる
+            local teamUnit = targetTeam:getTeamUnit(i);
+            if teamUnit ~= nil then
+                if value2 == 1 then
+                    box[teamUnit:getRaceType()] = true;
+                else
+                    box[teamUnit:getElementType()] = true;
+                end
+            end
+        end
+        local max = 5;
+        if value2 == 1 then
+            max = 8;
+        end
+        local count = 0;
+        for i = 1,max do
+            if box[i] then
+                count = count + 1;
+            end
+        end
+        if count <= 0 then
+            return 0;
+        end
+        if value4 == 2 then
+            ---value4=0 は付与判定側で倍率を確定済みなので、ここでは生存チェックだけ行う
+            value = value * count;
+        end
+    end
+    return moveType(unit,value,value3);
+end
+
+function id_535(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value4 ~= 0 then
+        ---value4 : 保持者の属性で判定
+        return elementType(unit,value,value4);
+    elseif value5 ~= 0 then
+        ---value5 : 攻撃の属性で判定（保持者が受けた／撃った攻撃の属性）
+        return attackElementType(unit,value,value5);
+    end
+    return value;
+end
+
+function id_536(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value4 ~= 0 then
+        ---value4 : 保持者の属性で判定
+        return elementType(unit,value,value4);
+    elseif value5 ~= 0 then
+        ---value5 : 攻撃の属性で判定
+        return attackElementType(unit,value,value5);
+    end
+    return value;
+end
+
+function id_537(unit,other,condition,value,value1,value2,value3,value4,value5)
+    ---wave 分の加算は付与判定側で確定済みなのでここでは判定のみ
+    if value3 ~= 0 then
+        ---value3 : 物理／魔法／クリティカル判定
+        return moveType(unit,value,value3);
+    elseif value4 ~= 0 then
+        ---value4 : 攻撃の属性で判定
+        return attackElementType(unit,value,value4);
+    end
+    return value;
+end
+
+function id_538(unit,other,condition,value,value1,value2,value3,value4,value5)
+    ---倍率は付与判定側で確定済みなのでここは素通し
+    return value;
+end
+
+--味方（自身含む・生存）のうち kind(0か1=属性・2=種族) が id に一致するユニット数
+function countTeamUnitsByKind(unit, kind, id)
+    local owner = getAncestorUnit(unit);
+    local team = owner:getTeam();
+    local count = 0;
+    if team ~= nil then
+        for i = 0,7 do
+            local teamUnit = team:getTeamUnit(i);
+            if teamUnit ~= nil then
+                if kind == 2 then
+                    if teamUnit:getRaceType() == id then
+                        count = count + 1;
+                    end
+                elseif teamUnit:getElementType() == id then
+                    count = count + 1;
+                end
+            end
+        end
+    end
+    return count;
+end
+
+--効果量＋味方の指定属性(種族)数×value1。value5=0 は付与判定側で確定済み、value5=1 はここで毎回数える。value4: 物理／魔法／クリティカル判定
+function id_539(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value5 == 1 then
+        value = value + value1 * countTeamUnitsByKind(unit, value2, value3);
+    end
+    if value4 ~= 0 then
+        return moveType(unit,value,value4);
+    end
+    return value;
+end
+
+--発動するたびにダメージ%を積み上げる（倍率は付与判定側で確定済みなのでここは素通し）
+function id_540(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+--自分のHPがvalue1％以上value2％以下の時に発動（value3: 1で装備攻撃のみ / value4: 0判定無し 1物理 2魔法 3クリティカル）。197と59の合成
+function id_541(unit,other,condition,value,value1,value2,value3,value4,value5)
+    local hp = unit:getHPPercent() * 100;
+    if hp < value1 or hp > value2 then
+        return 0;
+    end
+    if value3 == 1 then
+        local type = unit:getTeamUnitCondition():getDamageAffectInfo().skillType;
+        if type ~= 3 and type ~= 6 then
+            return 0;
+        end
+    end
+    return moveType(unit,value,value4);
+end
+
+--最終Wave判定で効果量を倍にする（倍率は付与判定側で確定済み）。value4で攻撃タイプ判定（0:判定無し/1:物理/2:魔法/3:クリティカル）
+function id_542(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return moveType(unit,value,value4);
+end
+
+--出血Lvに応じて効果量を加算（value2=1 のときだけここで数える。付与時確定なら攻撃タイプ判定のみ）
+function id_543(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if value2 == 1 then
+        value = value + value1 * getBleedLevel(unit, value4);
+    end
+    return moveType(unit,value,value3);
+end
+
+--【MEGA_D-9599】バフ無効化アビリティ。効果量は使わないので素通し（無効化の判定はC++側）
+function id_544(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return value;
+end
+
+function id_545(unit,other,condition,value,value1,value2,value3,value4)
+    return moveType(unit,value,value4);
+end
+
+--自分のHPがvalue1％以上の時、効果量＋味方の指定種族(属性)数×value2（value4で上限）。発動のたびに数える
+function id_547(unit,other,condition,value,value1,value2,value3,value4,value5)
+    if unit:getHPPercent() * 100 < value1 then
+        return 0;
+    end
+    local kind = 2;
+    if value5 == 1 then
+        kind = 1;
+    end
+    value = value + value2 * countTeamUnitsByKind(unit, kind, value3);
+    if value4 > 0 and value > value4 then
+        value = value4;
+    end
     return value;
 end
 
@@ -13452,7 +15683,8 @@ function updateCondition(unit, condition, type, dt, value, value1, value2, value
 
     if condition:getScriptID() == 443 then
         ---wave数が更新されたら動く
-        if condition:getValue5() < megast.Battle:getInstance():getWaveNum() and megast.Battle:getInstance():getBattleState() == kBattleState_active then
+        ---PvPは開始時奥義ゲージ・開始装備CTのルール設定に従うので、奥義ゲージUPも装備の使用可能化もしない
+        if condition:getValue5() < megast.Battle:getInstance():getWaveNum() and megast.Battle:getInstance():getBattleState() == kBattleState_active and not megast.Battle:getInstance():isPvp() then
             condition:setValue5(megast.Battle:getInstance():getWaveNum())
             unit:addSPWithPvpCorrection(value)
             local battleSkill = nil
@@ -13570,7 +15802,8 @@ function updateCondition(unit, condition, type, dt, value, value1, value2, value
             -- 必要種類数
             local needNum = 1
             ---value1~4の装備がneedNum種類あるか確認
-            if findBaseWeaponId(unit, value1, value2, value3, value4, needNum) then
+            ---PvPは開始時奥義ゲージのルール設定に従うので加算しない
+            if not megast.Battle:getInstance():isPvp() and findBaseWeaponId(unit, value1, value2, value3, value4, needNum) then
                 unit:addSPWithPvpCorrection(value);
             end
             condition:setValue5(9999)
@@ -13582,10 +15815,101 @@ function updateCondition(unit, condition, type, dt, value, value1, value2, value
             -- 必要種類数
             local needNum = 2
             ---value1~4の装備がneedNum種類あるか確認
-            if findBaseWeaponId(unit, value1, value2, value3, value4, needNum) then
+            ---PvPは開始時奥義ゲージのルール設定に従うので加算しない
+            if not megast.Battle:getInstance():isPvp() and findBaseWeaponId(unit, value1, value2, value3, value4, needNum) then
                 unit:addSPWithPvpCorrection(value);
             end
             condition:setValue5(9999)
+        end
+    end
+
+    if condition:getScriptID() == 520 then
+        --summoner.Utility.messageByEnemy(BattleControl:get():getBattleMusicTimerMusicName());
+        local ancestorUnit = getAncestorUnit(unit);
+        local ID = 520000 + (ancestorUnit:getIndex() * 10);
+        local findBuff = ancestorUnit:getTeamUnitCondition():findConditionWithID(ID);
+        if findBuff == nil then
+            local deadBuff = ancestorUnit:getTeamUnitCondition():addCondition(ID,240,0,999999,0);
+            deadBuff:setScriptID(520);
+            deadBuff:setValue1(value1);
+            deadBuff:setValue2(value2);
+            deadBuff:setValue3(value3);
+            deadBuff:setValue4(value4);
+            deadBuff:setValue5(value5);
+        end
+
+        local musicName = {
+            [1] = "LOSTWORD_REIMU",
+            [2] = "LOSTWORD_MARISA",
+            [3] = "LOSTWORD_YOUMU",
+            [4] = "LOSTWORD_YUYUKO"
+        };
+        local cond = ancestorUnit:getTeamUnitCondition():findConditionWithID(condition:getValue2());
+        if cond ~= nil then
+            if condition:getValue5() ~= 0 then
+                local conditionSize = ancestorUnit:getTeamUnitCondition():getAllConditionsSize();
+                if conditionSize == 0 then return 0 end
+                for i = 0,(conditionSize - 1) do
+                    local buff = ancestorUnit:getTeamUnitCondition():getAllConditionsAt(i);
+                    if buff ~= nil then
+                        if buff:getConditionTypeAsInt() == condition:getValue5() then
+                            if buff:getID() == condition:getValue2() then
+                                local nowMusic = BattleControl:get():getBattleMusicTimerMusicName();
+                                if nowMusic ~= nil then
+                                    if nowMusic == musicName[condition:getValue1()] or nowMusic == musicName[condition:getValue1()].."_ONESHOT" then
+                                        buff:setValue(condition:getValue3());
+                                        buff:setThumbnailID(condition:getValue4());
+                                    else
+                                        buff:setValue(0);
+                                        buff:setThumbnailID(0);
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            else
+                local nowMusic = BattleControl:get():getBattleMusicTimerMusicName();
+                if nowMusic ~= nil then
+                    if nowMusic == musicName[condition:getValue1()] or nowMusic == musicName[condition:getValue1()].."_ONESHOT" then
+                        cond:setValue(condition:getValue3());
+                        cond:setThumbnailID(condition:getValue4());
+                    else
+                        cond:setValue(0);
+                        cond:setThumbnailID(0);
+                    end
+                end
+            end
+            megast.Battle:getInstance():updateConditionView();
+        end
+    end
+
+    if condition:getScriptID() == 528 then
+        local flg = false;
+        if unit:getUnitState() ~= kUnitState_skill then
+            flg = true;
+        end
+
+        if flg then
+            unit:getTeamUnitCondition():removeCondition(condition);
+            local unitTeam = unit:getTeam();
+            local targetTeam = nil;
+            if unitTeam == megast.Battle:getInstance():getTeam(true) then
+                targetTeam = megast.Battle:getInstance():getTeam(true);
+            else
+                targetTeam = megast.Battle:getInstance():getTeam(false);
+            end
+
+            for i = 0,6 do
+            local myTeamUnit = targetTeam:getTeamUnit(i);
+                if myTeamUnit ~= nil then
+                    local cond = myTeamUnit:getTeamUnitCondition():findConditionWithID(condition:getValue1());
+                    if cond ~= nil then
+                        myTeamUnit:getTeamUnitCondition():removeCondition(cond);
+                    end
+                end
+            end
+            megast.Battle:getInstance():updateConditionView();
         end
     end
 
@@ -13655,21 +15979,52 @@ function teamUnitOut(unit, condition, type, dt, value, value1, value2, value3, v
         unit:setParameter(key,"0");
     end
 
-    ---ボス死亡時にプレイヤー側から特定バフを削除
-    local deleteIdBox = {274,277,283,306}
-    for _,v in ipairs(deleteIdBox) do
-        if condition:getScriptID() == v then
-            local unitTeam = unit:getTeam()
-            local targetTeam = nil
-            if unitTeam ~= megast.Battle:getInstance():getTeam(true) then
-                targetTeam = megast.Battle:getInstance():getTeam(true)
+    if condition:getScriptID() == 520 then
+        local ancestorUnit = getAncestorUnit(unit);
+        local cond = ancestorUnit:getTeamUnitCondition():findConditionWithID(condition:getValue2());
+        if cond ~= nil then
+            if condition:getValue5() ~= 0 then
+                local conditionSize = ancestorUnit:getTeamUnitCondition():getAllConditionsSize();
+                if conditionSize == 0 then return 0 end
+                for i = 0,(conditionSize - 1) do
+                    local buff = ancestorUnit:getTeamUnitCondition():getAllConditionsAt(i);
+                    if buff ~= nil then
+                        if buff:getConditionTypeAsInt() == condition:getValue5() then
+                            -- buff:setValue(0);
+                            buff:setThumbnailID(0);
+                        end
+                    end
+                end
             else
-                targetTeam = megast.Battle:getInstance():getTeam(false)
+                -- cond:setValue(0);
+                cond:setThumbnailID(0);
             end
-            for i = 0,6 do
-                local myTeamUnit = targetTeam:getTeamUnit(i)
-                if myTeamUnit ~= nil then
-                    myTeamUnit:getTeamUnitCondition():removeConditionWithID(condition:getID())
+        end
+    end
+
+    ---ボス死亡時にプレイヤー側から特定バフを削除
+    ---C++はtype240の先頭1件しかteamUnitOutへ渡さないため、永続の死亡時フラグ(473/492等)と共存すると
+    ---引数のconditionにマーカーが乗らない。退場ユニットの全conditionを走査して判定する(MEGA_D-5644再発対応)
+    local deleteIdBox = {274,277,283,306}
+    local deleteCondSize = unit:getTeamUnitCondition():getAllConditionsSize()
+    for i = 0, (deleteCondSize - 1) do
+        local deadCond = unit:getTeamUnitCondition():getAllConditionsAt(i)
+        if deadCond ~= nil then
+            for _,v in ipairs(deleteIdBox) do
+                if deadCond:getScriptID() == v then
+                    local unitTeam = unit:getTeam()
+                    local targetTeam = nil
+                    if unitTeam ~= megast.Battle:getInstance():getTeam(true) then
+                        targetTeam = megast.Battle:getInstance():getTeam(true)
+                    else
+                        targetTeam = megast.Battle:getInstance():getTeam(false)
+                    end
+                    for j = 0,6 do
+                        local myTeamUnit = targetTeam:getTeamUnit(j)
+                        if myTeamUnit ~= nil then
+                            myTeamUnit:getTeamUnitCondition():removeConditionWithID(deadCond:getID())
+                        end
+                    end
                 end
             end
         end
@@ -13802,6 +16157,11 @@ function entirelyConditionValue(unit, target, type, value, scriptID, value1, val
     end
 
     if scriptID == 473 then
+        --クエスト開始からvalue5秒経過で効果終了（0なら時間制限なし）
+        if value5 ~= 0 and BattleControl:get():getTime() > value5 then
+            return 0;
+        end
+
         if value3 == 0 then
             local buffFlg = unit:getTeamUnitCondition():findConditionWithID(47301);
             if buffFlg ~= nil then
@@ -13850,6 +16210,45 @@ function entirelyConditionValue(unit, target, type, value, scriptID, value1, val
             return value
         end
         return 0
+    end
+
+    if scriptID == 510 then
+        if value4 == 1 then
+            --性別判定
+            if target:getSexuality() == value1 then
+                local targetUnit = unit;
+                if value3 == 1 then
+                    targetUnit = target;
+                end
+
+                --瀕死判定
+                if summoner.Utility.getUnitHealthRate(targetUnit) < 0.4 then
+                    local clacValue = value + value2;
+                    return clacValue;
+                else
+                    return value;
+                end
+            end
+            return 0;
+        end
+    end
+
+    if scriptID == 360 and value3 == 1 then
+        ---生存している味方ユニットの種族数をカウント
+        local raceBox = {}
+        for i = 0,7 do
+            local teamUnit = unit:getTeam():getTeamUnit(i);
+            if teamUnit ~= nil then
+                raceBox[teamUnit:getRaceType()] = true
+            end
+        end
+        local count = 0;
+        for i,flg in pairs(raceBox) do
+            if flg then
+                count = count + 1
+            end
+        end
+        return value * count;
     end
 
     return value
@@ -14034,6 +16433,22 @@ end
 function findWeapon(unit,weaponId)
     local buff = unit:getTeamUnitCondition():findConditionWithID(weaponId);
     return buff ~= nil
+end
+
+---出血Lvを返す（出血していなければ0）。value5 が 0 の古い出血は Lv1 扱い（224/2242/523 と同じ補正）
+function getBleedLevel(unit, maxLevel)
+    local bleed = unit:getTeamUnitCondition():findConditionWithGroupID(21011);
+    if bleed == nil then
+        return 0;
+    end
+    local level = bleed:getValue5();
+    if level == 0 then
+        level = 1;
+    end
+    if maxLevel > 0 and level > maxLevel then
+        level = maxLevel;
+    end
+    return level;
 end
 
 function setDisPriority(value, con)

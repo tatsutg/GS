@@ -616,6 +616,7 @@ function class:addSP(unit)
 end
 
 function class:autoHealReverse(unit)
+    unit:getTeamUnitCondition():StopConditionDataEntirely(7)
     ---バフ設定
     local MINUS_BP_BUFF_LIST = {}
     local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();
@@ -626,7 +627,8 @@ function class:autoHealReverse(unit)
             local cond = unit:getTeamUnitCondition():getAllConditionsAt(i);
             if cond ~= nil and cond:getConditionTypeAsInt() == 7 then
                 if cond:getValue() > 0 then
-                    if cond:getValue4() == 2061145 then
+                    ---2004349は自然回復を判定するフラグになっているので使い回す場合は絶対にこの数値を変えないこと
+                    if cond:getValue4() == 2004349 then
                         ---バフリスト作成(割合)
                         MINUS_BP_BUFF_LIST[i] = {
                             ID = 0,

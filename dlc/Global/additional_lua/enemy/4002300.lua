@@ -359,6 +359,7 @@ function class:start(event)
     event.unit:updateHateTarget();
 
     ---ボスギミック
+    self.startWaveFlg = false;
     self.hpFlg = false;
     self.hp0Flg = false;
     self.idleTime = 0;
@@ -374,7 +375,10 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    self:startSummon();
+    self.startWaveFlg = true;
+    if megast.Battle:getInstance():isHost() then
+        self:startSummon();
+    end
     for i = 0,2 do
         self:execAddBuff(event.unit,self.FRIEND_COUNT_BUFF);
     end
@@ -383,9 +387,16 @@ end
 
 function class:startSummon()
     self:MultipleSummon(self.gameUnit,4002302,1);   --キングレキュオン召喚
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,7,1);
     self:MultipleSummon(self.gameUnit,4002304,1);   --キングミキュオン召喚
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,7,2);
     self:MultipleSummon(self.gameUnit,4002305,1);   --キングモキュオン召喚
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,7,3);
+
     self:showMessage(self.SUMMON_MESSAGE_LIST);
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,8,1);
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,8,2);
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,8,3);
     self:friendAddBuff();
 end
 
@@ -399,7 +410,9 @@ function class:update(event)
     event.unit:setReduceHitStop(self.GD.hitStop,1)---ヒットストップ無効or時止め無効
 
     ---棒立ち対策
-    self:checkBattleState(event.unit,event.deltaTime);
+    if self.startWaveFlg then
+        self:checkBattleState(event.unit,event.deltaTime);
+    end
 
     ---HP奥義中は常に無敵
     if self.hpFLG then
@@ -507,7 +520,19 @@ function class:findFriendBuff(unit)
                 self:execAddBuff(myTeamUnit,self.BUFF_LIST[1]);
             end
         end
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,9,1);
     end
+end
+
+function class:receive9(args)
+    local myTeam = megast.Battle:getInstance():getTeam(true);
+    for i = 0, 3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            self:execAddBuff(myTeamUnit,self.BUFF_LIST[1]);
+        end
+    end
+    return 1;
 end
 
 ---------------------------------------------------------------------------------
@@ -556,7 +581,9 @@ function class:takeAttack(event)
     end
 
     self:findFriend();
-    self:attackFriendSummon(self.friendCount);
+    if megast.Battle:getInstance():isHost() then
+        self:attackFriendSummon(self.friendCount);
+    end
     self:findFriend();  --現状の雑魚数取得
     self:friendCountBuff(event.unit,self.friendCount);  --雑魚の数からバフ数値の変更監視
 
@@ -622,20 +649,32 @@ function class:enemySummon(Num)   --召喚回数
             infoFlg1 = true;
             self.summonCountRe = self.summonCountRe + 1;
             self:MultipleSummon(self.gameUnit,4002302,1);   --キングレキュオン召喚
+            megast.Battle:getInstance():sendEventToLua(self.scriptID,7,1);
         elseif rand == 2 then
             infoFlg2 = true;
             self.summonCountMi = self.summonCountMi + 1;
             self:MultipleSummon(self.gameUnit,4002304,1);   --キングミキュオン召喚
+            megast.Battle:getInstance():sendEventToLua(self.scriptID,7,2);
         elseif rand == 3 then
             infoFlg3 = true;
             self.summonCountMo = self.summonCountMo + 1;
             self:MultipleSummon(self.gameUnit,4002305,1);   --キングモキュオン召喚
+            megast.Battle:getInstance():sendEventToLua(self.scriptID,7,3);
         end
     end
 
-    if infoFlg1 then self:showMessage(self.SUMMON_MESSAGE_LIST,1); end
-    if infoFlg2 then self:showMessage(self.SUMMON_MESSAGE_LIST,2); end
-    if infoFlg3 then self:showMessage(self.SUMMON_MESSAGE_LIST,3); end
+    if infoFlg1 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,1);
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,8,1);
+    end
+    if infoFlg2 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,2);
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,8,2);
+    end
+    if infoFlg3 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,3);
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,8,3);
+    end
     self:friendAddBuff();
 end
 
@@ -665,6 +704,28 @@ function class:friendAddBuff()   --召喚されたやつにバフをかける
     end
 end
 
+function class:receive7(args)
+    if args.arg == 1 then
+        self:MultipleSummon(self.gameUnit,4002302,1);   --キングレキュオン召喚
+    elseif args.arg == 2 then
+        self:MultipleSummon(self.gameUnit,4002304,1);   --キングミキュオン召喚
+    elseif args.arg == 3 then
+        self:MultipleSummon(self.gameUnit,4002305,1);   --キングモキュオン召喚
+    end
+    return 1;
+end
+
+function class:receive8(args)
+    if args.arg == 1 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,1);
+    elseif args.arg == 2 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,2);
+    elseif args.arg == 3 then
+        self:showMessage(self.SUMMON_MESSAGE_LIST,3);
+    end
+    return 1;
+end
+
 ---------------------------------------------------------------------------------
 -- takeSkill
 ---------------------------------------------------------------------------------
@@ -691,7 +752,9 @@ function class:takeSkill(event)
 
     if event.index == 1 or event.index == 2 or event.index == 3 then
         self:findFriend();
-        self:skillFriendSummon(self.friendCount);
+        if megast.Battle:getInstance():isHost() then
+            self:skillFriendSummon(self.friendCount);
+        end
         self:findFriend();  --現状の雑魚数取得
         self:friendCountBuff(event.unit,self.friendCount);  --雑魚の数からバフ数値の変更監視
         self:targetUnitStun(event.unit);
@@ -802,7 +865,7 @@ function class:takeDamageValue(event)
     if megast.Battle:getInstance():isHost() then
         ---ヘイトは全部手動で設定する
         local target = self:checkTargetUnit();
-        megast.Battle:getInstance():sendEventToLua(self.scriptID,5,target:getIndex());---ゲストにターゲットを送る
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,6,target:getIndex());---ゲストにターゲットを送る
         event.unit:setHateTarget(target);
         event.unit:updateHateTarget();
         ---ターゲットにバフ
@@ -870,6 +933,15 @@ function class:checkTargetUnit()
         end
     end
     return target
+end
+
+function class:receive6(args)
+    ---ヘイトは全部手動で設定する
+    local myTeam = megast.Battle:getInstance():getTeam(true);
+    local target = myTeam:getTeamUnit(args.arg)
+    self.gameUnit:setHateTarget(target)
+    self.gameUnit:updateHateTarget();
+    return 1
 end
 
 ----// takeBreakeDamageValue //-----------------------------------------------------------------------------

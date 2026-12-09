@@ -126,9 +126,8 @@ function class:start(event)
     self.skill2FLG = false
     self.skill5FLG = false
 
-    if self:findWeapon(event.unit,50331800) then
-        self.AURA_INTERVAL = self.AURA_INTERVAL + self.AURA_INTERVAL_WITH_TRUE_WEAPON
-    end
+    self.isTrueWeaponExtended = false
+    self:extendAuraIntervalByTrueWeapon(event.unit)
 
     self:setBuffBoxList()
     self.vanishFLG = false
@@ -142,12 +141,24 @@ function class:findWeapon(unit,weaponId)
     return buff ~= nil
 end
 
+---真装備によるカイガン時間の延長は、Waveをまたいでも1回だけ加算する
+function class:extendAuraIntervalByTrueWeapon(unit)
+    if self.isTrueWeaponExtended then
+        return false
+    end
+    if not self:findWeapon(unit,50331800) then
+        return false
+    end
+    self.isTrueWeaponExtended = true
+    self.AURA_INTERVAL = self.AURA_INTERVAL + self.AURA_INTERVAL_WITH_TRUE_WEAPON
+    return true
+end
+
 ---------------------------------------------------------------------------------
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    if self:findWeapon(event.unit,50331800) then
-        self.AURA_INTERVAL = self.AURA_INTERVAL + self.AURA_INTERVAL_WITH_TRUE_WEAPON
+    if self:extendAuraIntervalByTrueWeapon(event.unit) then
         self:setBuffBoxList()
     end
     return 1

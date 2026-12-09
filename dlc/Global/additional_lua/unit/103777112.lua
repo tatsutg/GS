@@ -8,7 +8,7 @@ function class:setBuffBoxList()
             ID = 103777112,
             BUFF_ID = 21,---物理被ダメージアップ
             VALUE = 100,
-            DURATION = 20,
+            DURATION = 25,
             ICON = 185,
             GROUP_ID = 2067,
             PRIORITY = 100,
@@ -55,8 +55,8 @@ function class:enemyAddBuffSpecial(unit,buffBox)
             if bloodLevel == nil then
                 bloodLevel = 0
             end
-            buffBox.VALUE = 100 + ( 70 * bloodLevel )
-            buffBox.PRIORITY = 100 + ( 70 * bloodLevel )
+            buffBox.VALUE = 100 + ( 100 * bloodLevel )
+            buffBox.PRIORITY = 100 + ( 100 * bloodLevel )
             self:execAddBuff(myTeamUnit,buffBox)
         end
     end

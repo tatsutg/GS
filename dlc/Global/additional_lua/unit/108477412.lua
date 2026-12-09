@@ -194,7 +194,7 @@ function class:takeSkill(event)
 end
 
 function class:skill2Buff(unit,weapon)
-    local raceTbl = {[1] = 9,[2] = 1,[3] = 8};
+    local raceTbl = {[1] = 7,[2] = 1,[3] = 8};
     local targetTeam = self:getMyTaem(unit,false);
     for i = 0,6 do
         local myTeamUnit = targetTeam:getTeamUnit(i);

@@ -702,7 +702,7 @@ function class:showFormatMessage(messageBox,str)
     if messageBox.isPlayer then
         summoner.Utility.messageByPlayer(string.format(messageBox.MESSAGE,str),messageBox.DURATION,messageBox.COLOR);
     else
-        summoner.Utility.messageByEnemy(string.format("%s"..messageBox.MESSAGE,str),messageBox.DURATION,messageBox.COLOR);
+        summoner.Utility.messageByEnemy(string.format(messageBox.MESSAGE,str),messageBox.DURATION,messageBox.COLOR);
     end
 end
 

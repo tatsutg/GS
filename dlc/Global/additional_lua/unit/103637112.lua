@@ -55,12 +55,20 @@ function class:setBuffBoxList()
         [2] = {
             ID = 1036302,
             BUFF_ID = 17, -- 奥義ダメージUP
-            VALUE = 50,
+            VALUE = 300,
             DURATION = self.AURA_INTERVAL,
             ICON = 31,
             SCRIPT = {
                 SCRIPT_ID = 58
             }
+        },
+        --追加効果
+        [3] = {
+            ID = 1036303,
+            BUFF_ID = 10,  --奥義ゲージ自然上昇
+            VALUE = 2,
+            DURATION = self.AURA_INTERVAL,
+            ICON = 36
         }
     }
 end
@@ -88,6 +96,9 @@ function class:start(event)
     self:setBuffBoxList()
 
     event.unit:setSuperArtsCutInBorder(event.unit:getElementType(),event.unit:getElementType());
+
+    --超レオーネアビリティ対応
+    self.mdTime = self.AURA_INTERVAL;
     return 1
 end
 
@@ -122,6 +133,7 @@ function class:skill3Control(unit)
             self:showMDTimer(unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
             self:execAddBuff(unit,self.BUFF_BOX_LIST[1])
             self:execAddBuff(unit,self.ABILITY_BOX_LIST[1])
+            self:execAddBuff(unit,self.ABILITY_BOX_LIST[3])
         else
             if self.isAura2 then
                 ---MD2真奥義
@@ -165,9 +177,11 @@ function class:auraTimer(deltaTime,unit)
             --unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
             self.MD2FLG = 0
             self.isAura2 = false
-            for id = 1036301,1036302 do
+            for id = 1036301,1036303 do
                 local condition = unit:getTeamUnitCondition():findConditionWithID(id)
-                unit:getTeamUnitCondition():removeCondition(condition)
+                if condition ~= nil then
+                    unit:getTeamUnitCondition():removeCondition(condition)
+                end
             end
             if self.aura ~= nil then
                 self.aura:takeAnimation(0,"empty",true)---オーラ消去
@@ -301,6 +315,8 @@ function class:takeSkill(event)
         end
     end
     if event.index == 3 then
+        --超レオーネアビリティ対応
+        self:checkPlusMdTime(event.unit);
         self.skill3FLG = true
         if not self.isAura then
             ---MD1移行モーション
@@ -336,6 +352,24 @@ function class:showMDTimer(unit,buffId)
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
 end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        for i = 1,3 do
+            self.ABILITY_BOX_LIST[i].DURATION = self.AURA_INTERVAL;
+        end
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        for i = 1,3 do
+            self.ABILITY_BOX_LIST[i].DURATION = self.AURA_INTERVAL;
+        end
+    end
+end
+
 ---------------------------------------------------------------------------------
 -- dead
 ---------------------------------------------------------------------------------

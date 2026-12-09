@@ -63,14 +63,14 @@ function class:setBuffBoxList()
             BUFF_ID = 89,   --気絶(ボス)
             VALUE = 100,
             DURATION = self.GD.bossStunBuffTime_89,
-            ICON = 79,
+            ICON = 89,
         },
         [2] = {
             ID = 207609012,
             BUFF_ID = 89,   --気絶(ユニット)
             VALUE = 100,
             DURATION = self.GD.unitStunBuffTime_89,
-            ICON = 79,
+            ICON = 89,
         },
     }
 

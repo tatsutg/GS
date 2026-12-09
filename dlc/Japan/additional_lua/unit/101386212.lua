@@ -383,7 +383,7 @@ function class:execSkill3Buff(unit)
     self:execAddBuff(unit,self.CRI_BUFF);
     for i=0,7 do
         local tgt = megast.Battle:getInstance():getTeam(unit:getisPlayer()):getTeamUnit(i);
-        if tgt ~= nil and tgt:getElementType() == 2 then
+        if tgt ~= nil and tgt:hasElement(2) then
             self:execAddBuff(tgt,self.PT_BUFF);
         end
     end

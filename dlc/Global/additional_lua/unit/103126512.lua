@@ -1,4 +1,5 @@
-local class = summoner.Bootstrap.createUnitClass({label="アルカナ", version=1.3, id=103126512});
+local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
+local class = summoner.Bootstrap.createUnitClass({label="覚醒アルカナ", version=2.7, id=103126512});
 
 class.CAST_LIST = {
    cast = 50,
@@ -27,7 +28,7 @@ function class:takeBack(event)
    return 1
 end
 
-function class:castItem(event)
+function class:takeCastItem(event)
    self:selectMotion(event.unit,self.CAST_LIST)
    return 1
 end

@@ -11,6 +11,10 @@ function class:start(event)
 end
 
 function class:runRelize(unit)
+    ---アニメは全クライアントで再生されるため、協力プレイでは所有クライアント以外を起点にしない(全員が起点だとreceive1と二重に処理され蘇生回数が余分に進む)
+    if not self:getIsControll(unit) and not megast.Battle:getInstance():isPvp() then
+        return 1;
+    end
     local index = -1;
     for i = 0,7 do
         local teamUnit = unit:getTeam():getTeamUnit(i,true);
@@ -37,29 +41,55 @@ function class:excuteRinascita(unit,index)
             counter = tonumber(teamUnit:getParameter("archeCount")) + 1;
         end
         teamUnit:setParameter("archeCount",counter.."");
-        if not self:getIsControll(teamUnit) and not megast.Battle:getInstance():isPvp() then
-            return;
+        local isControll = self:getIsControll(teamUnit) or megast.Battle:getInstance():isPvp();
+        if isControll then
+            ---蘇生処理
+            unit:getTeam():reviveUnit(teamUnit:getIndex())
+            ---即死しないようバリア
+            if megast.Battle:getInstance():isPvp() then
+                teamUnit:setWaitReviveTime(2)
+            end
+            teamUnit:getTeamUnitCondition():addCondition(-1,98,9999999,2,0);
         end
-        ---蘇生処理
-        unit:getTeam():reviveUnit(teamUnit:getIndex())
-        ---即死しないようバリア
-        if megast.Battle:getInstance():isPvp() then
-            teamUnit:setWaitReviveTime(2)
-        end
-        teamUnit:getTeamUnitCondition():addCondition(-1,98,9999999,2,0);
         ---HP減少
+        ---conditionは通信同期されないため、蘇生対象を所有しないクライアントでも付与する
+        ---(付与しないとバフアイコンが出ず、最大HPの計算も他クライアントとズレる)
         local cond = teamUnit:getTeamUnitCondition():findConditionWithID(100131);
         if cond ~= nil then
             cond:setValue(self.hpReduceValue * counter);
         else
-            local cond = teamUnit:getTeamUnitCondition():addCondition(100131,2,self.hpReduceValue,9999,2);
+            local cond = teamUnit:getTeamUnitCondition():addCondition(100131,2,self.hpReduceValue * counter,9999,2);
             cond:setIsPassive(true);
+            cond:setIsDefault(false);
         end
         megast.Battle:getInstance():updateConditionView();
-        ---奥義ゲージアップ
-        local pvpCorrectionValue = megast.Battle:getInstance():getPvpCorrectionValue(8,1);
-        teamUnit:setBurstPoint(teamUnit:getBurstPoint() + (100 * pvpCorrectionValue));
+        if isControll then
+            ---蘇生HP。最大HP減少を適用した後の最大HPを基準にする（被回復倍率を掛けるためsetReviveHPを使う）
+            teamUnit:setReviveHP(teamUnit:getCalcHPMAX());
+            ---この奥義の回復が蘇生HPに上乗せされないよう印を付ける（マルチでは蘇生がスキル効果より先に届くため）
+            local skill = unit:getActiveBattleSkill();
+            if skill ~= nil then
+                teamUnit:setReviveHealCancelSkillID(skill:getDBID());
+            end
+            ---奥義ゲージアップ
+            local pvpCorrectionValue = megast.Battle:getInstance():getPvpCorrectionValue(8,1);
+            teamUnit:setBurstPoint(teamUnit:getBurstPoint() + (100 * pvpCorrectionValue));
+        end
     end
+end
+
+---------------------------------------------------------------------------------
+-- takeSkill
+---------------------------------------------------------------------------------
+function class:takeSkill(event)
+    ---行動するたびに、前回の蘇生で付けた印を消す
+    for i = 0,7 do
+        local teamUnit = event.unit:getTeam():getTeamUnit(i,true);
+        if teamUnit ~= nil then
+            teamUnit:setReviveHealCancelSkillID(0);
+        end
+    end
+    return 1
 end
 
 function class:getIsControll(unit)

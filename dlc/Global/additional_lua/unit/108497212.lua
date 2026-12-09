@@ -1,21 +1,21 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="魔血クロエ(超覚醒)", version=1.3, id=108497212});
+local class = summoner.Bootstrap.createUnitClass({label="魔血クロエ(超覚醒)", version=1.8, id=108497212});
 
 function class:setSurfaceBoxList()
     self.beforeMD = 0
     self.afterMD = 1
     self.SURFACE_BOX_LIST = {
         [self.beforeMD] = {
-            ACTIVE_SKILL = 5,                                   -- 【仮】
-            VOICE = "VOICE_FULLARTS_CUTIN_B_01",                -- 【仮】
-            SKILL_NAME = self.TEXT.BEFORE_MD or "マギアドライブ", -- 【仮】
-            SE = "SE_BATTLE_012_FULLARTS_SHOOT2"                -- 【仮】
+            ACTIVE_SKILL = 5,
+            VOICE = "VOICE_FULLARTS_CUTIN_SP",
+            SKILL_NAME = self.TEXT.BEFORE_MD or "マギアドライブ",
+            SE = "SE_BATTLE_012_FULLARTS_SHOOT2"
         },
         [self.afterMD] = {
-            ACTIVE_SKILL = 5,                                   -- 【仮】
-            VOICE = "VOICE_FULLARTS_CUTIN_B",                   -- 【仮】
-            SKILL_NAME = self.TEXT.AFTER_MD or "超奥義（クロエ）", -- 【仮】
-            SE = "SE_BATTLE_040_UNIT_CALL"                      -- 【仮】
+            ACTIVE_SKILL = 5,
+            VOICE = "VOICE_FULLARTS_CUTIN_C",
+            SKILL_NAME = self.TEXT.AFTER_MD or "斬決オーバーエッジ",
+            SE = "SE_BATTLE_012_FULLARTS_SHOOT2"
         }
     }
 end
@@ -33,42 +33,40 @@ function class:setBuffBoxList()
     self.SKILL_BUFF_BOX_LIST = {
         [1] = {
             ID = 1084972000,
-            BUFF_ID = 17, --- 【仮】
-            VALUE = 200, -- 【仮】
-            DURATION = 30, -- 【仮】
-            ICON = 28, -- 【仮】
+            BUFF_ID = 17, ---物理ダメージUP（人族限定）
+            VALUE = 250,
+            DURATION = 20,
+            ICON = 28,
             SCRIPT = {
-                SCRIPT_ID = 4, -- 【仮】
+                SCRIPT_ID = 292, ---効果対象がVALUE1族かつVALUE2攻撃のみ
+                VALUE1 = 1, ---人族
+                VALUE2 = 1, ---物理
             },
-            GROUP_ID = 1066, -- 【仮】
-            PRIORITY = 200 -- 【仮】
+            GROUP_ID = 3980, ---人族物理ダメージUP（ユニット用）
+            PRIORITY = 250
+        },
+        [2] = {
+            ID = 1084972010,
+            BUFF_ID = 17, ---物理ダメージUP（魔族限定）
+            VALUE = 250,
+            DURATION = 20,
+            ICON = 28,
+            SCRIPT = {
+                SCRIPT_ID = 292, ---効果対象がVALUE1族かつVALUE2攻撃のみ
+                VALUE1 = 8, ---魔族
+                VALUE2 = 1, ---物理
+            },
+            GROUP_ID = 3981, ---魔族物理ダメージUP（ユニット用）
+            PRIORITY = 250
         }
     }
     self.ABILITY_BOX_LIST = {
         [1] = {
             ID = 1084972001,
-            BUFF_ID = 13, --- 【仮】
-            VALUE = 100, -- 【仮】
+            BUFF_ID = 142, ---魔血投影：スーパークリティカル率UP
+            VALUE = 30,
             DURATION = self.AURA_INTERVAL,
-            ICON = 3 -- 【仮】
-        },
-        [2] = {
-            ID = 1084972002,
-            BUFF_ID = 17, --- 【仮】
-            VALUE = 200, -- 【仮】
-            DURATION = self.AURA_INTERVAL,
-            ICON = 31, -- 【仮】
-            SCRIPT = {
-                SCRIPT_ID = 58 -- 【仮】
-            }
-        },
-        --追加効果
-        [3] = {
-            ID = 1084972003,
-            BUFF_ID = 10, --- 【仮】
-            VALUE = 2, -- 【仮】
-            DURATION = self.AURA_INTERVAL,
-            ICON = 36 -- 【仮】
+            ICON = 229
         }
     }
 end
@@ -80,12 +78,12 @@ function class:start(event)
     self.isAura = false
     self.timer = 0
     self.gameUnit = event.unit
-    self.AURA_INTERVAL = 180   --- 【仮】MD持続時間
+    self.AURA_INTERVAL = 90   --- MD持続時間
     self:setSurfaceBoxList()
 
     self.skill5FLG = false     --- 超奥義(MD移行)フラグ
     self.loopStart1FLG = false --- MDオーラが出なかった場合のフラグ
-    event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+    event.unit:setCutinVoice3(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
 
     ---自動蘇生、コンティニュー分岐用フラグ
     self.deadFLG = -1
@@ -129,11 +127,10 @@ function class:skill5Control(unit)
             self:showMDTimer(unit, self.BUFF_BOX_LIST[1].ID)  ---マギアドライブタイマー表示
             self:execAddBuff(unit, self.BUFF_BOX_LIST[1])
             self:execAddBuff(unit, self.ABILITY_BOX_LIST[1])
-            self:execAddBuff(unit, self.ABILITY_BOX_LIST[2])
-            self:execAddBuff(unit, self.ABILITY_BOX_LIST[3])
         else
-            ---MD中の超奥義：チーム全体バフ
-            self:teamAddBuff(self.SKILL_BUFF_BOX_LIST[1])
+            ---MD中の超奥義：人族・魔族のみバフ
+            self:teamAddBuffRaceLimited(self.SKILL_BUFF_BOX_LIST[1], 1)
+            self:teamAddBuffRaceLimited(self.SKILL_BUFF_BOX_LIST[2], 8)
         end
     end
 end
@@ -154,10 +151,10 @@ end
 function class:auraTimer(deltaTime, unit)
     if self.isAura then
         ---真奥義
-        unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
+        unit:setCutinVoice3(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
     else
         ---マギアドライブ
-        unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+        unit:setCutinVoice3(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
     end
     if self.isAura and megast.Battle:getInstance():getBattleState() == kBattleState_active then
         if self.AURA_INTERVAL < self.timer then
@@ -166,10 +163,8 @@ function class:auraTimer(deltaTime, unit)
             self.timer = 0
             self:setBuffBoxList()
             self:setSurface(unit, self.SURFACE_BOX_LIST[self.beforeMD])
-            for id = 1084972001, 1084972003 do
-                local condition = unit:getTeamUnitCondition():findConditionWithID(id)
-                unit:getTeamUnitCondition():removeCondition(condition)
-            end
+            local condition = unit:getTeamUnitCondition():findConditionWithID(1084972001)
+            unit:getTeamUnitCondition():removeCondition(condition)
             if self.aura ~= nil then
                 self.aura:takeAnimation(0, "empty", true)   ---オーラ消去
             end
@@ -185,20 +180,22 @@ end
 function class:run(event)
     if event.spineEvent == "md2Start" then
         self:setAura(event.unit)
-        self.aura:takeAnimation(0, "MD_loop", true); -- 【仮】
+    end
+    if event.spineEvent == "loopStart" then
+        self.aura:takeAnimation(0, "MD_loop", true);
     end
     return 1
 end
 
 function class:setAura(unit)
     if self.aura ~= nil then
-        self.aura:takeAnimation(0, "MD_in", true); -- 【仮】
+        self.aura:takeAnimation(0, "MD_in", true);
         self.loopStart1FLG = false
         return
     end
     self.aura = unit:addOrbitSystemWithFile("MD_2", "MD_in");
     self.aura:setOrbitType(4)
-    self.aura:takeAnimation(0, "MD_in", true); -- 【仮】
+    self.aura:takeAnimation(0, "MD_in", true);
     self:auraPosition(unit)
     self.loopStart1FLG = false
 end
@@ -227,6 +224,15 @@ function class:takeCast(event)
     return 1;
 end
 
+---------------------------------------------------------------------------------
+-- firstIn
+---------------------------------------------------------------------------------
+function class:firstIn(event)
+    event.unit:setNextAnimationName("in2")
+    event.unit:setNextAnimationEffectName("empty")
+    return 0
+end
+
 ---MDオーラ（移行モーション中にオーラ生成が漏れた場合の保険）
 function class:loopStart1(unit)
     if self.loopStart1FLG then
@@ -247,7 +253,7 @@ function class:takeSkill(event)
         if not self.isAura then
             ---MD移行モーション
             event.unit:setNextAnimationName("skill5b")
-            event.unit:setNextAnimationEffectName("empty") -- 【仮】
+            event.unit:setNextAnimationEffectName("empty")
             self:setSurface(event.unit, self.SURFACE_BOX_LIST[self.beforeMD])
         else
             ---MD中の超奥義
@@ -265,25 +271,21 @@ function class:setSurface(unit, surfaceBox)
 end
 
 function class:showMDTimer(unit, buffId)
-    unit:createBattleStatusChangeTimeCount(3, 1, "battle_magia_d_time_gray.png", "battle_magia_d_time.png", 0, "unit/battle_trans_skill/frame_magiadrive.plist") -- 【仮】
+    unit:createBattleStatusChangeTimeCount(3, 1, "battle_magia_d_time_gray.png", "battle_magia_d_time.png", 0, "unit/battle_trans_skill/frame_magiadrive.plist")
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
 end
 
 function class:checkPlusMdTime(unit)
-    local cond = unit:getTeamUnitCondition():findConditionWithType(172); -- 【仮】
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
     if cond ~= nil then
         self.AURA_INTERVAL = self.mdTime + cond:getValue();
         self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
-        for i = 1, 3 do
-            self.ABILITY_BOX_LIST[i].DURATION = self.AURA_INTERVAL;
-        end
+        self.ABILITY_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
     else
         self.AURA_INTERVAL = self.mdTime;
         self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
-        for i = 1, 3 do
-            self.ABILITY_BOX_LIST[i].DURATION = self.AURA_INTERVAL;
-        end
+        self.ABILITY_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
     end
 end
 
@@ -349,6 +351,17 @@ function class:teamAddBuff(buffBox)
     for i = 0, 6 do
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= nil then
+            self:execAddBuff(myTeamUnit, buffBox)
+        end
+    end
+end
+
+---指定した種族(raceType)のユニットにのみバフを付与
+function class:teamAddBuffRaceLimited(buffBox, raceType)
+    local myTeam = self.gameUnit:getTeam()
+    for i = 0, 6 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil and myTeamUnit:getRaceType() == raceType then
             self:execAddBuff(myTeamUnit, buffBox)
         end
     end

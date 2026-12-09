@@ -165,7 +165,7 @@ function class:setTriggerList()
       },
       [4] = {
          tag = "OTHER",
-         action = function (status) self:lastSkill(status) end,
+         action = function (status) self:hp0(status) end,
          used = false
       },
       [5] = {
@@ -181,7 +181,7 @@ function class:setTriggerList()
       [7] = {
          tag = "HP_FLG",
          action = function (status) self:hp0(status) end,
-         HP = 0,
+         HP = 0.01,
          used = false
       }
    }
@@ -244,11 +244,6 @@ end
 
 function class:hp0(status)
    if status == "use3" then
-   end
-end
-
-function class:lastSkill(status)
-   if status == "use3" then
       for i = 0,4 do
          local teamUnit = megast.Battle:getInstance():getTeam(true):getTeamUnit(i)
          if teamUnit ~= nil then
@@ -262,7 +257,7 @@ function class:lastSkill(status)
       self.gameUnit:addSP(100)
       self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[3])
       self:showMessage(self.LAST_MESSAGE_LIST)
-      self.gameUnit:removeHpMarker(self.hpMarkers[0])
+      self.gameUnit:removeHpMarker(self.hpMarkers[0.01])
    end
 end
 
@@ -319,28 +314,24 @@ function class:update(event)
    self:HPTriggersCheck(event.unit)
    self:timeUpCounter(event.deltaTime)
 
-   if self.lastSkilled then
-      if self.deadTimer > 10 then
-         self.isDead = true
-         event.unit:setHP(0)
-      else
-         event.unit:setHP(1)
-         self.deadTimer = self.deadTimer + event.deltaTime
+   ---死亡時処理
+   if megast.Battle:getInstance():getBattleState() == kBattleState_active then
+      if self.lastSkillFLG == nil then self.lastSkillFLG = false end
+      if self.lastSkillFLG and event.unit:getUnitState() ~= kUnitState_skill then
+         self:showMessage(self.END_MESSAGE_LIST)
+         event.unit:getTeam():deadUnit(event.unit:getIndex());
+         megast.Battle:getInstance():waveEnd(true);
+      end
+      if self.TRIGGERS[7].used then
+         if self.deadCount == nil then self.deadCount = 0 end
+         self.deadCount = self.deadCount + event.deltaTime
+         if self.deadCount >= 20 then
+            self:showMessage(self.END_MESSAGE_LIST)
+            event.unit:getTeam():deadUnit(event.unit:getIndex());
+            megast.Battle:getInstance():waveEnd(true);
+         end
       end
    end
-
-   if self.isDead then
-      megast.Battle:getInstance():sendEventToLua(self.scriptID,4,0)
-   end
-
-
-   return 1
-end
-
-function class:receive4(event)
-   self.isDead = true
-   self:showMessage(self.END_MESSAGE_LIST)
-   self.gameUnit:setHP(0)
    return 1
 end
 
@@ -357,38 +348,7 @@ end
 -- dead
 ---------------------------------------------------------------------------------
 function class:dead(event)
-   if not megast.Battle:getInstance():isHost() then
-      if not self.isDead then
-         event.unit:setHP(1)
-         return 0
-      end
-   end
-
-   if not self.lastSkilled then
-      self:execTrigger(4)
-      return 0
-   end
-
-   if not self.isDead then
-      self.gameUnit:setHP(1)
-      return 0
-   end
-   --self:execTrigger(5)
-   --megast.Battle:getInstance():sendEventToLua(self.scriptID,4,0)
-   if not self.showedDeath then
-      self:showMessage(self.END_MESSAGE_LIST)
-      self.showedDeath = true
-   end
-   megast.Battle:getInstance():sendEventToLua(self.scriptID,6,1)
-   return 1
-end
-
-function class:receive6(args)
-   if not self.showedDeath then
-      self.showedDeath = true
-      self:showMessage(self.END_MESSAGE_LIST)
-   end
-   return 1
+   return 0
 end
 
 ---------------------------------------------------------------------------------
@@ -417,16 +377,6 @@ function class:sliceHP(unit)
       end
    end
 end
-
--- function class:checkAlive(unit)
---    for i = 0,4 do
---       local teamUnit = megast.Battle:getInstance():getTeam(true):getTeamUnit(i)
---       if teamUnit ~= nil then
---          self:execTrigger(5)
---          break
---       end
---    end
--- end
 
 ---------------------------------------------------------------------------------
 -- takeAttack
@@ -490,6 +440,10 @@ function class:takeSkill(event)
          event.unit:takeSkillWithCutin(event.index,1);
          return 0;
       end
+   end
+
+   if event.index == 4 then
+      self.lastSkillFLG = true
    end
 
    self.skillCheckFlg = false;

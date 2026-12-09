@@ -215,6 +215,10 @@ function new(id)
     end
 
     function cls:addCriticalBuff()
+        ---【MEGA_D-9599】味方全体へのクリティカル率UPは、バフ無効化に当たるなら配らない（演出は配った人の頭上）
+        if isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(self.gameUnit, self.CRITICAL_BUFF_EFFECT_ID, self.CRITICAL_BUFF_ICON, false) then
+            return 1;
+        end
         for i = 0,7 do
             local teamUnit = self.gameUnit:getTeam():getTeamUnit(i);
             if teamUnit ~= nil then

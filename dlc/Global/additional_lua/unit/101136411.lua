@@ -397,7 +397,7 @@ function new(id)
 		                    	if controll or megast.Battle:getInstance():isPvp() then
 	                        		unit:getTeam():reviveUnit(teamUnit:getIndex()); 		
 	                            	local targetHP = teamUnit:getCalcHPMAX()*0.3 >= 1 and teamUnit:getCalcHPMAX()*0.3 or 1;
-                                    teamUnit:setHP(targetHP);
+                                    teamUnit:setReviveHP(targetHP);
 	                            end
                             end
     

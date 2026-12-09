@@ -134,6 +134,8 @@ function _M.preregisterChances(dispatcher, actions)
                 end)
                 _M.preregisterChances(dispatcher, item.actions)   -- ネストした Chance も
             end
+        elseif _M.isAction(item) and item.actionName == 'IfUseCount' then
+            _M.preregisterChances(dispatcher, item.actions)       -- 回数条件の中の Chance も
         end
     end
 end

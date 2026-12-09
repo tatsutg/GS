@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="覚醒ネリム", version=1.3, id=101416312});
+local class = summoner.Bootstrap.createUnitClass({label="覚醒ネリム", version=2.6, id=101416312});
 
 ---------------------------------------------------------------------------------
 -- start
@@ -8,9 +8,6 @@ function class:start(event)
     self.gameUnit = event.unit
     self.abilityLevel = 1
     self.highAbilityLevel = 90
-    if event.unit:getParameter("isRinascita") ~= "TRUE" and event.unit:getLevel() >= self.abilityLevel then
-        event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
-    end
     self.runReraiseFLG = false
     return 1
 end
@@ -19,7 +16,18 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    megast.Battle:getInstance():updateConditionView()
+    if event.waves == 1 then
+        event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
+        megast.Battle:getInstance():updateConditionView()
+    end
+    return 1;
+end
+
+---------------------------------------------------------------------------------
+-- changeIn
+---------------------------------------------------------------------------------
+function class:changeIn(event)
+    event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
     return 1;
 end
 
@@ -34,20 +42,12 @@ function class:update(event)
 end
 
 ---------------------------------------------------------------------------------
--- dead
+-- avoidDead
 ---------------------------------------------------------------------------------
-function class:dead(event)
-    if self.runReraiseFLG then
-        return 0;
-    end
-    if event.unit:getParameter("isRinascita") ~= "TRUE" and event.unit:getLevel() >= self.abilityLevel then
-        if self:getIsControll(event.unit) then
-            self:beforeReraise(event.unit)
-            megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0);
-        end
-        return 0
-    end
-    return 1
+function class:avoidDead(event)
+    self:beforeReraise(event.unit)
+    event.unit:setIsDisableSkillEffect(true)
+    return 0
 end
 
 function class:beforeReraise(unit)
@@ -62,50 +62,20 @@ function class:beforeReraise(unit)
     return 1
 end
 
-function class:runReraise(unit)
-    for i = 0,7 do
-        local teamUnit = unit:getTeam():getTeamUnit(i,true);
-        if teamUnit ~= nil then
-            if teamUnit:getHP() <= 0 then
-                if teamUnit ~= unit then
-                    ---何のためにあるのかよくわからないけど必要っぽいので
-                    if teamUnit:getParent() then
-                        teamUnit:removeFromParent();
-                    end
-                    unit:getTeam():reviveUnit(teamUnit:getIndex());
-                    local level = unit:getLevel();
-                    if level >= self.highAbilityLevel then
-                        local targetHP = teamUnit:getCalcHPMAX()*0.5 >= 1 and teamUnit:getCalcHPMAX()*0.5 or 1;
-                        teamUnit:setHP(targetHP);
-                    else
-                        local targetHP = teamUnit:getCalcHPMAX()*0.3 >= 1 and teamUnit:getCalcHPMAX()*0.3 or 1;
-                        teamUnit:setHP(targetHP);
-                    end
-                end
-            end
-        end
+---------------------------------------------------------------------------------
+-- dead
+---------------------------------------------------------------------------------
+function class:dead(event)
+    if self.runReraiseFLG then
+        return 0;
     end
-    unit:getTeamUnitCondition():removeConditionWithID(-44);
-    unit:setParameter("isRinascita","TRUE");
-    unit:setHP(unit:getCalcHPMAX());
-    local level = unit:getLevel();
-    if level >= self.highAbilityLevel then
-        unit:addSPWithPvpCorrection(200);
-    else
-        unit:addSPWithPvpCorrection(100);
-    end
-
-    unit:getTeamUnitCondition():addCondition(101413,17,100,10,26);
     return 1
 end
 
-function class:getIsControll(unit)
-    return unit:isMyunit() or (unit:getisPlayer() == false and megast.Battle:getInstance():isHost());
-end
-
-function class:receive1(args)
-    self:beforeReraise(self.gameUnit)
-    return 1;
+function class:runReraise(unit)
+    unit:getTeamUnitCondition():removeConditionWithID(-44);
+    unit:getDeadSkill():runSkillEffect(0);
+    return 1
 end
 
 ---------------------------------------------------------------------------------

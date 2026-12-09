@@ -12,7 +12,7 @@ boss:add(C.SPGain{ value = 0 })
 boss:add(C.AttackSPGain{ value = 20 })
 
 -- 出典: attack_delay=9（Lua）／戦闘開始時奥義ゲージ100（Lua）／開幕INFO
-boss:add(C.Start{ C.SetAttackDelay{ 9 }, C.GainSP{ 100 }, C.Say{ color = C.Color.red, key = "START_MESSAGE1", text = "投影開始" }, C.Say{ key = "START_MESSAGE2", text = "反射・HP吸収・奥義ゲージ低下耐性" }, C.Say{ key = "START_MESSAGE3", text = "人族からの被ダメージ・被ブレイクダメージアップ" }, C.Say{ key = "START_MESSAGE4", text = "一定時間経過毎に超奥義発動：CRIダメージで遅延" } })
+boss:add(C.Start{ C.SetAttackDelay{ 9 }, C.GainSP{ 100 }, C.Say{ color = C.Color.red, key = "START_MESSAGE1", text = "投影開始" }, C.Say{ text = "反射・HP吸収・奥義ゲージ低下耐性" }, C.Say{ text = "人族からの被ダメージ・被ブレイクダメージアップ" }, C.Say{ text = "一定時間経過毎に超奥義発動：CRIダメージで遅延" } })
 
 -- 出典: 衛宮士郎（英霊エミヤver）の真奥義オービット
 boss:add(C.Timeline{ Library_shot = { C.SpawnOrbit{ anim = "shot", type = 1, endAnim = "hit", hits = 1, damageRate = 0.1, breakRate = 0.1 } } })
@@ -27,7 +27,7 @@ boss:add(C.Attack{ sets = { { 1 }, { 2 }, { 1, 2 } }, anim = { [1] = "attack1", 
 boss:add(C.Smash{ sets = { { 3 }, { 4 }, { 4 } }, cutin = { [4] = C.Cutin.TrueArts, [5] = C.Cutin.SuperArts }, onUse = { [3] = { function(self, e) if self._ctDownApplied then return end; self._ctDownApplied = true; local team = megast.Battle:getInstance():getTeam(true); for i=0,7 do local u = team:getTeamUnit(i); if u ~= nil then local c = u:getTeamUnitCondition(); c:addCondition(208348001, 29, -50, 99999, 8); c:addCondition(208348002, 30, -50, 99999, 183) end end end, C.Say{ color = C.Color.red, key = "SKILL3_MESSAGE1", text = "スキル・装備CT速度ダウン：ブレイクで解除" } } }, anim = { [1] = "attack1", [2] = "skill1", [3] = "skill2", [4] = "skill3", [5] = "skill5" } })
 
 -- 出典: 衛宮士郎をブレイクで解除（奥義3のCTダウン効果を除去）
-boss:add(C.Break{ onBreak = { function(self, e) self._ctDownApplied = false; local team = megast.Battle:getInstance():getTeam(true); for i=0,7 do local u = team:getTeamUnit(i); if u ~= nil then local c = u:getTeamUnitCondition(); local a = c:findConditionWithID(208348001); if a ~= nil then c:removeCondition(a) end; local b = c:findConditionWithID(208348002); if b ~= nil then c:removeCondition(b) end end end end, C.Say{ color = C.Color.red, key = "BREAK_MESSAGE1", text = "クッ！" }, C.Say{ color = C.Color.red, key = "BREAK_MESSAGE2", text = "スキル・装備CT速度ダウン効果解除！" } } })
+boss:add(C.Break{ onBreak = { function(self, e) self._ctDownApplied = false; local team = megast.Battle:getInstance():getTeam(true); for i=0,7 do local u = team:getTeamUnit(i); if u ~= nil then local c = u:getTeamUnitCondition(); local a = c:findConditionWithID(208348001); if a ~= nil then c:removeCondition(a) end; local b = c:findConditionWithID(208348002); if b ~= nil then c:removeCondition(b) end end end end, C.Say{ color = C.Color.red, text = "クッ！" }, C.Say{ color = C.Color.red, text = "スキル・装備CT速度ダウン効果解除！" } } })
 
 -- 出典: エクストラタイマー表示。30秒ごとに奥義5を発動（超奥義カットイン・keepGauge）。ブレイク中・奥義発動中は停止
 boss:add(C.ExtraTimer{ key = "true_arts_timer", maxTime = 30, loopLimit = 999, icon = { 0, 0 }, onRound = { C.UseSkill{ index = 5, cutin = C.Cutin.SuperArts, keepGauge = true } }, speedRules = { { when = { breaking = true }, speed = 0 }, { when = { smashing = true }, speed = 0 } } })

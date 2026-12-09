@@ -49,7 +49,7 @@ function class:setBuffBoxList()
         [3] = {
             ID = 1035271123,
             BUFF_ID = 21, ---被ダメージ軽減(敵が燃焼状態)
-            VALUE = -20,
+            VALUE = -25,
             DURATION = self.AURA_INTERVAL,
             ICON = 0,
             SCRIPT = {

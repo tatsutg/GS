@@ -171,7 +171,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 12 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -202,7 +202,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 23 then
-        if caster:getElementType() == value1 then
+        if caster:hasElement(value1) then
             return value;
         end
         return 0;
@@ -354,10 +354,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 58 then
         if value1 ~= 0 then
-            local element = caster:getElementType()
-            if element == 0 then element = 6 end
+            -- 【MEGA_D-9936】6 は無属性（主属性が 0）。それ以外は副属性でも当てはまる
+            local isMatch
+            if value1 == 6 then isMatch = caster:getElementType() == 0 else isMatch = caster:hasElement(value1) end
 
-            if element == value1 then
+            if isMatch then
                 return value;
             else
                 return 0
@@ -434,14 +435,14 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 80 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
     end
 
     if script_id == 81 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -484,7 +485,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 93 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -550,7 +551,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             return value;
         end
 
-        if target:getElementType() == value1 or target:getElementType() == value2 then
+        if target:hasElement(value1) or target:hasElement(value2) then
             return value;
         end
 
@@ -565,7 +566,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 114 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         else
             return 0;
@@ -733,14 +734,17 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     --カテミラ専用　炎、水、樹属性のうち何種類がPT内に存在するかによって効果変動　光闇には効果なし
     if script_id == 124 then
-        if target:getElementType() == kElementType_Light or target:getElementType() == kElementType_Dark then
-            return 0;
+        -- 【MEGA_D-9936】主か副に炎・水・樹があれば付ける（数える側 id_124 と合わせる。D45）。属性が 1 つ・無属性は今までどおり
+        if target:hasElement(kElementType_Light) or target:hasElement(kElementType_Dark) then
+            if not (target:hasElement(kElementType_Fire) or target:hasElement(kElementType_Aqua) or target:hasElement(kElementType_Earth)) then
+                return 0;
+            end
         end
         return value;
     end
 
     if script_id == 125 then
-        if caster:getElementType() == value1 or caster:getElementType() == value2 then
+        if caster:hasElement(value1) or caster:hasElement(value2) then
             return value;
         end
         return 0;
@@ -787,7 +791,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond3 = target:getTeamUnitCondition():findConditionValue(value3);
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and target:getElementType() == value5 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and target:hasElement(value5) then
             return value;
         end
         return 0;
@@ -801,7 +805,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
         local cond5 = target:getTeamUnitCondition():findConditionValue(value5);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:getElementType() == 1 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:hasElement(1) then
             return value;
         end
         return 0;
@@ -815,7 +819,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
         local cond5 = target:getTeamUnitCondition():findConditionValue(value5);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:getElementType() == 2 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:hasElement(2) then
             return value;
         end
         return 0;
@@ -829,7 +833,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
         local cond5 = target:getTeamUnitCondition():findConditionValue(value5);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:getElementType() == 3 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:hasElement(3) then
             return value;
         end
         return 0;
@@ -843,7 +847,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
         local cond5 = target:getTeamUnitCondition():findConditionValue(value5);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:getElementType() == 4 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:hasElement(4) then
             return value;
         end
         return 0;
@@ -857,7 +861,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local cond4 = target:getTeamUnitCondition():findConditionValue(value4);
         local cond5 = target:getTeamUnitCondition():findConditionValue(value5);
 
-        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:getElementType() == 5 then
+        if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and target:hasElement(5) then
             return value;
         end
         return 0;
@@ -919,7 +923,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     --攻撃相手もしくは、攻撃してきた相手が有利属性(付与時に属性判定)かつvalue1の効果が自身にかかっている場合のみ発動
     if script_id == 144 then
-        if target:getElementType() == value2 then
+        if target:hasElement(value2) then
             return value;
         end
         return 0;
@@ -927,7 +931,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     --value1属性のユニットに対して付与　HP回復量アップを強制適用
     if script_id == 145 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -988,14 +992,14 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 151 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
     end
 
     if script_id == 152 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -1039,7 +1043,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         if value2 ~= 0 and target:getRaceType() ~= value2 then
             return 0;
         end
-        if value3 ~= 0 and target:getElementType() ~= value3 then
+        if value3 ~= 0 and not target:hasElement(value3) then
             return 0;
         end
         local cond = target:getTeamUnitCondition():findConditionWithID(value1);
@@ -1067,7 +1071,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 161 then
 
-        if target:getElementType() ~= value3 and value3 ~= 0 and value3 ~= nil then
+        if value3 ~= 0 and value3 ~= nil and not target:hasElement(value3) then
             return 0;
         end
 
@@ -1137,7 +1141,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 167 then
 
-        if target:getElementType() ~= value3 and value3 ~= 0 and value3 ~= nil then
+        if value3 ~= 0 and value3 ~= nil and not target:hasElement(value3) then
             return 0;
         end
 
@@ -1236,7 +1240,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     if script_id == 169 then
         --local useCount = caster:getActiveItemSkill():getUseCount()
         --summoner.Utility.messageByEnemy(useCount);
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -1327,7 +1331,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 172 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -1523,7 +1527,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 189 then
 
-        if caster:getElementType() ~= value3 and value3 ~= 0 and value3 ~= nil then
+        if value3 ~= 0 and value3 ~= nil and not caster:hasElement(value3) then
             return 0;
         end
 
@@ -1561,7 +1565,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     if script_id == 190 then
         local cond = target:getTeamUnitCondition():findConditionWithID(value1);
         if cond ~= nil then
-            if unit:getElementType() == value2 then
+            if unit:hasElement(value2) then
                 return value;
             end
         end
@@ -1569,7 +1573,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 191 then
-        if caster:getElementType() == value1 then
+        if caster:hasElement(value1) then
             return value;
         end
         return 0;
@@ -1691,7 +1695,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 208 then
         local boss = megast.Battle:getInstance():getEnemyTeam():getBoss();
-        if boss ~= nil and boss:getBreakPoint() <= 0 and target:getElementType() == value1 then
+        if boss ~= nil and boss:getBreakPoint() <= 0 and target:hasElement(value1) then
             return value;
         else
             return 0;
@@ -1793,7 +1797,24 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 219 then
-        if target:getElementType() == value1 or target:getElementType() == value2 or target:getElementType() == value3 or target:getElementType() == value4 then
+        if target:hasElement(value1) or target:hasElement(value2) or target:hasElement(value3) or target:hasElement(value4) then
+            -- 4 つの並び（1 つだけ抜けている）は「抜けた属性以外」の意味（月光杯『アウラ』の光以外など）。
+            -- 「以外」と同じく、主・副のどちらかが抜けた属性なら付けない（MEGA_D-9936 D42。副属性の無いユニットは今と同じ）
+            local listed = {};
+            local count = 0;
+            for _, e in ipairs({value1, value2, value3, value4}) do
+                if e >= 1 and e <= 5 and not listed[e] then
+                    listed[e] = true;
+                    count = count + 1;
+                end
+            end
+            if count == 4 then
+                for e = 1, 5 do
+                    if not listed[e] and target:hasElement(e) then
+                        return 0;
+                    end
+                end
+            end
             return value;
         end
         return 0;
@@ -1816,7 +1837,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 221 then
-        if target:getElementType() ~= value3 then
+        if not target:hasElement(value3) then
             if value4 == 0 then
                 return 0;
             end
@@ -1923,7 +1944,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 234 then
 
-        if caster:getElementType() ~= value1 and value1 ~= 0 and value1 ~= nil then
+        if value1 ~= 0 and value1 ~= nil and not caster:hasElement(value1) then
             return 0;
         end
 
@@ -1973,11 +1994,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 235 then
         local race = caster:getParentTeamUnit():getRaceType();
-        local element = caster:getParentTeamUnit():getElementType();
+        local parentUnit = caster:getParentTeamUnit();
         if value1 ~= 0 and race ~= value1 then
             return 0;
         end
-        if value2 ~= 0 and element ~= value2 then
+        if value2 ~= 0 and not parentUnit:hasElement(value2) then
             return 0;
         end
 
@@ -2022,7 +2043,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         if condition ~= nil then
             condition:setValue4(2004349)
         end
-         if caster:getElementType() == value1 or value1 == 0 then
+         if caster:hasElement(value1) or value1 == 0 then
             return value;
         end
         return 0;
@@ -2063,7 +2084,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 246 then
 
-         if caster:getElementType() == value1 or value1 == 0 then
+         if caster:hasElement(value1) or value1 == 0 then
             return value;
         end
         return 0;
@@ -2083,7 +2104,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             condition:setValue4(2004349)
         end
 
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -2202,7 +2223,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 263 then
-        if caster:getElementType() == value1 and target:getElementType() == value2 then
+        if caster:hasElement(value1) and target:hasElement(value2) then
             return value
         end
         return 0
@@ -2274,7 +2295,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 275 then
-        if caster:getElementType() == value2 then
+        if caster:hasElement(value2) then
             value = value3
         end
         if value4 == 0 then
@@ -2298,7 +2319,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 276 then
-        if caster:getElementType() ~= value2 then
+        if not caster:hasElement(value2) then
             value = value3
         end
         if value4 == 0 then
@@ -2362,7 +2383,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 if target:getElementType() ~= 0 then
                     return 0
                 end
-            elseif target:getElementType() ~= value4 then
+            elseif not target:hasElement(value4) then
                 return 0
             end
         end
@@ -2548,7 +2569,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     if script_id == 299 then
         if (target:getHPPercent() * 100) >= value1 and (target:getHPPercent() * 100) <= value2 then
             if value4 == 1 then
-                if target:getElementType() ~= value3 then
+                if not target:hasElement(value3) then
                     return 0;
                 end
             end
@@ -2585,7 +2606,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         if parent ~= nil then
             teamUnit = parent;
         end
-        if teamUnit:getElementType() ~= value4 then
+        if not teamUnit:hasElement(value4) then
             return 0
         end
         if teamUnit ~= nil then
@@ -2709,7 +2730,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             for i = 0,7 do
                 local teamUnit = caster:getTeam():getTeamUnit(i);
                 if teamUnit ~= nil then
-                    if teamUnit:getElementType() == value1 then
+                    if teamUnit:hasElement(value1) then
                         count = count + 1;
                     end
                 end
@@ -2864,14 +2885,14 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 317 then
         local unit = getAncestorUnit(caster)
-        if unit:getElementType() ~= value1 then
+        if not unit:hasElement(value1) then
             return value;
         end
         return 0;
     end
 
     if script_id == 318 then
-        if target:getElementType() ~= value1 then
+        if not target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -3257,11 +3278,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     if script_id == 347 then
         ---value5と属性によっては付与しない
         if value5 == 0 then
-            if target:getElementType() ~= value2 then
+            if not target:hasElement(value2) then
                 return 0
             end
         elseif value5 == 1 then
-            if target:getElementType() == value2 then
+            if target:hasElement(value2) then
                 return 0
             end
         end
@@ -3431,7 +3452,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             unit = getAncestorUnit(target)
         end
 
-        if unit:getElementType() == value1 then
+        if unit:hasElement(value1) then
             if value5 == 0 then
                 if (unit:getHPPercent() * 100) >= value2 and (unit:getHPPercent() * 100) <= value3 then
                     return value;
@@ -3494,7 +3515,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 370 then
         local target = getAncestorUnit(caster)
-        if target:getElementType() ~= value1 then
+        if not target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -3532,12 +3553,12 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 return 0;
             end
             caster:setParameter(key,""..cnt + 1);
-            if caster:getElementType() == value1 then
+            if caster:hasElement(value1) then
                 caster:addSPWithPvpCorrection(value4)
             end
         else
             caster:setParameter(key,""..1);
-            if caster:getElementType() == value1 then
+            if caster:hasElement(value1) then
                 caster:addSPWithPvpCorrection(value4)
             end
         end
@@ -3545,7 +3566,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 372 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -3589,7 +3610,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 374 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             return value;
         end
         return 0;
@@ -3662,11 +3683,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 377 then
         if value5 ~= 1 then
-            if target:getElementType() == value1 then
+            if target:hasElement(value1) then
                 return value;
             end
         else
-            if target:getElementType() ~= value1 then
+            if not target:hasElement(value1) then
                 return value;
             end
         end
@@ -3728,7 +3749,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
     if script_id == 380 then
         local unit = getAncestorUnit(caster)
-        if unit:getElementType() == value1 then
+        if unit:hasElement(value1) then
             return value;
         end
         return 0;
@@ -3912,7 +3933,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                     ---17と21をのぞいてvalue1に属性制限がかかっている場合
                     if c:getConditionTypeAsInt() ~= 17 and c:getConditionTypeAsInt() ~= 21 and value1 >= 1 and value1 <= 5 then
                         ---状態異常回避用
-                        if teamUnit:getElementType() ~= value1 then
+                        if not teamUnit:hasElement(value1) then
                             flg = false
                         end
                     end
@@ -4009,6 +4030,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         return 0;
     end
 
+    if script_id == 548 then
+        ---瀕死時回復（効果タイプ181・182）の発動HP・回数は付与成功時（isSuccessfulCondition）に設定する
+        return value;
+    end
+
     if script_id == 545 then
         ---全ステータスアップ専用（392の複製）。392との違いは以下の2点のみ
         ---・付与ディスパッチャは対象ごとに呼ばれるため、使用者(target==caster)の1回だけ処理し、IDも常に固定して重複させない
@@ -4065,7 +4091,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                     ---17と21をのぞいてvalue1に属性制限がかかっている場合
                     if c:getConditionTypeAsInt() ~= 17 and c:getConditionTypeAsInt() ~= 21 and value1 >= 1 and value1 <= 5 then
                         ---状態異常回避用
-                        if teamUnit:getElementType() ~= value1 then
+                        if not teamUnit:hasElement(value1) then
                             flg = false
                         end
                     end
@@ -4158,7 +4184,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 393 then
-        if caster:getElementType() ~= value1 and value1 ~= 0 and value1 ~= nil then
+        if value1 ~= 0 and value1 ~= nil and not caster:hasElement(value1) then
             return 0;
         end
         local casterIndex = caster:getIndex();
@@ -4181,7 +4207,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 
         ---指定の属性でない場合は付与しない
         if value5 > 0 then
-            if target:getElementType() ~= value5 then
+            if not target:hasElement(value5) then
                 return 0;
             end
         end
@@ -4404,7 +4430,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             for i = 0,7 do
                 local teamUnit = caster:getTeam():getTeamUnit(i);
                 if teamUnit ~= nil then
-                    if teamUnit:getElementType() == value1 then
+                    if teamUnit:hasElement(value1) then
                         count = count + 1;
                     end
                 end
@@ -4445,7 +4471,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             end
         end
         if value2 ~= 0 then
-            if target:getElementType() ~= value2 then
+            if not target:hasElement(value2) then
                 return 0;
             end
         end
@@ -4471,7 +4497,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 return 0;
             end
             -- 属性
-            if value2 ~= 0 and target:getElementType() ~= value2 then
+            if value2 ~= 0 and not target:hasElement(value2) then
                 return 0;
             end
         else
@@ -4481,7 +4507,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 return 0;
             end
             -- 属性
-            if value2 ~= 0 and target:getElementType() == value2 then
+            if value2 ~= 0 and target:hasElement(value2) then
                 return 0;
             end
         end
@@ -4542,7 +4568,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 442 then
-        if target:getElementType() == value3 or value3 == 0 then
+        if target:hasElement(value3) or value3 == 0 then
 
             -- value4が1のとき、自分は対象外
             if value4 == 1 then
@@ -4966,7 +4992,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 if targetUnit:getElementType() ~= 0 then
                     return 0
                 end
-            elseif targetUnit:getElementType() ~= value4 then
+            elseif not targetUnit:hasElement(value4) then
                 return 0
             end
         end
@@ -5344,7 +5370,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local paramStr = caster:getBaseID3().."_"..value1.."_"..value2.."_wave_"..megast.Battle:getInstance():getWaveNum()
         local flg = false;
         local usedStr = "USED"
-        if value1 > 0 and target:getElementType() == value1 then
+        if value1 > 0 and target:hasElement(value1) then
             flg = true
         end
         if value2 > 0 and target:getRaceType() == value2 then
@@ -5523,7 +5549,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         if value2 ~= 0 and target:getRaceType() ~= value2 then
             return 0;
         end
-        if value3 ~= 0 and target:getElementType() ~= value3 then
+        if value3 ~= 0 and not target:hasElement(value3) then
             return 0;
         end
 
@@ -5678,11 +5704,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         local ancestorUnit = getAncestorUnit(caster)
         local ancestorTarget = getAncestorUnit(target)
         if value1 == 0 then
-            if ancestorUnit:getElementType() == ancestorTarget:getElementType() then
+            if sharesElement(ancestorUnit, ancestorTarget) then
                 return 0;
             end
         elseif value1 == 1 then
-            if ancestorUnit:getElementType() ~= ancestorTarget:getElementType() then
+            if not sharesElement(ancestorUnit, ancestorTarget) then
                 return 0;
             end
         elseif value1 == 2 then
@@ -5698,13 +5724,13 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 504 then
-        if caster:getElementType() == value1 then
+        if caster:hasElement(value1) then
             ---【MEGA_D-9599】味方（同属性）へのクリティカル率UPは、バフ無効化に当たるなら配らない（奥義ゲージUPは配る）
             local critBlocked = isTeamConditionBlockedByLua(caster, 22, 11, false);
             for i = 0,7 do
                 local target = megast.Battle:getInstance():getTeam(caster:getisPlayer()):getTeamUnit(i);
                 if target ~= nil then
-                    if target:getElementType() == value1 then
+                    if target:hasElement(value1) then
                         target:addSP(value5 * pvpCorrectionValue)
 
                         local cond = target:getTeamUnitCondition():findConditionWithGroupID(1024);
@@ -5768,7 +5794,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 505 then
-        if caster:getElementType() == value1 then
+        if caster:hasElement(value1) then
             local cond = caster:getTeamUnitCondition():findConditionWithGroupID(1053);
             if cond ~= nil then
                 if cond:getPriority() > value4 then
@@ -5792,7 +5818,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 506 then
-        if caster:getElementType() == value1 and target:getElementType() == value2 then
+        if caster:hasElement(value1) and target:hasElement(value2) then
             return value
         end
         return 0
@@ -5981,36 +6007,32 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             return 0;
         end
 
-        if value3 ~= 0 and target:getElementType() ~= value3 then
+        if value3 ~= 0 and not target:hasElement(value3) then
             return 0;
         end
 
-        --wave更新されたら動く
+        --wave更新されたら動く（Wave判定は重複判定用バフごとに持つ）
         local flg = false;
         local nowWave = megast.Battle:getInstance():getWaveNum();
-        local flgBuff = target:getTeamUnitCondition():findConditionWithID(51500000);
-        if flgBuff ~= nil then
-            if nowWave ~= flgBuff:getValue1() then
-                flg = true;
-                flgBuff:setValue1(nowWave);
-            end
-        else
-            flgBuff = target:getTeamUnitCondition():addCondition(51500000,0,0,999999,0);
-            flgBuff:setValue1(nowWave);
-        end
-
         local cond = target:getTeamUnitCondition():findConditionWithID(value1);
         if cond ~= nil then
+            if nowWave ~= cond:getValue1() then
+                flg = true;
+                cond:setValue1(nowWave);
+            end
+
             if not flg then
                 if cond:getValue() >= value then
                     return 0;
                 end
 
-                target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+                local newCond = target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+                newCond:setValue1(nowWave);
                 target:setBurstPoint(target:getBurstPoint() - cond:getValue());
             end
         else
-            target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+            cond = target:getTeamUnitCondition():addCondition(value1,0,value,999999,0);
+            cond:setValue1(nowWave);
         end
         return value;
     end
@@ -6341,8 +6363,8 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     if script_id == 530 then
         local unit = getAncestorUnit(target);
         if unit == nil then return 0; end
-        local elementType = unit:getElementType();
-        local isMatch = elementType == value1 or elementType == value2 or elementType == value3;
+        -- 【MEGA_D-9936】副属性でも当てはまる
+        local isMatch = unit:hasElement(value1) or unit:hasElement(value2) or unit:hasElement(value3);
         if value4 == 0 then
             if isMatch then
                 return value;
@@ -6430,6 +6452,8 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                         box[teamUnit:getRaceType()] = true;
                     else
                         box[teamUnit:getElementType()] = true;
+                        -- 【MEGA_D-9936 D24】副属性も 1 種類として数える
+                        if teamUnit:getSubElementType() > 0 then box[teamUnit:getSubElementType()] = true; end
                     end
                 end
             end
@@ -6514,10 +6538,10 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             local teamUnit = team:getTeamUnit(i);
             if teamUnit ~= nil and (value3 == 1 or teamUnit ~= owner) then
                 if value2 == 1 then
-                    if teamUnit:getElementType() == value1 then
+                    if teamUnit:hasElement(value1) then
                         return value;
                     end
-                elseif teamUnit:getElementType() ~= value1 then
+                elseif not teamUnit:hasElement(value1) then
                     return value;
                 end
             end
@@ -6552,7 +6576,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
                 if target:getElementType() ~= 0 then
                     return 0;
                 end
-            elseif target:getElementType() ~= value4 then
+            elseif not target:hasElement(value4) then
                 return 0;
             end
         end
@@ -6755,7 +6779,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
 	end
 
     if script_id == 1122 then
-        if target:getElementType() ~= value2 then
+        if not target:hasElement(value2) then
             return 0;
         end
         return 1;
@@ -7440,7 +7464,7 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
                     elseif value5 ~= 0 then
                         element = value5
                     end
-                    if myTeamUnit:getElementType() == element then
+                    if myTeamUnit:hasElement(element) then
                         local rate = value2
                         local buff = nil
                         local fixedValue = value2
@@ -7701,6 +7725,12 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
         return value;
     end
 
+    if script_id == 548 and isSuccessful then
+        condition:setTriggerHPPercent(value1);
+        condition:setCount(value2);
+        return value;
+    end
+
     return 0;
 end
 
@@ -7763,7 +7793,7 @@ end
 
 --特定の属性（相手）
 function id_914(unit,other,condition,value,value1,value2,value3)
-    if other:getElementType() == value1 then
+    if other:hasElement(value1) then
         return value;
     end
     return 0;
@@ -7928,7 +7958,7 @@ function id_12(unit,other,condition,value,value1,value2,value3)
         return 0;
     end
 
-    if unit:getElementType() == value1 then
+    if unit:hasElement(value1) then
         return value;
     end
     return 0;
@@ -7957,7 +7987,7 @@ function id_14(unit,other,condition,value,value1,value2,value3)
         return 0;
     end
 
-    if other:getElementType() == value1 then
+    if other:hasElement(value1) then
         return value;
     end
     return 0;
@@ -8128,23 +8158,23 @@ function id_27(unit,other,condition,value,value1,value2,value3)
     end
     local element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
 
-    if other:getElementType() == 1 and element == 2 then
+    if other:hasElement(1) and element == 2 then
         return value;
     end
 
-    if other:getElementType() == 2 and element == 3 then
+    if other:hasElement(2) and element == 3 then
         return value;
     end
 
-    if other:getElementType() == 3 and element == 1 then
+    if other:hasElement(3) and element == 1 then
         return value;
     end
 
-    if other:getElementType() == 4 and element == 5 then
+    if other:hasElement(4) and element == 5 then
         return value;
     end
 
-    if other:getElementType() == 5 and element == 4 then
+    if other:hasElement(5) and element == 4 then
         return value;
     end
 
@@ -8158,23 +8188,23 @@ function id_28(unit,other,condition,value,value1,value2,value3)
         element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
     end
 
-    if unit:getElementType() == 1 and element == 2 then
+    if unit:hasElement(1) and element == 2 then
         return value;
     end
 
-    if unit:getElementType() == 2 and element == 3 then
+    if unit:hasElement(2) and element == 3 then
         return value;
     end
 
-    if unit:getElementType() == 3 and element == 1 then
+    if unit:hasElement(3) and element == 1 then
         return value;
     end
 
-    if unit:getElementType() == 4 and element == 5 then
+    if unit:hasElement(4) and element == 5 then
         return value;
     end
 
-    if unit:getElementType() == 5 and element == 4 then
+    if unit:hasElement(5) and element == 4 then
         return value;
     end
 
@@ -8558,7 +8588,7 @@ end
 function id_54(unit,other,condition,value,value1,value2,value3)
     local attribute = unit:getTeamUnitCondition():getDamageAffectInfo().skillAttribute;
 
-    if attribute == 1 and other:getElementType() == value1 then
+    if attribute == 1 and other:hasElement(value1) then
         return value;
     end
 
@@ -8775,7 +8805,7 @@ end
 
 --特定の属性以外
 function id_79(unit,other,condition,value,value1,value2,value3)
-    if unit:getElementType() ~= value1 then
+    if not unit:hasElement(value1) then
         return value;
     end
     return 0;
@@ -8798,7 +8828,7 @@ end
 --効果対象が◯属性かつクリティカル
 function id_80(unit,other,condition,value,value1,value2,value3)
     local critical = unit:getTeamUnitCondition():getDamageAffectInfo().critical;
-    if unit:getElementType() == value1 and critical == true then
+    if unit:hasElement(value1) and critical == true then
         return value;
     end
     return 0;
@@ -8810,7 +8840,7 @@ function id_81(unit,other,condition,value,value1,value2,value3)
          return 0;
     end
 
-    if unit:getElementType() == value1 then
+    if unit:hasElement(value1) then
         return value;
     end
     return 0;
@@ -9027,7 +9057,7 @@ end
 
 --value1属性かつ、HPで効果変動
 function id_89(unit,other,condition,value,value1,value2,value3)
-    if unit:getElementType() ~= value1 then
+    if not unit:hasElement(value1) then
         return 0;
     end
 
@@ -9047,7 +9077,7 @@ end
 
 --value1属性かつ、奥義に一回だけ
 function id_90(unit,other,condition,value,value1,value2,value3)
-    if other:getElementType() ~= value1 then
+    if not other:hasElement(value1) then
         return 0;
     end
     local type = unit:getTeamUnitCondition():getDamageAffectInfo().skillType;
@@ -9083,23 +9113,23 @@ end
 function id_93(unit,other,condition,value,value1,value2,value3)
     local element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
 
-    if other:getElementType() == 1 and element == 2 then
+    if other:hasElement(1) and element == 2 then
         return value;
     end
 
-    if other:getElementType() == 2 and element == 3 then
+    if other:hasElement(2) and element == 3 then
         return value;
     end
 
-    if other:getElementType() == 3 and element == 1 then
+    if other:hasElement(3) and element == 1 then
         return value;
     end
 
-    if other:getElementType() == 4 and element == 5 then
+    if other:hasElement(4) and element == 5 then
         return value;
     end
 
-    if other:getElementType() == 5 and element == 4 then
+    if other:hasElement(5) and element == 4 then
         return value;
     end
 
@@ -9312,7 +9342,7 @@ function id_104(unit,other,condition,value,value1,value2,value3)
         return 0;
     end
 
-    if unit:getElementType() == value1 or unit:getElementType() == value2 then
+    if unit:hasElement(value1) or unit:hasElement(value2) then
         return value;
     else
         return 0;
@@ -9382,7 +9412,7 @@ end
 
 --相手がvalue1属性の場合装備ダメージをValue3に変更
 function id_503(unit,other,condition,value,value1,value2,value3)
-    if other:getElementType() == value1 then
+    if other:hasElement(value1) then
         return value3;
     end
 
@@ -9513,7 +9543,7 @@ end
 
 --特定のアビリティが自身についていれば発動かつ、対象者がvalue2属性
 function id_112(unit,other,condition,value,value1,value2,value3)
-    if unit:getElementType() ~= value2 then
+    if not unit:hasElement(value2) then
         return 0;
     end
 
@@ -9533,7 +9563,7 @@ function id_1122(unit,other,condition,value,value1,value2,value3)
         return 0;
     end
 
-    if unit:getElementType() ~= value2 then
+    if not unit:hasElement(value2) then
         return 0;
     end
 
@@ -9696,8 +9726,8 @@ end
 function id_264(unit,other,condition,value,value1,value2,value3)
     local type = unit:getTeamUnitCondition():getDamageAffectInfo().skillType;
 
-    local element = other:getElementType();
-    if (type == 3 or type == 6) and element == value1 then
+    -- 【MEGA_D-9936】副属性でも当てはまる
+    if (type == 3 or type == 6) and other:hasElement(value1) then
         return value;
     end
 
@@ -9735,11 +9765,11 @@ function id_124(unit,other,condition,value,value1,value2,value3)
         local unit = units:getTeamUnit(index,true)--死んでいても取得する
         if unit ~= nil then
             for i=1,table.maxn(attributes) do
-                if unit:getElementType() == attributes[i] then
+                -- 【MEGA_D-9936】穴（数えた属性）を飛ばす。副属性も 1 種類として数える（D24）ので、1 体で 2 種類まで数える
+                if attributes[i] ~= nil and unit:hasElement(attributes[i]) then
                     --PTを構成する属性の種類を数えるので、一度判定を行ったものについてはそれ以降判断しない。
                     attributes[i] = nil;
                     found = found + 1;
-                    break
                 end
             end
         end
@@ -9860,7 +9890,7 @@ end
 
 --自分が特定の状態異常かつ特定の属性
 function id_136(unit,other,condition,value,value1,value2,value3)
-    if unit:getTeamUnitCondition():findConditionWithType(value1) ~= nil and other:getElementType() == value2 then
+    if unit:getTeamUnitCondition():findConditionWithType(value1) ~= nil and other:hasElement(value2) then
         return value;
     end
     return 0;
@@ -9873,7 +9903,7 @@ function id_138(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond3 = unit:getTeamUnitCondition():findConditionValue(value3);
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 and unit:getElementType() == value5 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 and unit:hasElement(value5) then
         return value;
     end
     return 0;
@@ -9886,7 +9916,7 @@ function id_1381(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
     local cond5 = unit:getTeamUnitCondition():findConditionValue(value5);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:getElementType() == 1 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:hasElement(1) then
         return value;
     end
     return 0;
@@ -9899,7 +9929,7 @@ function id_1382(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
     local cond5 = unit:getTeamUnitCondition():findConditionValue(value5);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:getElementType() == 2 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:hasElement(2) then
         return value;
     end
     return 0;
@@ -9912,7 +9942,7 @@ function id_1383(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
     local cond5 = unit:getTeamUnitCondition():findConditionValue(value5);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:getElementType() == 3 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:hasElement(3) then
         return value;
     end
     return 0;
@@ -9925,7 +9955,7 @@ function id_1384(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
     local cond5 = unit:getTeamUnitCondition():findConditionValue(value5);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:getElementType() == 4 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:hasElement(4) then
         return value;
     end
     return 0;
@@ -9938,7 +9968,7 @@ function id_1385(unit,other,condition,value,value1,value2,value3,value4,value5)
     local cond4 = unit:getTeamUnitCondition():findConditionValue(value4);
     local cond5 = unit:getTeamUnitCondition():findConditionValue(value5);
 
-    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:getElementType() == 5 then
+    if cond1 > 0 and cond2 > 0 and cond3 > 0 and cond4 > 0 and cond5 > 0 and unit:hasElement(5) then
         return value;
     end
     return 0;
@@ -9992,23 +10022,23 @@ function id_144(unit,other,condition,value,value1,value2,value3)
          return 0;
     end
 
-    if unit:getElementType() == 1 and element == 3 then
+    if unit:hasElement(1) and element == 3 then
         return value;
     end
 
-    if unit:getElementType() == 2 and element == 1 then
+    if unit:hasElement(2) and element == 1 then
         return value;
     end
 
-    if unit:getElementType() == 3 and element == 2 then
+    if unit:hasElement(3) and element == 2 then
         return value;
     end
 
-    if unit:getElementType() == 4 and element == 5 then
+    if unit:hasElement(4) and element == 5 then
         return value;
     end
 
-    if unit:getElementType() == 5 and element == 4 then
+    if unit:hasElement(5) and element == 4 then
         return value;
     end
 
@@ -10318,7 +10348,7 @@ end
 
 --value1 属性に対して付与　value2属性に対して発動　物理か魔法か全部か選べる
 function id_169(unit,other,condition,value,value1,value2,value3,value4)
-    if other:getElementType() ~= value2 then
+    if not other:hasElement(value2) then
         return 0;
     end
     local attribute = unit:getTeamUnitCondition():getDamageAffectInfo().skillAttribute;
@@ -10499,7 +10529,7 @@ end
 function id_1469 (unit,other,condition,value,value1,value2,value3)
     local skill = unit:getActiveBattleSkill();
 
-    if other:getElementType() == value1 then
+    if other:hasElement(value1) then
         return value;
     end
     return 0;
@@ -11604,7 +11634,7 @@ end
 
 function id_250(unit,other,condition,value,value1,value2,value3)
     condition:setValue4(2004349)
-    if unit:getElementType() ~= value1 then
+    if not unit:hasElement(value1) then
         return 0;
     end
 
@@ -11898,7 +11928,7 @@ function id_265(unit,other,condition,value,value1,value2,value3,value4)
     end
 
     condition:setRemoveOnResetState(true);
-    if unit:getElementType() == value2 then
+    if unit:hasElement(value2) then
         value = value3
     end
 
@@ -12348,10 +12378,10 @@ function id_299(unit,other,condition,value,value1,value2,value3,value4,value5)
     if value5 == 1 then
         return value
     end
-    local elementType = unit:getTeamUnitCondition():getDamageAffectInfo().skillElementType
-    if value4 == 1 then elementType = unit:getElementType() end
+    local isElementMatch = unit:getTeamUnitCondition():getDamageAffectInfo().skillElementType == value3
+    if value4 == 1 then isElementMatch = unit:hasElement(value3) end    -- 【MEGA_D-9936】副属性でも当てはまる
 
-    if (unit:getHPPercent() * 100) >= value1 and (unit:getHPPercent() * 100) <= value2 and elementType == value3 then
+    if (unit:getHPPercent() * 100) >= value1 and (unit:getHPPercent() * 100) <= value2 and isElementMatch then
         return value;
     end
 
@@ -12408,7 +12438,7 @@ function id_307(unit,other,condition,value,value1,value2,value3)
         for i = 0,7 do
             local teamUnit = unit:getTeam():getTeamUnit(i);
             if teamUnit ~= nil then
-                if teamUnit:getElementType() == value1 then
+                if teamUnit:hasElement(value1) then
                     count = count + 1;
                 end
             end
@@ -12491,7 +12521,7 @@ end
 
 --特定の属性以外(相手)
 function id_316(unit,other,condition,value,value1,value2,value3)
-    if other:getElementType() ~= value1 then
+    if not other:hasElement(value1) then
         return value;
     end
     return 0;
@@ -13038,23 +13068,23 @@ end
 function id_353(unit,other,condition,value,value1,value2,value3)
     local element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
 
-    if other:getElementType() == 1 and element == 2 then
+    if other:hasElement(1) and element == 2 then
         return value;
     end
 
-    if other:getElementType() == 2 and element == 3 then
+    if other:hasElement(2) and element == 3 then
         return value;
     end
 
-    if other:getElementType() == 3 and element == 1 then
+    if other:hasElement(3) and element == 1 then
         return value;
     end
 
-    if other:getElementType() == 4 and element == 5 then
+    if other:hasElement(4) and element == 5 then
         return value;
     end
 
-    if other:getElementType() == 5 and element == 4 then
+    if other:hasElement(5) and element == 4 then
         return value;
     end
 
@@ -13130,11 +13160,11 @@ function id_361(unit,other,condition,value,value1,value2,value3,value4)
         targetUnit = other
     end
     if value4 == 1 then
-        if targetUnit:getElementType() ~= value3 then
+        if not targetUnit:hasElement(value3) then
             return value;
         end
     else
-        if targetUnit:getElementType() == value3 then
+        if targetUnit:hasElement(value3) then
             return value;
         end
     end
@@ -13312,7 +13342,7 @@ function id_373(unit,other,condition,value,value1,value2,value3,value4,value5)
 end
 
 function id_374(unit,other,condition,value,value1,value2,value3)
-    if unit:getElementType() == value1 then
+    if unit:hasElement(value1) then
         return value;
     end
     return value2;
@@ -13617,7 +13647,7 @@ function id_410(unit,other,condition,value,value1,value2,value3,value4,value5)
         for i = 0,7 do
             local teamUnit = unit:getTeam():getTeamUnit(i);
             if teamUnit ~= nil then
-                if teamUnit:getElementType() == value1 then
+                if teamUnit:hasElement(value1) then
                     count = count + 1;
                 end
             end
@@ -14655,11 +14685,11 @@ function id_493(unit,other,condition,value,value1,value2,value3,value4,value5)
     local ancestorUnit = getAncestorUnit(unit)
     local ancestorOther = getAncestorUnit(other)
     if value1 == 0 then
-        if ancestorUnit:getElementType() == ancestorOther:getElementType() then
+        if sharesElement(ancestorUnit, ancestorOther) then
             return 0;
         end
     elseif value1 == 1 then
-        if ancestorUnit:getElementType() ~= ancestorOther:getElementType() then
+        if not sharesElement(ancestorUnit, ancestorOther) then
             return 0;
         end
     elseif value1 == 2 then
@@ -15320,6 +15350,8 @@ function id_534(unit,other,condition,value,value1,value2,value3,value4,value5)
                     box[teamUnit:getRaceType()] = true;
                 else
                     box[teamUnit:getElementType()] = true;
+                    -- 【MEGA_D-9936 D24】副属性も 1 種類として数える
+                    if teamUnit:getSubElementType() > 0 then box[teamUnit:getSubElementType()] = true; end
                 end
             end
         end
@@ -15384,6 +15416,14 @@ function id_538(unit,other,condition,value,value1,value2,value3,value4,value5)
 end
 
 --味方（自身含む・生存）のうち kind(0か1=属性・2=種族) が id に一致するユニット数
+-- 【MEGA_D-9936】2 体の属性（主・副）が 1 つでも重なれば true（D9）
+function sharesElement(a, b)
+    if a == nil or b == nil then return false end
+    if a:hasElement(b:getElementType()) then return true end
+    local sub = b:getSubElementType()
+    return sub > 0 and a:hasElement(sub)
+end
+
 function countTeamUnitsByKind(unit, kind, id)
     local owner = getAncestorUnit(unit);
     local team = owner:getTeam();
@@ -15396,7 +15436,7 @@ function countTeamUnitsByKind(unit, kind, id)
                     if teamUnit:getRaceType() == id then
                         count = count + 1;
                     end
-                elseif teamUnit:getElementType() == id then
+                elseif teamUnit:hasElement(id) then
                     count = count + 1;
                 end
             end
@@ -15471,6 +15511,11 @@ function id_547(unit,other,condition,value,value1,value2,value3,value4,value5)
     if value4 > 0 and value > value4 then
         value = value4;
     end
+    return value;
+end
+
+--瀕死時回復（効果タイプ181・182）の発動HP・回数を設定する。value1: 発動HP%（このHP%未満で発動） / value2: 発動回数。効果量（回復量%）はそのまま
+function id_548(unit,other,condition,value,value1,value2,value3,value4,value5)
     return value;
 end
 
@@ -16034,7 +16079,7 @@ end
 
 function entirelyConditionValue(unit, target, type, value, scriptID, value1, value2, value3, value4, value5)
     if scriptID == 343 then
-        if target:getElementType() == value1 then
+        if target:hasElement(value1) then
             value = value2
         end
         return value
@@ -16139,7 +16184,7 @@ function entirelyConditionValue(unit, target, type, value, scriptID, value1, val
         for i = 0,6 do
             local myTeamUnit = myTeam:getTeamUnit(i)
             if myTeamUnit ~= nil then
-                if myTeamUnit:getElementType() == value1 then
+                if myTeamUnit:hasElement(value1) then
                     count = count + 1;
                 end
             end
@@ -16381,8 +16426,8 @@ function elementType(unit,value,num)
             return value
         end
     else
-        ---5属性判定
-        if unit:getElementType() == num then
+        ---5属性判定（【MEGA_D-9936】副属性でも当てはまる）
+        if unit:hasElement(num) then
             return value
         end
     end
@@ -16527,4 +16572,77 @@ function findBaseWeaponId(caster, value1, value2, value3, value4, num)
         return true;
     end
     return false;
+end
+--[[
+    MEGA_D-9936 D44: 属性の値だけが違う兄弟の効果は 1 つだけ付ける
+    1 つの効果を属性ごとの行に分けて書いたスキル（例: 美遊の奥義「味方全体の魔法ダメージ70%UP」を火・水・樹・闇の 4 行、
+    「光属性はさらに30%UP（＝100）」を光の 1 行）では、属性を 2 つ持つユニットが 2 行とも付与の判定に当てはまり、効果が二重に付く。
+    C++（BattleLogic の useSkillEffects だけ）が、同じ発動で同じ相手に付ける効果の組ごとにこの関数を呼び、
+    兄弟なら効果の大きい方だけを残す。属性を 1 つだけ持つユニットは、もともと兄弟の 1 行にしか当てはまらないので今と同じ。
+
+    ELEMENT_GRANT_PARAMS: 付与のときに付与先の属性を見る script と、属性が入る値（value1〜5）の番号。
+    addCondition の `target:hasElement(valueN)` から数えた（2026-11-25）
+]]
+ELEMENT_GRANT_PARAMS = {
+    [12] = {1}, [80] = {1}, [81] = {1}, [93] = {1}, [104] = {1, 2}, [114] = {1}, [138] = {5}, [144] = {2},
+    [145] = {1}, [151] = {1}, [152] = {1}, [159] = {3}, [161] = {3}, [167] = {3}, [169] = {1}, [172] = {1},
+    [208] = {1}, [219] = {1, 2, 3, 4}, [221] = {3}, [250] = {1}, [263] = {2}, [286] = {4}, [299] = {3}, [318] = {1},
+    [347] = {2}, [372] = {1}, [374] = {1}, [377] = {1}, [393] = {5}, [416] = {2}, [431] = {2},
+    [442] = {3}, [478] = {1}, [489] = {3}, [506] = {2}, [515] = {3}, [538] = {4}, [1122] = {2},
+};
+--兄弟の判定で、違っていてもよい値（属性ではない）。347 の value4 は「一度だけ」の印のバフの ID で、行ごとに別の番号を振るスキルがある（アンリエッタ・ユーベル・アイラ）
+ELEMENT_SIBLING_IGNORE_PARAMS = {
+    [347] = {4},
+};
+
+--同じ script で、属性の値だけが違う（ほかの値はすべて同じ）なら 1。C++ は効果の種類・付与先（target）が同じ組だけを渡す。
+--属性が 1 つのユニットでも 2 行とも当てはまり得る組（「〇以外」の行どうし・属性の並びが重なる 219）は兄弟にしない
+function isElementSiblingCondition(script_id, a1, a2, a3, a4, a5, b1, b2, b3, b4, b5)
+    local params = ELEMENT_GRANT_PARAMS[script_id];
+    if params == nil then
+        return 0;
+    end
+    --「〇以外」の形（D28 の表）: 318・370 はいつも、347・377 は value5、221 は value4 = 1、431 は value3 が 0 でないとき
+    if script_id == 318 or script_id == 370
+        or ((script_id == 347 or script_id == 377) and a5 ~= 0)
+        or (script_id == 221 and a4 == 1)
+        or (script_id == 431 and a3 ~= 0) then
+        return 0;
+    end
+    if script_id == 219 then
+        for _, x in ipairs({a1, a2, a3, a4}) do
+            for _, y in ipairs({b1, b2, b3, b4}) do
+                if x ~= 0 and x == y then
+                    return 0;
+                end
+            end
+        end
+    end
+    local isElement = {};
+    for _, n in ipairs(params) do
+        isElement[n] = true;
+    end
+    local isIgnored = {};
+    for _, n in ipairs(ELEMENT_SIBLING_IGNORE_PARAMS[script_id] or {}) do
+        isIgnored[n] = true;
+    end
+    local a = {a1, a2, a3, a4, a5};
+    local b = {b1, b2, b3, b4, b5};
+    local differ = false;
+    for n = 1, 5 do
+        if a[n] ~= b[n] and not isIgnored[n] then
+            if not isElement[n] then
+                return 0;
+            end
+            --違う属性の値は、両方とも実際の属性（1〜5）のときだけ。0 は「判定なし」の script があるので兄弟にしない
+            if a[n] < 1 or a[n] > 5 or b[n] < 1 or b[n] > 5 then
+                return 0;
+            end
+            differ = true;
+        end
+    end
+    if differ then
+        return 1;
+    end
+    return 0;
 end

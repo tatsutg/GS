@@ -89,7 +89,7 @@ function class:getPhoenixTimer(unit)
 end
 
 function class:phoenixExcution(unit)
-	unit:setHP(unit:getCalcHPMAX()/2);
+	unit:setReviveHP(unit:getCalcHPMAX()/2);
 	unit:setInvincibleTime(5);
 	self:removeAllBadstatus(unit);
 	unit:takeSkillWithCutin(2);

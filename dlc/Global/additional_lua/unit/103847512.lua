@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="超覚醒_虚構魔術士ハルト", version=1.3, id=103847512});
+local class = summoner.Bootstrap.createUnitClass({label="超覚醒_虚構魔術士ハルト", version=2.6, id=103847512});
 
 function class:setBuffBoxList()
     self.BUFF_BOX_LIST = {
@@ -20,9 +20,6 @@ function class:start(event)
     self.gameUnit = event.unit
     self:setBuffBoxList()
     self.abilityLevel = 90
-    if event.unit:getParameter("isRinascita") ~= "TRUE" and event.unit:getLevel() >= self.abilityLevel then
-        event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
-    end
     self.runReraiseFLG = false
     self.skill5FLG = false
     self.reraiseTimeFLG = false
@@ -33,7 +30,19 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    megast.Battle:getInstance():updateConditionView()
+    if event.waves == 1 and event.unit:getLevel() >= self.abilityLevel then
+        event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
+    end
+    return 1;
+end
+
+---------------------------------------------------------------------------------
+-- changeIn
+---------------------------------------------------------------------------------
+function class:changeIn(event)
+    if event.unit:getLevel() >= self.abilityLevel then
+        event.unit:getTeamUnitCondition():addCondition(-44,0,0,99999,37);
+    end
     return 1;
 end
 
@@ -69,16 +78,11 @@ function class:flgOff(unit)
 end
 
 ---------------------------------------------------------------------------------
--- dead
+-- avoidDead
 ---------------------------------------------------------------------------------
-function class:dead(event)
-    if event.unit:getParameter("isRinascita") ~= "TRUE" and event.unit:getLevel() >= self.abilityLevel then
-        if self:getIsControll(event.unit) then
-            self:beforeReraise(event.unit)
-            megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0);
-        end
-        return 0
-    end
+function class:avoidDead(event)
+    self:beforeReraise(event.unit)
+    event.unit:setIsDisableSkillEffect(true)
     return 1
 end
 
@@ -87,43 +91,17 @@ function class:beforeReraise(unit)
     unit:setBurstState(kBurstState_active);
     unit:setInvincibleTime(1.8);
     self:execAddBuff(unit,self.BUFF_BOX_LIST[1])
-    local targetHP = unit:getCalcHPMAX()*0.3 >= 1 and unit:getCalcHPMAX()*0.3 or 1;
-    unit:setHP(targetHP);
+    unit:getDeadSkill():runSkillEffectWithID(40291002,false);
     self.runReraiseFLG = true
     return 1
 end
 
 function class:runReraise(unit)
-    for i = 0,7 do
-        local teamUnit = unit:getTeam():getTeamUnit(i,true);
-        if teamUnit ~= nil then
-            if teamUnit:getHP() <= 0 then
-                if teamUnit ~= unit then
-                    ---何のためにあるのかよくわからないけど必要っぽいので
-                    if teamUnit:getParent() then
-                        teamUnit:removeFromParent();
-                    end
-                    unit:getTeam():reviveUnit(teamUnit:getIndex());
-                    local targetHP = teamUnit:getCalcHPMAX()*0.3 >= 1 and teamUnit:getCalcHPMAX()*0.3 or 1;
-                    teamUnit:setHP(targetHP);
-                end
-            end
-            ---奥義ゲージUP
-            teamUnit:addSPWithPvpCorrection(200);
-        end
-    end
+    unit:getDeadSkill():runSkillEffectWithID(40291001,false);
+    unit:getDeadSkill():runSkillEffectWithID(40291003,false);
+    unit:getDeadSkill():runSkillEffectWithID(40291002,false);
     unit:getTeamUnitCondition():removeConditionWithID(-44);
-    unit:setParameter("isRinascita","TRUE");
     return 1
-end
-
-function class:getIsControll(unit)
-    return unit:isMyunit() or (unit:getisPlayer() == false and megast.Battle:getInstance():isHost());
-end
-
-function class:receive1(args)
-    self:beforeReraise(self.gameUnit)
-    return 1;
 end
 
 ---------------------------------------------------------------------------------

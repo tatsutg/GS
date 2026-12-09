@@ -57,10 +57,13 @@ function class:setMessageBoxList()
         [94] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "病気状態のとき、被ダメージアップ", COLOR = Color.yellow}),
         [89] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "気絶状態のとき、被ダメージアップ", COLOR = Color.yellow}),
         [96] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "氷結状態のとき、被ダメージアップ", COLOR = Color.yellow}),
-        [97] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE5 or "燃焼状態のとき、被ダメージアップ", COLOR = Color.yellow})
+        [97] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE5 or "燃焼状態のとき、被ダメージアップ", COLOR = Color.yellow}),
+        [93] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE6 or "暗闇状態のとき、被ダメージアップ", COLOR = Color.yellow}),
     }
     self.START_BUFF_MESSAGE_LIST = {
-        [90] = self:setMessageInfo({MESSAGE = self.TEXT.START_BUFF_MESSAGE1 or "沼地の毒が侵食する", COLOR = Color.magenta, isPlayer = true})
+        [90] = self:setMessageInfo({MESSAGE = self.TEXT.START_BUFF_MESSAGE1 or "沼地の毒が侵食する", COLOR = Color.magenta, isPlayer = true}),
+        [93] = self:setMessageInfo({MESSAGE = self.TEXT.START_BUFF_MESSAGE1 or "洞窟の暗闇に視界を奪われる", COLOR = Color.gray, isPlayer = true}),
+        [97] = self:setMessageInfo({MESSAGE = self.TEXT.START_BUFF_MESSAGE2 or "火山の熱が体力を奪う", COLOR = Color.red, isPlayer = true})
     }
 end
 

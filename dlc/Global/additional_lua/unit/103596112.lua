@@ -60,7 +60,7 @@ end
 ---------------------------------------------------------------------------------
 function class:takeSkill(event)
     if event.index == 3 then
-        event.unit:getBurstSkill2():setDamageRate(event.unit:getHP() * 0.25)---現在のHP*0.25ダメージ
+        event.unit:getBurstSkill2():setDamageRate(event.unit:getHP() * 0.30)---現在のHP*0.30ダメージ
     end
     return 1
 end

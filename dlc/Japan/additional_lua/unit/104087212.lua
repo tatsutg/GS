@@ -689,7 +689,7 @@ function class:teamElementAddBP(unit,BP)
     for i = 0,6 do
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= nil then
-            if myTeamUnit:getElementType() == kElementType_Aqua then
+            if myTeamUnit:hasElement(kElementType_Aqua) then
                 myTeamUnit:addSPWithPvpCorrection(BP)
             end
         end

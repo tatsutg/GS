@@ -88,13 +88,16 @@ function class:start(event)
    self.gameUnit = event.unit
    self.AURA_INTERVAL = 120
    self:setSurfaceBoxList()
-    self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
+   self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
    event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
 
    self.RATE = 0.05
    self.breakCount = 0
    self.enemyList = {}
    self:setBuffBoxList()
+
+   --超レオーネアビリティ対応
+   self.mdTime = self.AURA_INTERVAL;
    return 1
 end
 
@@ -150,19 +153,19 @@ function class:findUnit(cond)
 end
 
 function class:execute(unit)
-   local boss = megast.Battle:getInstance():getTeam(false):getBoss()
-   if megast.Battle:getInstance():isRaid() then
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - this.REDUCE_BREAKPOINT_CONSTANT_CORSS));
-      boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT);
-      RaidControl:get():addBreakPool(self.REDUCE_BREAKPOINT_CONSTANT);
-   elseif megast.Battle:getInstance():isCrossBattle() then
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - this.REDUCE_BREAKPOINT_CONSTANT));
-      boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT_CROSS);
-   else
-      megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint()/2));
-      boss:setBreakPoint(boss:getBreakPoint()/2);
-   end
-   self:execShowMessage({MESSAGE = self.TEXT.MESSAGE1 or "威圧効果発動",DURATION = 5,COLOR = Color.magenta})
+    local boss = megast.Battle:getInstance():getTeam(false):getBoss()
+    if megast.Battle:getInstance():isRaid() then
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT));
+        boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT);
+        RaidControl:get():addBreakPool(self.REDUCE_BREAKPOINT_CONSTANT);
+    elseif megast.Battle:getInstance():isCrossBattle() then
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT));
+        boss:setBreakPoint(boss:getBreakPoint() - self.REDUCE_BREAKPOINT_CONSTANT_CROSS);
+    else
+        megast.Battle:getInstance():recAddBreakPoint(unit, boss, boss:getBreakPoint() - (boss:getBreakPoint()/2));
+        boss:setBreakPoint(boss:getBreakPoint()/2);
+    end
+    self:execShowMessage({MESSAGE = self.TEXT.MESSAGE1 or "威圧効果発動",DURATION = 5,COLOR = Color.yellow})
 end
 
 function class:execShowMessage(messageBox)
@@ -460,15 +463,17 @@ function class:takeSkill(event)
    end
 
    if event.index == 3 then
+      --超レオーネアビリティ対応
+      self:checkPlusMdTime(event.unit);
       if not self.isAura then
          self:setSurface(event.unit,self.SURFACE_BOX_LIST[self.beforeMD])
-        self.loopStart1FLG = true---オーラを出すためのフラグ
+         self.loopStart1FLG = true---オーラを出すためのフラグ
          self.isAura = true
          self.timer = 0
          self.isBeforeSkill = true
-          self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
-          self:addBuff(event.unit,self.BUFF_BOX_LIST)
-          event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
+         self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
+         self:addBuff(event.unit,self.BUFF_BOX_LIST)
+         event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
       else
          event.unit:setNextAnimationName("skill3_2")
          event.unit:setNextAnimationEffectName("2skill3_2")
@@ -489,6 +494,19 @@ function class:showMDTimer(unit,buffId)
     unit:createBattleStatusChangeTimeCount(3,1,"battle_magia_d_time_gray.png","battle_magia_d_time.png",0,"unit/battle_trans_skill/frame_magiadrive.plist")
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
+end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+    end
 end
 
 --===================================================================================================================

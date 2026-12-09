@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="大怪獣プリヤ中編CQ キングピキュオン", version=1.3, id=2059786});
+local class = summoner.Bootstrap.createEnemyClass({label="大怪獣プリヤ中編CQ キングピキュオン", version=1.3, id=2059786});
 
 --------[[メッセージ]]--------
 -- MESSAGE以外だいたい同じなので自動で設定する

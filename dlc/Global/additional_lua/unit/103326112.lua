@@ -44,10 +44,12 @@ function class:takeSkill(event)
     if event.index == 3 then
         local val = self:checkElement(event.unit)
         self:setBuffBox(val)
+        ---【MEGA_D-9599】味方全体へのクリティカル率UPは、バフ無効化に当たるなら配らない（ダメージUPは配る）
+        local critBlocked = isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(event.unit, self.BUFF_BOX.BUFF_ID, self.BUFF_BOX.ICON, false)
         for i = 0,6 do
             local teamUnit = megast.Battle:getInstance():getTeam(event.unit:getisPlayer()):getTeamUnit(i)
             if teamUnit ~= nil then
-                self:execAddBuff(teamUnit,self.BUFF_BOX)
+                if not critBlocked then self:execAddBuff(teamUnit,self.BUFF_BOX) end
                 if val > 0 then self:execAddBuff(teamUnit,self.DMG_BUFF_BOX) end
             end
         end

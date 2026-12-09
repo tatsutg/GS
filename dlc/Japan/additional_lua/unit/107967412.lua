@@ -31,7 +31,7 @@ function class:startDash(unit)
                 myTeamUnit:setParameter(paramStr,"TRUE");
             end
             paramStr = "796_element_wave"..megast.Battle:getInstance():getWaveNum()
-            if myTeamUnit:getElementType() == 4 and not self:checkParameter(myTeamUnit,paramStr) then
+            if myTeamUnit:hasElement(4) and not self:checkParameter(myTeamUnit,paramStr) then
                 myTeamUnit:addSPWithPvpCorrection(self.startDashSpValue);
                 myTeamUnit:setParameter(paramStr,"TRUE");
             end

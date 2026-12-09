@@ -70,25 +70,24 @@ function class:start(event)
     end
    self.SKILL3_SP_VALUE = 20
    self:setSurfaceBoxList()
-    self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
+   self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
    self:setBuffBoxList()
    self.skill2DamageRate = 0;
    self.RIVIVE_RATIO = 0.5
    self.DEFENCE_RATE = 1.5
    self.isDead = false
    event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE);
-   
-
 
    --防御力計算はスキルを使用するたびに行いたいので、isFirstを消して、代わりにstartで取得したBurstSkillのダメージをパラメーターに保存するように変更
    self:checkBurstSkillRate(event.unit);
 
    --startwaveでかけると蘇生時にアイコンがつかなくなってしまうためstartに移動
-   self:setRinascita(event.unit) 
+   self:setRinascita(event.unit)
+
+    --超レオーネアビリティ対応
+    self.mdTime = self.AURA_INTERVAL;
    return 1
 end
-
-
 
 function class:startWave(event)
      megast.Battle:getInstance():updateConditionView()
@@ -207,7 +206,7 @@ function class:excuteRinascita(unit,index)
     
     unit:getTeam():reviveUnit(teamUnit:getIndex())
     local targetHP = teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO >= 1 and teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO or 1;
-    teamUnit:setHP(targetHP);
+    teamUnit:setReviveHP(targetHP);
 
     
   end
@@ -304,13 +303,15 @@ function class:takeSkill(event)
       self:addDamage(event.unit,self.skill2DamageRate + ((event.unit:getCalcDefence() / 100) * self.DEFENCE_RATE))
    end
    if event.index == 3 then
+      --超レオーネアビリティ対応
+      self:checkPlusMdTime(event.unit);
       if not self.isAura then
          self:setSurface(event.unit,self.SURFACE_BOX_LIST[self.beforeMD])
-        self.loopStart1FLG = true---オーラを出すためのフラグ
+         self.loopStart1FLG = true---オーラを出すためのフラグ
          self.isAura = true
          self.isBeforeSkill = true
          self:execAddBuff(event.unit,self.BUFF_LIST[2])
-          self:showMDTimer(event.unit,self.BUFF_LIST[2].ID)---マギアドライブタイマー表示
+         self:showMDTimer(event.unit,self.BUFF_LIST[2].ID)---マギアドライブタイマー表示
          self:execAddBuff(event.unit,self.BUFF_LIST[3])
          event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
       else
@@ -332,6 +333,19 @@ function class:showMDTimer(unit,buffId)
     unit:createBattleStatusChangeTimeCount(3,1,"battle_magia_d_time_gray.png","battle_magia_d_time.png",0,"unit/battle_trans_skill/frame_magiadrive.plist")
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
+end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_LIST[3].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_LIST[3].DURATION = self.AURA_INTERVAL;
+    end
 end
 
 

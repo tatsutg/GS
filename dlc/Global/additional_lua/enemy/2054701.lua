@@ -393,6 +393,16 @@ function class:useFinish(myTeamUnit)
     self.glabTarget.unit = nil;
     self:itemCtReset(myTeamUnit)
     myTeamUnit:resetSkillCoolTime()
+    ---ゼファー対策
+    local conditionSize = myTeamUnit:getTeamUnitCondition():getAllConditionsSize();
+    if conditionSize ~= 0 then
+        for index = 0,(conditionSize - 1) do
+            local cond = myTeamUnit:getTeamUnitCondition():getAllConditionsAt(index);
+            if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                cond:setValue(myTeamUnit:getNormalSkill():getCoolTimer());
+            end
+        end
+    end
     --self:execAddBuff(myTeamUnit,self.BUFF_BOX_LIST[1])
 end
 
@@ -423,6 +433,16 @@ function class:addStanBuff(target)
     self:execAddBuff(target,self.BUFF_BOX_LIST[6])
     self:execAddBuff(target,self.BUFF_BOX_LIST[7])
     target:resetSkillCoolTime();
+    ---ゼファー対策
+    local conditionSize = target:getTeamUnitCondition():getAllConditionsSize();
+    if conditionSize ~= 0 then
+        for index = 0,(conditionSize - 1) do
+            local cond = target:getTeamUnitCondition():getAllConditionsAt(index);
+            if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                cond:setValue(target:getNormalSkill():getCoolTimer());
+            end
+        end
+    end
     self:itemCtReset(target)
 end
 

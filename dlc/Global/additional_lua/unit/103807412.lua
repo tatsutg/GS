@@ -18,7 +18,7 @@ function class:setBuffBoxList()
         [4] = {
             ID = 10380,
             BUFF_ID = 17,
-            VALUE = 180,
+            VALUE = 200,
             DURATION = 25,
             ICON = 26,
             SCRIPT = {
@@ -44,7 +44,7 @@ function class:setBuffBoxList()
         [5] = {
             ID = 10381,
             BUFF_ID = 17,
-            VALUE = 180,
+            VALUE = 200,
             DURATION = 25,
             ICON = 26,
             SCRIPT = {
@@ -70,7 +70,7 @@ function class:setBuffBoxList()
         [6] = {
             ID = 10382,
             BUFF_ID = 17,
-            VALUE = 180,
+            VALUE = 200,
             DURATION = 25,
             ICON = 26,
             SCRIPT = {
@@ -130,6 +130,7 @@ function class:start(event)
     self.deadFLG = -1
     self:setBuffBoxList()
     self.skill2Flg = false
+    self.skill5Flg = false
     self.myPosition = event.unit:getIndex() + 1
     self.weaponNum = self.myPosition
     if self.myPosition >= 4 then
@@ -206,6 +207,10 @@ function class:update(event)
             end
         end
     end
+    if self.skill5Flg then
+        self.skill5Flg = false
+        event.unit:getBurstSkill3():runSkillEffectWithID(20381001,false);
+    end
     return 1
 end
 
@@ -229,7 +234,9 @@ function class:takeSkill(event)
         self.skill2Flg = false
     elseif event.index == 5 then
         self.skill2Flg = false
-        self:weaponCoolTimeSet(event.unit)
+        self.skill5Flg = true
+        event.unit:getBurstSkill3():runSkillEffectWithID(20381002,false);
+        event.unit:setIsDisableSkillEffect(true)
     end
     return 1
 end

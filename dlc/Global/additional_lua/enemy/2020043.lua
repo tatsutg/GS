@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="真EX_魔獣ベルギラス", version=1.3, id=2020042});
+local class = summoner.Bootstrap.createEnemyClass({label="真EX_魔獣ベルギラス", version=1.3, id=2020043});
 class:inheritFromUnit("unitBossBase");
 
 --使用する通常攻撃とその確率

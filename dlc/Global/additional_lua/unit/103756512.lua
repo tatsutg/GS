@@ -18,7 +18,7 @@ function class:setBuffBoxList()
         [2] = {
             ID = 1037502,
             BUFF_ID = 126,  --回復力UP
-            VALUE = 60,
+            VALUE = 70,
             DURATION = 99999,
             ICON = 0,
             SCRIPT = {

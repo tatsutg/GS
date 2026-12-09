@@ -62,9 +62,15 @@ function makeMode(config)
     return component
 end
 
--- 状態遷移（旧状態 onExit → 新状態 onEnter）
-Mode.Set = Action.define('SetMode', function(a, d, e)
-    local name = a.name or a[1]
+------
+-- 状態遷移（旧状態 onExit → 新状態 onEnter）。同じ状態なら何もしない。
+-- SetMode と、モードを入れ替える部品（StatusModeSwap）が使う。
+--
+-- @param dispatcher d
+-- @param table e     onExit / onEnter に渡すイベント
+-- @param string name 遷移先の状態名
+------
+function Mode.transition(d, e, name)
     if d._mode == name then return end
     local states = d._modeStates or {}
     local old = states[d._mode]
@@ -76,6 +82,10 @@ Mode.Set = Action.define('SetMode', function(a, d, e)
     if new ~= nil and new.onEnter ~= nil then
         Action.runActions(d, e, new.onEnter)
     end
+end
+
+Mode.Set = Action.define('SetMode', function(a, d, e)
+    Mode.transition(d, e, a.name or a[1])
 end)
 
 _G.package.loaded[_NAME] = Mode

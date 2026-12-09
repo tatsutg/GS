@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="超覚醒ミゼット", version=2.3, id=104037412});
+local class = summoner.Bootstrap.createUnitClass({label="超覚醒ミゼット", version=2.6, id=104037412});
 
 function class:setBuffBoxList()
     self.BUFF_BOX_LIST = {
@@ -33,6 +33,14 @@ function class:start(event)
 end
 
 ---------------------------------------------------------------------------------
+-- changeIn
+---------------------------------------------------------------------------------
+function class:changeIn(event)
+    event.unit:getStartWaveOnceSkill():runSkillEffect(0);
+    return 1;
+end
+
+---------------------------------------------------------------------------------
 -- takeSkill
 ---------------------------------------------------------------------------------
 function class:takeSkill(event)
@@ -57,7 +65,7 @@ end
 function class:update(event)
     if event.unit:getParameter("barrierUsed") == "" then
         event.unit:setParameter("barrierUsed","TRUE");
-        self:teamAddBuff(event.unit,self.BUFF_BOX_LIST[1])
+        --self:teamAddBuff(event.unit,self.BUFF_BOX_LIST[1])
     end
     if self.skill5FLG then
         if event.unit:getUnitState() ~= kUnitState_skill then

@@ -273,8 +273,15 @@ end
 
 ------
 -- Action 群（任意のトリガーから動的制御）。マネージャの methods を呼ぶ。
+--
+-- Create の ifAbsent = true: 同じ key のタイマーが出ている間は作らない（表示中にもう一度条件を満たしても数え直さない）。
+--   key は RemoveExtraTimer で空く。1周で消すタイマー（loopLimit = 1）は onRound に RemoveExtraTimer を置いて key を空ける
+--   （engine は1周で表示を消すが、key は残るため）。
 ------
 ExtraTimer.Create = Action.define('CreateExtraTimer', function(a, d, e)
+    if a.ifAbsent and ensureState(d)[a.key] ~= nil then
+        return
+    end
     extraTimerCreate(d, a)
 end)
 

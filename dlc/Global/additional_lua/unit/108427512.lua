@@ -29,8 +29,8 @@ function class:start(event)
     self.gameUnit = event.unit
     self:setBuffBoxList()
     -- 蘇生時、まだ適用されていない場合に付与
-    if event.unit:getParameter("revivalFlg") == "1" then
-        event.unit:setParameter("revivalFlg","0");
+    if event.unit:getParameter("842_revivalFlg") == "1" then
+        event.unit:setParameter("842_revivalFlg","0");
         self:findLeader(self.gameUnit)
     end
     return 1
@@ -40,8 +40,8 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    if event.unit:getParameter("revivalFlg") == "" then
-        event.unit:setParameter("revivalFlg","0");
+    if event.unit:getParameter("842_revivalFlg") == "" then
+        event.unit:setParameter("842_revivalFlg","0");
     end
 
     if event.waves == 1 then
@@ -54,8 +54,8 @@ end
 -- changeIn
 ---------------------------------------------------------------------------------
 function class:changeIn(event)
-    if event.unit:getParameter("revivalFlg") == "" then
-        event.unit:setParameter("revivalFlg","0");
+    if event.unit:getParameter("842_revivalFlg") == "" then
+        event.unit:setParameter("842_revivalFlg","0");
         self:findLeader(self.gameUnit)
     end
     return 1;
@@ -253,8 +253,8 @@ function class:removeReviveBuff(unit)
                 if cond:getValue1() == self.gameUnit:getIndex() then
                     -- まだ効果適用されていないので１に
                     myTeamUnit:getTeamUnitCondition():removeCondition(cond)
-                    if self.gameUnit:getParameter("revivalFlg") == "0" then
-                        self.gameUnit:setParameter("revivalFlg","1");
+                    if self.gameUnit:getParameter("842_revivalFlg") == "0" then
+                        self.gameUnit:setParameter("842_revivalFlg","1");
                     end
                 end
             end

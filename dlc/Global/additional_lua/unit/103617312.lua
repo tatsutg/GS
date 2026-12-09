@@ -5,7 +5,7 @@ local class = summoner.Bootstrap.createUnitClass({label="超覚醒軍神フェ�
 -- start
 ---------------------------------------------------------------------------------
 function class:start(event)
-    self.abilityTime = 45
+    self.abilityTime = 50
     event.unit:setSuperArtsCutInBorder(3,5);
     self.BUFF_BOX_LIST = {
         [1] = {

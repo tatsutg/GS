@@ -6,6 +6,7 @@
 --
 -- @example
 --     AttachBuff{ ..., target = Targeting{ side="player", pick="lowestHP" } }
+--     GainSP{ value = 300, target = Targeting{ side="player", pick="leader" } }
 ------
 local _NAME = 'summoner.Choreo.Targeting'
 local _M = {}
@@ -40,7 +41,21 @@ function meta:resolve(dispatcher, event)
     end
 
     if pick == 'hate' then
-        return dispatcher.unit:getHateTarget()   -- 累計ダメ最大（HateTarget Component と併用）
+        -- 累計ダメ最大（HateTarget Component と併用）。
+        -- ⚠ 自動蘇生で同じ枠が**別のユニットオブジェクトとして再登録される**実装があり、その場合
+        --    engine の getHateTarget() は死亡前の実体を返し続ける（累計は枠番号で持っているので
+        --    フォーカス表示は蘇生後のユニットに出たまま）。その実体に addCondition しても何も起きない。
+        --    そこで**枠番号で今のユニットを取り直す**。戦闘不能なら getTeamUnit が nil を返す。
+        --    死亡前の実体へのメソッド呼び出しが安全とは限らないので getIndex は pcall で包む。
+        local t = dispatcher.unit:getHateTarget()
+        if t == nil or t == false then
+            return nil
+        end
+        local ok, idx = pcall(t.getIndex, t)
+        if not ok or idx == nil then
+            return nil
+        end
+        return megast.Battle:getInstance():getTeam(true):getTeamUnit(idx)
     end
 
     local team = teamOf(self.side or 'player')
@@ -64,6 +79,32 @@ function meta:resolve(dispatcher, event)
             end
         end
         return nil
+    end
+
+    -- リーダーユニット。engine の TeamUnit::getIsLeader() で判定する（TeamUnit.pkg に公開済み。
+    --   実ボス慣用: enemy/2064545.lua:564 / 2078896.lua:721-732 ほか）。
+    --   getTeamUnit は戦闘不能の枠に nil を返すため、
+    --     ・リーダーが戦闘不能 → 生存している中で一番左（＝最小 index）へ自動でフォールバック
+    --     ・蘇生 → 次の解決で自動的にリーダーへ戻る
+    --   ＝追従の状態を Lua 側に持たなくてよい（評価のたびに引き直す）。
+    --   フォールバックの規約は engine の Team::getLeader()（リーダー不在なら最小 index）と同じ。
+    -- ⚠ マルチプレイでは getIsLeader() が **index==0 固定**になる（TeamUnit.cpp の isMultiPlay 分岐）。
+    --    プレイヤーチームは全プレイヤーのユニットが1つの index 空間に入るため、
+    --    全端末が同じ1体を指す（同期はズレない）が、**ゲストのリーダーは対象にならない**。
+    if pick == 'leader' then
+        local first = nil
+        for i = 0, _M.MAX_INDEX do
+            local u = team:getTeamUnit(i)
+            if u ~= nil then
+                if u:getIsLeader() then
+                    return u
+                end
+                if first == nil then
+                    first = u
+                end
+            end
+        end
+        return first
     end
 
     -- lowestHP / highestHP

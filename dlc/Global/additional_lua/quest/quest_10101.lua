@@ -43,7 +43,7 @@ function phase2()
     local unit = megast.Battle:getInstance():getPlayerTeam():getTeamUnit(0);
     if unit ~= nil then
         BattleControl:get():focusNode(unit);
-        BattleControl:get():showFocusFrame(unit,0,65,200,200);
+        BattleControl:get():showFocusFrame(unit,0,65,200,200,true,true);
     end
 end
 
@@ -148,14 +148,15 @@ function phase22()
 
     local playerUnit = megast.Battle:getInstance():getPlayerTeam():getTeamUnit(0);
     if playerUnit ~= nil then
-        BattleControl:get():focusNode(playerUnit:getElementIcon());
-        BattleControl:get():showFocusFrame(playerUnit:getElementIcon(),50,50,110,110);
+        --このタイミングではレイアスのHPバーは非表示になっているため意味がない
+        --BattleControl:get():focusNode(playerUnit:getElementIcon());
+        --BattleControl:get():showFocusFrame(playerUnit:getElementIcon(),50,50,110,110);
     end
     for i = 0, 6 do
         local enemyUnit = megast.Battle:getInstance():getEnemyTeam():getTeamUnit(i);
         if enemyUnit ~= nil then
             BattleControl:get():focusNode(enemyUnit:getElementIcon());
-            BattleControl:get():showFocusFrame(enemyUnit:getElementIcon(),50,50,110,110);
+            BattleControl:get():showFocusFrame(enemyUnit:getElementIcon(),50,50,110,110,true,true);
         end
     end
     BattleControl:get():focusNode("//status_0","//elemental_icon");

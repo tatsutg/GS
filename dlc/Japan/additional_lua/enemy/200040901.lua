@@ -850,6 +850,18 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    ---self.targetIndex（奥義3で気絶させる相手）はここでは変えない。奥義3ではホストが 9→6→2 の順に送るので、ここで変えると次のターゲットを気絶させてしまう
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1)
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
+            end
+        end
+    end
     return 1
 end
 

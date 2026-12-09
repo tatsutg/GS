@@ -28,7 +28,7 @@ function class:startWave(event)
          end
          currentValue = list.VALUE
       end
-      event.unit:getTeamUnitCondition():addCondition(107226212,98,currentValue,9999,24,1);
+      --event.unit:getTeamUnitCondition():addCondition(107226212,98,currentValue,9999,24,1);
       megast.Battle:getInstance():updateConditionView()
    end
    return 1

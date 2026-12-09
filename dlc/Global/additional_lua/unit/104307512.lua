@@ -11,7 +11,7 @@ function class:setBuffBoxList()
             DURATION = 999999,
             ICON = 26,
             COUNT = 0,
-            MAX = 20
+            MAX = 10  --上限500%(50%x10)
         }
     }
 end
@@ -22,12 +22,9 @@ end
 function class:start(event)
     self.gameUnit = event.unit;
     self.skill7Flg = false;  --超ファントムバレット
-
-    self.CHECK_ID = 104307
-    self.checkTimer = 0
-    self.skill1Flg = false
-    self.skillAddSPValue = 25
+    self.killFlg = {};   --[敵index] = true HPが0に達する一撃を入れた敵
     self:setBuffBoxList();
+    ---ファントムバレットのカットインボイスは既定が真奥義のものなので明示指定する
     event.unit:setCutinVoicePB("VOICE_FULLARTS_CUTIN_FB")
     return 1;
 end
@@ -37,7 +34,7 @@ end
 ---------------------------------------------------------------------------------
 function class:update(event)
     ---敵死亡判定
-    self:checkDeath3(self:getAncestorUnit(event.unit),event.deltaTime);
+        self:checkKillFlg(self:getAncestorUnit(event.unit));
     ---奥義中か確認
     if event.unit:getUnitState() ~= kUnitState_skill and self.skill7Flg then
         self.skill7Flg = false;
@@ -45,65 +42,63 @@ function class:update(event)
     return 1;
 end
 
-function class:checkDeath3(unit,deltaTime)
-    self.checkTimer = self.checkTimer + deltaTime;
-    if  self.checkTimer < 0.2 then return; end
-    self.checkTimer = self.checkTimer - 0.2
-    local targetList =  self:getTargetList(unit);
-    for _,index in pairs(targetList) do
-        if self:deadOrNew(unit,index) then
-            self:execAddBuff(unit,self.BUFF_BOX_LIST[1]);
-            megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0);
-            self:cleanUpTargetParam(unit,index);
-        end
-    end
-    --self:influenceLastAttackChecker(unit);
+-- HPが0に達する一撃を入れたらフラグON(カウントはしない)
+function class:markKillFlg(myUnit,enemy,damage)
+    if myUnit == nil or enemy == nil then return; end
+    --判定は所有クライアントのみ。非所有側はisRecvでダメージが再計算され予測がずれるため
+    if not myUnit:isMyunit() then return; end
+    local target = self:getAncestorUnit(enemy);
+    if target:getisPlayer() == myUnit:getisPlayer() then return; end  --味方対象は無視
+    if target:getIsDead() then return; end                           --既に死亡確定
+    if target:getHP() <= 0 then return; end                          --既にHP0(多段HITの後続)
+    if target:getHP() > damage then return; end                      --致命打ではない
+    self.killFlg[target:getIndex()] = true;
 end
 
-function class:receive1(args)
-    self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[1]);
+-- フラグが立っている敵の死亡を確定させる
+function class:checkKillFlg(myUnit)
+    if next(self.killFlg) == nil then return; end
+    local team = megast.Battle:getInstance():getTeam(not myUnit:getisPlayer());
+    if team == nil then return; end
+
+    local deadCount = 0
+    for index in pairs(self.killFlg) do
+        local target = team:getTeamUnit(index,true);     --第2引数true=死亡済みも取得する
+        if target == nil or target:getIsDead() then
+            deadCount = deadCount + 1;                   --撃破確定
+            self.killFlg[index] = nil;
+        elseif target:getHP() > 0 then
+            self.killFlg[index] = nil;                   --HP0フラグ等で生存 カウントしない
+        end
+        --HP0だが死亡処理前の場合はフラグを残して次フレームで再判定する
+    end
+
+    --同時撃破でも付与は1回にまとめる(付与回数に依存しないようにする)
+    if deadCount > 0 then
+        self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[1],deadCount);
+        --マルチの他クライアントへ累計スタック数を配信する
+        --PvPはPLAYERSENDLUAが受け側の自軍indexを引いてしまうため送らない
+        if megast.Battle:getInstance():isMultiPlay() then
+            megast.Battle:getInstance():sendEventToLua(self.scriptID,1,self:getBuffCount(self.gameUnit,self.BUFF_BOX_LIST[1]));
+        end
+    end
+end
+
+-- 累計スタック数を受け取って合わせる(絶対値なので取りこぼしても次の撃破で復帰する)
+function class:receive1(event)
+    local buffBox = self.BUFF_BOX_LIST[1];
+    local addCount = event.arg - self:getBuffCount(self.gameUnit,buffBox);
+    if addCount > 0 then
+        self:execAddBuff(self.gameUnit,buffBox,addCount);
+    end
     return 1;
 end
 
-function class:getTargetList(unit)
-    local key = self:createKey("lastAttackChecker",unit:getIndex(),"index");
-    local lst = {};
-    for i=0,7 do
-        local param = unit:getParameter(key..i);
-        if param ~= "" and param ~= nil and param ~= "error" then
-            local lastAttackerIndex = tonumber(param);
-            if lastAttackerIndex == unit:getIndex() then
-                table.insert(lst,i);
-            end
-        end
-    end
-    return lst;
-end
-
-function class:createKey(key,index,key2)
-    return key .. index .. key2;
-end
-
-function class:deadOrNew(unit,index)
-    local target = megast.Battle:getInstance():getTeam(not unit:getisPlayer()):getTeamUnit(index,true);
-    local buffID = self.CHECK_ID + unit:getIndex();
-    if target ~= nil then
-        local buff = target:getTeamUnitCondition():findConditionWithID(buffID);
-        if buff == nil then
-            return true;
-        end
-    end
-    return target == nil or target:getHP() <= 0;
-end
-
-function class:execAddStatus(unit,value)
-    self.BUFF_BOX_LIST[1].VALUE = value;
-    self:execAddBuff(unit,self.BUFF_BOX_LIST[1]);
-end
-
-function class:cleanUpTargetParam(unit,index)
-    local key = self:createKey("lastAttackChecker",unit:getIndex(),"index")
-    unit:setParameter(key..index,"-1");
+-- 現在のスタック数
+function class:getBuffCount(unit,buffBox)
+    local cond = unit:getTeamUnitCondition():findConditionWithID(buffBox.ID);
+    if cond == nil then return 0; end
+    return cond:getNumber();
 end
 
 ---------------------------------------------------------------------------------
@@ -133,37 +128,21 @@ end
 ---------------------------------------------------------------------------------
 function class:attackDamageValue(event)
     local myUnit = self:getAncestorUnit(event.unit);
-    self:influenceLastAttackChecker(myUnit);
     local type = myUnit:getTeamUnitCondition():getDamageAffectInfo().skillType;
-    if type == 3 or type == 6 then
-        return event.value;
-    end
-
-    --Hitした相手HP%にって補正をかける
-    if self.skill7Flg then
-        if event.enemy:getHPPercent() * 100 <= 25 then
-            event.value = event.value * 4;
-        elseif event.enemy:getHPPercent() * 100 <= 50 then
-            event.value = event.value * 2;
-        end
-    end
-    return event.value;
-end
-
-function class:influenceLastAttackChecker(unit)
-    if not megast.Battle:getInstance():isHost() then return end
-    local buffID = self.CHECK_ID + unit:getIndex();
-    for i=0,7 do
-        local target = megast.Battle:getInstance():getTeam(not unit:getisPlayer()):getTeamUnit(i,true);
-        if target ~= nil then
-            local buff = target:getTeamUnitCondition():findConditionWithID(buffID);
-            if buff == nil and target:getHP() > 0 then
-                buff = target:getTeamUnitCondition():addCondition(buffID,21,1,99999,0);
-                buff:setScriptID(179);
-                buff:setValue1(unit:getIndex());
+    if type ~= 3 and type ~= 6 then
+        --Hitした相手HP%にって補正をかける
+        if self.skill7Flg then
+            if event.enemy:getHPPercent() * 100 <= 25 then
+                event.value = event.value * 4;
+            elseif event.enemy:getHPPercent() * 100 <= 50 then
+                event.value = event.value * 2;
             end
         end
     end
+
+    --致命打判定は補正後の最終ダメージで行う(補正前だと低HPの敵を取りこぼす)
+    self:markKillFlg(myUnit,event.enemy,event.value);
+    return event.value;
 end
 
 ---------------------------------------------------------------------------------
@@ -171,21 +150,21 @@ end
 ---------------------------------------------------------------------------------
 function class:attackDamageValue_OrbitSystem(event)
     local myUnit = self:getAncestorUnit(event.unit);
-    self:influenceLastAttackChecker(myUnit);
     local enemy = self:getAncestorUnit(event.enemy);
     local type = myUnit:getTeamUnitCondition():getDamageAffectInfo().skillType;
-    if type == 3 or type == 6 then
-        return event.value;
-    end
-
-    --Hitした相手HP%にって補正をかける
-    if self.skill7Flg then
-        if enemy:getHPPercent() * 100 <= 25 then
-            event.value = event.value * 4;
-        elseif enemy:getHPPercent() * 100 <= 50 then
-            event.value = event.value * 2;
+    if type ~= 3 and type ~= 6 then
+        --Hitした相手HP%にって補正をかける
+        if self.skill7Flg then
+            if enemy:getHPPercent() * 100 <= 25 then
+                event.value = event.value * 4;
+            elseif enemy:getHPPercent() * 100 <= 50 then
+                event.value = event.value * 2;
+            end
         end
     end
+
+    --致命打判定は補正後の最終ダメージで行う(補正前だと低HPの敵を取りこぼす)
+    self:markKillFlg(myUnit,event.enemy,event.value);
     return event.value;
 end
 
@@ -202,41 +181,27 @@ end
 -- ヘルパー関数
 ---------------------------------------------------------------------------------
 --- バフ処理実行
-function class:execAddBuff(unit,buffBox)
+-- addCount : MAX持ちバフのスタック加算数(省略時1)。同時撃破など一度に複数加算する時に使う
+function class:execAddBuff(unit,buffBox,addCount)
     local buff  = nil;
-    local oldBuff = nil;
-    local count = 1;
-    if buffBox.MAX ~= nil then
-        oldBuff = unit:getTeamUnitCondition():findConditionWithID(buffBox.ID);
-        if oldBuff ~= nil then
-            count = oldBuff:getNumber() + 1;
-            if count > buffBox.MAX then
-                count = buffBox.MAX;
-            end
+    if buffBox.GROUP_ID ~= nil then
+        local cond = unit:getTeamUnitCondition():findConditionWithGroupID(buffBox.GROUP_ID);
+        if cond ~= nil and cond:getPriority() <= buffBox.PRIORITY then
+            unit:getTeamUnitCondition():removeCondition(cond);
+        elseif cond ~= nil and cond:getPriority() > buffBox.PRIORITY then
+            return;
         end
     end
 
-    ---グループID関係1
-    local targetCond = nil;
-    if buffBox.GROUP_ID ~= nil then
-        local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();
-        if conditionSize ~= 0 then
-            for i = 0,(conditionSize - 1) do
-                local cond = unit:getTeamUnitCondition():getAllConditionsAt(i);
-                if cond ~= nil and cond:getGroupID() == buffBox.GROUP_ID and not cond:getIsPassive() then
-                    targetCond = cond;
-                end
-            end
-            ---アビリティではない同グループIDのバフがあった場合(ない場合は通過)
-            if targetCond ~= nil then
-                if targetCond:getPriority() <= buffBox.PRIORITY then
-                    ---アビリティではない同グループID、優先度が自身以下のバフを見つけた場合
-                    unit:getTeamUnitCondition():removeCondition(targetCond);
-                else
-                    ---アビリティではない同グループID、優先度が自身以上のバフを見つけた場合
-                    return;
-                end
-            end
+    local oldBuff = nil;
+    local count = addCount or 1;
+    if buffBox.MAX ~= nil then
+        oldBuff = unit:getTeamUnitCondition():findConditionWithID(buffBox.ID);
+        if oldBuff ~= nil then
+            count = oldBuff:getNumber() + (addCount or 1);
+        end
+        if count > buffBox.MAX then
+            count = buffBox.MAX;
         end
     end
 
@@ -257,16 +222,16 @@ function class:execAddBuff(unit,buffBox)
         if buffBox.SCRIPT.VALUE5 ~= nil then buff:setValue5(buffBox.SCRIPT.VALUE5); end
     end
 
+    if buffBox.COUNT ~= nil then
+        buff:setMaxConditionIconNumber(buffBox.MAX);
+        buff:setNumber(buffBox.COUNT);
+        megast.Battle:getInstance():updateConditionView();
+    end
+
     if buffBox.MAX ~= nil then
         buff:setMaxConditionIconNumber(buffBox.MAX);
         buff:setNumber(count);
         megast.Battle:getInstance():updateConditionView();
-    end
-
-    ---グループID関係2
-    if buffBox.GROUP_ID ~= nil then
-        buff:setGroupID(buffBox.GROUP_ID);
-        buff:setPriority(buffBox.PRIORITY);
     end
 
     if buffBox.FUNC ~= nil then

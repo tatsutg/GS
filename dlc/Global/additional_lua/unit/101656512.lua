@@ -52,27 +52,6 @@ function new(id)
         cls[name] = returnDamage
     end
 
-    function cls:start(unit)
-        local controll = unit:isMyunit() or unit:getisPlayer() == false;
-        if controll and not megast.Battle:getInstance():isPvp() then
-            unit:addSPWithPvpCorrection(100);
-            if unit:getParameter("add") == "" then
-                cls.isAdd = true
-            end
-        end
-        return 1;
-    end
-
-    function cls:startWave(unit)
-        local controll = unit:isMyunit() or unit:getisPlayer() == false;
-        if controll and not self.isAdd and not megast.Battle:getInstance():isPvp() then
-            unit:addSPWithPvpCorrection(100);
-            unit:setParameter("add","true")
-        end
-        cls.isAdd = false
-        return 1;
-    end
-
 
     register.regist(cls, id, cls.param.version)
     return 1

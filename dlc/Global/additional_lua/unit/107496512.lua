@@ -26,13 +26,6 @@ function class:start(event)
     return 1
 end
 
-function class:startWave(event)
-    if event.unit:getLevel() >= 90 and not megast.Battle:getInstance():isPvp() then
-        event.unit:addSPWithPvpCorrection(50)
-    end
-    return 1;
-end
-
 ---------------------------------------------------------------------------------
 -- takeSkill
 ---------------------------------------------------------------------------------

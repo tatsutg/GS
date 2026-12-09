@@ -61,6 +61,24 @@ _M.Functions.SHINKAIGAN= function(unit, funcArgs, aiCondId, aiParameters)
     return false
 end
 
+_M.Functions.SUPERKAIGAN= function(unit, funcArgs, aiCondId, aiParameters)
+    if unit:isVisibleBattleStatusTimer() then
+        if unit:getBattleStatusTimerBackImagePath() == "battle_shinkaigan_time.png" then
+            return true
+        end
+    end
+    return false
+end
+
+_M.Functions.MAKETSUKAIGAN= function(unit, funcArgs, aiCondId, aiParameters)
+    if unit:isVisibleBattleStatusTimer() then
+        if unit:getBattleStatusTimerBackImagePath() == "battle_maketsukaigan_time.png" then
+            return true
+        end
+    end
+    return false
+end
+
 _M.Functions.USETIMER= function(unit, funcArgs, aiCondId, aiParameters)
     if unit:isVisibleBattleStatusTimer() then
         return true

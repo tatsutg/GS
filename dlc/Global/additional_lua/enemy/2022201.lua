@@ -379,6 +379,16 @@ function class:attackDamageValue(event)
     if self.isCTDown then
 
          event.enemy:resetSkillCoolTime();
+        ---ゼファー対策
+        local conditionSize = event.enemy:getTeamUnitCondition():getAllConditionsSize();
+        if conditionSize ~= 0 then
+            for index = 0,(conditionSize - 1) do
+                local cond = event.enemy:getTeamUnitCondition():getAllConditionsAt(index);
+                if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                    cond:setValue(event.enemy:getNormalSkill():getCoolTimer());
+                end
+            end
+        end
 
     end
     if self.isBattleEnd then

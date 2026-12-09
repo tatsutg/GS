@@ -203,6 +203,7 @@ function class:hp50(status)
         self.hpSkill = 5
         self.breakFLG = true
         self.gameUnit:setInvincibleTime(10);
+        self.gameUnit:addNumBreakBadge(1)
     end
 end
 
@@ -606,6 +607,7 @@ function class:takeBreake(event)
         end
     end
     if self.breakFLG then
+        self.gameUnit:removeNumBreakBadge()
         self.breakFLG = false
     end
     return 1

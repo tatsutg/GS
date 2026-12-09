@@ -217,7 +217,7 @@ function class:excuteRinascita(unit,index)
         ---蘇生処理
         unit:getTeam():reviveUnit(teamUnit:getIndex())
         local targetHP = teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO >= 1 and teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO or 1;
-        teamUnit:setHP(targetHP);
+        teamUnit:setReviveHP(targetHP);
     end
 end
 

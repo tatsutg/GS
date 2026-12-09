@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="ランゲーム_障害物 フリーレン", version=1.9, id=2070896});
+local class = summoner.Bootstrap.createUnitClass({label="ランゲーム_障害物 フリーレン", version=1.9, id=2070896});
 
 function class:start(event)
     self.gameUnit = event.unit;

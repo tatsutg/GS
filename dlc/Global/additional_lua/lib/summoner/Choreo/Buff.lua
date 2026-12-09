@@ -24,6 +24,8 @@ _M.DEFAULT_SCRIPT_VALUE2 = false
 _M.DEFAULT_SCRIPT_VALUE3 = false
 _M.DEFAULT_SCRIPT_VALUE4 = false
 _M.DEFAULT_SCRIPT_VALUE5 = false
+_M.DEFAULT_ANIMATION_FILE = false   -- false=アニメ無し（オーラ等を纏わせるときだけ指定）
+_M.DEFAULT_ANIMATION_NAME = 'aura2'
 
 ------
 -- summoner.Choreo.Buff のインスタンスを作る
@@ -36,6 +38,8 @@ _M.DEFAULT_SCRIPT_VALUE5 = false
 --     number(optional) effect
 --     number(optional) scriptID
 --     number(optional) scriptValue1..5
+--     string(optional) animationFile   -- condition に纏わせる spine（例 'effect/aura1.json'）
+--     string(optional) animationName   -- そのアニメ名（既定 'aura2'）
 -- @return summoner.Choreo.Buff
 ------
 setmetatable(_M, {__call=function(self, parameters)
@@ -58,6 +62,8 @@ setmetatable(_M, {__call=function(self, parameters)
     buff.scriptValue3 = parameters.scriptValue3 or _M.DEFAULT_SCRIPT_VALUE3
     buff.scriptValue4 = parameters.scriptValue4 or _M.DEFAULT_SCRIPT_VALUE4
     buff.scriptValue5 = parameters.scriptValue5 or _M.DEFAULT_SCRIPT_VALUE5
+    buff.animationFile = parameters.animationFile or _M.DEFAULT_ANIMATION_FILE
+    buff.animationName = parameters.animationName or _M.DEFAULT_ANIMATION_NAME
 
     return buff
 end})
@@ -90,6 +96,13 @@ function _M:attach(unit)
         if self.scriptValue3 ~= false then condition:setValue3(self.scriptValue3) end
         if self.scriptValue4 ~= false then condition:setValue4(self.scriptValue4) end
         if self.scriptValue5 ~= false then condition:setValue5(self.scriptValue5) end
+    end
+
+    -- condition に spine を纏わせる（オーラ演出）。Condition::addAnimationWithFile が
+    -- json→atlas を解決し、setUpConditionScalePosition でユニットに追従させる。
+    -- 実ボス慣用: BUFF_ID=0 / ICON=0 の「見た目だけのバフ」に effect/aura1.json の aura2 を付ける（68ファイル）。
+    if condition ~= nil and self.animationFile ~= false then
+        condition:addAnimationWithFile(self.animationFile, self.animationName)
     end
 
     return condition

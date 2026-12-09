@@ -147,7 +147,7 @@ function class:start(event)
     ---
 
     self.bugCheckFLG = false
-    self:bugChecker()
+    --self:bugChecker()
     return 1
 end
 

@@ -808,13 +808,20 @@ function class:skillFriendSummon(friendCount)  --雑魚の監視召喚
 end
 
 function class:targetUnitStun(unit)
+    ---気絶させる相手はホストが決めて送る（ホストは 10 を 2 より先に送るので、ゲストは奥義の前に receive10 で受ける）
+    if not megast.Battle:getInstance():isHost() then return; end
     local target = self:checkTargetUnit();
     if target == nil then return; end
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,10,target:getIndex());---ゲストに気絶させる相手を送る
+    self:execTargetUnitStun(unit,target:getIndex());
+end
+
+function class:execTargetUnitStun(unit,targetIndex)
     local myTeam = megast.Battle:getInstance():getTeam(true);
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i);
         if myTeamUnit ~= nil then
-            if i == target:getIndex() then
+            if i == targetIndex then
                 local x = unit:getPositionX();
                 local y = unit:getPositionY();
                 myTeamUnit:setPosition((x + 350 + math.random(-50,50)),(y + math.random(-50,50)));
@@ -823,6 +830,11 @@ function class:targetUnitStun(unit)
             end
         end
     end
+end
+
+function class:receive10(args)
+    self:execTargetUnitStun(self.gameUnit,args.arg);
+    return 1
 end
 
 ---------------------------------------------------------------------------------
@@ -941,6 +953,17 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i);
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1);
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0);
+            end
+        end
+    end
     return 1
 end
 

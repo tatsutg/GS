@@ -265,9 +265,9 @@ end
 
 function class:showFormatMessage(messageBox,unitName,damageNum)
     if messageBox.isPlayer then
-        summoner.Utility.messageByPlayer(string.format(messageBox.MESSAGE,damageNum,unitName),messageBox.DURATION,messageBox.COLOR);
+        summoner.Utility.messageByPlayer(string.format(messageBox.MESSAGE,unitName,damageNum),messageBox.DURATION,messageBox.COLOR);
     else
-        summoner.Utility.messageByEnemy(string.format(messageBox.MESSAGE,damageNum,unitName),messageBox.DURATION,messageBox.COLOR);
+        summoner.Utility.messageByEnemy(string.format(messageBox.MESSAGE,unitName,damageNum),messageBox.DURATION,messageBox.COLOR);
     end
 end
 

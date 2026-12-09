@@ -45,7 +45,7 @@ function class:darkCount()
     for i = 0,6 do
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= nil then
-            if myTeamUnit:getElementType() == 5 then
+            if myTeamUnit:hasElement(5) then
                 count = count + 1
             end
         end

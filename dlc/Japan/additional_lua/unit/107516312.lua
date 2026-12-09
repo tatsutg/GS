@@ -139,7 +139,7 @@ function class:countTeam(unit)
    local count = 0
    for i = 0,6 do
       local team = unit:getTeam():getTeamUnit(i);
-      if team ~= nil and team:getElementType() == kElementType_Earth then
+      if team ~= nil and team:hasElement(kElementType_Earth) then
          count = count + 1
       end
    end

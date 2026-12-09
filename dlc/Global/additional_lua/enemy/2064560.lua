@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="魔族の遺跡_8層_NORMAL_猛餓獣樹ゴロンドーラ", version=2.5, id=2064565});
+local class = summoner.Bootstrap.createEnemyClass({label="魔族の遺跡_8層_NORMAL_猛餓獣樹ゴロンドーラ", version=2.5, id=2064560});
 class:inheritFromUnit("unitBossBase");
 
 --使用する通常攻撃とその確率

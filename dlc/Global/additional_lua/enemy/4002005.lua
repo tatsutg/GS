@@ -78,7 +78,7 @@ function class:setMessageBoxList()
     self.START_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE1 or "反射・HP吸収・奥義ゲージ低下耐性", COLOR = Color.yellow}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "ダメージ無効：ブレイクダメージでHP減少", COLOR = Color.yellow}),
-        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "毒・病気の時のとき、HP減少量アップ", COLOR = Color.yellow})
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "毒・病気の時、HP減少量アップ", COLOR = Color.yellow})
     }
     self.BREAK_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.BREAK_MESSAGE1 or "ブレイク中HP減少量アップ", COLOR = Color.red})

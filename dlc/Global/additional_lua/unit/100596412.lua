@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="覚醒EDEN", version=1.3, id=100596412});
+local class = summoner.Bootstrap.createEnemyClass({label="覚醒EDEN", version=2.7, id=100596412});
 
 
 function class:setBuffBoxList()
@@ -330,10 +330,10 @@ function class:takeFront(event)
     end
     return 1;
 end
-----// takeCast //-----------------------------------------------------------------------------
+----// takeCastItem //-----------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------
-function class:takeCast(event)
+function class:takeCastItem(event)
     if self.level > 0 then
         event.unit:setNextAnimationName("cast_Lv"..self.level)
     end

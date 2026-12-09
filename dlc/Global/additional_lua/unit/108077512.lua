@@ -28,7 +28,7 @@ function class:start(event)
     self.powerUpCount = 0
     self.skill5PowerPoint = 1800
     self.skill5PowerUpPoint = 400
-    self.abilityTime = 70
+    self.abilityTime = 80
     self:setBuffBoxList()
     return 1
 end

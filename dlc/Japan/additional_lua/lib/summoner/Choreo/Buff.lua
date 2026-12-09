@@ -26,6 +26,7 @@ _M.DEFAULT_SCRIPT_VALUE4 = false
 _M.DEFAULT_SCRIPT_VALUE5 = false
 _M.DEFAULT_ANIMATION_FILE = false   -- false=アニメ無し（オーラ等を纏わせるときだけ指定）
 _M.DEFAULT_ANIMATION_NAME = 'aura2'
+_M.DEFAULT_WEIGHT = false           -- false=付与率の判定なし（必ず付く）
 
 ------
 -- summoner.Choreo.Buff のインスタンスを作る
@@ -40,6 +41,7 @@ _M.DEFAULT_ANIMATION_NAME = 'aura2'
 --     number(optional) scriptValue1..5
 --     string(optional) animationFile   -- condition に纏わせる spine（例 'effect/aura1.json'）
 --     string(optional) animationName   -- そのアニメ名（既定 'aura2'）
+--     number(optional) weight          -- 付与率（%）。書くと回避率・耐性の判定を通して付ける（付かなければ attach は nil）
 -- @return summoner.Choreo.Buff
 ------
 setmetatable(_M, {__call=function(self, parameters)
@@ -62,6 +64,7 @@ setmetatable(_M, {__call=function(self, parameters)
     buff.scriptValue3 = parameters.scriptValue3 or _M.DEFAULT_SCRIPT_VALUE3
     buff.scriptValue4 = parameters.scriptValue4 or _M.DEFAULT_SCRIPT_VALUE4
     buff.scriptValue5 = parameters.scriptValue5 or _M.DEFAULT_SCRIPT_VALUE5
+    buff.weight = parameters.weight or _M.DEFAULT_WEIGHT
     buff.animationFile = parameters.animationFile or _M.DEFAULT_ANIMATION_FILE
     buff.animationName = parameters.animationName or _M.DEFAULT_ANIMATION_NAME
 
@@ -75,7 +78,16 @@ end})
 ------
 function _M:attach(unit)
     local condition = nil
-    if self.effect ~= false then
+    if self.weight ~= false then
+        -- 付与率つき: データの状態異常と同じ判定（TeamUnitCondition::addConditionWithGroupIDWeight）。
+        -- 回避率（AVOID_<種類>・AVOID_CONDITION）で付くかを決め → 耐性（RESIST_<種類>・RESIST_CONDITION）で秒数を縮め →
+        -- グループの優先度（同じか上なら既存を外して付ける・下なら付けない）。付かなければ nil。
+        -- ⚠ ID は C++ で int に丸められる（2147483647 まで）
+        condition = unit:getTeamUnitCondition():addConditionWithGroupIDWeight(self.id, self.type, self.value, self.time, self.icon,
+            self.group ~= false and self.group or self.type,
+            self.priority ~= false and self.priority or (self.value or 0),
+            self.weight, nil, self.effect ~= false and self.effect or 0)
+    elseif self.effect ~= false then
         condition = unit:getTeamUnitCondition():addCondition(self.id, self.type, self.value, self.time, self.icon, self.effect)
     else
         condition = unit:getTeamUnitCondition():addCondition(self.id, self.type, self.value, self.time, self.icon)

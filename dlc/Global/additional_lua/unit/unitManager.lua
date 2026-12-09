@@ -47,6 +47,14 @@ end
 
 --共通処理
 
+--version 2.7
+function UnitManager_takeCastItem(id,unit)
+    if allUnits[id].version >= 2.7 then
+        return allUnits[id].unitInstance:takeCastItem(unit);
+    end
+    return 1;
+end
+
 --version 2.6
 function UnitManager_avoidDead(id,unit)
     if allUnits[id].version >= 2.6 then

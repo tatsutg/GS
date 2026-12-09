@@ -636,7 +636,7 @@ end
 
 function class:showFormatMessages(messages,str)
     for k,v in pairs(messages) do
-        summoner.Utility.messageByEnemy(str..v.MESSAGE,v.DURATION,v.COLOR);
+        summoner.Utility.messageByEnemy(v.MESSAGE:format(str),v.DURATION,v.COLOR);
     end
 end
 

@@ -142,6 +142,16 @@ function class:start(event)
 end
 
 ---------------------------------------------------------------------------------
+-- dead
+---------------------------------------------------------------------------------
+---HPトリガーがHP50だけなので、TRIGGERS[4]を参照する親のdeadは使わない
+function class:dead(event)
+    self:showMessage(self.DEAD_MESSAGE_LIST)
+    megast.Battle:getInstance():sendEventToLua(self.scriptID, 4, 1)
+    return 1
+end
+
+---------------------------------------------------------------------------------
 -- takeSkill
 ---------------------------------------------------------------------------------
 function class:takeSkill(event)

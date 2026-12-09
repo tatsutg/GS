@@ -19,7 +19,7 @@ boss:add(C.HateTarget{ damageRate = 1, icon = 14, targetBuff = { id = 20830805, 
 
 -- 出典: プレイヤーユニットの属性数に応じてtakeDamageValue補正（4属性:1.2／3属性:1.0／2属性:0.8／1属性:0.5）
 boss:add(C.Defense{
-  { countPartyElements = true, byCount = { [1] = 0.5, [2] = 0.8, [3] = 1.0, [4] = 1.2 } },
+  { countParty = { by = "mainElement" }, byCount = { [1] = 0.5, [2] = 0.8, [3] = 1.0, [4] = 1.2 } },
 })
 
 -- 出典: スキル：スキル1 -> スキル2 -> （スキル1 or スキル2） -> 繰り返し

@@ -56,9 +56,12 @@ function class:start(event)
    self.gameUnit = event.unit
    self.AURA_INTERVAL = 180
    self:setSurfaceBoxList()
-    self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
+   self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
    self:setBuffBoxList()
    event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+
+   --超レオーネアビリティ対応
+   self.mdTime = self.AURA_INTERVAL;
    return 1
 end
 
@@ -184,12 +187,14 @@ function class:takeSkill(event)
    end
 
    if event.index == 3 then
+      --超レオーネアビリティ対応
+      self:checkPlusMdTime(event.unit);
       if not self.isAura then
          self:setSurface(event.unit,self.SURFACE_BOX_LIST[self.beforeMD])
-          self.loopStart1FLG = true---オーラを出すためのフラグ
+         self.loopStart1FLG = true---オーラを出すためのフラグ
          self.isAura = true
          self.isBeforeSkill = true
-          self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
+         self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
          self:addBuff(event.unit,self.BUFF_BOX_LIST)
          event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
       else
@@ -212,6 +217,21 @@ function class:showMDTimer(unit,buffId)
     unit:createBattleStatusChangeTimeCount(3,1,"battle_magia_d_time_gray.png","battle_magia_d_time.png",0,"unit/battle_trans_skill/frame_magiadrive.plist")
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
+end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[3].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[3].DURATION = self.AURA_INTERVAL;
+    end
 end
 
 --===================================================================================================================

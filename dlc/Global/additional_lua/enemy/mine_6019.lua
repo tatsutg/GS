@@ -296,7 +296,7 @@ function class:update(event)
                 myTeamUnit:setHP(hp)
             end
         end
-        self:showFormatMessages(self.SKILL3_MESSAGE_LIST,math.floor(damagePer * 100))
+        self:showFormatMessages(self.SKILL3_MESSAGE_LIST[1],math.floor(damagePer * 100))
     end
     if self.breakFLG and event.unit.m_breaktime == 0 then
         if self.breakCount <= 5 then
@@ -719,9 +719,7 @@ function class:execShowMessage(messageBox)
 end
 
 function class:showFormatMessages(messages,count)
-    for k,v in pairs(messages) do
-        summoner.Utility.messageByEnemy(string.format(v.MESSAGE,count),v.DURATION,v.COLOR);
-    end
+    summoner.Utility.messageByEnemy(string.format(messages.MESSAGE, count), messages.DURATION, messages.COLOR)
 end
 
 --===================================================================================================================

@@ -81,7 +81,15 @@ function class:setMessageBoxList()
         self:setMessageInfo({MESSAGE = self.TEXT.HP0_MESSAGE1 or "イヴィル・エッジ：ダメージ無効化無効", COLOR = Color.yellow})
     }
     self.BREAK_HEAL_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = self.TEXT.BREAK_HEAL_MESSAGE1 or "属性からのブレイクダメージを軽減", COLOR = Color.yellow})
+        self:setMessageInfo({MESSAGE = self.TEXT.BREAK_HEAL_MESSAGE1 or "%s属性からのブレイクダメージを軽減", COLOR = Color.yellow})
+    }
+    self.ELEMENTAL = {
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT0 or "無", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT1 or "火", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT2 or "水", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT3 or "樹", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT4 or "光", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.ELEMENT5 or "闇", COLOR = Color.yellow}),
     }
 end
 
@@ -311,15 +319,23 @@ function class:breakHeal(unit)
         self:buffRefresh(unit, buffId)
         unit:getTeamUnitCondition():addCondition(buffId, 0, 0, 9999999, self.elementBuffIconTbl[targetElement])
         --ブレイク復帰メッセージ
-        self.BREAK_HEAL_MESSAGE_LIST = {
-            self:setMessageInfo({MESSAGE = self.TEXT.BREAK_HEAL_MESSAGE2 or self.elementValueTbl[targetElement].."属性からのブレイクダメージを軽減",
-                                COLOR = Color.yellow})
-        }
-        self:showMessage(self.BREAK_HEAL_MESSAGE_LIST)
+        -- self.BREAK_HEAL_MESSAGE_LIST = {
+        --     self:setMessageInfo({MESSAGE = self.TEXT.BREAK_HEAL_MESSAGE1 or self.elementValueTbl[targetElement].."属性からのブレイクダメージを軽減",
+        --                         COLOR = Color.yellow})
+        -- }
+        self:showFormatMessage(self.BREAK_HEAL_MESSAGE_LIST[1],self.ELEMENTAL[targetElement +1].MESSAGE)
     end
 
     self.breakDamageTbl = {}
     return 1
+end
+
+function class:showFormatMessage(messageBox,str)
+    if messageBox.isPlayer then
+        summoner.Utility.messageByPlayer(string.format(messageBox.MESSAGE,str),messageBox.DURATION,messageBox.COLOR);
+    else
+        summoner.Utility.messageByEnemy(string.format(messageBox.MESSAGE,str),messageBox.DURATION,messageBox.COLOR);
+    end
 end
 
 

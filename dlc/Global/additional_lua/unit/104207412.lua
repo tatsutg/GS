@@ -345,11 +345,11 @@ end
 
 function class:setSkill3Buff(unit)
     if self.wingMode then
-        unit:getBurstSkill2():setDamageRate(self.defaultDamageRate * 2);
-        self.SKILL3_BUFF[1].VALUE = self.skill3BuffVal_1 * 2;
-        self.SKILL3_BUFF[2].VALUE = self.skill3BuffVal_2 * 2;
-        self.SKILL3_BUFF[1].PRIORITY = self.skill3BuffVal_1 * 2;
-        self.SKILL3_BUFF[2].PRIORITY = self.skill3BuffVal_2 * 2;
+        unit:getBurstSkill2():setDamageRate(self.defaultDamageRate * 2.2);
+        self.SKILL3_BUFF[1].VALUE = self.skill3BuffVal_1 * 2.2;
+        self.SKILL3_BUFF[2].VALUE = self.skill3BuffVal_2 * 2.2;
+        self.SKILL3_BUFF[1].PRIORITY = self.skill3BuffVal_1 * 2.2;
+        self.SKILL3_BUFF[2].PRIORITY = self.skill3BuffVal_2 * 2.2;
         self:teamAddBuff(unit,self.SKILL3_BUFF[1]);
         self:teamAddBuff(unit,self.SKILL3_BUFF[2]);
     else

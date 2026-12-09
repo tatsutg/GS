@@ -26,12 +26,18 @@
 --   invincible number  復活直後の無敵秒（任意, setInvincibleTime）
 --   animation  string  復活アニメ名（任意, takeAnimation/takeAnimationEffect "1_"..name）
 --   actions    Action|list  死亡回避時に実行（UseSkill 等）
+--   allowDeath table   { counter = key, atLeast = 1 } 共有カウンタ（summoner.Choreo.Counter）の key が atLeast 以上なら、
+--                      回数に関係なく死亡を許す（取り消さない・actions も走らせない）。
+--                      「相方を倒したらクリア（相方の Dead の actions で AddCounter し、clearWave でこちらの HP を 0 にする）」用。
+--                      出典: モキュオンチャレンジ enemy/20851101.lua の allowMokyuDeath（シャウラ撃破時だけ true にし、
+--                      モキュキュキュオンの dead が戦闘不能を許す）
 ------
 local _NAME = 'summoner.Choreo.Components.Reraise'
 local _G = _G
 
 local Events = require('summoner.Choreo.Events')
 local Action = require('summoner.Choreo.Action')
+local Counter = require('summoner.Choreo.Counter')
 
 local function Reraise(config)
     config = config or {}
@@ -40,6 +46,7 @@ local function Reraise(config)
     local invincible = config.invincible
     local animation = config.animation
     local actions = config.actions
+    local allowDeath = config.allowDeath
     local component = { name = 'Reraise' }
 
     local function onLoad(self, event)
@@ -47,6 +54,10 @@ local function Reraise(config)
     end
 
     local function onDead(self, event)
+        if allowDeath ~= nil and allowDeath.counter ~= nil
+           and Counter.get(allowDeath.counter) >= (allowDeath.atLeast or 1) then
+            return                      -- 相方が倒れた印があれば死亡を許す
+        end
         self._reraiseCount = (self._reraiseCount or 0) + 1
         if self._reraiseCount > times then
             return                      -- 既定の戻り値(1)のまま＝死亡を許可

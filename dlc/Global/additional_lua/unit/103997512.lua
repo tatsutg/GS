@@ -131,6 +131,10 @@ function class:enemyRaceTypeCount(unit)
 end
 
 function class:teamAddSkillBuff(unit,buffBox)
+    ---【MEGA_D-9599】味方全体へのクリティカル率UPは、バフ無効化に当たるなら配らない（演出は配った人の頭上）
+    if isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(unit, buffBox.BUFF_ID, buffBox.ICON, false) then
+        return
+    end
     local myTeam = unit:getTeam();
     for i = 0,6 do
         local myTeamUnit = myTeam:getTeamUnit(i)

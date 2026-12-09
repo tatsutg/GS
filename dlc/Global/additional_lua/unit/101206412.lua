@@ -104,7 +104,7 @@ function new(id)
                 this.Class.ThisUnit:getTeam():reviveUnit(intparam);
                 local teamUnit = this.Class.ThisUnit:getTeam():getTeamUnit(intparam,true);
                 local targetHP = teamUnit:getCalcHPMAX() / 2 >= 1 and teamUnit:getCalcHPMAX() / 2 or 1;
-                teamUnit:setHP(targetHP);
+                teamUnit:setReviveHP(targetHP);
                 this.Class.ThisUnit:setParameter("isResurrection","TRUE");   --復活！
 
                 local buff =  this.Class.ThisUnit:getTeamUnitCondition():findConditionWithID(-17);
@@ -182,7 +182,7 @@ function new(id)
                             if teamUnit:getHP() <= 0 then
                                 unit:getTeam():reviveUnit(teamUnit:getIndex());
                                 local targetHP = teamUnit:getCalcHPMAX() / 2 >= 1 and teamUnit:getCalcHPMAX() / 2 or 1;
-                                teamUnit:setHP(targetHP);
+                                teamUnit:setReviveHP(targetHP);
         
                                 unit:setParameter("isResurrection","TRUE");   --復活！
 

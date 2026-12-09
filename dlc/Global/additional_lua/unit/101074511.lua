@@ -8,27 +8,14 @@ function new(id)
         coolTimer = 60,
         coolTimeDefalut = 60,
         theWorld = function (this,unit)
+            unit:getBurstSkill():runSkillEffect(0);
             for i = 0,7 do
                 local teamUnit = unit:getTeam():getTeamUnit(i,true);
                 if teamUnit ~= nil then
-                    teamUnit:playSummary(summoner.Text:fetchByUnitID(101074511).text1,true);
-                    local cond = teamUnit:getTeamUnitCondition():findConditionWithGroupID(3097);
-                    if cond ~= nil and cond:getPriority() <= 50 then
-                        teamUnit:getTeamUnitCondition():removeCondition(cond);
-                        local newCond = teamUnit:getTeamUnitCondition():addCondition(3097,11,50,10,36);
-                        newCond:setGroupID(3097);
-                        newCond:setPriority(50);
-                    elseif cond == nil then
-                        local newCond = teamUnit:getTeamUnitCondition():addCondition(3097,11,50,10,36);
-                        newCond:setGroupID(3097);
-                        newCond:setPriority(50);
-                    end
-                    teamUnit:setSkillCoolTime(0);
+                    teamUnit:playSummary(summoner.Text:fetchByUnitID(101076511).text1,true);
                 end
             end
-          
             this.isStop = true;
-            
             return 1;
         end,
         worldEnd = function (this,unit)
@@ -165,6 +152,9 @@ function new(id)
         end,
 
         takeSkill = function (this,unit,index)
+            if index == 2 then
+                unit:setIsDisableSkillEffect(true)
+            end
             return 1;
         end,
 

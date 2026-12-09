@@ -60,7 +60,7 @@ end
 -- run
 ---------------------------------------------------------------------------------
 function class:run(event)
-    if event.spineEvent == "skill5_orbit" then
+    if event.spineEvent == "Library_orbit" then
         local orbit = event.unit:addOrbitSystem("orbit",0)
         orbit:setDamageRateOffset(0.3)
         orbit:setBreakRate(0.3)

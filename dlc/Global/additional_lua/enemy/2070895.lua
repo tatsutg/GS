@@ -79,7 +79,7 @@ function class:setMessageBoxList()
     }
     self.PERFECT_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.PERFECT_MESSAGE1 or "パーフェクトボーナス！", COLOR = Color.red}),
-        self:setMessageInfo({MESSAGE = self.TEXT.PERFECT_MESSAGE2 or "奥義ゲージMAX", COLOR = Color.red})
+        self:setMessageInfo({MESSAGE = self.TEXT.PERFECT_MESSAGE2 or "奥義ゲージMAX・奥義ゲージ自然上昇アップ", COLOR = Color.red})
     }
 end
 

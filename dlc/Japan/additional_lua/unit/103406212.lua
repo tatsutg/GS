@@ -34,7 +34,7 @@ function class:takeSkill(event)
         local count = 0
         for i = 0,6 do
             local teamUnit = megast.Battle:getInstance():getTeam(event.unit:getisPlayer()):getTeamUnit(i)
-            if teamUnit ~= nil and teamUnit:getElementType() == kElementType_Aqua then
+            if teamUnit ~= nil and teamUnit:hasElement(kElementType_Aqua) then
                 count = count + 1
             end
         end

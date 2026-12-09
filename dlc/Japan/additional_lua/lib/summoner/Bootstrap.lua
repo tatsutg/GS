@@ -134,6 +134,8 @@ UnitEventDispatcher.HOOK_FUNCTIONS = {
     attackDamageValue_OrbitSystem = {args={"unit", "enemy", "value"}, default=function(self, unit, enemy, value) return value end},
     takeDamageValue = {args={"unit", "enemy", "value", "isMiss"}, default=function(self, unit, enemy, value, isMiss) return value end},
     takeHeal = {args={"unit", "heal_origin", "heal_value"}, default=function(self, unit, heal_origin, heal_value) return heal_origin end},
+    -- ver2.8（MEGA_D-9934）: 最大 HP を超えた回復。0（既定）なら何も出さない・0 より大きい数を返すとその数を出す
+    takeOverHeal = {args={"unit", "overheal", "heal", "caster", "isRegen", "hpBefore", "hpMax"}, default=function(self, unit, overheal, heal, caster, isRegen, hpBefore, hpMax) return 0 end},
     receive1 = {args={"arg"}, default=function(self, arg) return 1 end},
     receive2 = {args={"arg"}, default=function(self, arg) return 1 end},
     receive3 = {args={"arg"}, default=function(self, arg) return 1 end},

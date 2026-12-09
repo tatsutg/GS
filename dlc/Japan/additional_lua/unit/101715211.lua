@@ -84,7 +84,7 @@ function instance:addBarrier(unit,aquaCnt)
 end
 
 function instance.findUnitCallBack(unit)
-    return unit:getElementType() == kElementType_Aqua;
+    return unit:hasElement(kElementType_Aqua);
 end
 
 

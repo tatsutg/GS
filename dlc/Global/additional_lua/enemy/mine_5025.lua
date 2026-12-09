@@ -58,13 +58,11 @@ function class:setBuffBoxList()
             BUFF_ID = 17, --奥義ダメージ
             VALUE = 0,
             DURATION = 9999999,
-            ICON = 28,
+            ICON = 31,
             SCRIPT = {
-                SCRIPT_ID = 361,
+                SCRIPT_ID = 127,
                 VALUE1 = 0,
-                VALUE2 = 0,
-                VALUE3 = 1,
-                VALUE4 = 0
+                VALUE2 = 100
             }
         }
     }
@@ -129,12 +127,8 @@ function class:setMessageBoxList()
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "クリティカル耐性", COLOR = Color.yellow}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "人族キラー", COLOR = Color.yellow})
     }
-    self.SKILL_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = self.TEXT.SKILL_MESSAGE1 or "与ダメージアップ", COLOR = Color.yellow})
-    }
     self.HP20_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = self.TEXT.HP20_MESSAGE1 or "装備CT速度低下", COLOR = Color.red}),
-        self:setMessageInfo({MESSAGE = self.TEXT.HP20_MESSAGE2 or "奥義上昇量アップ", COLOR = Color.yellow})
+        self:setMessageInfo({MESSAGE = self.TEXT.HP20_MESSAGE1 or "ユニットの装備CT速度低下・ボスの奥義上昇量アップ", COLOR = Color.red}),
     }
     self.SUMMON_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.SUMMON_MESSAGE1 or "サポートユニットが加勢した", COLOR = Color.red})
@@ -354,10 +348,10 @@ function class:update(event)
 
     ---雑魚召喚ギミック
     self:findFriend();
-    local summonBuff1 = event.unit:getTeamUnitCondition():findConditionWithID(self.SUMMON_BUFF[1].ID);
-    if event.unit:getUnitState() ~= kUnitState_skill and summonBuff1 ~= nil then
-        event.unit:getTeamUnitCondition():removeCondition(summonBuff1);
-    end
+    --local summonBuff1 = event.unit:getTeamUnitCondition():findConditionWithID(self.SUMMON_BUFF[1].ID);
+    --if event.unit:getUnitState() ~= kUnitState_skill and summonBuff1 ~= nil then
+    --    event.unit:getTeamUnitCondition():removeCondition(summonBuff1);
+    --end
 
     ---鉱山ギミック
     self:setTimeUp()
@@ -489,13 +483,13 @@ function class:takeSkill(event)
     if event.index == 2 or event.index == 3 then
         if event.index == 2 then
             self:execAddBuff(event.unit,self.SKILL_BUFF[1]);
-            local cond = event.unit:getTeamUnitCondition():findConditionWithID(self.SKILL_BUFF[1].ID);
-            if cond ~= nil then
-                local num = cond:getNumber();
-                if num < 10 then
-                    self:showMessage(self.SKILL_MESSAGE_LIST);
-                end
-            end
+            --local cond = event.unit:getTeamUnitCondition():findConditionWithID(self.SKILL_BUFF[1].ID);
+            --if cond ~= nil then
+            --    local num = cond:getNumber();
+            --    if num < 10 then
+            --        self:showMessage(self.SKILL_MESSAGE_LIST);
+            --    end
+            --end
         end
         self:findFriend();
         self:summonCount(event.unit,self.friendCount);

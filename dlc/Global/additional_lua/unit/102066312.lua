@@ -1,4 +1,4 @@
-local class = summoner.Bootstrap.createUnitClass({label="ノルン", version=1.3, id=102066312});
+local class = summoner.Bootstrap.createUnitClass({label="ノルン", version=2.7, id=102066312});
 
 -- 真奥義後のバフ時間
 class.OVER_BUFF_TIME = 30
@@ -148,7 +148,7 @@ end
 ---------------------------------------------------------------------------------
 -- takeCast
 ---------------------------------------------------------------------------------
-function class:castItem(event)
+function class:takeCastItem(event)
   return self:sendAnimation(event.unit,"cast")
 end
 

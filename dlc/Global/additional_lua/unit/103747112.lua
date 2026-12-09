@@ -15,7 +15,7 @@ function class:setBuffBoxList()
         [2] = {
             ID = 1037471122,
             BUFF_ID = BARRIER, --バリア
-            VALUE = 5000,
+            VALUE = 7000,
             DURATION = 20,
             ICON = 24,
             EFFECT = 1,
@@ -53,7 +53,7 @@ function class:update(event)
     ---超奥義効果
     if self.skill5FLG then
         self.skill5FLG = false
-        local count = self:teamCountHP90(event.unit)
+        local count = self:teamCountHP80(event.unit)
         if count > 0 then
             self.BUFF_BOX_LIST[1].VALUE = 100 * count
             self.BUFF_BOX_LIST[1].PRIORITY = 100 * count
@@ -80,12 +80,12 @@ function class:receive1(args)
     return 1;
 end
 
-function class:teamCountHP90(unit)
+function class:teamCountHP80(unit)
     local count = 0
     for i = 0,6 do
         local myTeamUnit = unit:getTeam():getTeamUnit(i)
         if myTeamUnit ~= nil then
-            if summoner.Utility.getUnitHealthRate(myTeamUnit) >= 0.9 then
+            if summoner.Utility.getUnitHealthRate(myTeamUnit) >= 0.8 then
                 count = count + 1
             end
         end

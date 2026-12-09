@@ -109,6 +109,7 @@ UnitEventDispatcher.LABEL = ""
 UnitEventDispatcher._NAME = ""
 
 UnitEventDispatcher.HOOK_FUNCTIONS = {
+    takeCastItem = {args={"unit"}, default=function(self, unit) return 1 end},
     runAddOrbitSystem = {args={"unit","orbit","animation"}, default=function(self, unit, orbit, animation) return 1 end},
     avoidDead = {args={"unit"}, default=function(self, unit) return 1 end},
     changeIn = {args={"unit"}, default=function(self, unit) return 1 end},

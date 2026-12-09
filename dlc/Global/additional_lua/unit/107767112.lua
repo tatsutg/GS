@@ -7,7 +7,7 @@ function class:setBuffBoxList()
         [1] = {
             ID = 107767112,
             BUFF_ID = 17, -- 与ダメージ
-            VALUE = 30,
+            VALUE = 40,
             DURATION = 99999,
             ICON = 26,
             SCRIPT = {

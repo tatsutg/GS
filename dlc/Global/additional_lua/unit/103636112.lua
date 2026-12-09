@@ -56,12 +56,20 @@ function class:setBuffBoxList()
         [2] = {
             ID = 1036302,
             BUFF_ID = 17, -- 奥義ダメージUP
-            VALUE = 50,
+            VALUE = 300,
             DURATION = self.AURA_INTERVAL,
             ICON = 31,
             SCRIPT = {
                 SCRIPT_ID = 58
             }
+        },
+        --追加効果
+        [3] = {
+            ID = 1036303,
+            BUFF_ID = 10,  --奥義ゲージ自然上昇
+            VALUE = 2,
+            DURATION = self.AURA_INTERVAL,
+            ICON = 36
         }
     }
 end

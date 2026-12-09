@@ -158,7 +158,7 @@ function class:hp50(status)
         self.spValue = self.GD.hp50addSP;
         self:refresh(self.gameUnit)
         self.gameUnit:addSP(100)
-        self.gameUnit:setInvincibleTime(10)
+        self.gameUnit:setInvincibleTime(99)
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[1])
         self:showMessage(self.HP50_MESSAGE_LIST)
     end
@@ -172,7 +172,7 @@ function class:hp20(status)
         self.spValue = self.GD.hp20addSP;
         self:refresh(self.gameUnit)
         self.gameUnit:addSP(100)
-        self.gameUnit:setInvincibleTime(10)
+        self.gameUnit:setInvincibleTime(99)
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[2])
         self:showMessage(self.HP20_MESSAGE_LIST)
     end

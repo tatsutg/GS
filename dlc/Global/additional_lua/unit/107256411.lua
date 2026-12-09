@@ -1,4 +1,4 @@
-local class = summoner.Bootstrap.createUnitClass({label="岩谷", version=1.9, id=107256411});
+local class = summoner.Bootstrap.createUnitClass({label="岩谷", version=2.6, id=107256411});
 
 class.ANIMATION_LIST = {
    SUCCESS_SKILL1 = "skill1_2",
@@ -92,7 +92,7 @@ function class:startWave(event)
    self.targetUnitIndex = 0
    self.targetUnitList = {}
    if event.unit:getParameter("isBarrier") ~= "true" then
-      self:addBarrier(event.unit)
+      --self:addBarrier(event.unit)
       event.unit:setParameter("isBarrier","true")
    end
    return 1
@@ -104,6 +104,14 @@ function class:addBarrier(unit)
          self:addBuff(localUnit,self.BUFF_START_LIST)
       end
    end
+end
+
+---------------------------------------------------------------------------------
+-- changeIn
+---------------------------------------------------------------------------------
+function class:changeIn(event)
+   event.unit:getStartWaveOnceSkill():runSkillEffect(0);
+   return 1;
 end
 
 ---------------------------------------------------------------------------------

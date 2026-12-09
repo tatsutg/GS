@@ -227,7 +227,7 @@ function class:setSkill2Buff(unit,elementNum)
     for i = 0,6 do
         local myTeamUnit = targetTeam:getTeamUnit(i);
         if myTeamUnit ~= nil then
-            if myTeamUnit:getElementType() == elementNum then
+            if myTeamUnit:hasElement(elementNum) then
                 self:execAddBuff(myTeamUnit,self.SKILL2_BOX_LIST[2]);
             else
                 self:execAddBuff(myTeamUnit,self.SKILL2_BOX_LIST[1]);

@@ -40,7 +40,7 @@ function new(id)
             for i = 0,7 do
                 local teamUnit = unit:getTeam():getTeamUnit(i);
                 if teamUnit ~= nil then       
-                    if teamUnit:getElementType() == kElementType_Fire then
+                    if teamUnit:hasElement(kElementType_Fire) then
                         --攻撃アップ
                         teamUnit:getTeamUnitCondition():addCondition(101844,13,this.BUFF_VALUE,this.BUFF_DURATION,3);
                         --防御アップ

@@ -24,6 +24,11 @@
 --
 -- ⚠ 開幕(start)にエンジン自動スキル発動を停止する（setSkillInvocationWeight(0)。マスタの
 --   skill_invocation_weight を無効化）。変えたい場合のみ config.skillInvocationWeight を数値指定。
+--
+-- onUse の event: { unit, name = 'OnUse', index, useCount }
+--   useCount … その index を使った通算回数（今回を含む・1始まり。UseSkill の強制発動も数える）。
+--              pass2（全端末）で数えるので端末間で一致する。戦闘ごとに 0 へ戻る。
+--              Action 側は動的値 `{ base, perUse }`（秒数・効果量）や IfUseCount（n 回目だけ実行）で使う。
 ------
 local _NAME = 'summoner.Choreo.Components.Selector'
 local _M = {}
@@ -65,6 +70,7 @@ function _M.makeComponent(opts)
     local forcedKey = '_' .. opts.name .. 'Forced'   -- 強制 index（UseSkill 用。あれば抽選より優先）
     local everyKey = '_' .. opts.name .. 'Every'      -- 周期カウンタ（every 用）
     local cutinOnceKey = '_' .. opts.name .. 'CutinOnce'   -- 1回限りのカットイン上書き（UseSkill{cutin=} 用）
+    local useCountKey = '_' .. opts.name .. 'UseCount'     -- index => 通算使用回数（onUse の event.useCount）
 
     -- 次の行動 index を抽選する（ホストのみ実行）
     local function pickIndex(self)
@@ -144,14 +150,15 @@ function _M.makeComponent(opts)
         local a = anim ~= nil and anim[index] or nil
         local aeff = animeff ~= nil and animeff[index] or nil
         if aeff == nil and a ~= nil then
-            aeff = tostring(unit:getEvolutionStage()) .. '-' .. a   -- 未指定は anim(サフィックス前)から算出
+            aeff = tostring(unit:getEvolutionStage()) .. '-' .. a   -- 未指定は anim(接頭辞・サフィックス前)から算出
         end
-        -- AnimVariant のバリアントサフィックスは **本体アニメだけ**に後置する（エフェクト spine は
+        -- AnimVariant のバリアント接頭辞・サフィックスは **本体アニメだけ**に付ける（エフェクト spine は
         -- バリアントを持たないのが通例。必要なら animeff で明示）。anim 未指定でもバリアント適用中は
-        -- C++ 既定名(attack<N>/skill<N>)にはサフィックスが付かないため、ここで組み立てて後置する。
-        local suffix = self._animSuffix
-        if suffix ~= nil and suffix ~= '' and not (noVariant ~= nil and noVariant[index]) then
-            a = (a or (opts.animBase .. tostring(index))) .. suffix
+        -- C++ 既定名(attack<N>/skill<N>)には付かないため、ここで組み立てて付ける。
+        local prefix = self._animPrefix or ''
+        local suffix = self._animSuffix or ''
+        if (prefix ~= '' or suffix ~= '') and not (noVariant ~= nil and noVariant[index]) then
+            a = prefix .. (a or (opts.animBase .. tostring(index))) .. suffix
         end
         if a ~= nil then
             unit:setNextAnimationName(a)
@@ -163,9 +170,18 @@ function _M.makeComponent(opts)
         if opts.onExecute ~= nil then
             opts.onExecute(self, unit, index)
         end
+        -- 通算使用回数（今回を含む）。onUse の有無に関係なく数える
+        local counts = self[useCountKey]
+        if counts == nil then
+            counts = {}
+            self[useCountKey] = counts
+        end
+        local useCount = (counts[index] or 0) + 1
+        counts[index] = useCount
         -- スキル/奥義 使用フック（例: 奥義3/4 使用ごとに全プレイヤーへスタックデバフ）
         if onUse ~= nil and onUse[index] ~= nil then
-            Action.runActions(self, { unit = unit, name = 'OnUse', index = index }, onUse[index])
+            Action.runActions(self, { unit = unit, name = 'OnUse', index = index, useCount = useCount },
+                              onUse[index])
         end
     end
 
@@ -209,6 +225,7 @@ function _M.makeComponent(opts)
         self[decidedKey] = false
         self[everyKey] = 0
         self[cutinOnceKey] = nil   -- 毎戦闘リセット（リトライで前回の1回限り上書きを持ち越さない。規約 §6-3）
+        self[useCountKey] = {}     -- 使用回数も戦闘ごとに数え直す
         -- エンジン自動スキル発動を停止（既定0。決定的セットなので host 分岐不要＝各端末で同値）
         local unit = event.unit or self.unit
         if skillInvocationWeight ~= nil then

@@ -37,6 +37,8 @@ function class:elementCount()
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= self.gameUnit and myTeamUnit ~= nil then
             elementTable[myTeamUnit:getElementType()] = true
+            -- 【MEGA_D-9936 D24】副属性も 1 種類として数える
+            if myTeamUnit:getSubElementType() > 0 then elementTable[myTeamUnit:getSubElementType()] = true end
         end
     end
     return self:tableCount(elementTable)

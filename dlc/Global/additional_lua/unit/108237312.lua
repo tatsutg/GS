@@ -119,6 +119,11 @@ function class:setRing(unit,size)
         self.orbit = unit:addOrbitSystem("energy_ring_small",0);
     end
 
+    if self.orbitTargetUnit == nil then
+        self:ringOff();
+        return 1;
+    end
+
     self:setRingPosition(unit,self.orbitTargetUnit);
     self.orbit:setDamageRateOffset(0.1);
     self.orbit:setBreakRate(0.1);
@@ -131,6 +136,11 @@ function class:setRingPosition(unit,target)
         return 1;
     else
         targetUnit = self.orbitTargetUnit;
+    end
+
+    if targetUnit == nil then
+        self:ringOff();
+        return 1;
     end
 
     self.orbitX = targetUnit:getPositionX() + targetUnit:getSkeleton():getBoneWorldPositionX("root");

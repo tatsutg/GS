@@ -45,7 +45,7 @@ function class:teamAddSp(event)
     for i = 0,6 do
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= nil then
-            if myTeamUnit:getElementType() == 4 then
+            if myTeamUnit:hasElement(4) then
                 getElementCount = getElementCount + 1
             end
         end

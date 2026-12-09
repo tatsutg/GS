@@ -533,14 +533,18 @@ function class:execTrigger(index,receiveNumber)
     receiveNumber = receiveNumber ~= nil and receiveNumber or 3
     local action = "use" .. receiveNumber
     self.TRIGGERS[index].used = true
-    if self.TRIGGERS[index].tag == "HP_FLG" then
-        self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].HP])
-    end
 
     ---スキップ可でブレイク中の場合はHPギミック発動しない
     if self.TRIGGERS[index].isEnableSkip == true and self.gameUnit:isBreak() then
+        if self.TRIGGERS[index].tag == "HP_FLG" then
+            self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].HP],true)
+        end
         megast.Battle:getInstance():sendEventToLua(self.scriptID,5,index)
         return;
+    end
+
+    if self.TRIGGERS[index].tag == "HP_FLG" then
+        self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].HP])
     end
 
     self.TRIGGERS[index].action(action)
@@ -569,7 +573,7 @@ end
 function class:receive5(args)
     self.TRIGGERS[args.arg].used = true
     if self.TRIGGERS[args.arg].tag == "HP_FLG" then
-        self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[args.arg].HP])
+        self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[args.arg].HP],true)
     end
     return 1
 end

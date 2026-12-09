@@ -258,7 +258,7 @@ function class:takeDamageValue(event)
     local enemyUnit = self:getAncestorUnit(event.enemy)
 
     --有効属性以外は１ダメージ
-    if not self:elementCheck(enemyUnit) then
+    if not self:elementCheck(event.enemy) then
         return 1;
     end
 

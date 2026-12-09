@@ -397,7 +397,6 @@ function new(id)
                     this.attackChecker = true;
      
                     unit:setBreakPoint(unit:getBreakPoint()+2000);
-                    unit:getTeamUnitCondition():addCondition(-12,17,20,2000,3);
                     unit:setAttackDelay(this.attackdelayOriginal/2);
                     unit:takeAttack(5);
                     unit:setSetupAnimationName("setUpFire");
@@ -450,6 +449,8 @@ function new(id)
                 unit:setActiveSkill(4);
             elseif index == 5 then
                 this.isRage = true;
+                --怒り中の与ダメージUP。攻撃番号はゲストにも同期されるので、ここで全端末に付ける
+                unit:getTeamUnitCondition():addCondition(-12,17,20,2000,3);
                 unit:setActiveSkill(5);
                 unit:setSetupAnimationName("setUpFire");
             end

@@ -1,29 +1,29 @@
 local class = summoner.Bootstrap.createUnitClass({label="てんぷれさん", version=1.5, id=101386212});
 
 
-class.WIND_ARTS_DAMAGE = 280;
+class.WIND_ARTS_DAMAGE = 450;
 class.WIND_ARTS_BREAK = 3000;
 
 class.CRI_BUFF = {
    ID = 101381,
    BUFF_ID = 22,
    VALUE = 100,
-   DURATION = 12,
+   DURATION = 20,
    ICON = 11
 }
 
 class.PT_BUFF = {
    ID = 101382,
    BUFF_ID = 17,
-   VALUE = 50,
-   DURATION = 12,
+   VALUE = 100,
+   DURATION = 20,
    ICON = 26
 }
 
 class.MODE_BUFF0 = {
     ID = 101383,
     BUFF_ID = 7,
-    VALUE = 100,
+    VALUE = 300,
     DURATION = 9999,
     ICON = 205
 }
@@ -31,24 +31,24 @@ class.MODE_BUFF0 = {
 class.MODE_BUFF1 = {
     ID = 101383,
     BUFF_ID = 10,
-    VALUE = 1,
+    VALUE = 3,
     DURATION = 9999,
     ICON = 206
 }
 
 class.ICON_BUFF1 = {
-    ID = 0,
+    ID = 101384,
     BUFF_ID = 0,
     VALUE = 1,
-    DURATION = 10,
+    DURATION = 60,
     ICON = 327
 }
 
 class.ICON_BUFF2 = {
-    ID = 0,
+    ID = 101385,
     BUFF_ID = 0,
     VALUE = 1,
-    DURATION = 10,
+    DURATION = 60,
     ICON = 328
 }
 
@@ -161,24 +161,29 @@ function class:run(event)
 end
 
 function class:attackElementRate(event)
-    local skillType = event.unit:getTeamUnitCondition():getDamageAffectInfo().skillType;
-    if skillType ~= 2 then
-        return event.value;
+    --local skillType = event.unit:getTeamUnitCondition():getDamageAffectInfo().skillType;
+    --if skillType ~= 2 then
+    --    return event.value;
+    --end
+
+    --local skill = event.unit:getActiveBattleSkill();
+
+    --if skill == nil or skill:isBurst2() then
+    --    return event.value;
+    --end
+
+    local cond = event.unit:getTeamUnitCondition():findConditionWithID(101384);
+    if cond ~= nil then
+        local el = event.enemy:getElementType();
+        if el == kElementType_Aqua then
+            -- 自分の攻撃の属性 相手の属性
+            event.value = megast.Battle:getInstance():getElementalRate(3,2) + 1.0;
+        end
+        if el == kElementType_Fire then
+            event.value = megast.Battle:getInstance():getElementalRate(2,1) + 1.0;
+        end
     end
 
-    local skill = event.unit:getActiveBattleSkill();
-
-    if skill == nil or skill:isBurst2() then
-        return event.value;
-    end
-
-    local el = event.enemy:getElementType();
-    if el == kElementType_Aqua then
-        event.value = megast.Battle:getInstance():getElementalRate(3,2) + 0.6;
-    end
-    if el == kElementType_Fire then
-        event.value = megast.Battle:getInstance():getElementalRate(2,1) + 0.6;
-    end
     return event.value;
 end
 
@@ -216,8 +221,8 @@ function class:update(event)
     end
     if self.skill2FLG then
         self.skill2FLG = false
-        self:execAddBuff(event.unit,self.ICON_BUFF1):setRemoveOnResetState(true);
-        self:execAddBuff(event.unit,self.ICON_BUFF2):setRemoveOnResetState(true);
+        self:execAddBuff(event.unit,self.ICON_BUFF1);
+        self:execAddBuff(event.unit,self.ICON_BUFF2);
     end
     return 1;
 end

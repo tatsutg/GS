@@ -260,14 +260,25 @@ local function trunc(x)
     return math.ceil(x)
 end
 
+-- C++ の std::llround と同じく、0.5 は 0 から遠いほうへ丸める
+local function llround(x)
+    if x >= 0 then return math.floor(x + 0.5) end
+    return -math.floor(-x + 0.5)
+end
+
+-- TeamUnit.cpp の applyPercentUp と同じく、％を 100 倍した整数で掛ける
+local function applyPercentUp(value, percent)
+    return trunc(value * (10000 + llround(percent * 100)) / 10000)
+end
+
 -- TeamUnit::getCalcHPMAX（TeamUnit.cpp:2337）と同じ式。条件の値は findConditionValue（Lua の条件は id_<番号>）で足す。
 -- アリーナ・PvP の倍率は写さない（予告を出さない）
--- 本物は float で計算する（int64 + float、int64 *= float）ので、途中を f32 で丸める（倍精度のままだと最大 HP が 1 ずれることがある）
+-- 固定値は切り捨てて足し、％は applyPercentUp で掛ける。麻痺後遺症は本物が float で掛けるので f32 で丸める
 local function calcHPMaxOf(unit)
     local list = unit:getTeamUnitCondition()
     local value = unit._d.baseHP or 0
-    value = trunc(f32(f32(value) + f32(list:findConditionValue(1))))                    -- HPMAX_FLAT
-    value = trunc(f32(f32(value) * f32(1.0 + f32(f32(list:findConditionValue(2)) / 100))))  -- HPMAX_PERCENT
+    value = value + trunc(f32(list:findConditionValue(1)))                              -- HPMAX_FLAT
+    value = applyPercentUp(value, f32(list:findConditionValue(2)))                      -- HPMAX_PERCENT
     local rate = f32(f32(list:findConditionValue(233)) / 100)                           -- SEQUELAE_PARALYZE
     if rate > 0 then
         value = trunc(f32(f32(value) * f32(1.0 - rate)))
@@ -279,6 +290,13 @@ end
 local UnitMethods = {
     getRaceType = function(self) return self._d.race end,
     getElementType = function(self) return self._d.element end,
+    -- 【MEGA_D-9936】TeamUnit::getSubElementType・hasElement と同じ（副属性の 0 は当てない）
+    getSubElementType = function(self) return self._d.subElement or 0 end,
+    hasElement = function(self, e)
+        if e == self._d.element then return true end
+        local sub = self._d.subElement or 0
+        return sub > 0 and sub == e
+    end,
     getBaseID3 = function(self) return self._d.baseID3 end,
     getHP = function(self) return self._d.hp end,
     getCalcHPMAX = function(self) return calcHPMaxOf(self) end,

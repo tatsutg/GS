@@ -9,7 +9,7 @@ function class:setBuffBoxList()
         DURATION = 99999,
         ICON = 26,
         COUNT = 1,
-        MAX = 4
+        MAX = 5
     }
     self.SPECIAL3_BUFF2 = {
         ID = 1074165123,
@@ -18,7 +18,7 @@ function class:setBuffBoxList()
         DURATION = 99999,
         ICON = 3,
         COUNT = 1,
-        MAX = 4
+        MAX = 5
     }
 end
 

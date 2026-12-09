@@ -6,8 +6,8 @@ function class:setBuffBoxList()
         [1] = {
             ID = 0,
             BUFF_ID = 17,
-            VALUE = 60,
-            DURATION = 60,
+            VALUE = 80,
+            DURATION = 70,
             ICON = 29,
             SCRIPT = {
                 SCRIPT_ID = 5
@@ -16,8 +16,8 @@ function class:setBuffBoxList()
         [2] = {
             ID = 0,
             BUFF_ID = 17,
-            VALUE = 60,
-            DURATION = 60,
+            VALUE = 80,
+            DURATION = 70,
             ICON = 26,
             SCRIPT = {
                 SCRIPT_ID = 12,

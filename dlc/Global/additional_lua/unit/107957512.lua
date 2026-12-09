@@ -1,14 +1,21 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="超覚醒蟇郡苛", version=2.0, id=107957512});
+local class = summoner.Bootstrap.createUnitClass({label="超覚醒蟇郡苛", version=2.6, id=107957512});
 
 function class:setBuffBoxList()
     self.BUFF_BOX_LIST = {
         [1] = {
-            ID = 0000,
-            BUFF_ID = 0,
-            VALUE = 0,
-            DURATION = 0,
-            ICON = 0
+            ID = 1079500,
+            BUFF_ID = 17,
+            VALUE = 250,
+            DURATION = 999999,
+            ICON = 0,
+            GROUP_ID = 3930,
+            PRIORITY = 250,
+            SCRIPT = {
+                SCRIPT_ID = 6,
+                VALUE1 = 100,
+                VALUE2 = 1
+            }
         }
     }
 end
@@ -20,28 +27,30 @@ function class:start(event)
     self:setBuffBoxList()
     self.orbit = nil
 
-    self.HEAL_VALUE = 100
-    self.SP_VALUE = 300
-    self.BUFF_DURATION = 5
-    self.BUFFID = 1079501
-
-    self.gameUnit = event.unit
-    self.iconUpdateTimer = 0
-    self.regeneTimer = 0
-    self.regeneDuration = 0
-    self.targetHP = event.unit:getCalcHPMAX()
-    if megast.Battle:getInstance():getBattleState() == kBattleState_active and event.unit:getParameter("lastLeave") ~= "TRUE" then
-        local buff = event.unit:getTeamUnitCondition():addCondition(self.BUFFID,0,1,999999,179)
-    end
-    self.count = 0
+    self.gameUnit = event.unit;
+    self.BUFF_ID = 1079501;
+    self.iconUpdateTimer = 0;
     return 1
 end
 
+---------------------------------------------------------------------------------
+-- startWave
+---------------------------------------------------------------------------------
 function class:startWave(event)
-    if event.unit:getParameter("lastLeave") ~= "TRUE" then
-        local buff = event.unit:getTeamUnitCondition():addCondition(self.BUFFID,0,1,999999,179);
+    self:execAddBuff(event.unit,self.BUFF_BOX_LIST[1]);
+    if event.waves == 1 then
+        event.unit:getTeamUnitCondition():addCondition(self.BUFF_ID,0,1,999999,179);
     end
-    return 1
+    return 1;
+end
+
+---------------------------------------------------------------------------------
+-- changeIn
+---------------------------------------------------------------------------------
+function class:changeIn(event)
+    self:execAddBuff(event.unit,self.BUFF_BOX_LIST[1]);
+    event.unit:getTeamUnitCondition():addCondition(self.BUFF_ID,0,1,999999,179);
+    return 1;
 end
 
 ---------------------------------------------------------------------------------
@@ -66,99 +75,15 @@ function class:update(event)
     end
 
     ---固有アビリティ
-    self.iconUpdateTimer = self.iconUpdateTimer + event.deltaTime
+    local cond = event.unit:getTeamUnitCondition():findConditionWithID(self.BUFF_BOX_LIST[1].ID);
+    if cond == nil then
+        self:execAddBuff(event.unit,self.BUFF_BOX_LIST[1]);
+    end
+    ---バフアイコン数値更新
+    self.iconUpdateTimer = self.iconUpdateTimer + event.deltaTime;
     if self.iconUpdateTimer > 0.1 then
-        self:updateBuffIcon(event.unit)
-        self.iconUpdateTimer = 0
-    end
-
-    if self.regeneDuration > 0 and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-        self.regeneDuration = self.regeneDuration - event.deltaTime
-        self.regeneTimer = self.regeneTimer + event.deltaTime
-        if self.regeneTimer > 1 then
-            self.regeneTimer = 0
-            self:regenation(event.unit)
-        end
-    end
-    return 1
-end
-
-function class:dead(event)
-    if event.unit:getParameter("lastLeave") ~= "TRUE" and self:isControll(event.unit) then
-        self:addBuff(event.unit)
-        if not megast.Battle:getInstance():isPvp() then
-            megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
-        else
-            megast.Battle:getInstance():sendEventToLua(self.scriptID,2,0)
-        end
-        event.unit:setHP(1)
-        return 0
-    end
-
-    local cond = event.unit:getTeamUnitCondition():findConditionWithID(self.BUFFID)
-    if cond ~= nil then
-        if not megast.Battle:getInstance():isPvp() then
-            if self:isControll(event.unit) then
-                event.unit:setHP(1)
-                return 0
-            end
-        else
-            if cond:getTime() > 4 and self:isControll(event.unit) then
-                event.unit:setHP(1)
-                return 0
-            end
-        end
-    end
-    return 1
-end
-
-function class:addBuff(unit)
-    self.targetHP = unit:getCalcHPMAX()
-    local buff = unit:getTeamUnitCondition():addCondition(self.BUFFID,0,1,self.BUFF_DURATION,179)
-    buff:setNumber(5)
-    self.regeneDuration = self.BUFF_DURATION
-    self.regeneTimer = 1
-    unit:setParameter("lastLeave","TRUE")
-end
-
-function class:updateBuffIcon(unit)
-    if unit:getParameter("lastLeave") ~= "TRUE" then
-        return
-    end
-    local cond = unit:getTeamUnitCondition():findConditionWithID(self.BUFFID)
-    if cond ~= nil then
-        local num = math.ceil(cond:getTime())
-        cond:setNumber(num)
-        megast.Battle:getInstance():updateConditionView()
-    end
-end
-
-function class:regenation(unit)
-    self.count = self.count + 1
-    if self.count <= 5 then
-        --unit:addSPWithPvpCorrection(self.SP_VALUE/self.BUFF_DURATION);
-        local rate = (100 + unit:getTeamUnitCondition():findConditionValue(115) + unit:getTeamUnitCondition():findConditionValue(110))/100
-        unit:takeHeal(rate * self.targetHP * self.HEAL_VALUE/(100 * self.BUFF_DURATION))
-    end
-end
-
-function class:isControll(unit)
-    local ret = unit:isMyunit() or (unit:getisPlayer() == false and megast.Battle:getInstance():isHost())
-    if megast.Battle:getInstance():isPvp() then
-        ret = true
-    end
-    return ret
-end
-
-function class:receive1(args)
-    self:addBuff(self.gameUnit,0)
-    return 1
-end
-
-function class:receive2(args)
-    local cond = self.gameUnit:getTeamUnitCondition():findConditionWithID(self.BUFFID)
-    if cond ~= nil then
-        self:addBuff(self.gameUnit,0)
+        self:updateBuffIcon(event.unit);
+        self.iconUpdateTimer = 0;
     end
     return 1
 end
@@ -183,6 +108,59 @@ function class:run(event)
         self.orbit = nil
     end
     return 1
+end
+
+---------------------------------------------------------------------------------
+-- avoidDead
+---------------------------------------------------------------------------------
+function class:avoidDead(event)
+    self:addBuff(event.unit);
+    event.unit:updateStatus();
+    return 1;
+end
+
+function class:addBuff(unit)
+    local buff = unit:getTeamUnitCondition():addCondition(self.BUFF_ID,0,1,5,179);
+    buff:setNumber(5);
+end
+
+function class:updateBuffIcon(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithID(self.BUFF_ID);
+    if cond ~= nil and cond:getTime() < 6 then
+        local num = math.ceil(cond:getTime());
+        cond:setNumber(num);
+        megast.Battle:getInstance():updateConditionView();
+    end
+end
+
+function class:isControll(unit)
+    local ret = unit:isMyunit() or (unit:getisPlayer() == false and megast.Battle:getInstance():isHost());
+    if megast.Battle:getInstance():isPvp() then
+        ret = true;
+    end
+    return ret;
+end
+
+---------------------------------------------------------------------------------
+-- dead
+---------------------------------------------------------------------------------
+function class:dead(event)
+    ---復活から5秒間は死なない
+    local cond = event.unit:getTeamUnitCondition():findConditionWithID(self.BUFF_ID);
+    if cond ~= nil then
+        if not megast.Battle:getInstance():isPvp() then
+            if self:isControll(event.unit) then
+                event.unit:setHP(1);
+                return 0;
+            end
+        else
+            if cond:getTime() > 4 and self:isControll(event.unit) then
+                event.unit:setHP(1);
+                return 0;
+            end
+        end
+    end
+    return 1;
 end
 
 -- バフ処理実行

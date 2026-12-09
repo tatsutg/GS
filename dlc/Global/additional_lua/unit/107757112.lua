@@ -41,7 +41,7 @@ function class:update(event)
         self.breakFLG = true
         ---入った瞬間ボスがブレイクしている場合はスキップ
         if self.counter >= 2 then
-            self:teamAddSP(event.unit,200)
+            self:teamAddSP(event.unit,300)
         end
     elseif self.breakFLG and not self:findBossBreak(event.unit) then
         self.breakFLG = false

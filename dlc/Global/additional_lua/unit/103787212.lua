@@ -26,6 +26,7 @@ function class:start(event)
         event.unit:setParameter("firstSkillFlg","TRUE");
         event.unit:setParameter("skillCount","0");
     end
+    self.skill5Flg = false
     return 1
 end
 
@@ -50,6 +51,11 @@ function class:update(event)
         end
     else
         self:teamAddBuff(event.unit,self.BUFF_BOX_LIST[1])
+    end
+    if self.skill5Flg then
+        self.skill5Flg = false
+        event.unit:getBurstSkill3():runSkillEffectWithID(20379002,false);
+        event.unit:getBurstSkill3():runSkillEffectWithID(20379001,false);
     end
     return 1
 end
@@ -83,25 +89,11 @@ function class:takeSkill(event)
     event.unit:setBreakRate(1)
 
     if event.index == 5 then
+        self.skill5Flg = true
         event.unit:setDamageRateOffset(0.4)
         event.unit:setBreakRate(0.4)
-        if event.unit:getParameter("firstSkillFlg") == "TRUE" then
-            local flg = false
-            local param = event.unit:getParameter("skillCount")
-            if param == "0" then
-                flg = true
-                event.unit:setParameter("skillCount","1")
-            elseif param == "1" then
-                flg = true
-                event.unit:setParameter("skillCount","2")
-            else
-                event.unit:setParameter("firstSkillFlg","FALSE");
-            end
-
-            if flg then
-                self:weaponCoolTimeReset(event.unit)
-            end
-        end
+        event.unit:getBurstSkill3():runSkillEffectWithID(20379003,false);
+        event.unit:setIsDisableSkillEffect(true)
     end
     return 1
 end

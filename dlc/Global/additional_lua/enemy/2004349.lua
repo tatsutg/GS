@@ -299,6 +299,7 @@ function class:takeIdle(event)
 end
 
 function class:autoHealReverse(unit)
+    unit:getTeamUnitCondition():StopConditionDataEntirely(7)
     ---バフ設定
     local MINUS_BP_BUFF_LIST = {}
     local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();

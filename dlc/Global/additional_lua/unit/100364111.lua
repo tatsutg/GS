@@ -113,6 +113,16 @@ function new(id)
         -- クールタイムをリセットする
         unit:resetSkillCoolTime()
         unit:setSkillCoolTime(unit:getSkillCoolTime() - this.coolTimeLoss);
+        ---ゼファー対策
+        local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();
+        if conditionSize ~= 0 then
+            for index = 0,(conditionSize - 1) do
+                local cond = unit:getTeamUnitCondition():getAllConditionsAt(index);
+                if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                    cond:setValue(unit:getNormalSkill():getCoolTimer());
+                end
+            end
+        end
         return 1
     end
 

@@ -8,13 +8,16 @@
 -- 出典: 皇雅(unit/501811213) の天候システム。idle/damage/attack/skill が
 --       `_N`(無)/`_R`(雷)/`_G`(風)/`_B`(雨) の4系統に分かれ、切替時に setSetupAnimationName で
 --       セットアップポーズ（発光パーツの出し分け）も差し替える。
+--       接頭辞型: デグルマグナ(unit/500111113・500691113) の通常形態。`zcloneNidle` / `zcloneNskill1` のように
+--       **接頭辞＋共通ベース名**で、怒り（炎）形態は接頭辞なし。セットアップは `setUpNormal` / `setUpFire`。
 --
 -- 効果:
 --   1. 生アニメ（takeIdle="idle" / takeBack="back" / takeDamage="damage" 等）を `apply` の
---      ベース名に差し替え、現バリアントのサフィックスを後置する。
---   2. Attack/Smash(Selector) の**本体アニメ**にも同じサフィックスが乗る。
---      契約は dispatcher の `_animSuffix`（Selector / StageEffect が読む）。
---   3. `setup` 指定時は切替のたび `setSetupAnimationName(setup .. サフィックス)`。
+--      ベース名に差し替え、現バリアントの接頭辞を前置・サフィックスを後置する。
+--   2. Attack/Smash(Selector) の**本体アニメ**にも同じ接頭辞・サフィックスが乗る。
+--      契約は dispatcher の `_animPrefix` / `_animSuffix`（Selector が読む。StageEffect はサフィックスのみ）。
+--   3. 切替のたびセットアップを差し替える。バリアントに `setup` があればその名前、
+--      無ければ Component の `setup` 指定時に `setSetupAnimationName(setup .. サフィックス)`。
 --
 -- 切替は SetAnimVariant アクション（Smash の onUse / Phases 等から配線する）。
 --
@@ -31,11 +34,12 @@
 --
 -- 設定:
 --   initial      string  初期バリアント名（variants のキー）
---   variants     table   バリアント名 => アニメ名サフィックス（例 { N = '_N', R = '_R' }）
+--   variants     table   バリアント名 => サフィックス文字列（例 { N = '_N', R = '_R' }）、
+--                        または { prefix = 接頭辞, suffix = サフィックス, setup = セットアップ名 }（各省略可）
 --   apply        table   生アニメの差し替え表 key => ベース名。key は idle/back/damage/front/out。
 --                        既定 { idle = 'idle', back = 'back', damage = 'damage' }
---   setup        string  セットアップアニメのベース名（例 'Setup'）。nil=切替しない
---   setupAtStart bool    開幕にも setup を適用する（既定 false）
+--   setup        string  セットアップアニメのベース名（例 'Setup'）。バリアントの setup が優先。nil=切替しない
+--   setupAtStart bool    開幕にも初期バリアントのセットアップを適用する（既定 false）
 --
 -- @example
 --     boss:add(AnimVariant{
@@ -46,6 +50,15 @@
 --     })
 --     -- 奥義4 の使用で雷(R)へ切替（本体アニメは切替前のサフィックス、Roar_R は animeff で明示）
 --     boss:add(Smash{ sets = { { 3 } }, onUse = { [4] = { SetAnimVariant{ 'R' } } } })
+--
+-- @example 接頭辞型（通常形態は zcloneN<ベース名>・炎形態は接頭辞なし）
+--     boss:add(AnimVariant{
+--         initial = 'normal',
+--         variants = { normal = { prefix = 'zcloneN', setup = 'setUpNormal' },
+--                      fire   = { setup = 'setUpFire' } },
+--         setupAtStart = true,
+--     })
+--     boss:add(Phases{ { at = 20, actions = { SetAnimVariant{ 'fire' } } } })
 ------
 local _NAME = 'summoner.Choreo.Components.AnimVariant'
 local _G = _G
@@ -63,6 +76,26 @@ local RAW_EVENTS = {
     out = Events.takeOut,
 }
 local DEFAULT_APPLY = { idle = 'idle', back = 'back', damage = 'damage' }
+
+-- variants の値（サフィックス文字列 / { prefix, suffix, setup }）を 接頭辞・サフィックス・明示セットアップ名 に分解する
+local function variantParts(spec)
+    if type(spec) == 'table' then
+        return spec.prefix or '', spec.suffix or '', spec.setup
+    end
+    return '', spec or '', nil
+end
+
+-- そのバリアントで当てるセットアップ名。バリアントの setup が優先、無ければ setup ベース名 .. サフィックス
+local function setupNameOf(baseSetup, spec)
+    local _, suffix, explicit = variantParts(spec)
+    if explicit ~= nil then
+        return explicit
+    end
+    if baseSetup ~= nil then
+        return baseSetup .. suffix
+    end
+    return nil
+end
 
 local makeAnimVariant   -- 前方宣言
 
@@ -84,9 +117,12 @@ function makeAnimVariant(config)
         self._animVariants = variants
         self._animSetup = setup
         self._animVariant = initial
-        self._animSuffix = variants[initial] or ''
-        if setup ~= nil and setupAtStart then
-            event.unit:setSetupAnimationName(setup .. self._animSuffix)
+        self._animPrefix, self._animSuffix = variantParts(variants[initial])
+        if setupAtStart then
+            local name = setupNameOf(setup, variants[initial])
+            if name ~= nil then
+                event.unit:setSetupAnimationName(name)
+            end
         end
     end
 
@@ -98,7 +134,7 @@ function makeAnimVariant(config)
                    'Choreo: AnimVariant.apply の未知キー ' .. tostring(key) ..
                    '（idle/back/damage/front/out）')
             dispatcher:addEventListener(eventName, function(self, event)
-                event.unit:setNextAnimationName(base .. (self._animSuffix or ''))
+                event.unit:setNextAnimationName((self._animPrefix or '') .. base .. (self._animSuffix or ''))
             end)
         end
     end
@@ -121,18 +157,19 @@ AnimVariant.Set = Action.define('SetAnimVariant', function(a, d, e)
     if variants == nil then
         return                              -- AnimVariant 未搭載（start 前）: 何もしない
     end
-    local suffix = variants[name]
-    if suffix == nil then
+    local spec = variants[name]
+    if spec == nil then
         return                              -- 未定義バリアント: アニメ名を壊さないため無視
     end
     d._animVariant = name
-    d._animSuffix = suffix
+    d._animPrefix, d._animSuffix = variantParts(spec)
     local unit = d.unit
     if unit == nil or unit == false then
         unit = e ~= nil and e.unit or nil
     end
-    if d._animSetup ~= nil and unit ~= nil and unit ~= false then
-        unit:setSetupAnimationName(d._animSetup .. suffix)
+    local setupName = setupNameOf(d._animSetup, spec)
+    if setupName ~= nil and unit ~= nil and unit ~= false then
+        unit:setSetupAnimationName(setupName)
     end
 end)
 

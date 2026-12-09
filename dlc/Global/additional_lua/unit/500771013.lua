@@ -422,7 +422,7 @@ function new(id)
         end,
 
         startWave = function (this , unit , waveNum)
-            this.utill.showMessage(this.messages.mess2,this.colors.magenta,5);
+            --魔法ダメージ無効は実装が無いためINFOを非表示にする
             return 1;
         end,
 

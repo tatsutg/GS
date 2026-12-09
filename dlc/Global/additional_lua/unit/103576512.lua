@@ -100,6 +100,9 @@ function class:start(event)
     self:setBuffBoxList()
 
     self.skill2Md2BuffFLG = false
+
+    --超レオーネアビリティ対応
+    self.mdTime = self.AURA_INTERVAL;
     return 1
 end
 
@@ -308,6 +311,8 @@ function class:takeSkill(event)
         end
     end
     if event.index == 3 then
+        --超レオーネアビリティ対応
+        self:checkPlusMdTime(event.unit);
         self.skill2Md2BuffFLG = false
         if not self.isAura then
             ---MD1移行モーション
@@ -356,6 +361,22 @@ function class:showMDTimer(unit,buffId)
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
 end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[5].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[6].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[5].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[6].DURATION = self.AURA_INTERVAL;
+    end
+end
+
 ---------------------------------------------------------------------------------
 -- dead
 ---------------------------------------------------------------------------------

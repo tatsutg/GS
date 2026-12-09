@@ -16,21 +16,21 @@ function class:setBuffBoxList()
         [2] = {
             ID = 0,
             BUFF_ID = 30,---装備CT
-            VALUE = 5 * self.clockTime,
+            VALUE = 7 * self.clockTime,
             DURATION = 30,
             ICON = 33,
             MAX = 12,
             GROUP_ID = 1025,
-            PRIORITY = 5 * self.clockTime
+            PRIORITY = 7 * self.clockTime
         },
         [3] = {
             ID = 1038873123,
             BUFF_ID = 21,---被ダメージ軽減
-            VALUE = -30,
-            DURATION = 15,
+            VALUE = -40,
+            DURATION = 20,
             ICON = 20,
             GROUP_ID = 6,
-            PRIORITY = 20
+            PRIORITY = 40
         },
         [4] = {
             ID = 1038873124,

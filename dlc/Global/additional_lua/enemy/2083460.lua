@@ -12,7 +12,7 @@ boss:add(C.SPGain{ value = 0 })
 boss:add(C.AttackSPGain{ value = 30 })
 
 -- 出典: attack_delay=6（Lua）／開幕INFO
-boss:add(C.Start{ C.SetAttackDelay{ 6 }, C.Say{ color = C.Color.cyan, key = "START_MESSAGE1", text = "斬決のサビにしてあげる" }, C.Say{ key = "START_MESSAGE2", text = "燃焼・奥義ゲージ低下耐性" } })
+boss:add(C.Start{ C.SetAttackDelay{ 6 }, C.Say{ color = C.Color.cyan, key = "START_MESSAGE1", text = "斬決のサビにしてあげる" }, C.Say{ text = "燃焼・奥義ゲージ低下耐性" } })
 
 -- 出典: スキル：スキル1 -> スキル2 -> 繰り返し
 boss:add(C.Attack{ sets = { { 1 }, { 2 } }, anim = { [1] = "attack1", [2] = "skill1", [3] = "skill2", [4] = "skill3" } })

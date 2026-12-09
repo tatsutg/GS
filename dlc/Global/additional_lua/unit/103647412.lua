@@ -15,6 +15,7 @@ function class:start(event)
         end
         event.unit:setParameter("aetherRecast","DONE")
     end
+    event.unit:setRecastVoice("VOICE_PARTY")
     event.unit:setSuperArtsCutInBorder(event.unit:getElementType(),event.unit:getElementType());
     return 1
 end

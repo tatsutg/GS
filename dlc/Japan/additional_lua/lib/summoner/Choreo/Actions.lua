@@ -14,6 +14,8 @@ local Buff = require('summoner.Choreo.Buff')
 local Message = require('summoner.Choreo.Message')
 local Random = require('summoner.Random')
 local Party = require('summoner.Choreo.Party')
+local Counter = require('summoner.Choreo.Counter')
+local Formula = require('summoner.Choreo.Formula')
 
 local resolveTarget = Action.resolveTarget
 
@@ -28,9 +30,11 @@ local resolveTarget = Action.resolveTarget
 --   value = { base = 100, perFloor = 30 }               -- 階層比例（グラバト・鉱山）: 100 + 階層×30
 --   value = { base = 3, perFloor = 0.05, inverse = true } -- 逆数: 1 ÷ (3 + 階層×0.05)（Defense の mult 等）
 --   time  = { base = 1, perUse = 2 }                    -- 使用回数比例: 1 + 使用回数×2（onUse の中で使う）
+--   value = { counter = 'rekyuKill', base = 9999, per = 1999.8, maxCount = 20, floor = true }
+--                                                       -- 共有カウンタ比例: 9999 + 回数×1999.8 を切り捨て（回数は 20 まで）
 --   value = function(d, e) return n end                 -- エスケープ
 --
---   countParty  'element'(既定) | 'race' | { by = 'element'|'race' }
+--   countParty  'element'(既定。副属性も数える) | 'mainElement'(主属性だけ。MEGA_D-9936 D40) | 'race' | { by = ... }
 --   per         1カウントあたりの値（既定1）
 --   base        カウントに依らない加算（既定0）
 --   min / max   クランプ（任意）
@@ -38,6 +42,18 @@ local resolveTarget = Action.resolveTarget
 --   inverse     true で perFloor の算出値の逆数を返す
 --   perUse      使用1回あたりの値。回数は onUse の event.useCount（その index の通算・今回を含む・1始まり）。
 --               onUse の外（event.useCount が無い）では 0 回として base だけになる
+--   counter     共有カウンタ（summoner.Choreo.Counter）の名前。値 = base + 回数×per（per 既定1。{ counter = key } だけなら回数そのもの）
+--   maxCount    counter の回数の上限（式に入れる前に丸める）
+--   size        true で Grow のサイズ（d._growSize。Grow が無ければ 1）。値 = base + サイズ×per
+--   level       true＝自分のレベル／{ baseID = N }＝同じチームの生存ユニットのうち getBaseID3() が N のもののレベル（getLevel）。
+--               値 = base + a×per、poly があれば Σ poly[i]×a^(i-1)（{ c0, c1, c2 } ＝ c0 + c1·a + c2·a²）。
+--               offset で a に足す（前回の相方は getLevel() − 1）、sqrt = true で a を √a にしてから計算。
+--               相方が見つからなければ nil（相方が揃う startWave＝Wave Component で使う）
+--   floor       true で最後に切り捨て（0.000001 を足してから。0.2 刻みの率の浮動小数誤差で 9999×1.2 等が 1 小さくならないように）
+--   formula     式の文字列（summoner.Choreo.Formula。仕様書の書き方のまま「int[ATAN[a×0.02]×2／PI()×140]」等）。
+--               base / per / poly / sqrt / perFloor / perUse / inverse の代わりに式で計算する（min / max / floor は式の後に掛かる）。
+--               変数 a は level（offset を足した後）・counter（maxCount まで）・size・countParty のどれかで決まる値。
+--               ほかに level・floor（階層）・size・count・use。level の相方が見つからなければ nil
 --
 -- ⚠ 数えるのは**生存**ユニットのみ（engine の getTeamUnit が死亡枠に nil を返すため）。
 -- ⚠ 符号は呼び出し側で決める（デバフ方向は per を負に。docs/21 の value 符号規約）。
@@ -60,12 +76,131 @@ function _M.currentFloor()
     return b:getCurrentGrandBattleFloor()
 end
 
+-- 動的値の level が指すユニットのレベル（見つからなければ nil）
+local function levelOf(spec, d, e)
+    local me = (e ~= nil and e.unit) or (d ~= nil and d.unit)
+    if spec == true then
+        return me ~= nil and me:getLevel() or nil
+    end
+    if type(spec) == 'table' and spec.baseID ~= nil and me ~= nil then
+        local team = me:getTeam()
+        if team == nil then return nil end
+        for i = 0, 7 do
+            local u = team:getTeamUnit(i)
+            if u ~= nil and u:getBaseID3() == spec.baseID then
+                return u:getLevel()
+            end
+        end
+    end
+    return nil
+end
+
+local function finish(v, n)
+    n = clampValue(v, n)
+    if v.floor then
+        n = math.floor(n + 0.000001)
+    end
+    return n
+end
+
+-- 共有カウンタの回数（maxCount まで）
+local function counterOf(v)
+    local count = Counter.get(v.counter)
+    if v.maxCount ~= nil and count > v.maxCount then
+        count = v.maxCount
+    end
+    return count
+end
+
+-- 生存プレイヤーの属性数・種族数（countParty）
+local function partyCountOf(spec)
+    local by = spec
+    if type(spec) == 'table' then by = spec.by end
+    return Party.countDistinct((by == 'race' or by == 'mainElement') and by or 'element')
+end
+
+local function formulaFail(v, msg)
+    error('Choreo formula: ' .. msg .. '（式: ' .. tostring(v.formula) .. '）', 0)
+end
+
+-- 式（formula）の値。使っている変数だけを決めてから計算する
+local function resolveFormula(v, d, e)
+    local _, used = Formula.compile(v.formula)
+    local vars = {}
+    if used.a then
+        if v.level ~= nil then
+            local lv = levelOf(v.level, d, e)
+            if lv == nil then return nil end
+            vars.a = lv + (v.offset or 0)
+        elseif v.counter ~= nil then
+            vars.a = counterOf(v)
+        elseif v.size ~= nil then
+            vars.a = (d ~= nil and d._growSize) or 1
+        elseif v.countParty ~= nil then
+            vars.a = partyCountOf(v.countParty)
+        else
+            formulaFail(v, 'a は level・counter・size・countParty のどれかで決める')
+        end
+    end
+    if used.level then
+        local lv = levelOf(v.level or true, d, e)
+        if lv == nil then return nil end
+        vars.level = lv + (v.offset or 0)
+    end
+    if used.floor then
+        vars.floor = _M.currentFloor()
+    end
+    if used.size then
+        vars.size = (d ~= nil and d._growSize) or 1
+    end
+    if used.count then
+        if v.counter == nil then
+            formulaFail(v, 'count は counter を書いたときだけ使える')
+        end
+        vars.count = counterOf(v)
+    end
+    if used.use then
+        vars.use = (e ~= nil and e.useCount) or 0
+    end
+    return finish(v, Formula.eval(v.formula, vars))
+end
+
 local function resolveValue(v, d, e)
     if v == nil then return nil end
     local t = type(v)
     if t == 'number' then return v end
     if t == 'function' then return v(d, e) end
     if t ~= 'table' then return v end
+
+    if v.formula ~= nil then              -- 式（仕様書の書き方のまま。summoner.Choreo.Formula）
+        return resolveFormula(v, d, e)
+    end
+
+    if v.size ~= nil then                 -- Grow のサイズ比例: base + サイズ×per（出典: 501491111 の calcBuffValue）
+        local s = (d ~= nil and d._growSize) or 1
+        return finish(v, (v.base or 0) + s * (v.per or 1))
+    end
+
+    if v.level ~= nil then                -- レベル比例（出典: enemy/20183201.lua の相方のレベルから HP・ブレイク・√lv×80）
+        local a = levelOf(v.level, d, e)
+        if a == nil then return nil end
+        a = a + (v.offset or 0)
+        if v.sqrt then
+            a = math.sqrt(a > 0 and a or 0)
+        end
+        local n
+        if v.poly ~= nil then
+            n = 0
+            local p = 1
+            for i = 1, #v.poly do
+                n = n + v.poly[i] * p
+                p = p * a
+            end
+        else
+            n = (v.base or 0) + a * (v.per or 1)
+        end
+        return finish(v, n)
+    end
 
     if v.perFloor ~= nil then             -- 階層比例: base + 階層×perFloor（通常クエストは階層1）。min/max は逆数化の前に適用
         local floor = _M.currentFloor()
@@ -81,12 +216,13 @@ local function resolveValue(v, d, e)
         return clampValue(v, (v.base or 0) + uses * v.perUse)
     end
 
+    if v.counter ~= nil then              -- 共有カウンタ比例: base + 回数×per（出典: モキュオンチャレンジの上限アップ率）
+        return finish(v, (v.base or 0) + counterOf(v) * (v.per or 1))
+    end
+
     local spec = v.countParty
     if spec == nil then return v end      -- countParty を持たないテーブルは触らない（後方互換）
-    local by = spec
-    if type(spec) == 'table' then by = spec.by end
-    local count = Party.countDistinct(by == 'race' and 'race' or 'element')
-    return clampValue(v, (v.base or 0) + count * (v.per or 1))
+    return clampValue(v, (v.base or 0) + partyCountOf(spec) * (v.per or 1))
 end
 
 _M.resolveValue = resolveValue
@@ -175,6 +311,10 @@ end)
 --   （enemy/ 68ファイル。BUFF_ID=0・ICON=0 の「見た目だけのバフ」に付けるのが定型）。
 --   target = Targeting{ side = 'player', pick = 'all' } のように配列を返す指定では、生存ユニット全員へ付与する
 --   （「パーティを永続で燃焼状態にする（HIT関係なく）」等。HIT・耐性の判定を通さず直接付く）。
+--   weight（付与率 %）を書くと、データの状態異常と同じ判定を通して付ける（addConditionWithGroupIDWeight）:
+--     相手の回避率（AVOID_<種類>・状態異常回避率）で付くかを決め、耐性（RESIST_<種類>・状態異常耐性）で秒数を縮め、
+--     最後にグループの優先度を見る。付かなければ何もしない（出典: execAddBuff の WEIGHT。enemy/2000694.lua ほか）。
+--   対象がいない（pick に当てはまるユニットがいない・hit を OnHit の外で使った）ときは何もしない。
 ------
 local function attachOne(a, unit, value, time)
     local cond = unit:getTeamUnitCondition()
@@ -186,8 +326,10 @@ local function attachOne(a, unit, value, time)
     local priority = a.priority
     if priority == nil then priority = value or 0 end
 
-    -- グループ上書き制御（-1=無所属は対象外）
-    if group ~= -1 then
+    -- グループ上書き制御（-1=無所属は対象外）。
+    -- weight つきは、回避・耐性の判定の後で C++ が同じ規則（優先度が同じか上なら外して付ける）で見るので、ここでは外さない
+    -- （先に外すと、付かなかったときに既存のバフだけ消える）。
+    if group ~= -1 and a.weight == nil then
         local existing = cond:findConditionWithGroupID(group)
         if existing ~= nil then
             if existing:getPriority() <= priority then
@@ -229,13 +371,20 @@ local function attachOne(a, unit, value, time)
         scriptValue5 = script and script.v5 or nil,
         animationFile = auraFile,
         animationName = auraName,
+        weight = a.weight,
     }:attach(unit)
 end
 
 _M.AttachBuff = Action.define('AttachBuff', function(a, d, e)
     local target = resolveTarget(a, d, e)
+    if target == nil then
+        return
+    end
     local value = resolveValue(a.value, d, e)   -- countParty 等の動的値をここで確定させる（全員同じ値）
     local time = resolveValue(a.time, d, e)     -- 秒数も動的値可（{ base, perUse } で使用回数比例 等）
+    if (a.value ~= nil and value == nil) or (a.time ~= nil and time == nil) then
+        return                                  -- 動的値が決まらない（level の相方がいない等）。既定値で付けない
+    end
     if type(target) == 'table' and target.getTeamUnitCondition == nil then
         -- Targeting{ pick = 'all' } は TeamUnit の配列を返す
         for i = 1, #target do
@@ -245,6 +394,22 @@ _M.AttachBuff = Action.define('AttachBuff', function(a, d, e)
         return
     end
     return attachOne(a, target, value, time)
+end)
+
+------
+-- AddCounter — 共有カウンタ（summoner.Choreo.Counter）に足す
+--   key    名前
+--   value  足す数（既定 1。位置引数も可）
+--   max    これ以上にしない（任意）
+--   出典: モキュオンチャレンジ（モキュオン撃破で killCount ＋1・setHP100 で setHpCount ＋1。3 体で共有するグローバル表）。
+--   0 に戻すのは Counter Component（wave1 の開始）。読むのは動的値 { counter = key }。
+--   ⚠ 端末ごとに数える（同期しない）。同期不要なのは、全端末で同じきっかけ（Reraise の dead・Dead など）で走るとき。
+------
+_M.AddCounter = Action.define('AddCounter', function(a, d, e)
+    if a.key == nil then
+        return
+    end
+    Counter.add(a.key, a.value or a[1] or 1, a.max)
 end)
 
 ------
@@ -259,7 +424,29 @@ _M.GainSP = Action.define('GainSP', function(a, d, e)
 end)
 
 ------
+-- 数値を 3 桁区切りの文字列にする（11998 → "11,998"。小数は切り捨て）
+------
+local function commaNumber(n)
+    local s = tostring(math.floor(n))
+    local sign, digits = s:match('^(%-?)(%d+)$')
+    if digits == nil then
+        return s
+    end
+    local out = digits:reverse():gsub('(%d%d%d)', '%1,'):reverse()
+    if out:sub(1, 1) == ',' then
+        out = out:sub(2)
+    end
+    return sign .. out
+end
+
+------
 -- 3. Say — 台詞/メッセージ
+--   args  (任意) 数値を埋め込む。text（locale の訳も同じ）の %d / %s に、要素を動的値として解決して順に入れる（string.format）。
+--         要素に comma = true を書くと、その数値を 3 桁区切りの文字列にする（text 側は %s で受ける）。
+--         例: Say{ key = 'SETHP_MESSAGE1', text = 'レキュオン%d回撃破！1HITのダメージ上限：%s',
+--                  args = { { counter = 'rekyuKill' }, { counter = 'rekyuKill', base = 9999, per = 1999.8, floor = true, comma = true } } }
+--         出典: モキュオンチャレンジ unit/502041311.lua の showFormatMessage（"1HITのダメージ上限：%d" に上限値を入れる）。
+--         ⚠ %d には整数を入れる（動的値なら floor = true）。訳文にも同じ数・順の %d / %s を書く。
 ------
 _M.Say = Action.define('Say', function(a, d, e)
     local text = a.text or a[1]
@@ -270,6 +457,18 @@ _M.Say = Action.define('Say', function(a, d, e)
         text = d.TEXT[key]
     elseif d.TEXT ~= nil and d.TEXT[text] ~= nil then
         text = d.TEXT[text]
+    end
+    if a.args ~= nil then
+        local values = {}
+        for i = 1, #a.args do
+            local spec = a.args[i]
+            local n = resolveValue(spec, d, e)
+            if type(spec) == 'table' and spec.comma and type(n) == 'number' then
+                n = commaNumber(n)
+            end
+            values[i] = n
+        end
+        text = string.format(text, unpack(values, 1, #a.args))
     end
     local message = Message{
         text = text,
@@ -384,47 +583,74 @@ _M.ResetHate = setmetatable({ meta = ResetHateAction.meta, actionName = ResetHat
 --   time         デバフの効果時間（既定 30）
 --   priorityRate プライオリティ倍率（既定 100）
 --   icons        { [type] = icon }。書いた type だけ既定を上書きする
---                （既定 最大HPダウン 2 / 攻撃力ダウン 4 / 防御力ダウン 6。どちらにも無い type は 0＝アイコン無し）
+--                （既定 最大HPダウン 2 / 攻撃力ダウン 4 / 防御力ダウン 6 / 奥義ゲージ自然上昇（10・146・237）213。
+--                どちらにも無い type は 0＝アイコン無し）
 --   id           デバフの condition ID（既定 -type）。負の ID は engine の同 ID 上書きを通らないので、
 --                同じ type でグループ違いのデバフが並存できる（正の ID だとグループ違いが上書きし合う）
 --   target       対象（既定 プレイヤー全員。Targeting 可）
+--   timedOnly    true で効果時間つきの強化だけを反転する（Party.isTimedBuff。全体化アビリティの効果・永続のものは残す）。
+--                既定はパッシブ（アビリティ・装備の常時効果）だけを残す
+--
+--   間隔ごとに効く type（奥義ゲージ自然回復のインターバル指定 146・Lua 版 237。C++ Team::RegCheck が effectMin 秒ごとに足す）は、
+--   間隔（getEffectMin）ごとにまとめ、デバフにも同じ間隔を写す（写さないと毎秒減る）。
 --
 --   ⚠ condition は端末ローカルなので全端末で実行する（AttachBuff と同じ。Phases / onUse の actions に置く）。
 --      バフの到着が端末間でずれていると反転量もずれうる（原典も各端末で反転している）。
 --
 -- @example HP0.5% で全ステータスアップ効果反転（30秒）
 --     Phases{ { at = 0.5, stop = true, actions = { InvertBuffs{ time = 30 } } } }
+-- @example 最大HPアップ・奥義ゲージ自然上昇（効果時間つきだけ）を反転
+--     InvertBuffs{ types = { 1, 2, 10, 146, 237 }, timedOnly = true }
 ------
 local INVERT_TYPES = { 1, 2, 12, 13, 14, 15 }                                       -- 最大HP/攻撃力/防御力 の固定値・割合
-local INVERT_ICONS = { [1] = 2, [2] = 2, [12] = 4, [13] = 4, [14] = 6, [15] = 6 }  -- 最大HP/攻撃力/防御力 ダウン
+local INVERT_ICONS = { [1] = 2, [2] = 2, [12] = 4, [13] = 4, [14] = 6, [15] = 6,   -- 最大HP/攻撃力/防御力 ダウン
+                       [10] = 213, [146] = 213, [237] = 213 }                      -- 奥義ゲージ自然上昇（負値で自然減少）
+local INTERVAL_TYPES = { [146] = true, [237] = true }                               -- effectMin 秒ごとに効く奥義ゲージ自然回復
 
--- 1ユニット分: type ごとに正の非パッシブを消してグループ別に合計し、同じグループへ負値のデバフを付ける
+-- 反転する condition か（値が正で、パッシブでない。timedOnly なら効果時間つきだけ）
+local function invertible(a, c)
+    if a.timedOnly then
+        return Party.isTimedBuff(c)
+    end
+    return not c:getIsPassive()
+end
+
+-- 1ユニット分: type ごとに正の condition を消してグループ別（間隔ごとに効く type は間隔も）に合計し、同じグループへ負値のデバフを付ける
 local function invertUnit(a, unit, types, time, rate)
     local cond = unit:getTeamUnitCondition()
     for ti = 1, #types do
         local t = types[ti]
-        local sums, groups = {}, {}            -- グループ => 合計 / 出現順（端末間で同じ順に付ける）
+        local byInterval = INTERVAL_TYPES[t]
+        local sums, buckets = {}, {}           -- まとめる単位 => 合計 / 出現順（端末間で同じ順に付ける）
         local size = cond:getAllConditionsSize()
         for i = 0, size - 1 do
             local c = cond:getAllConditionsAt(i)
-            if c ~= nil and c:getConditionTypeAsInt() == t and c:getValue() > 0 and not c:getIsPassive() then
+            if c ~= nil and c:getConditionTypeAsInt() == t and c:getValue() > 0 and invertible(a, c) then
                 local g = c:getGroupID()
-                if sums[g] == nil then
-                    sums[g] = 0
-                    groups[#groups + 1] = g
+                local interval = 0
+                if byInterval and c.getEffectMin ~= nil then
+                    interval = c:getEffectMin()
                 end
-                sums[g] = sums[g] + c:getValue()
+                local k = tostring(g) .. ':' .. tostring(interval)
+                if sums[k] == nil then
+                    sums[k] = 0
+                    buckets[#buckets + 1] = { key = k, group = g, interval = interval }
+                end
+                sums[k] = sums[k] + c:getValue()
                 c:setValue(0)
                 c:setThumbnailID(0)
                 c:setTime(0)
             end
         end
         local icon = (a.icons ~= nil and a.icons[t]) or INVERT_ICONS[t] or 0
-        for k = 1, #groups do
-            local g = groups[k]
-            local value = -sums[g]
+        for n = 1, #buckets do
+            local b = buckets[n]
+            local value = -sums[b.key]
             local priority = math.floor(-value * rate + 0.5)
-            cond:addConditionWithGroupID(a.id or -t, t, value, time, icon, g, priority)
+            local debuff = cond:addConditionWithGroupID(a.id or -t, t, value, time, icon, b.group, priority)
+            if b.interval > 0 and debuff ~= nil and debuff.setEffectMin ~= nil then
+                debuff:setEffectMin(b.interval)
+            end
         end
     end
 end
@@ -450,6 +676,55 @@ _M.InvertBuffs = Action.define('InvertBuffs', function(a, d, e)
     local rate = a.priorityRate or 100
     for i = 1, #units do
         invertUnit(a, units[i], types, time, rate)
+    end
+    megast.Battle:getInstance():updateConditionView()
+end)
+
+------
+-- DispelBuffs — プレイヤーの強化を解除する（効果時間を0にして消す。反転のデバフは付けない）
+--   出典: enemy/1904025.lua（19章HARD 血界の盟主）の BPReverse と enemy/3305033.lua（33章HARD 剣鬼ベリック）の
+--         removeConditionWithType（setTime(0) で消す）。消し方は InvertBuffs と同じ（値0・アイコン無し・効果時間0）。
+--
+--   types   解除する condition type の配列（必須）
+--   target  対象（既定 プレイヤーの 0〜3 番の生存ユニット＝Party.playerUnits。Targeting 可）
+--
+--   消すのは値が正（getValue() > 0）で、効果時間つきの強化（Party.isTimedBuff）。アビリティ・装備の常時効果と、
+--   全体化アビリティの効果（パッシブでないが効果時間 -1。消しても次のフレームで戻る）は残す。
+--   ⚠ condition は端末ローカルなので全端末で実行する（AttachBuff / InvertBuffs と同じ。onUse / Phases / Stance の actions に置く）。
+--
+-- @example 奥義の Hit の時刻に、最大HPアップ・奥義ゲージ自然上昇・ダメージ無効化を解除する
+--     onUse = { [7] = { After{ seconds = 12.1, actions = { DispelBuffs{ types = { 1, 2, 10, 146, 237, 98 } } } } } }
+------
+_M.DispelBuffs = Action.define('DispelBuffs', function(a, d, e)
+    local units = {}
+    if a.target ~= nil then
+        local target = resolveTarget(a, d, e)
+        if type(target) == 'table' and target.getTeamUnitCondition == nil then
+            units = target                                  -- Targeting{ pick = 'all' } は配列
+        elseif target ~= nil then
+            units = { target }
+        end
+    else
+        units = Party.playerUnits()
+    end
+    local types = a.types or {}
+    for i = 1, #units do
+        local cond = units[i]:getTeamUnitCondition()
+        local size = cond:getAllConditionsSize()
+        for k = 0, size - 1 do
+            local c = cond:getAllConditionsAt(k)
+            if c ~= nil and c:getValue() > 0 and Party.isTimedBuff(c) then
+                local t = c:getConditionTypeAsInt()
+                for j = 1, #types do
+                    if t == types[j] then
+                        c:setValue(0)
+                        c:setThumbnailID(0)
+                        c:setTime(0)
+                        break
+                    end
+                end
+            end
+        end
     end
     megast.Battle:getInstance():updateConditionView()
 end)
@@ -608,6 +883,41 @@ _M.SetHP = Action.define('SetHP', function(a, d, e)
 end)
 
 ------
+-- SetMaxHP — 最大 HP を変えて満タンにする（setBaseHP ＋ setHP）
+--   value  数値か動的値（{ level = …, poly = { c0, c1, c2 } } など。整数に切り捨て）。nil（相方が見つからない等）なら何もしない
+--   target 対象（既定 self）
+--   出典: enemy/20183201.lua（レキュオンチャレンジ 2019 の相方ルーヴェ）の startWave（setBaseHP(HP)・setHP(HP)）。
+--   ⚠ 相方のレベルを使うなら、相方が揃っている startWave（Wave Component）で呼ぶ（start ではまだ並んでいないことがある）。
+------
+_M.SetMaxHP = Action.define('SetMaxHP', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    local v = resolveValue(a.value or a[1], d, e)
+    if unit == nil or v == nil then
+        return
+    end
+    v = math.floor(v + 0.000001)
+    unit:setBaseHP(v)
+    unit:setHP(v)
+end)
+
+------
+-- SetBreakCapacity — ブレイク値（最大と今の値）を変える（setBaseBreakCapacity ＋ setBreakPoint）
+--   value  数値か動的値（{ level = true, base = 30000, per = 10000 } など。整数に切り捨て）。nil なら何もしない
+--   target 対象（既定 self）
+--   出典: enemy/20183201.lua の startWave（setBaseBreakCapacity(lv×3000)・setBreakPoint(lv×3000)）。
+------
+_M.SetBreakCapacity = Action.define('SetBreakCapacity', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    local v = resolveValue(a.value or a[1], d, e)
+    if unit == nil or v == nil then
+        return
+    end
+    v = math.floor(v + 0.000001)
+    unit:setBaseBreakCapacity(v)
+    unit:setBreakPoint(v)
+end)
+
+------
 -- 10a. PlayEffect — エフェクトアニメ
 ------
 _M.PlayEffect = Action.define('PlayEffect', function(a, d, e)
@@ -729,12 +1039,40 @@ end)
 --   target  : 対象（Targeting 等。既定 self ＝ボスなので通常は明示する）
 --   side    : 'player'/'enemy' でチーム全員（target より優先）
 --   canKill : false なら最低HP1で止める（既定 true ＝ 0で死亡）
+--   barrier : true なら被ダメージ無効化（固定値。condition type 98 BARRIER）で受けられる。
+--             無効化の残りから先に引き、余った分だけ HP を削る（engine の BattleLogic::damageAffect「バリア」と同じ順・同じ消し方）。
+--             既定 false ＝ 無効化も貫通（従来どおり）
 ------
+local BARRIER_TYPE = 98   -- ConditionType::BARRIER（MegastTypes.h）
+
+-- 被ダメージ無効化（固定値）で dmg を受け、残りのダメージを返す（BattleLogic::damageAffect の「バリア」と同じ処理）
+local function absorbByBarrier(u, dmg)
+    local cond = u.getTeamUnitCondition and u:getTeamUnitCondition() or nil
+    if cond == nil then return dmg end
+    for _ = 1, 32 do   -- 無効化が何個重なっていても止まるように上限を置く
+        if dmg <= 0 then break end
+        local b = cond:findConditionWithType(BARRIER_TYPE)
+        if b == nil then break end
+        local left = b:getValue()
+        b:setValue(left - dmg)
+        dmg = dmg - left
+        if b:getValue() <= 0 then
+            b:setIsPassive(false)
+            cond:removeCondition(b)
+        else
+            dmg = 0
+        end
+    end
+    return math.max(dmg, 0)
+end
+_M._absorbByBarrier = absorbByBarrier
+
 _M.FixedDamage = Action.define('FixedDamage', function(a, d, e)
     local amount = resolveValue(a.amount, d, e)
     local function hit(u)
         if u == nil then return end
         local dmg = amount or (u:getCalcHPMAX() * (a.rate or 0))
+        if a.barrier then dmg = absorbByBarrier(u, dmg) end
         local newHP = u:getHP() - dmg
         if a.canKill == false and newHP < 1 then newHP = 1 end
         if newHP < 0 then newHP = 0 end

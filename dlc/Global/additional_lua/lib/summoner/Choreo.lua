@@ -29,6 +29,7 @@ _M.UnitEventDispatcher = require('summoner.Choreo.UnitEventDispatcher')
 -- Action 層
 _M.Action = require('summoner.Choreo.Action')
 _M.Targeting = require('summoner.Choreo.Targeting')
+_M.Party = require('summoner.Choreo.Party')          -- パーティの属性数/種族数カウント（共有ヘルパ）
 _M.Actions = require('summoner.Choreo.Actions')
 
 -- 各 Action 動詞を Choreo 直下にも展開（boss側で summoner.Choreo.SpawnOrbit 等で参照可能）
@@ -46,6 +47,7 @@ _M.Cutin = { Arts = 0, TrueArts = 1, SuperArts = 4 }        -- カットイン�
 _M.Phases = require('summoner.Choreo.Components.Phases')      -- HPフェーズ（HPトリガー）
 _M.Defense = require('summoner.Choreo.Components.Defense')    -- 被ダメージ補正(takeDamageValue)
 _M.DamageRate = require('summoner.Choreo.Components.DamageRate')  -- 行動ごとの与ダメ/ブレイクの取り分(オービットへの委譲)
+_M.AnnounceOrbit = require('summoner.Choreo.Components.AnnounceOrbit')  -- 【MEGA_D-9763】奥義ごとの Lua の弾の取り分をボスの技の予告に知らせる（表示専用）
 _M.Break = require('summoner.Choreo.Components.Break')        -- ブレイク回数による段階補正テーブル
 _M.HateTarget = require('summoner.Choreo.Components.HateTarget')  -- 累計ダメ最大ターゲティング(ヘイト)
 _M.SubGauge = require('summoner.Choreo.Components.SubGauge')  -- サブゲージ/エクストラゲージ
@@ -61,11 +63,14 @@ _M.ResetTimeLimit = _M.TimeLimit.Reset
 _M.NoHitStop = require('summoner.Choreo.Components.NoHitStop')  -- ヒットストップ/時止め無効
 -- Scale は Action 化（Choreo.Actions.Scale）。Component 公開は廃止 ―― Start/Phases 等の actions で使う。
 _M.AttackSPGain = require('summoner.Choreo.Components.AttackSPGain')  -- 通常攻撃ごとSP加算
-_M.Reraise = require('summoner.Choreo.Components.Reraise')    -- 復活/HP0トリガー(avoidDead)
+_M.SetAttackSPGain = _M.AttackSPGain.Set                       -- 通常攻撃ごとSP加算量の実行時変更
+_M.Reraise = require('summoner.Choreo.Components.Reraise')    -- 復活/HP0トリガー(dead で死亡を取り消す)
 _M.Dead = require('summoner.Choreo.Components.Dead')          -- 死亡時アクション(clearWave=ボス撃破でクリア)
+_M.OnPartyWipe = require('summoner.Choreo.Components.OnPartyWipe')  -- プレイヤー全滅時アクション(update で判定)
 _M.Mode = require('summoner.Choreo.Components.Mode')          -- 名前付きサブステート(状態マシン)
 _M.SetMode = _M.Mode.Set
 _M.OnStatus = require('summoner.Choreo.Components.OnStatus')  -- 状態異常になったら発火(エッジ)
+_M.PlayerStatus = require('summoner.Choreo.Components.PlayerStatus')  -- 相手側各ユニットの状態異常を監視(エッジ)
 _M.OnTakeCritical = require('summoner.Choreo.Components.OnTakeCritical')  -- 被クリティカルで発火(takeDamageValue)
 _M.Timeline = require('summoner.Choreo.Components.Timeline')  -- spine イベント連動
 _M.AnimVariant = require('summoner.Choreo.Components.AnimVariant')  -- アニメ名バリアント(形態/天候別サフィックス)＋setup切替
@@ -77,10 +82,15 @@ _M.HideStageEffect = _M.StageEffect.Hide
 _M.SetStageLevel = _M.StageEffect.SetLevel
 _M.LockPosition = require('summoner.Choreo.Components.LockPosition')  -- 立ち位置を開幕位置に固定
 _M.Wave = require('summoner.Choreo.Components.Wave')          -- Wave 進行
+_M.Minions = require('summoner.Choreo.Components.Minions')    -- 雑魚の生存/撃破監視（バフ着脱・撃破カウント）
 _M.Tests = require('summoner.Choreo.Components.Tests')        -- テスト/デバッグ出力
 _M.ExtraTimer = require('summoner.Choreo.Components.ExtraTimer')  -- engine タイマー（マネージャ + Action）
 _M.SkillFinishWatch = require('summoner.Choreo.Components.SkillFinishWatch')  -- スキル撃ち終わり(getUnitState)監視→onFinish
+_M.StatusErosion = require('summoner.Choreo.Components.StatusErosion')  -- 状態異常が長引くほど能力を削る（壊毒・幻炎）
+_M.StartStatusErosion = _M.StatusErosion.Start                           -- 積み始める
+_M.StopStatusErosion = _M.StatusErosion.Stop                             -- 止める（積んだ分は残る）
 _M.SpineSPGain = require('summoner.Choreo.Components.SpineSPGain')  -- 大型ボス定型: spine addSP イベント同期のゲージ加算
+_M.SetSpineSPGain = _M.SpineSPGain.Set                             -- spine addSP 加算量の実行時変更
 _M.SurviveClear = require('summoner.Choreo.Components.SurviveClear') -- 耐久クリア: 制限時間まで生存→クエストクリア
 _M.SuperRegen = require('summoner.Choreo.Components.SuperRegen')   -- 超回復: HPを常に基準値へ戻す（死なない）
 _M.ReviveFull = require('summoner.Choreo.Components.ReviveFull')   -- 不死＋全快: HP0で死なず最大HPへ戻す（バーは削れる）
@@ -92,6 +102,27 @@ _M.DragonFirePillar = require('summoner.Choreo.Components.DragonFirePillar')  --
 _M.KindDragon = require('summoner.Choreo.Components.KindDragon')            -- 竜種プリセット（火球・火柱）
 _M.MavrosGravity = require('summoner.Choreo.Components.MavrosGravity')      -- マヴロスギア種: 時空追放（重力吸引）
 _M.KindMavros = require('summoner.Choreo.Components.KindMavros')            -- マヴロスギア種プリセット（時空追放）
+_M.MeteorInferno = require('summoner.Choreo.Components.MeteorInferno')      -- メテオヘイズ種: 炎の場（インフェルノヴィジョン）
+_M.KindMeteorHaze = require('summoner.Choreo.Components.KindMeteorHaze')    -- メテオヘイズ種プリセット（炎の場）
+_M.KindBelgirus = require('summoner.Choreo.Components.KindBelgirus')        -- ベルギラス種プリセット（必須スキン＋addSP同期）
+_M.XtfFunnel = require('summoner.Choreo.Components.XtfFunnel')              -- CODE XTF 系: ファンネル（召喚・周回・一斉攻撃）
+_M.XtfBall = require('summoner.Choreo.Components.XtfBall')                  -- CODE XTF 系: ホーミング弾
+_M.XtfMissile = require('summoner.Choreo.Components.XtfMissile')            -- CODE XTF 系: ミサイル
+_M.XtfLaser = require('summoner.Choreo.Components.XtfLaser')                -- CODE XTF 系: 照準レーザー（着弾＋砲身照準）
+_M.XtfForm = require('summoner.Choreo.Components.XtfForm')                  -- CODE XTF 系: 形態（盾／攻撃モード・属性色のアニメ）
+_M.KindSeeker = require('summoner.Choreo.Components.KindSeeker')            -- CODE XTF:SEEKER 種プリセット（必須スキン＋弾4系統）
+_M.XtfLastAttack = require('summoner.Choreo.Components.XtfLastAttack')      -- CODE XTF:ERASER: 最後の攻撃（HP0で奥義7を撃ってから倒れる）
+_M.KindEraser = require('summoner.Choreo.Components.KindEraser')            -- CODE XTF:ERASER 種プリセット（KindSeeker＋ERASER の値と最後の攻撃）
+_M.XtfFunnelSummon = _M.XtfFunnel.Summon                                    -- ファンネル召喚 Action
+_M.XtfFunnelAttack = _M.XtfFunnel.Attack                                    -- ファンネル一斉攻撃 Action
+_M.SetXtfColor = _M.XtfForm.SetColor                                      -- 属性色の切替 Action
+_M.XtfTransform = _M.XtfForm.Transform                                    -- 形態を変え、変形を終えてから actions（変形→奥義）
+_M.VirakazCharge = require('summoner.Choreo.Components.VirakazCharge')      -- ヴィラカーズ種: 力溜め（状態異常/ブレイクで解除）
+_M.StartVirakazCharge = _M.VirakazCharge.Start                              -- 力溜めに入る
+_M.KindVirakaz = require('summoner.Choreo.Components.KindVirakaz')          -- ヴィラカーズ種プリセット（addSP同期・自爆・退場アニメ。全opt-in）
+_M.Orbs = require('summoner.Choreo.Components.Orbs')                        -- 玉精種: 3つの玉（点灯数で効果を切替・skill2 で退場/復帰）
+_M.LightOrbs = _M.Orbs.Light                                                -- 玉を点灯
+_M.UnlightOrbs = _M.Orbs.Unlight                                            -- 玉を消灯
 -- ExtraTimer の Action を直下にも展開
 _M.CreateExtraTimer = _M.ExtraTimer.Create
 _M.RemoveExtraTimer = _M.ExtraTimer.Remove

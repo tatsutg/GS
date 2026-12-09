@@ -95,7 +95,7 @@ function class:setMessageBoxList()
     }
     self.HP50_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP50_MESSAGE1 or "ボクはとても悪い魔法使いなんだぜ？", COLOR = Color.green}),
-        self:setMessageInfo({MESSAGE = self.TEXT.HP50_MESSAGE2 or "魔法ダメージアップ", COLOR = Color.green}),
+        self:setMessageInfo({MESSAGE = self.TEXT.HP50_MESSAGE2 or "魔法ダメージアップ", COLOR = Color.yellow}),
     }
     self.DEAD_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.DEAD_MESSAGE1 or "傷付くなぁ……", COLOR = Color.green}),
@@ -405,7 +405,7 @@ function class:takeDamageValue(event)
 end
 
 function class:findDeBuffFlg(unit)
-    local badStatusList = { 89,90,91,92,93,94,95,96 };
+    local badStatusList = { 89,90,91,92,93,94,95,96,97 };
     for k,v in pairs(badStatusList) do
         if unit:getTeamUnitCondition():findConditionValue(v) > 0 then
             return true;

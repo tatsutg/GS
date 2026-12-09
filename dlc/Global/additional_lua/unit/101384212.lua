@@ -8,22 +8,22 @@ class.CRI_BUFF = {
    ID = 101381,
    BUFF_ID = 22,
    VALUE = 100,
-   DURATION = 12,
+   DURATION = 20,
    ICON = 11
 }
 
 class.PT_BUFF = {
    ID = 101382,
    BUFF_ID = 17,
-   VALUE = 50,
-   DURATION = 12,
+   VALUE = 100,
+   DURATION = 20,
    ICON = 26
 }
 
 class.MODE_BUFF0 = {
     ID = 101383,
     BUFF_ID = 7,
-    VALUE = 80,
+    VALUE = 300,
     DURATION = 9999,
     ICON = 205
 }
@@ -31,7 +31,7 @@ class.MODE_BUFF0 = {
 class.MODE_BUFF1 = {
     ID = 101383,
     BUFF_ID = 10,
-    VALUE = 1,
+    VALUE = 3,
     DURATION = 9999,
     ICON = 206
 }

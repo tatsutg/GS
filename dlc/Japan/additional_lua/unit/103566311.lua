@@ -368,7 +368,7 @@ function class:teamAddBuffElement(unit,buffBox,element)
     for i = 0,6 do
         local myTeamUnit = myTeam:getTeamUnit(i)
         if myTeamUnit ~= nil then
-            if myTeamUnit:getElementType() == element then
+            if myTeamUnit:hasElement(element) then
                 self:execAddBuff(myTeamUnit,buffBox)
             end
         end

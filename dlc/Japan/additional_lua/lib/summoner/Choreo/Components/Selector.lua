@@ -29,6 +29,24 @@
 --   useCount … その index を使った通算回数（今回を含む・1始まり。UseSkill の強制発動も数える）。
 --              pass2（全端末）で数えるので端末間で一致する。戦闘ごとに 0 へ戻る。
 --              Action 側は動的値 `{ base, perUse }`（秒数・効果量）や IfUseCount（n 回目だけ実行）で使う。
+--
+-- byPartyStatus（プレイヤーの強化の数で index を選ぶ）:
+--   byPartyStatus = { [index] = { {type,...}, ... } }  index ごとに「強化の種類」の配列を書く。
+--   抽選のたび（ホスト）に、プレイヤーの 0〜3 番の生存ユニットについて、種類ごとに持っていれば 1 を足し
+--   （Party.countBuffKinds。アビリティ・装備の常時効果も数える。値が正の condition だけ）、いちばん多い index を選ぶ。
+--   同数（どれも 0 を含む）なら、前回この選び方で選んだ index の次（index の昇順で巡回。2 つなら前回と逆）。初回は最小の index。
+--   出典: 草案 メイン39章HARD クオ・ヴァディスの「奥義の選び方」（最大HPアップが多い→奥義5／奥義ゲージ自然上昇が多い→奥義6／
+--   ダメージ無効化は両方に 1／同数は前回と逆・初回は奥義5）。
+--
+-- byMode の restart:
+--   byMode = { <mode> = { sets = ..., restart = true } }  そのモードに切り替わった直後の抽選は sets を最初から回す。
+--   書かなければ、モードが変わっても sets の進み具合（step）をそのまま引き継ぐ。
+--
+-- 抽選の直前に呼ぶ口（ほかの Component 用）:
+--   dispatcher._beforePickHooks に function(self, name, forced) を入れておくと、ホストの pass1 で pickIndex の前に呼ぶ
+--   （name は 'Attack' / 'Smash'、forced は UseSkill の強制を待っているか）。宣言順に関係なく抽選より先に走る。
+--   例: StatusModeSwap が、抽選の前にモードを入れ替える。
+--   forced<Name>(self) … 強制を待っている index（無ければ nil。例 self:forcedSmash()）
 ------
 local _NAME = 'summoner.Choreo.Components.Selector'
 local _M = {}
@@ -38,6 +56,7 @@ local Events = require('summoner.Choreo.Events')
 local Sync = require('summoner.Choreo.Components.Sync')
 local Action = require('summoner.Choreo.Action')
 local Random = require('summoner.Random')
+local Party = require('summoner.Choreo.Party')
 
 ------
 -- 設定済み Component（vendor）を生成する
@@ -52,6 +71,7 @@ function _M.makeComponent(opts)
     local every = config.every            -- { skill=, interval=, first= }: N回ごとに skill を強制（周期ローテ）
     local byHP = config.byHP              -- { {above=, skill=}, ..., {skill=} }: HP帯で index を切替
     local byMode = config.byMode          -- { <mode> = { sets= | weights= | skill= } }: Mode 状態別の行動
+    local byPartyStatus = config.byPartyStatus   -- { [index] = { {type,...}, ... } }: プレイヤーの強化の種類の数で index を選ぶ
     local anim = config.anim              -- index => 本体アニメ名("attack1"/"skill3" 等。Spine=<unit_id>.json）。あれば setNextAnimationName で明示上書き（効果スロット index とは独立。enemy/1404016.lua 方式）。指定なし=既定(unitBossBase 互換)
     local animeff = config.animeff        -- index => エフェクトアニメ名(Spine=<baseID>ef.json の "1-skill3" 等)。未指定なら anim から "<stage>-<anim>" を算出
     local noVariant = config.noVariant    -- index => true。AnimVariant のサフィックスを乗せない index（バリアントを持たない共用アニメ用）
@@ -61,8 +81,19 @@ function _M.makeComponent(opts)
     --   数値指定時のみその値をセット。Attack/Smash 両搭載で片方だけ指定した場合は指定側が勝つ（宣言順に依存しない）
 
     -- 抽選ソースが1つも無いと pickIndex が Random.sampleWeighted(nil) でクラッシュ → 構築時に弾く
-    assert(sets or weights or byMode or byHP,
-           'Choreo: ' .. opts.name .. ' は sets / weights / byMode / byHP のいずれかが必要')
+    assert(sets or weights or byMode or byHP or byPartyStatus,
+           'Choreo: ' .. opts.name .. ' は sets / weights / byMode / byHP / byPartyStatus のいずれかが必要')
+
+    -- byPartyStatus の index を昇順に並べる（同数のときの巡回順。全端末・毎回同じ順にする）
+    local partyIndices = nil
+    if byPartyStatus ~= nil then
+        partyIndices = {}
+        for idx in pairs(byPartyStatus) do
+            partyIndices[#partyIndices + 1] = idx
+        end
+        table.sort(partyIndices)
+        assert(#partyIndices > 0, 'Choreo: ' .. opts.name .. ' の byPartyStatus に index が1つも無い')
+    end
 
     -- Attack/Smash で衝突しないよう、状態キーを Component 名で分ける
     local stepKey = '_' .. opts.name .. 'Step'
@@ -71,6 +102,35 @@ function _M.makeComponent(opts)
     local everyKey = '_' .. opts.name .. 'Every'      -- 周期カウンタ（every 用）
     local cutinOnceKey = '_' .. opts.name .. 'CutinOnce'   -- 1回限りのカットイン上書き（UseSkill{cutin=} 用）
     local useCountKey = '_' .. opts.name .. 'UseCount'     -- index => 通算使用回数（onUse の event.useCount）
+    local partyPrevKey = '_' .. opts.name .. 'PartyPrev'   -- byPartyStatus で前回選んだ index（同数のときの巡回用）
+    local modeSeenKey = '_' .. opts.name .. 'ModeSeen'     -- byMode で前回の抽選に使ったモード（restart 用）
+
+    -- プレイヤーの強化の種類の数がいちばん多い index。同数なら前回の次（昇順で巡回）、初回は最小の index
+    local function pickByPartyStatus(self)
+        local best, tied = -1, {}
+        for i = 1, #partyIndices do
+            local idx = partyIndices[i]
+            local n = Party.countBuffKinds(byPartyStatus[idx], true)
+            if n > best then
+                best = n
+                tied = { idx }
+            elseif n == best then
+                tied[#tied + 1] = idx
+            end
+        end
+        local pick = tied[1]
+        local prev = self[partyPrevKey]
+        if #tied > 1 and prev ~= nil then
+            for i = 1, #tied do
+                if tied[i] > prev then
+                    pick = tied[i]
+                    break
+                end
+            end
+        end
+        self[partyPrevKey] = pick
+        return pick
+    end
 
     -- 次の行動 index を抽選する（ホストのみ実行）
     local function pickIndex(self)
@@ -96,6 +156,10 @@ function _M.makeComponent(opts)
         if byMode ~= nil and self._mode ~= nil then
             local m = byMode[self._mode]
             if m ~= nil then
+                if m.restart and self[modeSeenKey] ~= self._mode then
+                    self[stepKey] = 1                      -- このモードに切り替わった直後は sets を最初から
+                end
+                self[modeSeenKey] = self._mode
                 if m.skill ~= nil then
                     return m.skill
                 elseif m.sets ~= nil then
@@ -109,6 +173,10 @@ function _M.makeComponent(opts)
                     return Random.sampleWeighted(m.weights)
                 end
             end
+        end
+        -- プレイヤーの強化の種類の数で選ぶ
+        if partyIndices ~= nil then
+            return pickByPartyStatus(self)
         end
         -- N回ごとに skill を強制（周期ローテ。残りは下の通常抽選で「強制skill以外」を引く）
         if every ~= nil and every.interval ~= nil and every.skill ~= nil then
@@ -210,6 +278,13 @@ function _M.makeComponent(opts)
         end
         -- pass1: 未決定
         if self.isHostPlayer then
+            local hooks = self._beforePickHooks
+            if hooks ~= nil then
+                local forced = self[forcedKey] ~= nil
+                for i = 1, #hooks do
+                    hooks[i](self, opts.name, forced)
+                end
+            end
             local index = pickIndex(self)
             self:hostDecide(opts.channel, index)   -- 自分で replay + 全端末へ配信
             event:prevent()                         -- この発火は中断（return 0）
@@ -226,6 +301,8 @@ function _M.makeComponent(opts)
         self[everyKey] = 0
         self[cutinOnceKey] = nil   -- 毎戦闘リセット（リトライで前回の1回限り上書きを持ち越さない。規約 §6-3）
         self[useCountKey] = {}     -- 使用回数も戦闘ごとに数え直す
+        self[partyPrevKey] = nil   -- byPartyStatus の「前回」も戦闘ごとに消す（初回は最小の index）
+        self[modeSeenKey] = nil    -- byMode の restart も戦闘ごとに数え直す
         -- エンジン自動スキル発動を停止（既定0。決定的セットなので host 分岐不要＝各端末で同値）
         local unit = event.unit or self.unit
         if skillInvocationWeight ~= nil then
@@ -246,6 +323,11 @@ function _M.makeComponent(opts)
         if cutinOnce ~= nil then
             self[cutinOnceKey] = cutinOnce
         end
+    end
+
+    -- 強制を待っている index（無ければ nil）。例: self:forcedSmash()
+    component['forced' .. opts.name] = function(self)
+        return self[forcedKey]
     end
 
     function component.initialize(dispatcher)

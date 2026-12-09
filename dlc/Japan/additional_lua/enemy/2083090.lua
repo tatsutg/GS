@@ -19,7 +19,7 @@ boss:add(C.HateTarget{ damageRate = 1, icon = 14, targetBuff = { id = 20830908, 
 
 -- 出典: プレイヤーユニットの属性数に応じてtakeDamageValue補正（4属性:1.0／3属性:0.8／2属性:0.5／1属性:0.1）
 boss:add(C.Defense{
-  { countPartyElements = true, byCount = { [1] = 0.1, [2] = 0.5, [3] = 0.8, [4] = 1.0 } },
+  { countParty = { by = "mainElement" }, byCount = { [1] = 0.1, [2] = 0.5, [3] = 0.8, [4] = 1.0 } },
 })
 
 -- 出典: スキル：スキル1 -> スキル2 -> （スキル3 or スキル4 or スキル5） -> 繰り返し（原文はスキル4/5/6だが、スキル6は奥義のため通常ローテには入らない想定。スキル3/4/5と解釈。要確認）

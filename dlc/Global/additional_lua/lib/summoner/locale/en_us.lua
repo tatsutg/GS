@@ -206,6 +206,22 @@ _M.UNITS = {
         mess1 = "I'm not gonna back down!"
     },
 
+    [104087212] = {
+        BEFORE_MD = "Magia Drive",
+        AFTER_MD = "Magia Unlimited",
+        SKILL = "Beta Artemis",
+    },
+
+    [108496212] = {
+        BEFORE_MD = "Magia Drive",
+        AFTER_MD = "Zanketsu Overedge"
+    },
+
+    [108497212] = {
+        BEFORE_MD = "Magia Drive",
+        AFTER_MD = "Zanketsu Overedge"
+    },
+
     [104046412] = {
         MESSAGE1 = "Intimidation Effect Activated"
     },
@@ -2558,6 +2574,52 @@ _M.ENEMIES = {
         OGI_KYOKU_MESSAGE1 = "Divine power ever refines itself."
     },
 
+    [2000690] = {
+        HP20_MESSAGE1 = "You're most intriguing!",
+        HP20_MESSAGE2 = "Party's Poison & Paralysis resistance DOWN",
+        HP50_MESSAGE1 = "These are some promising results!",
+        HP50_MESSAGE2 = "Party's Paralysis resistance DOWN",
+        HP80_MESSAGE1 = "Surely you can withstand this much.",
+        HP80_MESSAGE2 = "Party's Poison resistance DOWN",
+        SKILL_MESSAGE1 = "Equip CT speed DOWN",
+        START_MESSAGE1 = "Let's start the experiment!",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "CRI rate UP to Poisoned & Paralyzed enemy",
+        START_MESSAGE4 = "DMG taken UP during Disease"
+    },
+    [2000691] = {
+        ELEMENT0 = "Non-Elemental",
+        ELEMENT1 = "Fire",
+        ELEMENT2 = "Water",
+        ELEMENT3 = "Earth",
+        ELEMENT4 = "Light",
+        ELEMENT5 = "Dark",
+        HP0_MESSAGE1 = "Don't assume you've won, vermin!",
+        HP0_MESSAGE2 = "Mad Dancing: DMG Negation canceled",
+        HP50_MESSAGE1 = "Lethal Injection: DMG Negation canceled",
+        SKILL3_END_MESSAGE1 = "Break DMG from %s unit DOWN",
+        SKILL3_MESSAGE1 = "Yes, you will die here!",
+        SKILL3_MESSAGE2 = "Targets the unit inflicts highest Break DMG",
+        START_MESSAGE1 = "Try to entertain me, won't you?",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "HP Auto-recovery Killer",
+        START_MESSAGE4 = "DMG taken UP during Break"
+    },
+    [2000693] = {
+        HP20_MESSAGE1 = "I guess I better give a serious response!",
+        HP20_MESSAGE2 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Can you hack through my protective brambles?",
+        HP50_MESSAGE2 = "DEF UP",
+        HP80_MESSAGE1 = "I want to see how bright you can shine.",
+        HP80_MESSAGE2 = "CRI resistance UP",
+        SKILL_MESSAGE1 = "Recovery amount DOWN",
+        START_MESSAGE1 = "Show me your determination!",
+        START_MESSAGE2 = "Reflection, Arts gauge DOWN, & Earth resistance",
+        START_MESSAGE3 = "Mokyuon: Negates DMG except Burn",
+        START_MESSAGE4 = "HP UP by the number of Defeated Mokyuon ",
+        SUMMON_DEAD_MESSAGE1 = "Party MAX HP UP"
+    },
+
     --闇ドラ覚醒級
     [500110063] = {
         mess1 = "Remnants of Relic \"End Times Ring\"",
@@ -3897,7 +3959,7 @@ _M.ENEMIES = {
         ELEMENT3 = "Earth",
         ELEMENT4 = "Light",
         ELEMENT5 = "Dark",
-        BREAK_HEAL_MESSAGE1 = "Break DMG from { } Element DOWN",
+        BREAK_HEAL_MESSAGE1 = "Break DMG from %s Element DOWN",
         HP0_MESSAGE1 = "Evil Edge: Cancels DMG Negation",
         HP50_MESSAGE1 = "CRI resistance UP",
         HP50_MESSAGE2 = "Evil Edge: Cancels DMG Negation",
@@ -4392,6 +4454,22 @@ _M.ENEMIES = {
     },
     [200350014] = {
         START_MESSAGE1 = "God Killer"
+    },
+    [200350017] = {
+        BP_REVERSE_BUFF_MESSAGE1 = "Reverse Arts gauge Auto-fill",
+        DEAD_MESSAGE1 = "Even if my body rots, my loyalty never fades...",
+        HP0_MESSAGE1 = "I stake everything on this one blow!",
+        HP20_MESSAGE1 = "Now the road of tribulation begins.",
+        HP20_MESSAGE2 = "Arts gauge filling speed & Burn resistance UP",
+        HP50_MESSAGE1 = "Die with honor.",
+        HP50_MESSAGE2 = "Arts gauge filling speed & ATK UP",
+        HP80_MESSAGE1 = "Are you prepared?",
+        HP80_MESSAGE2 = "CRI resistance UP",
+        SKILL_MESSAGE1 = "DMG Negation Shield: Evasion rate UP during the shield's up",
+        SKILL_MESSAGE2 = "DMG Negation Shield canceled",
+        START_MESSAGE1 = "Reflection, Arts gauge DOWN, & Water RES.",
+        START_MESSAGE2 = "DMG taken UP during Burn",
+        START_MESSAGE3 = "DMG Negation canceled"
     },
 
     [2010005] = {
@@ -5063,6 +5141,102 @@ _M.ENEMIES = {
         telop2 = "When your unit falls, replace them and fight!",
         telop3 = "The reward changes with ranking results."
     },
+    [600000097] = {
+        SKILL_MESSAGE1 = "DMG taken UP",
+        SKILL_MESSAGE2 = "Targets the unit inflicts highest cumulative DMG",
+        SKILL_MESSAGE3 = "Recovery amount DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [600000098] = {
+        SKILL_MESSAGE1 = "DMG taken UP",
+        SKILL_MESSAGE2 = "Targets the unit inflicts highest cumulative DMG",
+        SKILL_MESSAGE3 = "Recovery amount DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [600000131] = {
+        BUFF_MESSAGE1 = "%s resistance UP",
+        DEBUFF_NAME1 = "Faint",
+        DEBUFF_NAME2 = "Poison",
+        DEBUFF_NAME3 = "Paralysis",
+        DEBUFF_NAME4 = "Seal",
+        DEBUFF_NAME5 = "Blind",
+        DEBUFF_NAME6 = "Disease",
+        DEBUFF_NAME7 = "Curse",
+        DEBUFF_NAME8 = "Freeze",
+        DEBUFF_NAME9 = "Burn",
+        SKILL3_MESSAGE1 = "Party HP & Equip CT speed DOWN",
+        SKILL_MESSAGE1 = "Party ATK DOWN",
+        SKILL_MESSAGE2 = "Boss' Physical resistance UP",
+        SKILL_MESSAGE3 = "Boss' Magic resistance UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance DOWN",
+        START_MESSAGE2 = "DMG to Boss UP when the Boss is in Status Ailment",
+        START_MESSAGE3 = "Inferno Vision: Activated with certain amount of Break DMG",
+        SUMMON_DEAD_MESSAGE1 = "Defeated Great Gobl ",
+        SUMMON_DEAD_MESSAGE2 = "Defeated Roaring Blade Rizer ",
+        SUMMON_DEAD_MESSAGE3 = "Defeated Blade Master Orochi ",
+        SUMMON_DEAD_MESSAGE4 = "%s resistance DOWN",
+        SUMMON_MESSAGE1 = "Great Gobl: DMG & CRI DMG taken DOWN (except Fire)",
+        SUMMON_MESSAGE2 = "Roaring Blade Rizer DMG & CRI DMG taken DOWN (except Light)",
+        SUMMON_MESSAGE3 = "Blade Master Orochi: DMG & CRI DMG taken DOWN (except Dark)",
+        SUMMON_MESSAGE4 = "Boss' Arts DMG UP by # of other enemies"
+    },
+    [600000132] = {
+        BUFF_MESSAGE1 = "%s resistance UP",
+        DEBUFF_NAME1 = "Faint",
+        DEBUFF_NAME2 = "Poison",
+        DEBUFF_NAME3 = "Paralysis",
+        DEBUFF_NAME4 = "Seal",
+        DEBUFF_NAME5 = "Blind",
+        DEBUFF_NAME6 = "Disease",
+        DEBUFF_NAME7 = "Curse",
+        DEBUFF_NAME8 = "Freeze",
+        DEBUFF_NAME9 = "Burn",
+        SKILL3_MESSAGE1 = "Party HP & Equip CT speed DOWN",
+        SKILL_MESSAGE1 = "Party ATK DOWN",
+        SKILL_MESSAGE2 = "Boss' Physical resistance UP",
+        SKILL_MESSAGE3 = "Boss' Magic resistance UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance DOWN",
+        START_MESSAGE2 = "DMG to Boss UP when the Boss is in Status Ailment",
+        START_MESSAGE3 = "Inferno Vision: Activated with certain amount of Break DMG",
+        START_MESSAGE4 = "Searing Lasers: Activated at set times/Shortened by Magic DMG",
+        SUMMON_DEAD_MESSAGE1 = "Defeated Great Gobl ",
+        SUMMON_DEAD_MESSAGE2 = "Defeated Roaring Blade Rizer ",
+        SUMMON_DEAD_MESSAGE3 = "Defeated Blade Master Orochi ",
+        SUMMON_DEAD_MESSAGE4 = "%s resistance DOWN",
+        SUMMON_MESSAGE1 = "Great Gobl: DMG & CRI DMG taken DOWN (except Fire)",
+        SUMMON_MESSAGE2 = "Roaring Blade Rizer DMG & CRI DMG taken DOWN (except Light)",
+        SUMMON_MESSAGE3 = "Blade Master Orochi: DMG & CRI DMG taken DOWN (except Dark)",
+        SUMMON_MESSAGE4 = "Boss' Arts DMG UP by # of other enemies"
+    },
+    [600000133] = {
+        BUFF_MESSAGE1 = "%s resistance UP",
+        DEBUFF_NAME1 = "Faint",
+        DEBUFF_NAME2 = "Poison",
+        DEBUFF_NAME3 = "Paralysis",
+        DEBUFF_NAME4 = "Seal",
+        DEBUFF_NAME5 = "Blind",
+        DEBUFF_NAME6 = "Disease",
+        DEBUFF_NAME7 = "Curse",
+        DEBUFF_NAME8 = "Freeze",
+        DEBUFF_NAME9 = "Burn",
+        SKILL3_MESSAGE1 = "Party HP & Equip CT speed DOWN",
+        SKILL_MESSAGE1 = "Party ATK DOWN",
+        SKILL_MESSAGE2 = "Boss' Physical resistance UP",
+        SKILL_MESSAGE3 = "Boss' Magic resistance UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance DOWN",
+        START_MESSAGE2 = "DMG to Boss UP when the Boss is in Status Ailment",
+        START_MESSAGE3 = "Inferno Vision: Activated with certain amount of Break DMG",
+        START_MESSAGE4 = "Searing Lasers: Activated at set times/Shortened by Magic DMG",
+        START_MESSAGE5 = "Igniting Bellows: Activated at set times/Shortened by Physical DMG",
+        SUMMON_DEAD_MESSAGE1 = "Defeated Great Gobl ",
+        SUMMON_DEAD_MESSAGE2 = "Defeated Roaring Blade Rizer ",
+        SUMMON_DEAD_MESSAGE3 = "Defeated Blade Master Orochi ",
+        SUMMON_DEAD_MESSAGE4 = "%s resistance DOWN",
+        SUMMON_MESSAGE1 = "Great Gobl: DMG & CRI DMG taken DOWN (except Fire)",
+        SUMMON_MESSAGE2 = "Roaring Blade Rizer DMG & CRI DMG taken DOWN (except Light)",
+        SUMMON_MESSAGE3 = "Blade Master Orochi: DMG & CRI DMG taken DOWN (except Dark)",
+        SUMMON_MESSAGE4 = "Boss' Arts DMG UP by # of other enemies"
+    },
 
     [100020904] = {
         ATTACK331 = "You'll regret if you don't stop me now!",
@@ -5510,6 +5684,66 @@ _M.ENEMIES = {
     [2019554] = {
         START_MESSAGE1 = "Tap to Jump!",
         START_MESSAGE2 = "Tap & hold to Jump higher!"
+    },
+
+    [2019831] = {
+        HP20_MESSAGE1 = "CRI rate UP further",
+        HP20_MESSAGE2 = "DEF UP",
+        HP50_MESSAGE1 = "CRI rate UP",
+        HP80_MESSAGE1 = "CRI rate UP",
+        START_MESSAGE1 = "Earth Killer",
+        START_MESSAGE2 = "CRI rate UP"
+    },
+    [2019837] = {
+        HP20_MESSAGE1 = "CRI rate UP further",
+        HP20_MESSAGE2 = "DEF UP",
+        HP50_MESSAGE1 = "CRI rate UP",
+        HP80_MESSAGE1 = "CRI rate UP",
+        START_MESSAGE1 = "Earth Killer",
+        START_MESSAGE2 = "CRI rate UP"
+    },
+    [2019843] = {
+        HP20_MESSAGE1 = "CRI rate UP further",
+        HP20_MESSAGE2 = "DEF UP",
+        HP50_MESSAGE1 = "CRI rate UP",
+        HP80_MESSAGE1 = "CRI rate UP",
+        START_MESSAGE1 = "Earth Killer",
+        START_MESSAGE2 = "CRI rate UP"
+    },
+    [2019849] = {
+        HP25_MESSAGE1 = "Full power... Take this!",
+        HP25_MESSAGE2 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Heh, not half bad.",
+        HP50_MESSAGE2 = "DMG UP",
+        HP75_MESSAGE1 = "I'm just getting warmed up...",
+        TIMEUP_MESSAGE1 = "Time's up!",
+        TIMEUP_MESSAGE2 = "Arts gauge filling speed UP"
+    },
+    [2019854] = {
+        HP25_MESSAGE2 = "Arts gauge filling speed UP",
+        HP25_MESSAGE_OS = "Unforgivable... Repent at once!",
+        HP50_MESSAGE2 = "DMG UP",
+        HP50_MESSAGE_OS = "Uh-oh, I'm in a bit of a pinch!",
+        HP75_MESSAGE1 = "Action speed UP",
+        START_MESSAGE1 = "Accuracy & ATK UP",
+        START_MESSAGE_OS = "You're leagues beneath me.",
+        SUMMON_MESSAGE1 = "Looks like you could use a hand.",
+        SUMMON_MESSAGE2 = "Pola's DMG taken DOWN when Co-op with Rhodia",
+        SUMMON_MESSAGE3 = "\"Yesterday's foe, today's comrade\" as they say.",
+        SUMMON_MESSAGE4 = "Pola's DMG taken DOWN when Co-op with Soleil",
+        SUMMON_MESSAGE5 = "Let's send 'em packin'!",
+        SUMMON_MESSAGE6 = "Pola's DMG taken DOWN when Co-op with Saar",
+        TIMEUP_MESSAGE1 = "Time's up!",
+        TIMEUP_MESSAGE2 = "Arts gauge filling speed UP"
+    },
+    [2019855] = {
+        DEAD_MESSAGE1 = "DMG taken DOWN canceled"
+    },
+    [2019856] = {
+        DEAD_MESSAGE1 = "DMG taken DOWN canceled"
+    },
+    [2019857] = {
+        DEAD_MESSAGE1 = "DMG taken DOWN canceled"
     },
 
     [2020266] = {
@@ -6413,6 +6647,87 @@ _M.ENEMIES = {
         START_MESSAGE2 = "Targets the unit inflicts highest DMG ",
         START_MESSAGE3 = "CRI rate UP to a target "
     },
+    [4001800] = {
+        HP20_MESSAGE1 = "CRI resistance & Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        HP80_MESSAGE1 = "Earth resistance UP",
+        SKILL1_MESSAGE1 = "Recovery amount DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Shield Killer & DMG taken UP during Burn",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE4 = "CRI rate UP to target"
+    },
+    [4001803] = {
+        HP50_MESSAGE1 = "DMG & Arts gauge filling speed UP",
+        START_MESSAGE1 = "CRI resistance",
+        START_MESSAGE2 = "CRI rate UP to Freezing enemy",
+        START_MESSAGE3 = "Leader: Magic resistance"
+    },
+    [4001805] = {
+        HP30_MESSAGE1 = "My fists are unbreakable!",
+        HP30_MESSAGE2 = "CRI DMG & Arts gauge filling speed UP",
+        HP70_MESSAGE1 = "Show me what you got!",
+        HP70_MESSAGE2 = "CRI DMG & Physical Evasion rate UP",
+        START_MESSAGE1 = "Don't get cocky because I'm a half-breed!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance & Physical Evasion rate UP",
+        START_MESSAGE3 = "Cancels DMG Negation",
+        START_MESSAGE4 = "Leader: Magic resistance"
+    },
+    [4001806] = {
+        BREAK_END_MESSAGE1 = "Break resistance UP",
+        BREAK_MESSAGE1 = "Break! DMG taken UP!",
+        SKILL2_MESSAGE1 = "ATK DOWN",
+        START_MESSAGE1 = "I'm the greatest there's ever been!",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "More Break, more DMG taken",
+        START_MESSAGE4 = "Equip DMG & Equip Break DOWN"
+    },
+    [4001900] = {
+        EX_BLAKE_MESSAGE1 = "Treamaltia interrupted",
+        EX_MESSAGE1 = "Chanting Treamaltia",
+        EX_MESSAGE2 = "Canceled with enough DMG",
+        SKILL_MESSAGE1 = "DMG UP",
+        SKILL_MESSAGE2 = "CRI rate UP",
+        SKILL_MESSAGE3 = "HP recovery & CRI rate UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Cancels DMG Negation"
+    },
+    [4002000] = {
+        ATTACK4_MESSAGE1 = "Arts gauge DOWN",
+        DEBUFF_MESSAGE1 = "Boss's DMG taken UP canceled",
+        DEBUFF_MESSAGE2 = "Unit DMG taken UP by # of cancellations",
+        HP20_MESSAGE1 = "DEF & Arts gauge filling speed UP",
+        HP40_MESSAGE1 = "Physical resistance UP",
+        HP70_MESSAGE1 = "CRI resistance & Arts gauge filling speed UP",
+        SKILL1_MESSAGE1 = "DMG UP",
+        SKILL3_MESSAGE1 = "Evil Edge: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "HP auto-recovery killer",
+        START_MESSAGE3 = "DMG taken UP during Status Ailment",
+        START_MESSAGE4 = "DMG UP each time Poison/Burn/Paralyze/Freeze/Disease/Blind inflicted"
+    },
+    [4002003] = {
+        HP20_MESSAGE1 = "Target's CRI DMG resistance DOWN significantly",
+        HP20_MESSAGE2 = "Evasion rate UP",
+        HP40_MESSAGE1 = "Target's CRI DMG resistance DOWN",
+        HP40_MESSAGE2 = "Evasion rate UP",
+        HP60_MESSAGE1 = "Target's CRI DMG resistance DOWN",
+        START_MESSAGE1 = "CRI, Reflection, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Dark Killer",
+        START_MESSAGE3 = "CRI rate UP to Blinded enemy",
+        START_MESSAGE4 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE5 = "DMG UP to a target"
+    },
+    [4002005] = {
+        BREAK_MESSAGE1 = "HP DOWN speed UP during Break",
+        HP20_MESSAGE1 = "Break resistance UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        SKILL2_MESSAGE1 = "ATK DOWN",
+        SKILL3_MESSAGE1 = "HP recovery amount DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts Gauge DOWN RES.",
+        START_MESSAGE2 = "DMG Negation: HP DOWN by Break DMG",
+        START_MESSAGE3 = "HP DOWN speed UP when Poisoned & Diseased"
+    },
 
     [2022201] = {
         START_MESSAGE1 = "Shield Killer",
@@ -6556,6 +6871,82 @@ _M.ENEMIES = {
         RAGE_MESSAGE2 = "DMG UP",
         RAGE_MESSAGE3 = "Allies' DMG taken UP"
     },
+
+    [2027002] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+    [2027003] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+    [2027004] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+    [2027005] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+    [2027006] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        OGI_MESSAGE2 = "Cancels DMG Negation",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+    [2027007] = {
+        DEAD_MESSAGE1 = "My anger...will never...fade...",
+        GRAB_BREAK_MESSAGE1 = "Whaaaat?!",
+        GRAB_MESSAGE1 = "Pray. It is time to repent.",
+        GRAB_MESSAGE2 = "Holds a unit with the highest HP",
+        GRAB_MESSAGE3 = "Canceled with enough DMG",
+        HP20_MESSAGE1 = "Feel fear carve into you.",
+        HP20_MESSAGE2 = "ATK & Action speed UP",
+        OGI_MESSAGE1 = "Get out of my sight!",
+        OGI_MESSAGE2 = "Cancels DMG Negation",
+        START_MESSAGE1 = "DMG to highest MAX HP unit UP",
+        START_MESSAGE2 = "Dark & Reflection resistance"
+    },
+
     [2027430] = {
         START_MESSAGE1 = "I won't hold back.",
         START_MESSAGE2 = "Water & Magic Res.",
@@ -8104,6 +8495,49 @@ _M.ENEMIES = {
 
     },
 
+    [2063560] = {
+        DEAD_MESSAGE1 = "Hmm, you've got the knack.",
+        HP50_MESSAGE1 = "How about this?",
+        START_MESSAGE1 = "Here we go!"
+    },
+    [2063565] = {
+        DEAD_MESSAGE1 = "Good, you held up well.",
+        HP50_MESSAGE1 = "Try not to get overwhelmed.",
+        START_MESSAGE1 = "Push your limits!"
+    },
+    [2063570] = {
+        DEAD_MESSAGE1 = "I swear you'll pay!",
+        HP30_MESSAGE1 = "It won't end like this!",
+        SKILL1_MESSAGE1 = "Destroy Grásiða to cancel",
+        SKILL1_MESSAGE2 = "Another part of my master plan!",
+        SKILL2_MESSAGE1 = "ATK UP",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from Spirit units UP",
+        START_MESSAGE3 = "DMG from Dark units UP",
+        START_MESSAGE4 = "Come, let's begin!"
+    },
+    [2063580] = {
+        DEAD_MESSAGE1 = "Hm, not bad!",
+        HP50_MESSAGE1 = "Here I come!",
+        START_MESSAGE1 = "I'll show you the power of the Second Squad!"
+    },
+    [2063581] = {
+        DEAD_MESSAGE1 = "Owwww!",
+        START_MESSAGE1 = "Let the battle begin!"
+    },
+    [2063582] = {
+        DEAD_MESSAGE1 = "Withdrawing!",
+        START_MESSAGE1 = "Let's begin!"
+    },
+    [2063583] = {
+        DEAD_MESSAGE1 = "Gahaha! You're pretty good!",
+        START_MESSAGE1 = "Let's go, brothers!"
+    },
+    [2063584] = {
+        DEAD_MESSAGE1 = "What skill!",
+        START_MESSAGE1 = "OK!"
+    },
+
     [2063900] = {
         HP50_MESSAGE1 = "Arts gauge filling speed UP"
     },
@@ -8142,6 +8576,91 @@ _M.ENEMIES = {
     [2063926] = {
         HP20_MESSAGE1 = "Arts gauge filling speed UP",
         HP60_MESSAGE1 = "Arts gauge filling speed UP"
+    },
+    [2063930] = {
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "CRI resistance"
+    },
+    [2063935] = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP20_MESSAGE1 = "Arts gauge filling speed & CRI rate UP",
+        HP20_MESSAGE2 = "DMG from %s units significantly reduced",
+        HP70_MESSAGE1 = "Arts gauge filling speed UP",
+        HP70_MESSAGE2 = "DMG from %s units significantly reduced",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "CRI resistance"
+    },
+    [2063936] = {
+        HP20_MESSAGE1 = "Evasion rate & Arts gauge filling speed UP",
+        HP70_MESSAGE1 = "Evasion rate & Arts gauge filling speed UP",
+        SKILL_MESSAGE1 = "Party MAX HP DOWN",
+        SKILL_MESSAGE2 = "HP recovery amount DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Light resistance"
+    },
+    [2063940] = {
+        HP50_MESSAGE2 = "Evasion rate, ATK speed, & Arts gauge filling speed UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [2063945] = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP20_MESSAGE1 = "3000 DMG",
+        HP50_MESSAGE1 = "DMG from %s units DOWN",
+        HP50_MESSAGE2 = "Evasion rate, ATK speed, & Arts gauge filling speed UP",
+        SKILL_MESSAGE_LIST1 = "Freezes a target",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE3 = "CRI rate UP to a target",
+        START_MESSAGE4 = "Frostbite: MAX HP DOWN during Freeze",
+        START_MESSAGE5 = "CRI resistance"
+    },
+    [2063946] = {
+        HP10_MESSAGE1 = "Leader's Equip CT speed DOWN",
+        HP60_MESSAGE1 = "Leader's ATK DOWN",
+        SKILL3_MESSAGE1 = "MAX HP DOWN",
+        SKILL4_MESSAGE1 = "Deep Shadow Sword \"Hades Emperor\": DMG Negation canceled",
+        START_MESSAGE1 = "Reflection & Lifesteal resistance",
+        START_MESSAGE2 = "Light Killer",
+        START_MESSAGE3 = "DMG from Light units DOWN"
+    },
+    [2063960] = {
+        HP60_MESSAGE1 = "CRI resistance & Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "Physical resistance UP",
+        SKILL_MESSAGE_LIST1 = "Entangling Ruin: Faints a target & makes its Arts gauge DOWN",
+        SKILL_MESSAGE_LIST2 = "Thorny Glare: Faints a target & makes its Arts gauge DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Targets the unit inflicts highest DMG"
+    },
+    [2063965] = {
+        HP30_MESSAGE1 = "Arts gauge filling speed UP",
+        HP30_MESSAGE2 = "DMG Negation canceled",
+        HP60_MESSAGE1 = "CRI resistance & Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "Physical resistance UP",
+        SKILL_MESSAGE_LIST1 = "Entangling Ruin: Faints a target & makes its Arts gauge DOWN",
+        SKILL_MESSAGE_LIST2 = "Thorny Glare: Faints a target & makes its Arts gauge DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE3 = "CRI rate UP to a Target",
+        START_MESSAGE4 = "Unit's MAX HP DOWN every time Equip is used"
+    },
+    [2063966] = {
+        HP20_MESSAGE1 = "Arts gauge filling speed & DEF UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed & CRI resistance UP",
+        SKILL3_MESSAGE1 = "Party Status Ailment resistance DOWN",
+        SKILL_MESSAGE1 = "Evasion rate UP",
+        SKILL_MESSAGE2 = "CRI rate UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG taken DOWN except Water DMG"
     },
 
     [2061060] = {
@@ -8212,13 +8731,21 @@ _M.ENEMIES = {
         START_MESSAGE1 = "Reflection & Water resistance",
         SKILL_MESSAGE1 = "Party MAX HP DOWN"
     },
-    [2061135] = {
+    [2061130] = {
         HP0_MESSAGE1 = "CRI rate UP",
-        HP50_MESSAGE1 = "Dark mode: Fire, Watere, & Earth resistance",
+        HP50_MESSAGE1 = "Dark mode: Fire, Water, & Earth resistance",
         SKILL_MESSAGE1 = "Party MAX HP DOWN",
         START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
         START_MESSAGE2 = "CRI resistance",
-        START_MESSAGE3 = "Light mode: Light & Dark resistance"
+        START_MESSAGE3 = "Fire mode: Light & Dark resistance"
+    },
+    [2061135] = {
+        HP0_MESSAGE1 = "CRI rate UP",
+        HP50_MESSAGE1 = "Dark mode: Fire, Water, & Earth resistance",
+        SKILL_MESSAGE1 = "Party MAX HP DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "CRI resistance",
+        START_MESSAGE3 = "Fire mode: Light & Dark resistance"
     },
     [2061136] = {
         HP30_MESSAGE1 = "Physical resistance & Arts gauge filling speed UP",
@@ -8228,37 +8755,44 @@ _M.ENEMIES = {
     },
     [2061140] = {
         START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
-        BUFF_MESSAGE1 = "Ignores DEF",
+        BUFF_MESSAGE1 = "Negates DEF penetration",
         BUFF_MESSAGE2 = "HP auto-recovery",
         BUFF_MESSAGE3 = "DMG UP",
         START_MESSAGE = "Negates DMG & Break from Fire units"
+    },
+    [2061146] = {
+        HP30_MESSAGE1 = "CRI resistance & Arts gauge filling speed UP",
+        HP70_MESSAGE1 = "CRI resistance UP",
+        SKILL_MESSAGE1 = "Party MAX HP DOWN",
+        START_MESSAGE1 = "Reflection resistance & Light Killer",
+        START_MESSAGE2 = "Lifesteal"
     },
     [2061145] = {
         HP50_MESSAGE1 = "CRI & Freeze resistance",
         HP50_MESSAGE2 = "Arts gauge filling speed UP",
         ICE_MESSAGE1 = "Freeze resistance UP",
-        SKILL_MESSAGE1 = "Blazing inpact",
+        SKILL_MESSAGE1 = "Blazing Impact: DMG Negation canceled",
         START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
-        START_MESSAGE2 = "DMG taken UP during Freeza & CRI",
-        START_MESSAGE3 = "HP degeneration",
+        START_MESSAGE2 = "DMG taken UP during Freeze & CRI",
+        START_MESSAGE3 = "Reverse HP auto-recovery",
         SUMMON_DEAD_MESSAGE1 = "Flame spirits Freeze RES. DOWN when Corogran defeted",
         SUMMON_MESSAGE1 = "Corogran: Physical resistance",
-        BUFF_MESSAGE1 = "Negates DEF",
+        BUFF_MESSAGE1 = "Negates DEF penetration",
         BUFF_MESSAGE2 = "HP auto-recovery",
         BUFF_MESSAGE3 = "DMG UP",
-        START_MESSAGE = "Negates DMG & Break from Fire units "
+        START_MESSAGE = "Negates DMG & Break from Fire units"
     },
     [2061160] = {
         HP60_MESSAGE1 = "CRI resistance UP",
         HP80_MESSAGE1 = "Physical resistance UP",
-        START_MESSAGE1 = "Reflection, Lifesteal, and Arts gauge DOWN RES."
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES."
     },
     [2061165] = {
         ATTACK4_MESSAGE1 = "Arts gauge DOWN",
         HP30_MESSAGE1 = "Arts gauge filling speed UP & DMG Negation canceled",
         HP60_MESSAGE1 = "CRI resistance UP",
         HP80_MESSAGE1 = "Physical resistance UP",
-        START_MESSAGE1 = "Arts gauge filling speed UP & DMG Negation canceled",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "Targets the unit inflicts highest DMG",
         START_MESSAGE3 = "CRI rate UP to a target",
         START_MESSAGE4 = "DMG taken UP by # of units' Elements in party"
@@ -8269,16 +8803,16 @@ _M.ENEMIES = {
         SKILL3_MESSAGE1 = "Party Status Ailment resistance DOWN",
         START_MESSAGE1 = "Reflection & Arts gauge DOWN reistance ",
         START_MESSAGE2 = "Evasion rate UP from Poisoned enemy",
-        START_MESSAGE3 = "DMG taken DOWN (Except Fire units) "
+        START_MESSAGE3 = "DMG taken DOWN (Except Fire) "
     },
     [2061170] = {
-        EXGAGE_MESSAGE1 = "DMG DOWN canceled by Magic DMG",
-        EXGAGE_MESSAGE2 = "DMG DOWN canceled by Physical DMG",
+        EXGAGE_MESSAGE1 = "DMG taken DOWN canceled by Magic DMG",
+        EXGAGE_MESSAGE2 = "DMG taken DOWN canceled by Physical DMG",
         HP30_MESSAGE1 = "Arts gauge filling speed UP",
         HP30_MESSAGE2 = "DMG UP to the unit covers another unit",
         HP60_MESSAGE1 = "Action speed UP",
         HP60_MESSAGE2 = "DMG UP to the unit covers another unit",
-        SKILL9_MESSAGE1 = "Absorbs Wyrms and Arts gauge UP",
+        SKILL9_MESSAGE1 = "Absorbs Wyrms and Break gauge UP",
         START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "Arts DMG UP to Sealed enemy"
     },
@@ -8287,24 +8821,24 @@ _M.ENEMIES = {
         DEAD_MESSAGE2 = "Charging power by defeating 4 or more Wyrm: Leader DEF UP",
         DEAD_MESSAGE3 = "Charging power by defeating 3 Wyrm: Party all Status UP",
         DEAD_MESSAGE4 = "Charging power by defeating 2 Wyrm: Party ATK UP",
-        DEAD_MESSAGE5 = "Acid Spray by 4 Wyms: Party DMG taken UP",
-        SKILL_MESSAGE1 = "Catastrophic Spray by 5 Wyms",
+        DEAD_MESSAGE5 = "Acid Spray by 4 Wyrms: Party DMG taken UP",
+        SKILL_MESSAGE1 = "Catastrophic Spray by 5 Wyrms",
         START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "Arts activated after certain period of time",
-        START_MESSAGE3 = "States UP by defeating 2 or more Wyms"
+        START_MESSAGE3 = "Status UP by defeating 2 or more Wyrms"
     },
     [2061180] = {
-        EXGAGE_MESSAGE1 = "DMG DOWN canceled by Magic DMG",
-        EXGAGE_MESSAGE2 = "DMG DOWN canceled by Physical DMG",
+        EXGAGE_MESSAGE1 = "DMG taken DOWN canceled by Magic DMG",
+        EXGAGE_MESSAGE2 = "DMG taken DOWN canceled by Physical DMG",
         EXGAGE_MESSAGE3 = "Party ATK DOWN after certain period of time",
-        EXGAGE_MESSAGE4 = "DMG DOWN canceled: DOWN amount reduced to half",
+        EXGAGE_MESSAGE4 = "DMG taken DOWN canceled: DOWN amount reduced to half",
         HP0_MESSAGE1 = "I'll drag you down with me...!",
         HP0_MESSAGE2 = "Shield Killer",
         HP30_MESSAGE1 = "Arts gauge filling speed UP",
         HP30_MESSAGE2 = "DMG UP to the unit covers another unit",
         HP60_MESSAGE1 = "Action speed UP",
         HP60_MESSAGE2 = "DMG UP to the unit covers another unit",
-        SKILL9_MESSAGE1 = "Absorbs Wyrms and Arts gauge UP",
+        SKILL9_MESSAGE1 = "Absorbs Wyrms and Break gauge UP",
         START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "Arts DMG UP to Sealed enemy",
         SUMMON_MESSAGE1 = "Gold Wyrm: Negates CRI DMG taken",
@@ -8315,11 +8849,43 @@ _M.ENEMIES = {
         DEAD_MESSAGE2 = "Charging power by defeating 4 or more Wyrm: Leader DEF UP",
         DEAD_MESSAGE3 = "Charging power by defeating 3 Wyrm: Party all Status UP",
         DEAD_MESSAGE4 = "Charging power by defeating 2 Wyrm: Party ATK UP",
-        DEAD_MESSAGE5 = "Acid Spray by 4 Wyms: Party DMG taken UP",
-        SKILL_MESSAGE1 = "Catastrophic Spray by 5 Wyms",
+        DEAD_MESSAGE5 = "Acid Spray by 4 Wyrms: Party DMG taken UP",
+        SKILL_MESSAGE1 = "Catastrophic Spray by 5 Wyrms",
         START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "Arts activated after certain period of time",
-        START_MESSAGE3 = "States UP by defeating 2 or more Wyms"
+        START_MESSAGE3 = "Status UP by defeating 2 or more Wyrms"
+    },
+
+    [2061560] = {
+        DEAD_MESSAGE1 = "Bleh...",
+        HP50_MESSAGE1 = "How about this?",
+        START_MESSAGE1 = "Let's go, Ceed!"
+    },
+    [2061565] = {
+        DEAD_MESSAGE1 = "Aw, man...",
+        HP50_MESSAGE1 = "How about this?",
+        START_MESSAGE1 = "I can keep going!"
+    },
+    [2061570] = {
+        DEAD_MESSAGE1 = "Screwed up again...",
+        GIMMICK_MESSAGE1 = "Aw, man...",
+        GIMMICK_MESSAGE2 = "Aw, man...",
+        HP100_MESSAGE1 = "HP triggered Super Arts DMG UP every time Skill is used",
+        HP25_MESSAGE1 = "Taaaaaaake thiiiiiiiis!",
+        START_MESSAGE1 = "Can't stop, won't stop!",
+        START_MESSAGE2 = "DMG from Human units UP",
+        START_MESSAGE3 = "DMG from Fire units UP",
+        START_MESSAGE4 = "Arts gauge DOWN & Reflection resistance"
+    },
+    [2061580] = {
+        DEAD_MESSAGE1 = "...",
+        HP50_MESSAGE1 = "Perish.",
+        SKILL_MESSAGE1 = "Useless, meaningless, worthless.",
+        START_MESSAGE1 = "I deny the existence of all.",
+        START_MESSAGE2 = "DMG from Human units UP",
+        START_MESSAGE3 = "DMG from Fire units UP",
+        START_MESSAGE4 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE5 = "Arts activated to counter units Arts activation "
     },
     
     [2061860] = {
@@ -8378,6 +8944,128 @@ _M.ENEMIES = {
         START_MESSAGE2 = "Fire DMG taken UP"
     },
 
+    [2064500] = {
+        HP50_MESSAGE1 = "Arts gauge filling speed UP"
+    },
+    [2064505] = {
+        BREAK_MESSAGE1 = "Break! DMG taken UP",
+        BREAK_MESSAGE2 = "Break resistance UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "More Break, more DMG taken"
+    },
+    [2064510] = {
+        HP20_MESSAGE1 = "Physical resistance UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "DMG taken UP during Poison & Blind"
+    },
+    [2064515] = {
+        HP_TRIGGER_MESSAGE1 = "DMG & Arts gauge filling speed UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG taken UP durig Break"
+    },
+    [2064520] = {
+        CHARGE_END_MESSAGE1 = "Charging mode canceled!",
+        CHARGE_MESSAGE1 = "Charging...",
+        CHARGE_MESSAGE2 = "Canceled by Poison, Blind, Disease, or Break",
+        RESIST_MESSAGE1 = "Poison resistance UP",
+        RESIST_MESSAGE2 = "Blind resistance UP",
+        RESIST_MESSAGE3 = "Disease resistance UP",
+        SKILL1OR2_MESSAGE1 = "Boss' DMG UP",
+        SKILL1_MESSAGE1 = "Evasion rate UP for certain period of time",
+        SKILL4_MESSAGE1 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [2064525] = {
+        CHARGE_END_MESSAGE1 = "Charging mode canceled!",
+        CHARGE_MESSAGE1 = "Charging...",
+        CHARGE_MESSAGE2 = "Canceled by Poison, Blind, Disease, or Break",
+        RESIST_MESSAGE1 = "Poison resistance UP",
+        RESIST_MESSAGE2 = "Blind resistance UP",
+        RESIST_MESSAGE3 = "Disease resistance UP",
+        SKILL1OR2_MESSAGE1 = "Boss' DMG UP",
+        SKILL1_MESSAGE1 = "Evasion rate UP for certain period of time",
+        SKILL4_MESSAGE1 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [2064526] = {
+        HP20_MESSAGE1 = "CRI rate & Arts gauge filling speed UP",
+        HP60_MESSAGE1 = "Evasion rate & Arts gauge filling speed UP"
+    },
+    [2064530] = {
+        LOCK_MESSAGE1 = "Locks %s units",
+        LOCK_MESSAGE2 = "Accuracy DOWN for Locked units",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        ELEMENT0 = "Non-Elemental",
+        ELEMENT1 = "Fire",
+        ELEMENT2 = "Water",
+        ELEMENT3 = "Earth",
+        ELEMENT4 = "Light",
+        ELEMENT5 = "Dark"
+    },
+    [2064535] = {
+        LOCK_MESSAGE1 = "Locks %s units",
+        LOCK_MESSAGE2 = "Accuracy DOWN for a Locked units",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Targets the unit inflicts highest DMG",
+        ELEMENT0 = "Non-Elemental",
+        ELEMENT1 = "Fire",
+        ELEMENT2 = "Water",
+        ELEMENT3 = "Earth",
+        ELEMENT4 = "Light",
+        ELEMENT5 = "Dark"
+    },
+    [2064536] = {
+        HP20_MESSAGE1 = "Physical resistance & Arts gauge filling speed UP",
+        HP70_MESSAGE1 = "Physical resistance & Arts gauge filling speed UP",
+        SKILL2_MESSAGE1 = "ATK DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [2064540] = {
+        HP0_MESSAGE1 = "Photon Breath: Cancels DMG Negation",
+        HP50_MESSAGE1 = "Physical resistance DOWN",
+        HP50_MESSAGE2 = "Magic resistance",
+        SKILL_MESSAGE1 = "ATK DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Physical resistance"
+    },
+    [2064545] = {
+        HP0_MESSAGE1 = "Photon Breath: Cancels DMG Negation",
+        HP20_MESSAGE1 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Physical resistance DOWN",
+        HP50_MESSAGE2 = "Magic & CRI resistance",
+        SKILL_MESSAGE1 = "ATK DOWN",
+        SKILL_MESSAGE2 = "Faints units except the Leader",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "Physical resistance",
+        START_MESSAGE3 = "Accuracy DOWN for low HP unit"
+    },
+    [2064546] = {
+        BREAK_MESSAGE1 = "Party HP heal effect UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        SKILL_MESSAGE1 = "Party Paralysis resistance DOWN",
+        START_MESSAGE1 = "Reflection & Lifesteal resistance",
+        START_MESSAGE2 = "Party HP heal effect UP for every Break"
+    },
+    [2064560] = {
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Boss’ DMG DOWN by # of Poison, Burn, Blind, & Disease instance",
+        START_MESSAGE3 = "Periodic Status Ailment RES. UP, paused with CRI DMG"
+    },
+    [2064565] = {
+        HP20_MESSAGE1 = "HP recovery amount DOWN",
+        HP20_MESSAGE2 = "Status Ailment resistance UP",
+        HP40_MESSAGE1 = "HP recovery amount DOWN",
+        HP40_MESSAGE2 = "Action speed UP",
+        HP60_MESSAGE1 = "HP recovery amount DOWN",
+        HP60_MESSAGE2 = "Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "HP recovery amount DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Boss’ DMG DOWN by # of Poison, Burn, Blind, & Disease instance",
+        START_MESSAGE3 = "Periodic Status Ailment RES. UP, paused with CRI DMG",
+        START_MESSAGE4 = "Shield & DMG Negation canceled",
+        START_MESSAGE5 = "DMG taken DOWN During Arts"
+    },
+
     [2064960] = {
         DEAD_MESSAGE1 = "No...",
         HP50_MESSAGE1 = "Let us pray.",
@@ -8409,6 +9097,10 @@ _M.ENEMIES = {
         START_MESSAGE2 = "DMG from Demon units UP",
         START_MESSAGE3 = "DMG from Light & Dark units UP",
         START_MESSAGE4 = "Arts gauge DOWN & Reflection resistance"
+    },
+    [2064990] = {
+        START_MESSAGE1 = "Super recovery",
+        START_MESSAGE2 = "Ten-Sura Crossover units' DMG UP"
     },
 
     [2065460] = {
@@ -8497,6 +9189,36 @@ _M.ENEMIES = {
         HP50_MESSAGE1 = "No hard feelings.",
         START_MESSAGE1 = "The hunt begins!"
     },
+    
+    [2067060] = {
+        DEAD_MESSAGE1 = "How can this be...?",
+        HP50_MESSAGE1 = "I will not be contained.",
+        START_MESSAGE1 = "Let us begin."
+    },
+    [2067065] = {
+        DEAD_MESSAGE1 = "How can this be...?",
+        HP50_MESSAGE1 = "O multitude of wills...",
+        START_MESSAGE1 = "Let us begin."
+    },
+    [2067070] = {
+        DEAD_MESSAGE1 = "The stars are falling...",
+        HP1_MESSAGE1 = "Arrive with the stars...",
+        HP1_MESSAGE2 = "Memories of disaster, return anew...",
+        HP50_MESSAGE1 = "O multitude of wills...",
+        HP50_MESSAGE2 = "Unseal the forbidden...",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from Human units UP",
+        START_MESSAGE3 = "DMG from Light units UP",
+        START_MESSAGE4 = "Let us begin.",
+        START_WAVE_MESSAGE1 = "Actions change depending on Party attack speed"
+    },
+    [2067075] = {
+        DEAD_MESSAGE1 = "Wait, what?!",
+        ICE_MESSAGE1 = "Ahaha, you're frozen stiff!",
+        ICE_MESSAGE2 = "Selia dropped her guard! (DEF DOWN)",
+        START_MESSAGE1 = "I'm Selia!"
+    },
+
     [2067360] = {
         DEAD_MESSAGE1 = "Guh...hah...",
         HP50_MESSAGE1 = "As if in flight! As if in flight!",
@@ -8557,6 +9279,66 @@ _M.ENEMIES = {
     [2067690] = {
         START_MESSAGE1 = "Super recovery",
         START_MESSAGE2 = "Rurouni Kenshin Crossover units' DMG UP"
+    },
+
+    [2068360] = {
+        DEAD_MESSAGE1 = "I said...wait...",
+        HP50_MESSAGE1 = "I put pen to page.",
+        START_MESSAGE1 = "I play seriously.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2068370] = {
+        DEAD_MESSAGE1 = "I said...wait...",
+        HP50_MESSAGE1 = "I put pen to page.",
+        START_MESSAGE1 = "I play seriously.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2068380] = {
+        DEAD_MESSAGE1 = "I said...wait...",
+        FIRSTSKILL_MESSAGE1 = "Let's jump to the last chapter!",
+        HP20_MESSAGE2 = "Literary Fragment...",
+        HP20_MESSAGE3 = "DMG UP",
+        HP50_MESSAGE1 = "I put pen to page.",
+        SKILL5_MESSAGE1 = "Freeze resistance DOWN",
+        START_MESSAGE1 = "I play seriously.",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "DMG from Human & Water units UP",
+        START_MESSAGE4 = "CRI rate to Frozen units UP",
+        START_MESSAGE5 = "DMG taken UP when Frozen"
+    },
+    [2068390] = {
+        DEAD_MESSAGE1 = "You're pretty good.",
+        HP20_MESSAGE1 = "I'll take you with me.",
+        START_MESSAGE1 = "Do you hate the cold?"
+    },
+
+    [2068560] = {
+        DEAD_MESSAGE1 = "If I fall, then the academy will...",
+        HP60_MESSAGE1 = "Burn this into your eyes. It's the light of justice!",
+        START_MESSAGE1 = "Rules are harder than diamond!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2068570] = {
+        DEAD_MESSAGE1 = "If I fall, then the academy will...",
+        HP60_MESSAGE1 = "Burn this into your eyes. It's the light of justice!",
+        START_MESSAGE1 = "Rules are harder than diamond!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2068580] = {
+        DEAD_MESSAGE1 = "If I fall, then the academy will...",
+        HP30_MESSAGE1 = "Regulation Number 100!",
+        HP30_MESSAGE2 = "DMG & Arts gauge filling speed UP",
+        HP70_MESSAGE1 = "Burn this into your eyes. It's the light of justice!",
+        HP70_MESSAGE2 = "Magic resistance",
+        START_MESSAGE1 = "Rules are harder than diamond!",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "Light resistance",
+        START_MESSAGE4 = "DMG from Spirit & Dark units UP"
+    },
+    [2068590] = {
+        DEAD_MESSAGE1 = "Shoot...",
+        HP20_MESSAGE1 = "My name's Menas!",
+        START_MESSAGE1 = "Sure, let's see you try."
     },
 
     [2068860] = {
@@ -8929,6 +9711,791 @@ _M.ENEMIES = {
         SUMMON_MESSAGE3 = "Gaia Wyrm joined",
         SUMMON_MESSAGE4 = "Gold Wyrm joined",
         SUMMON_MESSAGE5 = "Violet Wyrm joined"
+    },
+    
+    [2076060] = {
+        DEAD_MESSAGE1 = "Everyone, I'm sorry.",
+        HP30_MESSAGE1 = "That is what I believe.",
+        START_MESSAGE1 = "Whew, take a deep breath.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2076070] = {
+        DEAD_MESSAGE1 = "Everyone, I'm sorry.",
+        HP30_MESSAGE1 = "That is what I believe.",
+        START_MESSAGE1 = "Whew, take a deep breath.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2076080] = {
+        DEAD_MESSAGE1 = "However many times I fall, I will stand up again.",
+        HP20_MESSAGE1 = "To fulfill that one wish...",
+        HP20_MESSAGE2 = "Physical resistance UP",
+        HP60_MESSAGE1 = "No matter what sins I carry...",
+        HP60_MESSAGE2 = "DEF UP",
+        SKILL_MESSAGE1 = "Party MAX HP DOWN",
+        START_MESSAGE1 = "Now, let's begin.",
+        START_MESSAGE2 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE3 = "DMG from Light & Dark units UP",
+        START_MESSAGE4 = "DMG from Human units UP"
+    },
+    [2076090] = {
+        DEAD_MESSAGE1 = "However many times I fall, I will stand up again.",
+        HP20_MESSAGE1 = "I'll keep fighting!",
+        HP20_MESSAGE2 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "To fulfill that one wish...",
+        HP50_MESSAGE2 = "DEF UP",
+        HP80_MESSAGE1 = "No matter what sins I carry...",
+        HP80_MESSAGE2 = "ATK UP",
+        SKILL_MESSAGE1 = "Party MAX HP DOWN",
+        START_MESSAGE1 = "Now, let's begin.",
+        START_MESSAGE2 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE3 = "DMG from Light, Dark, & Human units UP",
+        TG_MESSAGE1 = "Charging for Temporal Stasis: Canceled by Light DMG, Dark DMG, or Break.",
+        TG_MESSAGE2 = "Temporal Stasis canceled!",
+        TG_MESSAGE3 = "Let me teach you a magical girl's despair.",
+        TG_MESSAGE4 = "Arts gauge DOWN"
+    },
+    [2076360] = {
+        DEAD_MESSAGE1 = "Now you've got me annoyed!",
+        HP30_MESSAGE1 = "I'll show you all I got.",
+        START_MESSAGE1 = "Get a move on.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2076370] = {
+        DEAD_MESSAGE1 = "Will it end here?",
+        HP30_MESSAGE1 = "Everything I have, I stake on being a magical girl!",
+        START_MESSAGE1 = "Leave to me, I have energy to spare!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2076380] = {
+        DEAD_MESSAGE1 = "But I wanted to be cool...",
+        HP0_MESSAGE1 = "Tiro Finale!",
+        HP0_MESSAGE2 = "Party DEF DOWN",
+        HP0_MESSAGE3 = "DMG taken DOWN except from Human units",
+        HP50_MESSAGE1 = "I'm going to finish you right here!",
+        HP50_MESSAGE2 = "Party ATK DOWN",
+        HP50_MESSAGE3 = "DMG taken DOWN except from Human units",
+        START_MESSAGE1 = "I'll finish you off fast!",
+        START_MESSAGE2 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE3 = "DMG from Fire, Water, & Light units UP",
+        START_MESSAGE4 = "DMG from Human units UP"
+    },
+    [2076390] = {
+        START_MESSAGE1 = "Super recovery",
+        START_MESSAGE2 = "Puella Magi Madoka Magica crossover units' DMG UP"
+    },
+
+    [2078060] = {
+        BREAK_MESSAGE1 = "Break! Boss DEF DOWN sharply",
+        DEAD_MESSAGE1 = "How did I...?",
+        HP50_MESSAGE1 = "You're already trapped by my seal!",
+        START_MESSAGE1 = "I will resolve the incident in this world!",
+        START_MESSAGE2 = "DMG & Break DMG from Fire & Light units UP",
+        START_MESSAGE3 = "Use High Break power Equips to Break the Boss!"
+    },
+    [2078070] = {
+        DEAD_MESSAGE1 = "How did I...?",
+        HP50_MESSAGE1 = "Can you keep up with me?",
+        HP50_MESSAGE2 = "Fantasy Nature: DMG DOWN & penetrates DEF when active",
+        HP50_MESSAGE3 = "Defend with DMG taken DOWN Equips & Arts",
+        START_MESSAGE1 = "I will resolve the incident in this world!",
+        START_MESSAGE2 = "DMG from Fire & Light units UP"
+    },
+    [2078080] = {
+        DEAD_MESSAGE1 = "Shoot, I let my guard down...",
+        HP20_MESSAGE1 = "I can't believe you pushed me this far.",
+        HPTRIGGER_MESSAGE1 = "DMG UP",
+        START_MESSAGE1 = "Let's go full-throttle!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire & Light units UP"
+    },
+    [2078090] = {
+        DEAD_MESSAGE1 = "Shoot, I let my guard down...",
+        HP0_MESSAGE1 = "This is the real deal—my last trump card!",
+        HP0_MESSAGE2 = "HP DOWN to half ",
+        HP20_MESSAGE1 = "I can't believe you pushed me this far.",
+        HPTRIGGER_MESSAGE1 = "DMG & CRI resistance UP",
+        START_MESSAGE1 = "Let's go full-throttle!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire & Light units UP",
+        START_MESSAGE4 = "The lower the unit's HP, the more DMG taken",
+        START_MESSAGE5 = "Periodically lowers MAX HP, longer delay with higher total Party HP"
+    },
+    [2078096] = {
+        START_MESSAGE1 = "Super Recovery",
+        START_MESSAGE2 = "DMG taken UP from Touhou LostWord Crossover units"
+    },
+
+    [2078660] = {
+        DEAD_MESSAGE1 = "Eeek!",
+        HP50_MESSAGE1 = "Full power!",
+        START_MESSAGE1 = "The adorable warrior Zephyr is here!"
+    },
+    [2078670] = {
+        DEAD_MESSAGE1 = "I-I surrender!",
+        HP50_MESSAGE1 = "Ready! Fall, Black Star!",
+        HP50_MESSAGE2 = "Moon Beast Aura: DMG UP",
+        START_MESSAGE1 = "The strongest terror Zephyr is here!"
+    },
+    [2078680] = {
+        DEAD_MESSAGE1 = "Impressive...",
+        HP50_MESSAGE1 = "Let us dance.",
+        HP5_MESSAGE1 = "Ama-no-Yuraragi!",
+        HP5_MESSAGE2 = "%d DMG to %s",
+        SKILL2_MESSAGE1 = "Reverse Arts gauge auto-fill",
+        SKILL_MESSAGE1 = "Inflicts Bleed on unit with most accumulated DMG",
+        START_MESSAGE1 = "I'll face you.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES."
+    },
+    [2078690] = {
+        DEAD_MESSAGE1 = "You're...good!",
+        HP0_MESSAGE1 = "Ama-no-Yuraragi, race across land and sky.",
+        HP0_MESSAGE2 = "%d DMG to %s",
+        HP20_MESSAGE1 = "White Dragon, cry out.",
+        HP20_MESSAGE2 = "Evasion rate UP",
+        HP50_MESSAGE1 = "Let us dance.",
+        HP50_MESSAGE2 = "Physical resistance UP",
+        HP80_MESSAGE1 = "Go, Ama-no-Yuraragi.",
+        HP80_MESSAGE2 = "CRI DMG UP",
+        RAGE_MESSAGE1 = "Ama-no-Yuraragi manifested: Canceled by Break or time",
+        RAGE_MESSAGE2 = "Action patterns changed & Action speed UP",
+        RAGE_MESSAGE3 = "Negates CRI DMG, CRI rate UP sharply",
+        SKILL2_MESSAGE1 = "Reverse Arts gauge auto-fill",
+        SKILL6_MESSAGE1 = "Inflicts Bleed on unit with most accumulated DMG",
+        START_MESSAGE1 = "I'll face you.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "Ama-no-Yuraragi manifests with enough DMG",
+        START_MESSAGE4 = "CRI DMG increases manifestation speed"
+    },
+
+    [2078860] = {
+        DEAD_MESSAGE1 = "Ooh, I can still jump.",
+        HP50_MESSAGE1 = "I won't allow this.",
+        START_MESSAGE1 = "Time for the BBB!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2078870] = {
+        DEAD_MESSAGE1 = "Ooh, I can still jump.",
+        HP50_MESSAGE1 = "Time to get sparkly!",
+        HP50_MESSAGE2 = "Evasion rate UP during Drago Stars",
+        SKILL_MESSAGE1 = "ATK UP",
+        START_MESSAGE1 = "Time for the BBB!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2078880] = {
+        DEAD_MESSAGE1 = "That was fun!",
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP25_MESSAGE1 = "I always go fancy!",
+        HP25_MESSAGE2 = "%s resistance UP",
+        HP25_MESSAGE3 = "Beelze-Vortex: DMG Negation canceled & Lifesteal",
+        HP75_MESSAGE1 = "It's time for the climax!",
+        HP75_MESSAGE2 = "ATK & DEF UP",
+        START_MESSAGE1 = "Let the festival begin!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire, Dark, & Demon units UP",
+        START_MESSAGE4 = "DMG taken UP by # of units' Elements in party"
+    },
+    [2078890] = {
+        DEAD_MESSAGE1 = "That was fun!",
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP25_MESSAGE1 = "It's time for the finale!",
+        HP25_MESSAGE2 = "Arts gauge filling speed UP",
+        HP25_MESSAGE3 = "Beelze-Vortex: DMG Negation canceled & Lifesteal",
+        HP50_MESSAGE1 = "I always go fancy!",
+        HP50_MESSAGE2 = "%s resistance UP",
+        HP50_MESSAGE3 = "%s temporarily immobilized",
+        HP75_MESSAGE1 = "It's time for the climax!",
+        HP75_MESSAGE2 = "ATK & DEF UP",
+        START_MESSAGE1 = "Let the festival begin!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire, Dark, & Demon units UP",
+        START_MESSAGE4 = "DMG taken UP by # of units' Elements in party",
+        START_MESSAGE5 = "Accuracy DOWN for unit with most accumulated DMG"
+    },
+    [2078896] = {
+        DEAD_MESSAGE1 = "I-I wasn't supposed to be the loser!",
+        FRIEND_DEAD_MESSAGE1 = "Defeated %s Mohldora(s)",
+        FRIEND_DEAD_MESSAGE2 = "Unit's MAX HP %d UP",
+        HP0_MESSAGE1 = "Shield & DMG Negation canceled",
+        HP20_MESSAGE1 = "I need a breather! Get 'em, scrubs!",
+        HP20_MESSAGE2 = "MAX HP UP by # of Mohldoras defeated",
+        HP20_MESSAGE3 = "Ends with time or by defeating enough enemies",
+        HP60_MESSAGE1 = "DMG Absorption",
+        SKILL_MESSAGE1 = "Forced Vitasap on Leader",
+        SKILL_MESSAGE2 = "Forced Vitasap on other units",
+        SKILL_MESSAGE3 = "Not too shabby! I'll go hard, too!",
+        START_MESSAGE1 = "I wanna see what you losers are made of!",
+        START_MESSAGE2 = "Vitasap: HP & DEF DOWN effect stronger with duration",
+        START_MESSAGE3 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE4 = "DMG taken UP for each Poison instance",
+        START_MESSAGE5 = "DMG from Demon units UP",
+        RAGE = "Rage mode"
+    },
+
+    [2078060] = {
+        BREAK_MESSAGE1 = "Break! Boss DEF DOWN sharply",
+        DEAD_MESSAGE1 = "How did I...?",
+        HP50_MESSAGE1 = "You're already trapped by my seal!",
+        START_MESSAGE1 = "I will resolve the incident in this world!",
+        START_MESSAGE2 = "Break DMG from Fire & Light units UP",
+        START_MESSAGE3 = "Use High Break power Equips to Break the Boss!"
+    },
+    [2078070] = {
+        DEAD_MESSAGE1 = "How did I...?",
+        HP50_MESSAGE1 = "Can you keep up with me?",
+        HP50_MESSAGE2 = "Fantasy Nature: DMG DOWN & penetrates DEF when active",
+        HP50_MESSAGE3 = "Defend with DMG taken DOWN Equips & Arts",
+        START_MESSAGE1 = "I will resolve the incident in this world!",
+    },
+    [2078080] = {
+        DEAD_MESSAGE1 = "Shoot, I let my guard down...",
+        HP20_MESSAGE1 = "I can't believe you pushed me this far.",
+        HPTRIGGER_MESSAGE1 = "DMG UP",
+        START_MESSAGE1 = "Let's go full-throttle!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire & Light units UP"
+    },
+    [2078090] = {
+        DEAD_MESSAGE1 = "Shoot, I let my guard down...",
+        HP0_MESSAGE1 = "This is the real deal—my last trump card!",
+        HP0_MESSAGE2 = "HP DOWN to half ",
+        HP20_MESSAGE1 = "I can't believe you pushed me this far.",
+        HPTRIGGER_MESSAGE1 = "DMG & CRI resistance UP",
+        START_MESSAGE1 = "Let's go full-throttle!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Fire & Light units UP",
+        START_MESSAGE4 = "The lower the unit's HP, the more DMG taken",
+        START_MESSAGE5 = "Periodically lowers MAX HP, longer delay with higher total Party HP"
+    },
+    [2078096] = {
+        START_MESSAGE1 = "Super Recovery",
+        START_MESSAGE2 = "DMG taken UP from Touhou LostWord Crossover units"
+    },
+    
+    [2078360] = {
+        DEAD_MESSAGE1 = "How...shameful...",
+        HP50_MESSAGE1 = "I cut the heavens. I cut reason. I even cut time itself.",
+        START_MESSAGE1 = "If they approach me, I'll cut them! Even if they don't, I'll cut them!"
+    },
+    [2078370] = {
+        DEAD_MESSAGE1 = "How...shameful...",
+        HP50_MESSAGE1 = "The culmination of all my training.",
+        START_MESSAGE1 = "If they approach me, I'll cut them! Even if they don't, I'll cut them!"
+    },
+    [2078380] = {
+        DEAD_MESSAGE1 = "Ahh, I lost...",
+        HP30_MESSAGE1 = "When the never-blooming cherry blossom tree finally blooms...",
+        HP70_MESSAGE1 = "Butterflies with no stingers, no venoms...",
+        START_MESSAGE1 = "Where will the winds take us?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Earth & Dark units UP",
+        START_MESSAGE4 = "HP auto-recovery"
+    },
+    [2078390] = {
+        DEAD_MESSAGE1 = "Ahh, I lost...",
+        HP0_MESSAGE1 = "The true return of the soul and death will manifest.",
+        HP0_MESSAGE2 = "Leave this to me!",
+        HP0_MESSAGE3 = "Yuyuko's action pattern changed",
+        HP30_MESSAGE1 = "They still pierce",
+        HP30_MESSAGE2 = "through the soul.",
+        HP30_MESSAGE3 = "Halves the most MAX HP unit's HP",
+        HP70_MESSAGE1 = "Butterflies with no stingers, no venoms...",
+        HP70_MESSAGE2 = "DEF UP",
+        START_MESSAGE1 = "Where will the winds take us?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Earth & Dark units UP",
+        START_MESSAGE4 = "HP auto-recovery"
+    },
+    [2078391] = {
+        DEAD_MESSAGE1 = "How...shameful..."
+    },
+    [2078396] = {
+        DBUFFREC_MESSAGE1 = "Poison reduction rate UP",
+        DBUFFREC_MESSAGE2 = "Paralysis reduction rate UP",
+        DBUFFREC_MESSAGE3 = "Blind reducetion rate UP",
+        DBUFFREC_MESSAGE4 = "Disease reduction rate UP",
+        DBUFFREC_MESSAGE5 = "Burn reduction rate UP",
+        HP0_MESSAGE1 = "DMG negation canceled",
+        HP20_MESSAGE1 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Belgiras' true nature has been unleashed!: CRI rate UP",
+        HP50_MESSAGE2 = "Summons Ragvelon after certain period of time: Accelerates by Status Ailment",
+        SKILL_MESSAGE1 = "DEF DOWN significantly!",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG to Boss UP after certain period of time: Accelerates by Status Ailment",
+        START_MESSAGE3 = "DMG taken UP from Touhou LostWord Crossover units",
+        SUMMON_MESSAGE1 = "Ragvelon: Physical resistance"
+    },
+
+    [2079260] = {
+        DEAD_MESSAGE1 = "We've been caught horribly off-guard.",
+        HP50_MESSAGE1 = "Should I cook you to well-done?",
+        START_MESSAGE1 = "I'll handle it.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2079270] = {
+        DEAD_MESSAGE1 = "What tremendous magic power...",
+        HP50_MESSAGE1 = "We're looking to start a war.",
+        HP50_MESSAGE2 = "Burning units' DMG taken UP",
+        START_MESSAGE1 = "I'll handle it.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance",
+        START_MESSAGE3 = "DMG taken DOWN during Arts up to limited # of uses"
+    },
+    [2079280] = {
+        DEAD_MESSAGE1 = "Is it my fault for being so weak?",
+        HP20_MESSAGE1 = "I don't even need to get angry.",
+        HP20_MESSAGE2 = "Further Evasion rate & Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "I'll show you ",
+        HP80_MESSAGE2 = "why I'm called a hunter.",
+        HP80_MESSAGE3 = "Evasion rate UP",
+        SKILL_MESSAGE1 = "ATK UP!",
+        SKILL_MESSAGE2 = "DEF UP!",
+        SKILL_MESSAGE3 = "DMG UP!",
+        SKILL_MESSAGE4 = "CRI rate UP!",
+        SKILL_MESSAGE5 = "DMG reduction UP!",
+        START_MESSAGE1 = "The hunt begins now!",
+        START_MESSAGE2 = "Reflection, Lifesteal, Arts gauge DOWN, & Poison RES.",
+        START_MESSAGE3 = "DMG from Fire & Dark units UP",
+        START_MESSAGE4 = "Stats boosted every time Skill is used"
+    },
+    [2079290] = {
+        DEAD_MESSAGE1 = "Is my strength still not enough?",
+        HP0_MESSAGE1 = "I am not going to die here!",
+        HP0_MESSAGE2 = "Action spd, Arts gauge fill spd, & HP heal effect from Skill UP",
+        HP0_MESSAGE3 = "Break resistance DOWN",
+        HP0_MESSAGE4 = "Avoids KO when not in Break",
+        HP1_MESSAGE1 = "I don't even need to get angry to kill.",
+        HP1_MESSAGE2 = "Action speed & HP heal effect from Skill UP",
+        SKILL_MESSAGE1 = "ATK UP!",
+        SKILL_MESSAGE2 = "DEF UP!",
+        SKILL_MESSAGE3 = "DMG UP!",
+        SKILL_MESSAGE4 = "CRI rate UP!",
+        SKILL_MESSAGE5 = "DMG reduction UP!",
+        START_MESSAGE1 = "The hunt begins now!",
+        START_MESSAGE2 = "Reflection, Lifesteal, Arts gauge DOWN, Poison, & Break RES.",
+        START_MESSAGE3 = "DMG from Fire & Dark units UP",
+        START_MESSAGE4 = "Stats boosted every time Skill is used"
+    },
+    
+    [2079860] = {
+        DEAD_MESSAGE1 = "I'm a failure as an S-Rank...",
+        HP50_MESSAGE1 = "The people call me by this name:",
+        HP50_MESSAGE2 = "The Dancer.",
+        START_MESSAGE1 = "I won't allow any casualties.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2079870] = {
+        DEAD_MESSAGE1 = "Ugh, it stinks.",
+        HP50_MESSAGE1 = "I can't be constantly covering my nose on the battlefield!",
+        HP50_MESSAGE2 = "Action speed UP",
+        START_MESSAGE1 = "I won't allow any casualties.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2079880] = {
+        DEAD_MESSAGE1 = "That might've been a fluke.",
+        HP10_MESSAGE1 = "ATK UP",
+        HP50_MESSAGE1 = "Good pressure!",
+        HP50_MESSAGE2 = "Sung Jinwoo joined",
+        HP50_MESSAGE3 = "Attacks periodically",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG from Light & Dark units UP"
+    },
+    [2079896] = {
+        START_MESSAGE1 = "Super recovery",
+        START_MESSAGE2 = "Solo Leveling Crossover units' DMG UP"
+    },
+
+    [2081760] = {
+        START_MESSAGE1 = "Magic & Arts gauge DOWN resistance",
+        HP50_MESSAGE1 = "Rage mode: CRI rate UP",
+    },
+    [2081770] = {
+        START_MESSAGE1 = "Magic & Arts gauge DOWN resistance",
+        HP50_MESSAGE1 = "Rage mode: CRI rate UP",
+    },
+    [2081780] = {
+        START_MESSAGE1 = "Are you an E-Factor Holder?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Human & Dark units UP",
+        START_MESSAGE4 = "Evasion rate UP: Evasion rate DOWN with Equip usage",
+        ATTACK3_MESSAGE1 = "DMG UP",
+        HP50_MESSAGE1 = "It's time to cast judgment.",
+        HP50_MESSAGE2 = "Action speed UP",
+        DEAD_MESSAGE1 = "I must pull back..."
+    },
+    [2081790] = {
+        START_MESSAGE1 = "Are you an E-Factor Holder?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Human & Dark units UP",
+        START_MESSAGE4 = "Evasion rate UP: Evasion rate DOWN with Equip usage",
+        ATTACK3_MESSAGE1 = "DMG UP",
+        HP50_MESSAGE1 = "On this day...I will kill you.",
+        HP50_MESSAGE2 = "Action speed UP",
+        HP0_MESSAGE1 = "A bullet created to kill.",
+        HP0_MESSAGE2 = "ATK, DEF, & Arts gauge filling speed UP",
+        HP0_MESSAGE3 = "Activates Origin Bullet after time limit",
+        TIMER_MESSAGE1 = "A bullet created to kill.",
+        DEAD_MESSAGE1 = "My punishment for taking you lightly."
+    },
+
+    [2082760] = {
+        DEAD_MESSAGE1 = "Wipe out...",
+        HP50_MESSAGE1 = "This is the wave I've been waiting for!",
+        START_MESSAGE1 = "Can you hang with me?",
+        START_MESSAGE2 = "I'm so excited!"
+    },
+    [2082763] = {
+        DEAD_MESSAGE1 = "I'm tired...",
+        SKILL2_MESSAGE1 = "Skill CT speed UP significantly"
+    },
+    [2082770] = {
+        DEAD_MESSAGE1 = "Ouch, I overheated!",
+        HP50_MESSAGE1 = "Come on!",
+        HP50_MESSAGE2 = "Great Granadiaaaa!",
+        START_MESSAGE1 = "Rosetta Arm, activate!",
+        START_MESSAGE2 = "Whenever you're ready."
+    },
+    [2082773] = {
+        DEAD_MESSAGE1 = "I think...I played too much..."
+    },
+    [2082780] = {
+        DEAD_MESSAGE1 = "We screwed up!",
+        HP50_MESSAGE1 = "Massive magic release!",
+        HP50_MESSAGE2 = "Massive magic release!",
+        SKILL3_MESSAGE1 = "HP recovery",
+        SKILL4_MESSAGE1 = "ATK & DEF UP",
+        START_MESSAGE1 = "The magical girls are here!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Human & Fire units UP",
+        START_MESSAGE4 = "Burning United Heart: Effect UP with # of uses"
+    },
+    [2082790] = {
+        SKILL5_MESSAGE1 = "Hmph, it's about time to end this.",
+        START_MESSAGE1 = "Who dares stand in my way?",
+        START_MESSAGE2 = "Freeze RES. DOWN, Knocked out by being Frozen",
+        START_MESSAGE3 = "KO'd after certain period of time",
+        START_MESSAGE4 = "Arts gauge & CT spd UP significantly"
+    },
+    [2082795] = {
+        DEAD_MESSAGE1 = "......",
+        START_MESSAGE1 = "......"
+    },
+
+    [2083060] = {
+        DEAD_MESSAGE1 = "I...can't...",
+        HP50_MESSAGE1 = "Scepter of Prima Ether.",
+        SKILL4_MESSAGE1 = "DMG UP",
+        START_MESSAGE1 = "Let's go, Mercurius Sapphire.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2083070] = {
+        DEAD_MESSAGE1 = "I...can't...",
+        HP50_MESSAGE1 = "Twinkling stars...",
+        SKILL4_MESSAGE1 = "DMG UP",
+        SKILL5_MESSAGE1 = "Auréole Stellaire Splendeur: Ignores DEF",
+        START_MESSAGE1 = "Let's go, Mercurius Sapphire.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2083080] = {
+        DEAD_MESSAGE1 = "I...failed...",
+        HP50_MESSAGE1 = "Crest Blade...",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG from Human & Light units UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE4 = "Target's DMG DOWN & other units DMG UP",
+        START_MESSAGE5 = "DMG taken UP by # of units' Elements in party"
+    },
+    [2083090] = {
+        DEAD_MESSAGE1 = "Aaaaah!",
+        HP30_MESSAGE1 = "Sever fate itself!",
+        HP30_MESSAGE2 = "Arts gauge filling speed UP",
+        HP60_MESSAGE1 = "I'll give it a try!",
+        SKILL3_MESSAGE1 = "Sky Light: units' Accuracy DOWN",
+        SKILL4_MESSAGE1 = "Terra Master: units' ATK DOWN",
+        SKILL5_MESSAGE1 = "Dark Bringer: units' CRI resistance DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG from Human & Light units UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG",
+        START_MESSAGE4 = "Target's DMG DOWN & other units DMG UP",
+        START_MESSAGE5 = "DMG taken UP by # of units' Elements in party"
+    },
+    [2083460] = {
+        DEAD_MESSAGE1 = "How could you...to a lady?!",
+        HP50_MESSAGE1 = "I'll show you what I'm made of.",
+        START_MESSAGE1 = "You'll become rust on Zanketsu.",
+        START_MESSAGE2 = "Burn & Arts gauge DOWN resistance"
+    },
+    [2083470] = {
+        DEAD_MESSAGE1 = "Aaaaaah!",
+        HP50_MESSAGE1 = "Time I get a little serious.",
+        START_MESSAGE1 = "You'll become rust on Zanketsu.",
+        START_MESSAGE2 = "Burn & Arts gauge DOWN resistance"
+    },
+    [2083480] = {
+        BREAK_MESSAGE1 = "Tch!",
+        BREAK_MESSAGE2 = "Skill/Equip CT speed DOWN canceled",
+        DEAD_MESSAGE1 = "Gaaaaah!",
+        HP50_MESSAGE1 = "I'm tired of seeing your moves.",
+        SKILL3_MESSAGE1 = "Skill/Equip CT speed DOWN: Canceled by Break",
+        START_MESSAGE1 = "Trace on.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG & Break DMG from Human units UP",
+        START_MESSAGE4 = "Super Arts activates periodically: Delayed with CRI DMG"
+    },
+    [2083496] = {
+        START_MESSAGE1 = "Super-recovery",
+        START_MESSAGE2 = "PRISMA☆ILLYA units' DMG UP"
+    },
+
+    [2074160] = {
+        DEAD_MESSAGE1 = "Crap...",
+        HP50_MESSAGE1 = "I'll show you how we catch our prey.",
+        START_MESSAGE1 = "It's time to hunt.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2074170] = {
+        DEAD_MESSAGE1 = "Crap...",
+        HP50_MESSAGE1 = "I'll show you how we catch our prey.",
+        START_MESSAGE1 = "It's time to hunt.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2074180] = {
+        CHARGE_MESSAGE1 = "Deal enough Earth DMG in 10s to release your ally",
+        DEAD_MESSAGE1 = "You withstood my Zanketsu...?",
+        HP30_MESSAGE1 = "Arts gauge filling speed UP",
+        HP30_MESSAGE2 = "Chains of collapse, heed my call.",
+        HP60_MESSAGE1 = "Action speed UP",
+        HP60_MESSAGE2 = "Chains of collapse, heed my call.",
+        SKILL7_MESSAGE1 = "Failed to cancel: All allies are Fainted",
+        SKILL7_MESSAGE2 = "Canceled!: Boss is Fainted",
+        START_MESSAGE1 = "I'll eliminate all who threaten our lord!",
+        START_MESSAGE2 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE3 = "DMG from Beast units UP",
+        START_MESSAGE4 = "DMG from Earth units UP"
+    },
+    [2074190] = {
+        SKILL13_MESSAGE1 = "Protective Water Stance",
+        SKILL14_MESSAGE1 = "Heavenly Water Stance",
+        START_MESSAGE1 = "Arts gauge DOWN & Reflection resistance",
+        START_MESSAGE2 = "DMG from Beast & Earth units UP"
+    },
+
+    [2020031] = {
+        HP100_MESSAGE1 = "Magic resistance UP",
+        HP20_MESSAGE1 = "Action speed UP",
+        HP40_MESSAGE1 = "Evasion rate UP",
+        HP60_MESSAGE1 = "DMG UP",
+        HP80_MESSAGE1 = "Arts gauge filling speed UP"
+    },
+    [2020037] = {
+        HP100_MESSAGE1 = "Magic resistance UP",
+        HP20_MESSAGE1 = "Action speed UP",
+        HP40_MESSAGE1 = "Evasion rate UP",
+        HP60_MESSAGE1 = "DMG UP",
+        HP80_MESSAGE1 = "Arts gauge filling speed UP"
+    },
+    [2020043] = {
+        HP100_MESSAGE1 = "Magic resistance UP",
+        HP20_MESSAGE1 = "Action speed UP",
+        HP40_MESSAGE1 = "Evasion rate UP",
+        HP60_MESSAGE1 = "DMG UP",
+        HP80_MESSAGE1 = "Arts gauge filling speed UP"
+    },
+    [2020049] = {
+        HP30_MESSAGE1 = "I can still fight! I'll never concede!",
+        HP30_MESSAGE2 = "DMG UP",
+        HP50_MESSAGE1 = "Do you think that'll stop me?",
+        HP70_MESSAGE1 = "I must push further!",
+        HP70_MESSAGE2 = "Action speed UP",
+        START_MESSAGE1 = "Salyssa, commencing charge!"
+    },
+
+    [2081360] = {
+        DEAD_MESSAGE1 = "I was...careless...",
+        HP50_MESSAGE1 = "Consider this my breakup letter.",
+        HP50_MESSAGE2 = "Status Ailment resistance DOWN",
+        START_MESSAGE1 = "Let's do our best and finish this.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2081370] = {
+        DEAD_MESSAGE1 = "I was...careless...",
+        HP50_MESSAGE1 = "I won't be defeated.",
+        SKILL3_MESSAGE1 = "Status Ailment resistance DOWN",
+        START_MESSAGE1 = "Let's do our best and finish this.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2081380] = {
+        DEAD_MESSAGE1 = "How bothersome.",
+        HP50_MESSAGE1 = "I did what was right.",
+        HP50_MESSAGE2 = "DMG UP",
+        START_MESSAGE1 = "I accept as a knight.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from units with 50% or more HP UP",
+        START_MESSAGE4 = "DMG from units with below 50% HP DOWN",
+        START_MESSAGE5 = "DMG from Human, God, & Demon units UP"
+    },
+    [2081390] = {
+        DEAD_MESSAGE1 = "How bothersome.",
+        HP0_5_MESSAGE1 = "If we retreat, the threat will remain.",
+        HP0_5_MESSAGE2 = "Evasion rate & DMG UP",
+        HP0_MESSAGE1 = "Should we turn back?",
+        HP0_MESSAGE2 = "Evasion & CRI rates UP",
+        HP1_MESSAGE1 = "Divine Protection of the Phoenix.",
+        HP1_MESSAGE2 = "ATK & DEF UP",
+        HP50_MESSAGE1 = "I did what was right. In doing so, I have no regrets.",
+        HP50_MESSAGE2 = "DMG & Evasion rate UP",
+        SKILL3_MESSAGE1 = "%d DMG",
+        START_MESSAGE1 = "I accept as a knight.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from units with 50% or more HP UP",
+        START_MESSAGE4 = "DMG from units with below 50% HP DOWN",
+        START_MESSAGE5 = "DMG from Human, God, & Demon units UP"
+    },
+
+    [2081560] = {
+        DEAD_MESSAGE1 = "This is all my fault...",
+        HP50_MESSAGE1 = "Letting my Sister protect me all the time shames me as a maid!",
+        SKILL2_MESSAGE1 = "No one else needs to get hurt anymore!",
+        SKILL2_MESSAGE2 = "Ice Barrier: Negates some DMG for certain period of time",
+        START_MESSAGE1 = "This is also how a maid behaves.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2081570] = {
+        DEAD_MESSAGE1 = "This is all my fault...",
+        HP50_MESSAGE1 = "I'll fight with all my power!",
+        SKILL2_MESSAGE1 = "No one else needs to get hurt anymore!",
+        SKILL2_MESSAGE2 = "Ice Barrier: Negates some DMG for certain period of time",
+        START_MESSAGE1 = "This is also how a maid behaves.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2081580] = {
+        BREAK_MESSAGE1 = "Break!",
+        BREAK_MESSAGE2 = "You're so mean.",
+        BREAK_MESSAGE3 = "Status Ailment resistance UP",
+        DEAD_MESSAGE1 = "I'm wounded...",
+        HP50_MESSAGE1 = "I'm a very, very evil magic user.",
+        HP50_MESSAGE2 = "Magic DMG UP",
+        SKILL5_MESSAGE1 = "All I want is a front-row seat to the story you will write.",
+        SKILL5_MESSAGE2 = "Enemy & Ally: HP auto-recovery & Arts gauge auto-fill",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG from Human, God, & Demon units UP",
+        START_MESSAGE3 = "Player units' Status Ailment resistance UP during Break",
+        START_MESSAGE4 = "DMG from enemy with Status Ailment DOWN"
+    },
+    [2081596] = {
+        START_MESSAGE1 = "Super-recovery",
+        START_MESSAGE2 = "Re:ZERO units DMG UP"
+    },
+
+    [2085760] = {
+        DEAD_MESSAGE1 = "I'm defeated! You're quite strong!",
+        HP50_MESSAGE1 = "This will be intense!",
+        START_MESSAGE1 = "Happy Halloween!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES."
+    },
+    [2085770] = {
+        DEAD_MESSAGE1 = "I'm defeated! You're quite strong!",
+        HP50_MESSAGE1 = "This will be intense!",
+        START_MESSAGE1 = "Happy Halloween!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "Trick: units with below 50% HP, Treat: units with 50% or more HP",
+        TREAT_MESSAGE1 = "Happy Halloween!",
+        TREAT_MESSAGE2 = "Treat: CRI rate UP for units with 50% or more HP",
+        TRICK_MESSAGE1 = "Get ready for a trick!",
+        TRICK_MESSAGE2 = "Trick: Curses units with HP below 50%"
+    },
+    [2085780] = {
+        DEAD_MESSAGE1 = "I'm defeated! You're quite strong!",
+        HP30_MESSAGE1 = "Here's my special holy attack!",
+        HP30_MESSAGE2 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "Happy Halloween!",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Light & Demon units UP",
+        START_MESSAGE4 = "Trick: units with below 80% HP, Treat: units with 80% or more HP",
+        TREAT_MESSAGE1 = "Happy Halloween!",
+        TREAT_MESSAGE2 = "Treat: CRI rate UP for units with 80% or more HP",
+        TRICK_MESSAGE1 = "Get ready for a trick!",
+        TRICK_MESSAGE2 = "Trick: Curses units with HP below 80%"
+    },
+    [2085790] = {
+        ANGER_MESSAGE1 = "Elpneumas is enraged: DMG, Action speed, & Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Physical & CRI resistance UP",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG from Light & Demon units UP",
+        START_MESSAGE3 = "Elpneumas: DMG taken (Except from Demons) DOWN",
+        START_MESSAGE4 = "Elpneumas' HP auto-recovery: Canceled by defeating Riviera",
+        START_MESSAGE5 = "Riviera: Negates DMG taken (except CRI)",
+        START_MESSAGE6 = "Voracity: Lifesteal & DMG UP to units with 80% or less HP"
+    },
+    [2085795] = {
+        DEAD_MESSAGE1 = "I got sloppy! Elpnuey, handle the rest!"
+    },
+    [2085796] = {
+        GENEN_MESSAGE1 = "Phantom Blaze: The longer Combustion lasts, the more Leader's HP is reduced",
+        HP0_MESSAGE1 = "Raging Meteohaze: Phantom Blaze Protection is canceled",
+        HP0_MESSAGE2 = "Inferno Vision: Negates Shield",
+        HP0_MESSAGE3 = "DMG Negation canceled",
+        HP0_MESSAGE4 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Phantom Blaze: The longer Combustion lasts, the more non-Leader units' HP is reduced",
+        HP50_MESSAGE2 = "Inferno Vision: Negates Shield",
+        HP50_MESSAGE3 = "Evasion rate & Break resistance UP",
+        SKILL5_MESSAGE1 = "Igniting Bellows: Negates Shield",
+        SKILL6_MESSAGE1 = "Flame Cry: Negates Shield",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "HP auto-recovery Killer",
+        START_MESSAGE3 = "Phantom Blaze Protection: DMG taken DOWN (Except during Break)"
+    },
+    [2086060] = {
+        DEAD_MESSAGE1 = "Fwahaha... That's enough for tonight...",
+        HP50_MESSAGE1 = "Servants, become my blade of conviction!",
+        START_MESSAGE1 = "Have at you, brave souls.",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance"
+    },
+    [2086070] = {
+        DEAD_MESSAGE1 = "Fwahaha... That's enough for tonight...",
+        HP50_MESSAGE1 = "Servants, become my blade of conviction!",
+        MOON_MESSAGE1 = "Darkness, devour my foes.",
+        START_MESSAGE1 = "Have at you, brave souls.",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "Absorbs inflicted DMG periodically"
+    },
+    [2086080] = {
+        DEAD_MESSAGE1 = "Fwahaha... That's enough for tonight...",
+        HP30_MESSAGE1 = "Shudder in the fathomless gloom.",
+        HP30_MESSAGE2 = "Draclair Saber: Absorbs inflicted DMG",
+        HP30_MESSAGE3 = "Arts gauge filling speed UP",
+        MOON_MESSAGE1 = "Darkness, devour my foes.",
+        START_MESSAGE1 = "Have at you, brave souls.",
+        START_MESSAGE2 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE3 = "DMG from Dark & Demon units UP",
+        START_MESSAGE4 = "Absorbs inflicted DMG periodically"
+    },
+    [2086090] = {
+        CURSE_MESSAGE1 = "True Nightmare: Canceled with enough DMG",
+        CURSE_MESSAGE2 = "Targets the unit inflicts highest DMG when charging True Nightmare",
+        HP20_MESSAGE1 = "The Titan activates Abyssal Blessing",
+        HP20_MESSAGE2 = "DMG, action speed, Arts gauge filling speed, & CRI RES. UP",
+        HP20_MESSAGE3 = "Dark resistance UP",
+        HP50_MESSAGE1 = "Evasion rate & Blind resistance UP",
+        HP80_MESSAGE1 = "Physical & Blind resistance UP",
+        LOSE_MESSAGE1 = "True Nightmare: Accuracy & CRI rate UP",
+        LOSE_MESSAGE2 = "DMG UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG from Dark & Demon units UP",
+        START_MESSAGE3 = "DMG taken UP during Blind",
+        WIN_MESSAGE1 = "True Nightmare canceled"
+    },
+    [2086096] = {
+        START_MESSAGE1 = "Super-recovery",
+        START_MESSAGE2 = "Halloween themed units' DMG UP"
     },
 
     [2052200] = {
@@ -9773,6 +11340,171 @@ _M.ENEMIES = {
         START_MESSAGE5 = "Arts gauge DOWN & Reflection resistance"
     },
 
+    [3204013] = {
+        DEAD_MESSAGE1 = "It looks like...you've awakened...",
+        HP20_MESSAGE1 = "A king knows not defeat!",
+        HP20_MESSAGE2 = "DMG & Arts gauge filling speed significantly UP",
+        HP70_MESSAGE1 = "Gaze upon the power of a king!",
+        HP70_MESSAGE2 = "DEF UP",
+        SKILL3_MESSAGE1 = "ATK & DMG taken UP",
+        START2_MESSAGE1 = "Ignores DEF",
+        START_MESSAGE1 = "Prepare yourself.",
+        START_MESSAGE2 = "Reflection & CRI resistance"
+    },
+    [3204014] = {
+        DEAD_MESSAGE1 = "It looks like...you've awakened...",
+        HP20_MESSAGE1 = "A king knows not defeat!",
+        HP20_MESSAGE2 = "DMG & Arts gauge filling speed significantly UP",
+        HP70_MESSAGE1 = "Gaze upon the power of a king!",
+        HP70_MESSAGE2 = "DEF UP",
+        SKILL3_MESSAGE1 = "ATK & DMG taken UP",
+        START2_MESSAGE1 = "Ignores DEF",
+        START_MESSAGE1 = "Prepare yourself.",
+        START_MESSAGE2 = "Reflection & CRI resistance"
+    },
+    [3205020] = {
+        DEAD_MESSAGE1 = "That was a blunder...!",
+        HP50_MESSAGE1 = "Gramlude, split land and sky.",
+        START_MESSAGE1 = "Clear a path."
+    },
+    [3205023] = {
+        DEAD_MESSAGE1 = "Not...here...",
+        HP50_MESSAGE1 = "Blade of fire, unleash your temper.",
+        ITEM_MESSAGE1 = "The Demon Blade's power is loosed!",
+        START_MESSAGE1 = "Don't underestimate a king's might."
+    },
+    [3205026] = {
+        DEAD_MESSAGE1 = "You impudent...!",
+        HP50_MESSAGE1 = "Will of kings, reside in my blade!",
+        ITEM_MESSAGE1 = "The Kingdom Blade's power is loosed!",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from God units UP",
+        START_MESSAGE3 = "DMG from Light units UP",
+        START_MESSAGE4 = "I'll push through!"
+    },
+    [3205029] = {
+        DEAD_MESSAGE1 = "Gaaaaah!",
+        HP50_MESSAGE1 = "Will of kings, reside in my blade!",
+        ITEM_MESSAGE1 = "The Kingdom Blade's power is loosed!",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from God units UP",
+        START_MESSAGE3 = "DMG from Light units UP",
+        START_MESSAGE4 = "I'll show you a king's might."
+    },
+
+    [3305020] = {
+        DEAD_MESSAGE1 = "No...way...",
+        HP50_MESSAGE1 = "I'll make the first move!",
+        MD_MESSAGE1 = "Our pledge to our ruler.",
+        START_MESSAGE1 = "I'll turn you to rust on Seventh Artemis."
+    },
+    [3305023] = {
+        DEAD_MESSAGE1 = "No...way...",
+        HP50_MESSAGE1 = "Release all runes.",
+        MD_MESSAGE1 = "Crimson Blood...",
+        START_MESSAGE1 = "I'll turn you to rust on Seventh Artemis."
+    },
+    [3305026] = {
+        DEAD_MESSAGE1 = "I failed...!",
+        HP50_MESSAGE1 = "Zanketsu, answer me now.",
+        MD_MESSAGE1 = "Targets the unit inflicts highest DMG",
+        MD_MESSAGE2 = "Target's DMG taken UP over the time & target's Accuracy DOWN",
+        MD_MESSAGE3 = "Our pledge to our ruler.",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from Demon units UP",
+        START_MESSAGE3 = "DMG from Water units UP",
+        START_MESSAGE4 = "I'll cut you down."
+    },
+    [3305029] = {
+        DEAD_MESSAGE1 = "I failed...!",
+        HP20_MESSAGE1 = "I'll give my all here and now.",
+        HP30_MESSAGE1 = "Target numbers have increased",
+        HP50_MESSAGE1 = "Zanketsu, answer me now.",
+        MD_MESSAGE1 = "Targets the unit inflicts highest DMG",
+        MD_MESSAGE2 = "Target's DMG taken UP over the time & target's Accuracy DOWN",
+        MD_MESSAGE3 = "Be stained in crimson.",
+        START_MESSAGE1 = "Negates Reflection",
+        START_MESSAGE2 = "DMG from Demon units UP",
+        START_MESSAGE3 = "DMG from Water units UP",
+        START_MESSAGE4 = "I'll cut you down."
+    },
+    [3305032] = {
+        DEAD_MESSAGE1 = "Is that...your answer?",
+        HP20_MESSAGE1 = "I'll show you the essence.",
+        HP20_MESSAGE2 = "Arts gauge filling speed UP & DMG UP",
+        HP50_MESSAGE1 = "I'll get a little serious.",
+        HP50_MESSAGE2 = "Physical Evasion rate & Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "Hmph, not bad.",
+        HP80_MESSAGE2 = "Physical Evasion rate UP",
+        SKILL3_MESSAGE1 = "Persistent DMG to ",
+        START_MESSAGE1 = "Why do you hold a sword?",
+        START_MESSAGE2 = "Reflection resistance & Earth Killer"
+    },
+    [3305033] = {
+        DEAD_MESSAGE1 = "Is that...your answer?",
+        HP20_MESSAGE1 = "I'll show you the essence.",
+        HP20_MESSAGE2 = "Arts gauge filling speed UP & DMG UP",
+        HP50_MESSAGE1 = "I'll get a little serious.",
+        HP50_MESSAGE2 = "Physical Evasion rate & Arts gauge filling speed UP",
+        HP80_MESSAGE1 = "Hmph, not bad.",
+        HP80_MESSAGE2 = "Physical Evasion rate UP",
+        SKILL3_MESSAGE1 = "Persistent DMG to ",
+        START_MESSAGE1 = "Why do you hold a sword?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "Earth Killer",
+        START_MESSAGE4 = "Targets the unit covers allies or inflicts highest DMG ",
+        START_MESSAGE5 = "Cancels target's DMG negation"
+    },
+
+    [3405020] = {
+        DEAD_MESSAGE1 = "I...lowered my guard.",
+        HP30_MESSAGE1 = "This is farewell.",
+        START_MESSAGE1 = "Here I come.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [3405023] = {
+        DEAD_MESSAGE1 = "I...lowered my guard.",
+        HP30_MESSAGE1 = "This is farewell.",
+        START_MESSAGE1 = "Here I come.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [3405026] = {
+        DEAD_MESSAGE1 = "This demise...is a new beginning.",
+        HP20_MESSAGE1 = "Look with awe and admiration.",
+        HP20_MESSAGE2 = "DMG UP",
+        HP80_MESSAGE1 = "None can resist.",
+        HP80_MESSAGE2 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "I shall redeem thy soul.",
+        START_MESSAGE2 = "Arts gauge DOWN resistance",
+        START_MESSAGE3 = "DMG from Fire & Light units UP"
+    },
+    [3405029] = {
+        DEAD_MESSAGE1 = "Death, annihilation, futility... Ah...",
+        HP30_MESSAGE1 = "The crimson shadow creeps.",
+        HP30_MESSAGE2 = "CRI resistance & Arts gauge filling speed UP",
+        HP60_MESSAGE1 = "Look with awe and admiration.",
+        HP60_MESSAGE2 = "CRI resistance UP",
+        START_MESSAGE1 = "Welcome to the realm of red.",
+        START_MESSAGE2 = "Reflection & Lifesteal resistance",
+        START_MESSAGE3 = "DMG from Fire & Light units UP",
+        START_MESSAGE4 = "CRI rate UP to Human units",
+        START_MESSAGE5 = "DMG taken DOWN during Arts"
+    },
+    [3405032] = {
+        HP50_MESSAGE1 = "DEF UP",
+        SKILL_MESSAGE1 = "Somersault: Temporary Evasion rate UP",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES."
+    },
+    [3405033] = {
+        HP25_MESSAGE1 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        HP75_MESSAGE1 = "DEF UP",
+        SKILL_MESSAGE1 = "Somersault: Temporary Evasion rate UP",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "CRI rate UP by # of Gaul",
+        SUMMON_MESSAGE1 = "Gaul: Negates CRI DMG"
+    },
+
     mine_10034 = {
         START_MESSAGE1 = "Who wants this shining gold?",
         DEAD_MESSAGE1 = "Bye bye meow♪"
@@ -9952,6 +11684,20 @@ _M.ENEMIES = {
         START_MESSAGE1 = "Reflection, Lifesteal & Arts gauge DOWN RES. ",
         START_MESSAGE2 = "Humans, Gods & Demons Killer",
         START_MESSAGE3 = "DMG taken from Humans, Gods & Demons DOWN",
+        TIMEUP_BUFF_MESSAGE1 = "ATK UP",
+        TIMEUP_BUFF_MESSAGE2 = "DMG UP"
+    },
+    mine_5020 = {
+        BREAK_END_MESSAGE1 = "Break resistance UP",
+        BREAK_MESSAGE1 = "Break! DMG taken UP!",
+        CHARGE_CANCEL_MESSAGE1 = "True Nightmare Canceled by Physical DMG!",
+        CHARGE_MESSAGE1 = "True Nightmare: Targets unit with Highest HP",
+        CHARGE_MESSAGE2 = "True Nightmare: Canceled by Physical DMG",
+        SKILL3_MESSAGE1 = "DMG: %d%% of MAX HP",
+        START_MESSAGE1 = "Reflection, Lifesteal & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG Negation canceled & Light Killer",
+        START_MESSAGE3 = "DMG taken UP when Poisoned",
+        START_MESSAGE4 = "More Break, more DMG taken",
         TIMEUP_BUFF_MESSAGE1 = "ATK UP",
         TIMEUP_BUFF_MESSAGE2 = "DMG UP"
     },
@@ -10170,6 +11916,21 @@ _M.ENEMIES = {
         TIMEUP_BUFF_MESSAGE1 = "ATK UP",
         TIMEUP_BUFF_MESSAGE2 = "DMG UP"
     },
+    mine_6019 = {
+        BREAK_END_MESSAGE1 = "Break resistance UP",
+        BREAK_MESSAGE1 = "Break! DMG taken UP!",
+        CHARGE_CANCEL_MESSAGE1 = "True Nightmare Canceled by Physical DMG!",
+        CHARGE_MESSAGE1 = "True Nightmare: Targets unit with Highest HP",
+        CHARGE_MESSAGE2 = "True Nightmare: Canceled by Physical DMG",
+        SKILL3_MESSAGE1 = "DMG: %d%% of MAX HP",
+        START_MESSAGE1 = "Reflection, Lifesteal & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "DMG Negation canceled & Light Killer",
+        START_MESSAGE3 = "DMG taken UP when Poisoned",
+        START_MESSAGE4 = "More Break, more DMG taken",
+        HP50_MESSAGE1 = "CRI resistance UP",
+        TIMEUP_BUFF_MESSAGE1 = "ATK UP",
+        TIMEUP_BUFF_MESSAGE2 = "DMG UP"
+    },
     mine_6020 = {
         BREAK_END_MESSAGE1 = "Break resistance UP",
         BREAK_MESSAGE1 = "Break! DMG taken UP!",
@@ -10296,6 +12057,83 @@ _M.ENEMIES = {
         START_MESSAGE4 = "DMG from Poisoned & Diseased units UP",
         START_MESSAGE5 = "Intimidate: units' ATK DOWN"
     },
+    gb_401601 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Blind",
+        PILE_SET_MESSAGE4 = "Arts gauge filling speed UP & DMG taken DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP ",
+        START_MESSAGE3 = "HP auto-recovery & Disease resistance",
+        START_MESSAGE4 = "CRI resistance"
+    },
+    gb_402601 = {
+        HP25_MESSAGE1 = "Action speed UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        SKILL_MESSAGE1 = "The dragon’s fangs pierce armor! Evade at all costs!",
+        SKILL_MESSAGE2 = "Verdant Dragon: Accuracy DOWN",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP ",
+        START_MESSAGE3 = "DMG Negation canceled",
+        START_MESSAGE4 = "HP auto-recovery & Disease resistance",
+        mess1 = "Rage mode: Auto-recovers HP",
+        mess2 = "Rage mode: Auto-recovers Break gauge",
+        mess3 = "Rage mode: Burn resistance DOWN",
+        mess4 = "Rage mode canceled",
+        mess5 = "Auto-Recovery Resumed",
+        mess6 = "Auto-Recovery halted"
+    },
+    gb_403601 = {
+        LIGHTOFF1_MESSAGE1 = "Faint: First light out",
+        LIGHTOFF1_MESSAGE2 = "Physical resistance DOWN & Faint resistance UP",
+        LIGHTOFF2_MESSAGE1 = "Faint: Second light out",
+        LIGHTOFF2_MESSAGE2 = "CRI resistance DOWN & Faint resistance UP",
+        LIGHTOFF3_MESSAGE1 = "Faint: Third light out",
+        LIGHTOFF3_MESSAGE2 = "CRI rate DOWN & Faint resistance UP",
+        LIGHTON1_MESSAGE1 = "First Light Lit: goes out when Fainted",
+        LIGHTON1_MESSAGE2 = "Physical resistance UP",
+        LIGHTON2_MESSAGE1 = "Second Light Lit: goes out when Fainted",
+        LIGHTON2_MESSAGE2 = "CRI resistance",
+        LIGHTON3_MESSAGE1 = "Third Light Lit: goes out when Fainted",
+        LIGHTON3_MESSAGE2 = "CRI rate UP",
+        SKILL2_MESSAGE_LIST = "Treamaltia: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "HP auto-recovery & Disease resistance",
+        BUFF_MESSAGE1 = "Cancels DMG Negation",
+        BUFF_MESSAGE2 = "DMG UP",
+        BUFF_MESSAGE3 = "CRI rate UP",
+        HP_REDUCE_MESSAGE = "MAX HP DOWN",
+        START_MESSAGE = "Negates DMG & Break from Light units"
+    },
+    gb_404601 = {
+        GRAB_MESSAGE1 = "Holds a unit with the highest Arts gauge",
+        HP30_MESSAGE1 = "Arts gauge filling speed UP",
+        HP60_MESSAGE1 = "Arts gauge filling speed UP",
+        SKILL2_MESSAGE1 = "Pounce: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "HP auto-recovery & Disease resistance",
+        START_MESSAGE4 = "Break resistance DOWN during Status Ailment"
+    },
+    gb_405601 = {
+        HP20_MESSAGE1 = "Arts gauge filling speed UP",
+        HP50_MESSAGE1 = "Arts gauge filling speed UP",
+        START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "HP auto-recovery & Disease resistance",
+        START_MESSAGE4 = "CRI resistance",
+        START_MESSAGE5 = "DMG from Poisoned & Diseased enemy DOWN",
+        mess1 = "Rage mode: Break power UP",
+        mess2 = "Rage mode canceled"
+    },
 
     gb_901000011 = {
         BREAK_MESSAGE1 = "Break! Flying mode cancelled! CRI RES. DOWN",
@@ -10376,12 +12214,161 @@ _M.ENEMIES = {
         START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP"
     },
 
+    gb_900090011 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Disease",
+        PILE_SET_MESSAGE4 = "Burn resistance UP, Arts gauge filling speed UP, & DMG taken DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG ",
+        START_MESSAGE5 = "DMG taken UP & Action speed DOWN during Burn",
+        SUMMON1_MESSAGE1 = "Model SX-602 Limited: Physical & CRI resistance",
+        SUMMON1_MESSAGE2 = "The more Model SX-602 Limited, Boss Evasion rate UP",
+        SUMMON2_MESSAGE1 = "Grangarrod: Magic & CRI resistance",
+        SUMMON2_MESSAGE2 = "The more Grangarrod, higher the Boss HP auto-recovery",
+    },
+    gb_900090013 = {
+        DEAD_MESSAGE = "Model SX-602 Limited destroyed! Party Arts gauges UP"
+    },
+    gb_900090014 = {
+        DEAD_MESSAGE = "Grangarrod destroyed! Party Arts gauges UP"
+    },
+    gb_900140011 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Disease",
+        PILE_SET_MESSAGE4 = "Burn resistance UP, Arts gauge filling speed UP, & DMG taken DOWN",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP ",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG ",
+        START_MESSAGE5 = "DMG taken UP & Action speed DOWN during Burn",
+        SUMMON1_MESSAGE1 = "Model SX-602 Limited: Physical & CRI resistance",
+        SUMMON1_MESSAGE2 = "The more Model SX-602 Limited, Boss Evasion rate UP",
+        SUMMON2_MESSAGE1 = "Grangarrod: Magic & CRI resistance",
+        SUMMON2_MESSAGE2 = "The more Grangarrod, higher the Boss HP auto-recovery",
+    },
+    gb_900140013 = {
+        DEAD_MESSAGE = "Model SX-602 Limited destroyed! Party Arts gauges UP"
+    },
+    gb_900140014 = {
+        DEAD_MESSAGE = "Grangarrod destroyed! Party Arts gauges UP"
+    },
+    gb_900240011 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Disease",
+        PILE_SET_MESSAGE4 = "Burn resistance UP, Arts gauge filling speed UP, & DMG taken DOWN",
+        SKILL_MESSAGE1 = "Karlsnaut: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG ",
+        START_MESSAGE5 = "DMG taken UP & Action speed DOWN during Burn",
+        SUMMON1_MESSAGE1 = "Model SX-602 Limited: Physical & CRI resistance",
+        SUMMON1_MESSAGE2 = "The more Model SX-602 Limited, Boss Evasion rate UP",
+        SUMMON2_MESSAGE1 = "Grangarrod: Magic & CRI resistance",
+        SUMMON2_MESSAGE2 = "The more Grangarrod, higher the Boss HP auto-recovery",
+    },
+    gb_900240013 = {
+        DEAD_MESSAGE = "Model SX-602 Limited destroyed! Party Arts gauges UP"
+    },
+    gb_900240014 = {
+        DEAD_MESSAGE = "Grangarrod destroyed! Party Arts gauges UP"
+    },
+    gb_900540011 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Disease",
+        PILE_SET_MESSAGE4 = "Burn resistance UP, Arts gauge filling speed UP, & DMG taken DOWN",
+        SKILL_MESSAGE1 = "Karlsnaut: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG ",
+        START_MESSAGE4 = "CRI rate UP to a target",
+        START_MESSAGE5 = "DMG taken UP & Action speed DOWN during Burn",
+        SUMMON1_MESSAGE1 = "Model SX-602 Limited: Physical & CRI resistance",
+        SUMMON1_MESSAGE2 = "The more Model SX-602 Limited, Boss Evasion rate UP",
+        SUMMON2_MESSAGE1 = "Grangarrod: Magic & CRI resistance",
+        SUMMON2_MESSAGE2 = "The more Grangarrod, higher the Boss HP auto-recovery",
+    },
+    gb_900540013 = {
+        DEAD_MESSAGE = "Model SX-602 Limited destroyed! Party Arts gauges UP"
+    },
+    gb_900540014 = {
+        DEAD_MESSAGE = "Grangarrod destroyed! Party Arts gauges UP"
+    },
+    gb_901040011 = {
+        ELEMENT_MESSAGE1 = "Non-Element",
+        ELEMENT_MESSAGE2 = "Fire",
+        ELEMENT_MESSAGE3 = "Water",
+        ELEMENT_MESSAGE4 = "Earth",
+        ELEMENT_MESSAGE5 = "Light",
+        ELEMENT_MESSAGE6 = "Dark",
+        HP50_MESSAGE1 = "Burn resistance UP",
+        PILE_DESTROY_MESSAGE1 = "Grásiða destroyed!",
+        PILE_SET_MESSAGE1 = "%s Locked: Destroy Grásiða to cancel",
+        PILE_SET_MESSAGE2 = "Grásiða: %s resistance",
+        PILE_SET_MESSAGE3 = "Grásiða: DMG taken UP during Disease",
+        PILE_SET_MESSAGE4 = "Burn resistance UP, Arts gauge filling speed UP, & DMG taken DOWN",
+        SKILL_MESSAGE1 = "Karlsnaut: Cancels DMG Negation",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN resistance",
+        START_MESSAGE2 = "DMG to the unit inflicts highest DMG UP",
+        START_MESSAGE3 = "Targets the unit inflicts highest DMG ",
+        START_MESSAGE4 = "CRI rate UP to a target",
+        START_MESSAGE5 = "DMG taken UP & Action speed DOWN during Burn",
+        SUMMON1_MESSAGE1 = "Model SX-602 Limited: Physical & CRI resistance",
+        SUMMON1_MESSAGE2 = "The more Model SX-602 Limited, Boss Evasion rate UP",
+        SUMMON2_MESSAGE1 = "Grangarrod: Magic & CRI resistance",
+        SUMMON2_MESSAGE2 = "The more Grangarrod, higher the Boss HP auto-recovery",
+    },
+    gb_901040013 = {
+        DEAD_MESSAGE = "Model SX-602 Limited destroyed! Party Arts gauges UP"
+    },
+    gb_901040014 = {
+        DEAD_MESSAGE = "Grangarrod destroyed! Party Arts gauges UP"
+    },
+
     gbBossBase = {
         START_MESSAGE1 = "DMG taken UP during Poisoned",
         START_MESSAGE2 = "DMG taken UP during Diseased",
         START_MESSAGE3 = "DMG taken UP during Fainted",
         START_MESSAGE4 = "DMG taken UP during Frozen",
-        START_MESSAGE5 = "DMG taken UP during Burnt"
+        START_MESSAGE5 = "DMG taken UP during Burnt",
+        START_MESSAGE6 = "DMG taken UP during Blind",
+        START_BUFF_MESSAGE1 = "Swamp Venom Creeps",
+        START_BUFF_MESSAGE2 = "Heat Saps Strength",
     }
     
 }
@@ -10481,8 +12468,10 @@ _M.QUESTS = {
         START_MESSAGE2 = "Status UP by # of defeated foes within a set period",
         DEAD_MESSAGE0 = "All allies' HP UP",
         DEAD_MESSAGE1 = "All allies' ATK UP"
+    },
+    [2078310] = {
+        START_MESSAGE1 = "If they approach me, I'll cut them! Even if they don't, I'll cut them!"
     }
-
 }
 
 _M.MAP_THEME = {

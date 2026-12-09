@@ -35,11 +35,11 @@ function class:start(event)
     self.skill3Flg = false
     self.skill5Flg = false
     self.skill3PowerPoint = 300
-    self.skill3BreakPoint = 4000
+    self.skill3BreakPoint = 5000
     self.skill5PowerPoint = 1800
     self.skill5BreakPoint = 1500
     self.breakUpCount = 0
-    self.breakUpCountMax = 5
+    self.breakUpCountMax = 6
     self.powerUpCount = 0
     self.powerUpCountMax = 3
 
@@ -151,10 +151,13 @@ end
 -- dead
 ---------------------------------------------------------------------------------
 function class:dead(event)
-    self.breakUpCount = 0
-    self.powerUpCount = 0
-    event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[1].ID)
-    event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[2].ID)
+    local cond = event.unit:getTeamUnitCondition():findConditionWithType(83)  --自動蘇生
+    if cond == nil then
+        self.breakUpCount = 0
+        self.powerUpCount = 0
+        event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[1].ID)
+        event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[2].ID)
+    end
     return 1
 end
 

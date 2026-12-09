@@ -6,15 +6,6 @@ function class:start(event)
     return 1;
 end
 
-function class:startWave(event)
-    if event.waves == 1 and not megast.Battle:getInstance():isPvp() then
-        local luck = event.unit:getLuckLevel();
-        event.unit:addSPWithPvpCorrection(luck);
-    end
-    return 1;
-end
-
-
 function class:takeSkill(event)
     --self.subaru:takeSkill(event);
     return 1;

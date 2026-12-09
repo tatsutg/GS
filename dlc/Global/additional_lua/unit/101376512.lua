@@ -84,7 +84,7 @@ function class:createBuffBox(unit)
         ID = 1013765121,
         BUFF_ID = 17, -- ダメージ
         VALUE = 0,
-        DURATION = 10,
+        DURATION = 20,
         ICON = 26,
         GROUP_ID = 1068,
         PRIORITY = 0,
@@ -95,8 +95,8 @@ function class:createBuffBox(unit)
         }
     }
     local condValue = unit:getTeamUnitCondition():findConditionValue(32)
-    buffBox.VALUE = condValue
-    buffBox.PRIORITY = condValue
+    buffBox.VALUE = condValue * 2
+    buffBox.PRIORITY = condValue * 2
     buffBox.ICON = condValue < 0 and 27 or 26
     return buffBox
 end

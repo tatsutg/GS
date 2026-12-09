@@ -70,10 +70,6 @@ function class:checkParametor(unit,paramName)
     return unit:getParameter(paramName) == "TRUE";
 end
 
-function class:startDash(unit)
-    unit:addSPWithPvpCorrection(self.SP_VALUE);
-end
-
 ---------------------------------------------------------------------------------
 -- start 
 ---------------------------------------------------------------------------------
@@ -83,19 +79,13 @@ function class:start(event)
    self.ougiBuffValue = 20
    self.AURA_INTERVAL = 120
    self:setSurfaceBoxList()
-    self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
+   self.loopStart1FLG = false---MD1オーラが出なかった場合のフラグ
    self:setBuffBoxList()
    event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE);
+   self.skill3FLG = false
 
-   self.SP_VALUE = 100
-   if megast.Battle:getInstance():getBattleState() == kBattleState_active and not megast.Battle:getInstance():isPvp() then
-      if not self:checkParametor(event.unit,"startDash") then
-         self:startDash(event.unit);
-         event.unit:setParameter("startDash","TRUE");
-      end
-   end
-
-    self.skill3FLG = false
+   --超レオーネアビリティ対応
+   self.mdTime = self.AURA_INTERVAL;
    return 1
 end
 
@@ -103,11 +93,6 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    if not megast.Battle:getInstance():isPvp() then
-        event.unit:setParameter("startDash","TRUE");
-        self:startDash(event.unit);
-    end
-
    if not self.isAura then
       event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE);
    end
@@ -230,19 +215,21 @@ end
 ---------------------------------------------------------------------------------
 function class:takeSkill(event)
    if event.index == 3 then
+      --超レオーネアビリティ対応
+      self:checkPlusMdTime(event.unit);
       if not self.isAura then
          self:setSurface(event.unit,self.SURFACE_BOX_LIST[self.beforeMD])
-        self.loopStart1FLG = true---オーラを出すためのフラグ
+         self.loopStart1FLG = true---オーラを出すためのフラグ
          self.isAura = true
          self.isBeforeSkill = true
-          self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
-          self:addBuff(event.unit,self.BUFF_BOX_LIST)
-          event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
+         self:showMDTimer(event.unit,self.BUFF_BOX_LIST[1].ID)---マギアドライブタイマー表示
+         self:addBuff(event.unit,self.BUFF_BOX_LIST)
+         event.unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.afterMD].VOICE)
       else
          event.unit:setNextAnimationName("skill3_2")
          event.unit:setNextAnimationEffectName("2skill3_2")
          self:setSurface(event.unit,self.SURFACE_BOX_LIST[self.afterMD])
-          self.skill3FLG = true
+         self.skill3FLG = true
       end
    end
    return 1
@@ -259,6 +246,19 @@ function class:showMDTimer(unit,buffId)
     unit:createBattleStatusChangeTimeCount(3,1,"battle_magia_d_time_gray.png","battle_magia_d_time.png",0,"unit/battle_trans_skill/frame_magiadrive.plist")
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
+end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[0].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[0].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+    end
 end
 
 --===================================================================================================================

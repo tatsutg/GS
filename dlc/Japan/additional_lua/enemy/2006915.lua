@@ -196,7 +196,13 @@ function class:hp5(status)
         self.spValue = self.GD.hp5AddSP;
         self.gameUnit:setInvincibleTime(15);
         self.hpSkillFLG = true;
-        self.resistTargetElement = self:checkElementDamage();
+        ---無効にする属性はホストが決めて送る（ホストは 7 を 3 より先に送るので、ゲストはここに来る前に receive7 で受け取っている）
+        if megast.Battle:getInstance():isHost() then
+            self.resistTargetElement = self:checkElementDamage();
+            megast.Battle:getInstance():sendEventToLua(self.scriptID,7,self.resistTargetElement);
+        elseif self.resistTargetElement == nil then
+            self.resistTargetElement = self:checkElementDamage();
+        end
         self:showMessage(self.HP5_MESSAGE_LIST,1);
         self:showFormatMessage(self.HP5_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.resistTargetElement].MESSAGE);
         self:initAttackWeight({PHASE_HP5 = 100});
@@ -676,6 +682,32 @@ function class:checkTargetUnit()
         end
     end
     return target;
+end
+
+function class:receive6(args)
+    ---ヘイトは全部手動で設定する
+    local myTeam = megast.Battle:getInstance():getTeam(true);
+    local target = myTeam:getTeamUnit(args.arg);
+    self.gameUnit:setHateTarget(target);
+    self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i);
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1);
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0);
+            end
+        end
+    end
+    return 1
+end
+
+function class:receive7(args)
+    ---HP5%で無効にする属性（ホストが決めたもの）
+    self.resistTargetElement = args.arg;
+    return 1
 end
 
 ----// takeMultiDamageValue //-----------------------------------------------------------------------------

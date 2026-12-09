@@ -287,8 +287,11 @@ function class:dead(event)
         end
     end
 
-    self.powerUpCount = 0
-    event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[1].ID)
+    local cond = event.unit:getTeamUnitCondition():findConditionWithType(83)  --自動蘇生
+    if cond == nil then
+        self.powerUpCount = 0
+        event.unit:getTeamUnitCondition():removeConditionWithID(self.BUFF_BOX_LIST[1].ID)
+    end
     return 1
 end
 

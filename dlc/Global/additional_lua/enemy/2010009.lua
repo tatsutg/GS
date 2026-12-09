@@ -287,7 +287,9 @@ end
 function class:receive3(args)
    self.TRIGGERS[args.arg].used = true
    self.TRIGGERS[args.arg].action("use")
-   self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[args.arg].timing])
+   if self.TRIGGERS[args.arg].tag == "HP_FLG" then
+      self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[args.arg].timing])
+   end
    return 1
 end
 
@@ -328,7 +330,9 @@ function class:execTrigger(index)
 
    self.TRIGGERS[index].used = true
    self.TRIGGERS[index].action("use")
-   self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].timing])
+   if self.TRIGGERS[index].tag == "HP_FLG" then
+      self.gameUnit:removeHpMarker(self.hpMarkers[self.TRIGGERS[index].timing])
+   end
    megast.Battle:getInstance():sendEventToLua(self.scriptID,3,index)
 end
 

@@ -13,6 +13,8 @@ function new(id)
         harfHoFlg = false,
         startPositionX = nil,
         startPositionY = nil,
+        gameUnit = nil,
+        gimmickTimer = 0,
         
         activeSkillNum = {
             attack1 = 1,
@@ -55,7 +57,7 @@ function new(id)
         --receive + 番号　という形式で
         --引数にはintが渡る
         receive1 = function (this , intparam)
-            unit:takeAnimation(1,"gimmick",false);
+            this.takeGimmick(this,this.gameUnit);
             return 1;
         end,
 
@@ -79,8 +81,21 @@ function new(id)
             return 1;
         end,
 
+        --トラック1のgimmickは終わっても最後の状態で残り、攻撃のDAMAGEAREAを上書きし続けるため、終わったら空アニメに差し替える
+        takeGimmick = function (this , unit)
+            unit:takeAnimation(1,"gimmick",false);
+            this.gimmickTimer = 1.4;
+        end,
+
         --version1.1
         update = function (this , unit , deltatime)
+            if this.gimmickTimer > 0 then
+                this.gimmickTimer = this.gimmickTimer - deltatime;
+                if this.gimmickTimer <= 0 then
+                    unit:takeAnimation(1,"enpty",false);
+                end
+            end
+
             unit:getSkeleton():setPosition(0,0);
             if this.startPositionX ~= nil then
 	            unit:setPositionX(this.startPositionX);
@@ -101,6 +116,7 @@ function new(id)
         --version1.0
         start = function (this , unit)
             unit:setSPGainValue(0); --巨大系ボスなので自動でSPが増えないように設定
+            this.gameUnit = unit;
             
             return 1;
         end,
@@ -126,7 +142,7 @@ function new(id)
             
             local ishost = megast.Battle:getInstance():isHost();
             if this.currentTurn == this.animPlayTurn and ishost then
-                unit:takeAnimation(1,"gimmick",false);
+                this.takeGimmick(this,unit);
                 megast.Battle:getInstance():sendEventToLua(this.thisId,1,0);
                 this.animPlayTurn = 0;
                 this.currentTurn = 0;

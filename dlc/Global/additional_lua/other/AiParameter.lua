@@ -110,10 +110,7 @@ function changeSubTypeParameterTypes()
     local condList = {
         3,
         10,
-        30,
-        1002,
-        1003,
-        1004
+        30
     }
     return condList
 end
@@ -156,8 +153,9 @@ end
 ---「敵の誰か」を判定対象にする
 function changeTarget9()
     local condList = {
-        50017,
-        50026
+        50017,  --聖楔
+        50026,  --出血
+        50054  --解析Lv
     }
     return condList
 end

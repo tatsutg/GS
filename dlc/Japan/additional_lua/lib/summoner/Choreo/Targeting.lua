@@ -7,6 +7,8 @@
 -- @example
 --     AttachBuff{ ..., target = Targeting{ side="player", pick="lowestHP" } }
 --     GainSP{ value = 300, target = Targeting{ side="player", pick="leader" } }
+--     FixedDamage{ rate = 1, target = Targeting{ side="player", pick="leftmost" } }   -- 一番左のユニットを倒す
+--     AttachBuff{ ..., target = Targeting{ pick="hit" }, weight = 100 }                -- OnHit の中で、当たった相手に付ける
 ------
 local _NAME = 'summoner.Choreo.Targeting'
 local _M = {}
@@ -35,6 +37,16 @@ function meta:resolve(dispatcher, event)
     assert(self.pick ~= nil or self.side == nil or self.side == 'self',
            'Choreo: Targeting に side を指定したら pick も指定すること（pick 省略は self=ボスになる）')
     local pick = self.pick or 'self'
+
+    -- 当たった相手（OnHit の Action の中だけ。OnHit が event.enemy に入れる）。side は見ない。
+    --   出典: 2035042 の attackDamageValue（当たった event.enemy に execAddBuff）。
+    --   ほかの場所（onUse・Phases など）には当たった相手がいないので nil（AttachBuff は何もしない）。
+    if pick == 'hit' then
+        if event ~= nil and event.name == 'OnHit' and event.enemy ~= nil and event.enemy ~= false then
+            return event.enemy
+        end
+        return nil
+    end
 
     if pick == 'self' or self.side == 'self' then
         return dispatcher.unit
@@ -75,6 +87,21 @@ function meta:resolve(dispatcher, event)
         for i = 0, _M.MAX_INDEX do
             local u = team:getTeamUnit(i)
             if u ~= nil and u:getBaseID3() == self.baseID then
+                return u
+            end
+        end
+        return nil
+    end
+
+    -- 生存している中で一番左のユニット（＝最小 index）。リーダーかどうかは見ない。
+    --   出典: enemy/2064595.lua の startWave・2078890.lua のターゲット選び（for i = 0,6 で最初に見つかった
+    --   getTeamUnit を「一番左のユニット」とする）。getTeamUnit は戦闘不能の枠に nil を返すので、
+    --   倒れた枠は飛ばして次に左の生存ユニットになる。
+    --   pick='leader' と違い、おためしクエストのように助っ人（枠 3）がリーダーでも枠の順で選ぶ。
+    if pick == 'leftmost' then
+        for i = 0, _M.MAX_INDEX do
+            local u = team:getTeamUnit(i)
+            if u ~= nil then
                 return u
             end
         end

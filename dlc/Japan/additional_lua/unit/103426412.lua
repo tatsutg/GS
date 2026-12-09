@@ -1,6 +1,16 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
 local class = summoner.Bootstrap.createEnemyClass({label="覚醒イスリーダ皇帝", version=1.9, id=103426412});
 
+---騎士道（蒼夢）
+class.RIVIVE_RATIO = 0.5
+class.RINASCITA_BUFF = {
+    ID = 1034264121,
+    BUFF_ID = 0, -- 自然蘇生
+    VALUE = 0,
+    DURATION = 999999,
+    ICON = 37
+}
+
 function class:setBuffBoxList()
     self.BUFF_BOX_LIST = {
         ---スカイライト---
@@ -120,6 +130,7 @@ end
 -- start
 ---------------------------------------------------------------------------------
 function class:start(event)
+    self.gameUnit = event.unit
     ---自動蘇生、コンティニュー分岐用フラグ
     self.deadFLG = -1
     self:setBuffBoxList()
@@ -129,6 +140,20 @@ function class:start(event)
         self.weaponNum = 1
     end
     self:execAddBuff(event.unit,self.ICON_BUFF_BOX_LIST[self.weaponNum])
+    ---騎士道（蒼夢）。蘇生されたときも start が呼ばれるので、未使用ならアイコンが付き直す
+    if event.unit:getFantasyEvolutionType() == 2 then
+        self:setRinascita(event.unit)
+    end
+    return 1
+end
+
+---------------------------------------------------------------------------------
+-- startWave
+---------------------------------------------------------------------------------
+function class:startWave(event)
+    if event.unit:getFantasyEvolutionType() == 2 then
+        megast.Battle:getInstance():updateConditionView()
+    end
     return 1
 end
 
@@ -225,7 +250,7 @@ end
 ---------------------------------------------------------------------------------
 function class:excuteAction(event)
     self:execAddBuff(event.unit,self.BUFF_BOX_LIST[7])
-    return 1
+    return self:checkRinascita(event.unit)
 end
 
 ---------------------------------------------------------------------------------
@@ -234,6 +259,77 @@ end
 function class:dead(event)
     self.deadFLG = 0
     return 1
+end
+
+---- 騎士道自然蘇生関係 ----
+function class:setRinascita(unit)
+    local param = unit:getParameter("isRinascita")
+    if param == "" or param == "FALSE" then
+        unit:setParameter("isRinascita","FALSE")
+        self:execAddBuff(unit,self.RINASCITA_BUFF)
+    end
+end
+
+function class:checkRinascita(unit)
+    if unit:getParameter("isRinascita") == "FALSE" then
+        for i = 0,3 do
+            local teamUnit = unit:getTeam():getTeamUnit(i,true);
+            if teamUnit ~= nil and teamUnit:getHP() <= 0 and teamUnit ~= unit then
+                unit:takeAnimation(0,"cast",false);
+                self:checkRinascitaTarget(unit);
+                unit:setUnitState(kUnitState_skill);
+                unit:setBurstState(kBurstState_active);
+                return 0;
+            end
+        end
+    end
+    return 1;
+end
+
+function class:checkRinascitaTarget(unit)
+    if not self:getIsControll(unit) then
+        return;
+    end
+    if unit:getParameter("isRinascita") == "FALSE" then
+        for i = 0,3 do
+            local teamUnit = unit:getTeam():getTeamUnit(i,true);
+            if teamUnit ~= nil and teamUnit:getHP() <= 0 and teamUnit ~= unit then
+                self:excuteRinascita(unit,teamUnit:getIndex());
+                megast.Battle:getInstance():sendEventToLua(self.scriptID,2,teamUnit:getIndex());
+                return;
+            end
+        end
+    end
+end
+
+function class:excuteRinascita(unit,index)
+    local teamUnit = unit:getTeam():getTeamUnit(index,true);
+    if teamUnit == nil then return end
+
+    unit:setParameter("isRinascita","TRUE")
+    self:removeCondition(unit,self.RINASCITA_BUFF.ID)
+    if not self:getIsControll(teamUnit) and not megast.Battle:getInstance():isPvp() then
+        return;
+    end
+    unit:getTeam():reviveUnit(teamUnit:getIndex())
+    local targetHP = teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO >= 1 and teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO or 1;
+    teamUnit:setReviveHP(targetHP);
+end
+
+function class:getIsControll(unit)
+    return unit:isMyunit() or (unit:getisPlayer() == false and megast.Battle:getInstance():isHost());
+end
+
+-- バフ削除
+function class:removeCondition(unit,buffId)
+    if unit:getTeamUnitCondition():findConditionWithID(buffId) ~= nil then
+        unit:getTeamUnitCondition():removeCondition(unit:getTeamUnitCondition():findConditionWithID(buffId))
+    end
+end
+
+function class:receive2(args)
+    self:excuteRinascita(self.gameUnit,args.arg);
+    return 1;
 end
 
 -- バフ処理実行

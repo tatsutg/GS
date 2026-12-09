@@ -58,7 +58,7 @@ end
 
 function class:phoenixExcution(unit)
    self:execShowMessage(unit)
-   unit:setHP(unit:getCalcHPMAX());
+   unit:setReviveHP(unit:getCalcHPMAX());
    self:removeAllBadstatus(unit);
    --unit:addSP(200);
    --unit:playVoice("VOICE_FULLARTS_RANK6");

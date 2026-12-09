@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="超覚醒カナリア", version=1.3, id=103717212});
+local class = summoner.Bootstrap.createEnemyClass({label="超覚醒カナリア", version=2.7, id=103717212});
 
 function class:setBuffBoxList()
     self.BUFF_BOX_LIST = {
@@ -99,9 +99,9 @@ function class:run(event)
     return 1
 end
 ---------------------------------------------------------------------------------
--- takeCast
+-- takeCastItem
 ---------------------------------------------------------------------------------
-function class:takeCast(event)
+function class:takeCastItem(event)
     event.unit:setNextAnimationName("cast"..self.jacketColor[self.num]);
     return 1;
 end

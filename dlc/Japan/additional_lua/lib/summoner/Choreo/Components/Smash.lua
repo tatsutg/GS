@@ -17,6 +17,14 @@
 --     boss:add(Phases{ { at=60, actions = {
 --         UseSkill{ index = 2, invincible = 5, keepGauge = true },  -- 奥義2を強制発動
 --     } } })
+--     -- 開幕 20 秒のタイマーで奥義4を強制し、その奥義が出たときだけ INFO と一番左のユニットの死亡
+--     boss:add(ExtraTimer{ key = 'leftDeath', maxTime = 20, loopLimit = 1, onRound = {
+--         UseSkill{ index = 4, keepGauge = true, onUse = {
+--             Say{ 'LEFT_DEAD_MESSAGE1', color = Choreo.Color.red },
+--             FixedDamage{ rate = 1, target = Targeting{ side = 'player', pick = 'leftmost' } },
+--         } },
+--         ExtraTimer.Remove{ key = 'leftDeath' },
+--     } })
 --
 -- ⚠ keepGauge を使う場合は update を使うため boss version >= 1.1。
 ------
@@ -68,14 +76,27 @@ function makeSmash(config)
                 self._SmashRestorePending = true
                 self._SmashRestoreSaw = nil
             end
+            -- UseSkill{ onUse }: 強制した奥義が出たときだけ走らせる（通常ローテの同じ index では走らない）
+            local forced = self._SmashForcedOnUse
+            if forced ~= nil and forced.index == index then
+                self._SmashForcedOnUse = nil
+                Action.runActions(self, { unit = unit, name = 'OnUse', index = index, forced = true },
+                                  forced.actions)
+            end
         end,
         config = config,
     })
+
+    -- 強制発動の onUse はインスタンスごとに戦闘の頭で消す（リトライで前の戦闘の待ちを持ち越さない）
+    local function onLoad(self, event)
+        self._SmashForcedOnUse = nil
+    end
 
     -- keepGauge 復元用に update を追加
     local baseInit = component.initialize
     component.initialize = function(dispatcher)
         baseInit(dispatcher)
+        dispatcher:addEventListener(Events.OnLoad, onLoad)
         dispatcher:addEventListener(Events.OnUpdate, restoreUpdate)
     end
 
@@ -94,8 +115,18 @@ end
 --   invincible number  (任意) 発動中の無敵秒数（setInvincibleTime）
 --   keepGauge  bool    (任意) 発動前のゲージを保存し、奥義後に復元（ボスの本来ゲージを消費しない）
 --   cutin      number  (任意) **この発動だけ**のカットイン種別（Choreo.Cutin.*。1回限りの上書き）
+--   now        bool    (任意) true でゲージを使わず、その場で takeSkill(index) を呼んで出す（ホストだけ。ゲストへは二段発火で配る）。
+--                      ボスでない敵や、Advance で行動の入口を取り消している敵は、ゲージを満タンにしても奥義が出ないため
+--                      （出典: unit/501491111.lua の attackBranch は takeSkill を直接呼ぶ）。攻撃・奥義の最中には呼ばない
+--   onUse      list    (任意) **この強制発動が出たときだけ**走らせる Action 列（通常ローテの同 index では走らない）。
+--                      奥義が実際に出た時点（二段発火の pass2・全端末）で1回。気絶・ブレイク中などで奥義が遅れれば一緒に遅れる。
+--                      後から別の UseSkill を呼ぶと、強制する index と一緒にこちらも差し替わる（onUse 無しなら消える）。
 -- 常時のカットインは Smash の cutin[index]（index 紐付け）。cutin 指定はそれより優先され、
 -- 通常ローテの同 index には影響しない（出典: 実ボス慣用＝発動ごとに takeSkillWithCutin を出し分け）。
+-- onUse の出典: 実ボスのトリガー奥義の慣用（トリガーで強制した奥義が出たときにだけ INFO などを出す。
+-- 例 enemy/2064595.lua は HP トリガーで奥義4を強制し、takeSkill で立てたフラグで奥義の後に INFO を出す）。
+-- ⚠ onUse の中の Chance は事前登録されない（Smash の onUse と違い同期の口が無い）ので使わない。
+--   event に useCount は載らない（perUse は 0 回・IfUseCount は何もしない）。
 ------
 Smash.UseSkill = Action.define('UseSkill', function(a, d, e)
     local index = a.index or a[1]
@@ -103,7 +134,18 @@ Smash.UseSkill = Action.define('UseSkill', function(a, d, e)
         d:armSmashGauge()                  -- ゲージ保存（復元は奥義後）
     end
     d:forceSmash(index, a.cutin)           -- 次の奥義抽選を強制 index に（cutin=この発動だけの上書き）
-    d.unit:addSP(100)                       -- ゲージ満タン → エンジンが奥義発動
+    if a.onUse ~= nil then
+        d._SmashForcedOnUse = { index = index, actions = a.onUse }
+    else
+        d._SmashForcedOnUse = nil
+    end
+    if a.now then
+        if d.isHostPlayer then
+            d.unit:takeSkill(index)         -- その場で出す（pass1 → 強制 index → 二段発火）
+        end
+    else
+        d.unit:addSP(100)                   -- ゲージ満タン → エンジンが奥義発動
+    end
     if a.invincible ~= nil then
         d.unit:setInvincibleTime(a.invincible)
     end

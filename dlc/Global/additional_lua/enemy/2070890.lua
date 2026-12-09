@@ -151,6 +151,7 @@ function class:start(event)
     ---右上タイマー表示
     BattleControl:get():showCountDownTime("unit/animation/timeLimit.png",self.TIME_LIMIT ,30, 620 , -100 ,0.8);
 
+    event.unit:takeAnimation(1,"setUpNormal",true);
     return 1
 end
 

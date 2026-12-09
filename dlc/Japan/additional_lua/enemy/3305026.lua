@@ -721,6 +721,18 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    ---self.targetUnitIndex はホストだけが持つ（ゲストは時間経過のバフを receive7 で受けるので、ここで設定すると二重に付く）
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1)
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
+            end
+        end
+    end
     return 1
 end
 

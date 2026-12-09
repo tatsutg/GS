@@ -65,7 +65,12 @@ function makeTimeLimit(config)
         bc():showCountDownTime(png, seconds, redtime, x, y, scale)
         -- showCountDownTime は _CountDownTime=seconds(固定)にするが、残り=_CountDownTime-getTime()。
         -- 多 wave(getTime>0 で登場)だと残りが経過分短くなるため getTime() 起点に補正（visual も同式なので一致）。
-        bc():setCountDownTime(bc():getTime() + seconds)
+        -- ⚠ math.ceil は必須。setCountDownTime は Lua グルーで (int) キャストされ _CountDownTime 自体も
+        --   int（BattleControl.h の CC_SYNTHESIZE(int,...)）なので、素に getTime()+seconds を渡すと
+        --   getTime() の小数が切り捨てられ、残り = seconds - frac(getTime()) になる（多 wave の開始表示が
+        --   60.00 ではなく 59.xx から始まる／耐久も最大1秒短い）。先に整数化して切り捨てを無害化する。
+        --   1 wave は getTime()=0 → ceil(0)=0 なので従来と完全同一。
+        bc():setCountDownTime(math.ceil(bc():getTime()) + seconds)
     end
 
     local function onUpdate(self, event)
@@ -91,9 +96,11 @@ end
 
 -- 制限時間を再セット（召喚/ブレイク等のリセット条件から）
 -- 残り = _CountDownTime - getTime なので、残りを sec にするには現在経過 + sec を入れる。
+-- math.ceil は onLoad と同じ理由（グルーの (int) キャスト対策）。リセットは常に getTime()>0 で走るため
+-- ceil が無いと毎回 sec - frac(getTime()) に縮む。
 TimeLimit.Reset = Action.define('ResetTimeLimit', function(a, d, e)
     local sec = a.seconds or d._timeLimitSeconds or 300
-    bc():setCountDownTime(bc():getTime() + sec)
+    bc():setCountDownTime(math.ceil(bc():getTime()) + sec)
     d._timeLimitFired = false
 end)
 

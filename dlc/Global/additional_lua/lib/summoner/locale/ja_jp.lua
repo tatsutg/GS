@@ -851,11 +851,400 @@ _M.UNITS = {
         HP20_MESSAGE1 = "灰燼と化せ！グォオオオオオ！！",
         HP20_MESSAGE2 = "防御力・奥義上昇量アップ",
         DEAD_MESSAGE1 = "レイアス……俺は……"
-    }
+    },
+
+    [502031511] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・暗闇・ブレイク耐性",
+        START_MESSAGE2 = "1HITあたりのダメージ上限 9999",
+        START_MESSAGE3 = "お供撃破時、ボスへのダメージ上限アップ",
+        START_MESSAGE4 = "ボス暗闇時、ボスへのダメージ上限2倍",
+        START_MESSAGE5 = "ダキュオンは奥義、真ダキュオンは真奥義、ボスは超奥義で倒せ！",
+        TGSTART_MESSAGE1 = "一定時間でお供召喚",
+        SUMMONDEAD_MESSAGE1 = "ダキュオン%d体撃破！！ボスへのダメージ上限 %d",
+        SUMMONDEAD_MESSAGE2 = "真ダキュオン%d体撃破！！ボスへのダメージ上限 %d",
+        HP50_MESSAGE1 = "超威嚇：気絶状態・命中率ダウン"
+    },
+
+    [104347212] = {
+        BEFORE_MD = "魔血開眼",
+        AFTER_MD = "百鬼招来狂嵐無尽"
+    },
 
 }
 
 _M.ENEMIES = {
+    gb_701601 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "全体付与のCRI率アップ・防御無視効果無効",
+        START_MESSAGE3 = "CRI耐性ダウン無効",
+        START_MESSAGE4 = "パーティで一番多い属性のダメージを軽減",
+        START_MESSAGE5 = "パーティで一番多い種族に対してダメージアップ",
+        HP20_MESSAGE1 = "防御力アップ",
+    },
+    gb_702601 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "全体付与のCRI率アップ・防御無視効果無効",
+        START_MESSAGE3 = "CRI耐性ダウン無効",
+        START_MESSAGE4 = "一定時間マールム召喚：燃焼時遅延",
+        SKILL5_MESSAGE1 = "マールムの数に応じて固定ダメージアップ",
+        SKILL5_MESSAGE2 = "ダークネスガンマ：%d の固定ダメージ",
+        SUMMON_MESSAGE1 = "マールム：物理耐性",
+        HP20_MESSAGE1 = "防御力アップ",
+    },
+    gb_703601 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・樹属性ダメージ耐性",
+        START_MESSAGE2 = "全体付与のCRI率アップ・防御無視効果無効",
+        START_MESSAGE3 = "CRI耐性ダウン無効",
+        START_MESSAGE4 = "一定時間でCRIダメージアップ：氷結状態で効果リセット",
+        START_MESSAGE5 = "燃焼状態の敵に対してCRI率アップ",
+        FREEZE_MESSAGE1 = "CRIダメージアップリセット",
+        FREEZE_MESSAGE2 = "氷結耐性アップ",
+        HP20_MESSAGE1 = "防御力アップ・CRI率アップ",
+    },
+    gb_704601 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "全体付与のCRI率アップ・防御無視効果無効",
+        START_MESSAGE3 = "CRI耐性ダウン無効",
+        START_MESSAGE4 = "HP減少でオーブが点灯：毒状態時消灯",
+        ORB1_MESSAGE1 = "行動速度アップ・炎属性耐性アップ",
+        ORB1_MESSAGE2 = "行動速度アップ・炎属性耐性アップ：解除",
+        ORB2_MESSAGE1 = "被CRI率耐性・奥義ゲージ上昇量アップ",
+        ORB2_MESSAGE2 = "被CRI率耐性・奥義ゲージ上昇量アップ：解除",
+        ORB3_MESSAGE1 = "ダメージアップ・HP自然回復",
+        ORB3_MESSAGE2 = "ダメージアップ・HP自然回復：解除",
+        POISON_MESSAGE1 = "毒耐性アップ",
+        HP20_MESSAGE1 = "防御力アップ",
+    },
+    gb_705601 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "全体付与のCRI率アップ・防御無視効果無効",
+        START_MESSAGE3 = "CRI耐性ダウン無効",
+        START_MESSAGE4 = "暗闇状態の相手に対してダメージアップ",
+        START_MESSAGE5 = "一定時間経過でパーティに暗闇付与：病気で遅延",
+        SKILL4_MESSAGE1 = "暗闇状態の相手に対して被ダメージアップ",
+        HP20_MESSAGE1 = "防御力アップ",
+    },
+    [502041311] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・ブレイク耐性",
+        START_MESSAGE2 = "モキュキュキュオンにダメージを与える程ダメージ上限アップ",
+        START_MESSAGE3 = "一定時間経過で前進速度アップ：燃焼で遅延、気絶・麻痺・氷結で停止",
+        START_MESSAGE4 = "シャウラ：リーダー以外CRIダメージ耐性",
+        SKILL3_MESSAGE1 = "ウィンドブラスト：ダメージ無効化無効",
+        SETHP_MESSAGE1 = "1HITのダメージ上限：%d",
+        SETHP_MESSAGE2 = "スーパーCRIダメージ上限：%d",
+    },
+    [20851211] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "1HITのダメージ上限：%d",
+        START_MESSAGE3 = "スーパーCRI時、ダメージ上限３倍",
+        START_MESSAGE4 = "一定時間内にモキュオン撃破でダメージ上限アップ",
+        START_MESSAGE5 = "防御力アップ・CRIダメージ耐性",
+        DEAD_MESSAGE1 = "モキュオン%d体撃破！1HITのダメージ上限：%d",
+        DEAD_MESSAGE2 = "スーパーCRIダメージ上限：%d",
+    },
+    [20851101] = {
+        SKILL_MESSAGE1 = "パーティの最大HPダウン",
+        HP50_MESSAGE1 = "行動速度・奥義ゲージ上昇量アップ",
+    },
+    [2085096] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "コラボユニットのダメージアップ",
+    },
+    [2085080] = {
+        START_MESSAGE1 = "すべては、剣によって！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・CRI耐性",
+        START_MESSAGE3 = "人族・水・樹属性ユニットからの被ダメージアップ",
+        FEATHER_MESSAGE1 = "我らは誓う！『さだめ』を遵守しこの場に入ると！",
+        FEATHER_MESSAGE2 = "決闘法廷：リーダーユニットをターゲット：一定ダメージで勝利",
+        FEATHER_MESSAGE3 = "ターゲットユニットの攻撃が特に有効",
+        HP70_MESSAGE1 = "これは精霊国、伝説の剣――",
+        HP70_MESSAGE2 = "ロードオブフェザー状態：行動パターン変化",
+        COURT_WIN_MESSAGE1 = "決闘法廷勝利！",
+        COURT_WIN_MESSAGE2 = "ターゲットの奥義ゲージアップ！",
+        COURT_WIN_MESSAGE3 = "ターゲットの攻撃は確定でSCRI！",
+        DEAD_MESSAGE1 = "イヤぁああああああああッ！！",
+    },
+    [2085070] = {
+        START_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "思ってること、わかるよ",
+        HP50_MESSAGE2 = "「お願い、夢なら覚めて…」　そうだろぉ！！",
+        DEAD_MESSAGE1 = "負けた……ウソだろ、そんなはず……",
+    },
+    [2085060] = {
+        START_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ボクらの愛の巣――",
+        HP50_MESSAGE2 = "蜘蛛の巣だ！",
+        DEAD_MESSAGE1 = "フーン、悔しくないよ。フンフンフーンだ。",
+    },
+    [2084690] = {
+        START_MESSAGE1 = "オレの名を知ってるか？",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "人族・炎・光属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "ボスのCRI率アップ：燃焼以外の状態異常中、CRI率ダウン",
+        START_MESSAGE5 = "一定時間が経過するたびに、ボスのCRIダメージアップ",
+        BURN_OFF_MESSAGE1 = "やるじゃねえか…けど！！",
+        BURN_OFF_MESSAGE2 = "燃焼状態解除！",
+        HP50_MESSAGE1 = "テメーのコブシは…“純”じゃねえンだよ！！！",
+        HP50_MESSAGE2 = "クリティカル率アップ",
+        HP20_MESSAGE1 = "オレの名はミーナス",
+        HP20_MESSAGE2 = "この名前、ぜってえ忘れんなァアアア！！！！",
+        HP20_MESSAGE3 = "燃焼中、奥義上昇量・SCRI率アップ、被ダメージ大幅軽減",
+        HP20_MESSAGE4 = "一定ダメージ、または燃焼解除で効果解除",
+        DEAD_MESSAGE1 = "終わる…何もかも失っちまう……",
+    },
+    [2084680] = {
+        START_MESSAGE1 = "オレの名を知ってるか？",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "人族・炎・光属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "状態異常でない場合、ボスのクリティカル率アップ",
+        START_MESSAGE5 = "一定時間が経過するたびに、ボスのCRIダメージアップ",
+        HP50_MESSAGE1 = "テメーのコブシは…“純”じゃねえンだよ！！！",
+        DEAD_MESSAGE1 = "チッ…もうダメか…",
+    },
+    [2084670] = {
+        START_MESSAGE1 = "法規は金剛石よりも硬く！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        SKILL3_MESSAGE1 = "これぞ、正義の翼である！！",
+        SKILL3_MESSAGE2 = "一定時間、回避率アップ",
+        HP50_MESSAGE1 = "校則第百条！",
+        DEAD_MESSAGE1 = "ぐあああああああ！！",
+    },
+    [2084660] = {
+        START_MESSAGE1 = "法規は金剛石よりも硬く！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        SKILL3_MESSAGE1 = "これぞ、正義の翼である！！",
+        SKILL3_MESSAGE2 = "一定時間、回避率アップ",
+        HP50_MESSAGE1 = "秩序こそが世界のすべてだ！！",
+        DEAD_MESSAGE1 = "私が負ければ、学園…は……",
+    },
+    [2084705] = {
+        START_MESSAGE1 = "シンク・ウル・スタンバイ",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "リーダーの与ダメージダウン",
+        BURST_MESSAGE1 = "燃焼状態のユニットのダメージ無効化無効",
+        HP80_MESSAGE1 = "《フィールド装置起動します！》",
+        HP80_MESSAGE2 = "オッケー、よろしく",
+        HP80_MESSAGE3 = "ダメージ耐性：フィールド装置破壊で解除",
+        HP80_MESSAGE4 = "フィールド装置：リーダーのブレイクダメージで破壊",
+        HP80_MESSAGE5 = "一定時間経過でパーティの最大HPダウン：徐々に加速",
+        EXGAUGE_BREAK_MESSAGE1 = "うわっと…こいつは…！",
+        EXGAUGE_BREAK_MESSAGE2 = "《想定内です！》",
+        EXGAUGE_BREAK_MESSAGE3 = "フィールド装置破壊成功！ダメージ耐性解除！",
+        EXGAUGE_BREAK_MESSAGE4 = "マリカ：気絶",
+        EXGAUGE_BREAK_MESSAGE5 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE1 = "ウル、いくよ",
+        HP50_MESSAGE2 = "《演算、加速！》",
+        HP50_MESSAGE3 = "行動速度・奥義ゲージ上昇量・クリティカル耐性アップ",
+        HP50_MESSAGE4 = "パーティの燃焼耐性ダウン",
+        PARTY_DEAD_MESSAGE1 = "これが、最適解",
+        PARTY_DEAD_MESSAGE2 = "《ちょっとだけ！楽しかったです！》",
+        DEAD_MESSAGE1 = "完…敗……でも――",
+        DEAD_MESSAGE2 = "《次は…勝ちます…！》",
+    },
+    [2084706] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "パーティの種族数が多いほど被ダメージアップ",
+        START_MESSAGE4 = "防衛メカを早く倒すほどパーティのブレイク力アップ",
+        START_MESSAGE5 = "庇う無効",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        REWARD_MESSAGE1 = "パーティのブレイク力%d%%アップ",
+    },
+    [2084710] = {
+        START_MESSAGE1 = "シンク・ウル・スタンバイ",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "リーダーの与ダメージダウン",
+        BURST_MESSAGE1 = "燃焼状態のユニットのダメージ無効化無効",
+        HP80_MESSAGE1 = "《フィールド装置起動します！》",
+        HP80_MESSAGE2 = "オッケー、よろしく",
+        HP80_MESSAGE3 = "ダメージ耐性：フィールド装置破壊で解除",
+        HP80_MESSAGE4 = "フィールド装置：リーダーのブレイクダメージで破壊",
+        HP80_MESSAGE5 = "一定時間経過でパーティの最大HPダウン：徐々に加速",
+        EXGAUGE_BREAK_MESSAGE1 = "うわっと…こいつは…！",
+        EXGAUGE_BREAK_MESSAGE2 = "《想定内です！》",
+        EXGAUGE_BREAK_MESSAGE3 = "フィールド装置破壊成功！ダメージ耐性解除！",
+        EXGAUGE_BREAK_MESSAGE4 = "マリカ：気絶",
+        EXGAUGE_BREAK_MESSAGE5 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE1 = "ウル、いくよ",
+        HP50_MESSAGE2 = "《演算、加速！》",
+        HP50_MESSAGE3 = "行動速度・奥義ゲージ上昇量・クリティカル耐性アップ",
+        HP50_MESSAGE4 = "パーティの燃焼耐性ダウン",
+        PARTY_DEAD_MESSAGE1 = "これが、最適解",
+        PARTY_DEAD_MESSAGE2 = "《ちょっとだけ！楽しかったです！》",
+        DEAD_MESSAGE1 = "完…敗……でも――",
+        DEAD_MESSAGE2 = "《次は…勝ちます…！》",
+        HP0_MESSAGE1 = "これは、想定外…",
+        HP0_MESSAGE2 = "《予備動力炉、起動！！》",
+        HP0_MESSAGE3 = "鉄壁：ブレイクで解除",
+        HP0_MESSAGE4 = "一定時間経過でパーティの被ダメージアップ：徐々に加速",
+    },
+    [2084711] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "パーティの種族数が多いほど被ダメージアップ",
+        START_MESSAGE3 = "一定時間経過でパーティの被ダメージアップ",
+        START_MESSAGE4 = "防衛メカを早く倒すほどパーティのブレイク力アップ",
+        START_MESSAGE5 = "庇う無効",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        REWARD_MESSAGE1 = "パーティのブレイク力%d%%アップ",
+    },
+    [2084170] = {
+        START_MESSAGE1 = "進軍開始だ",
+        HP50_MESSAGE1 = "道を切り拓く！",
+        DEAD_MESSAGE1 = "くっ…ここまでか…",
+    },
+    [2084160] = {
+        START_MESSAGE1 = "進軍開始だ",
+        HP50_MESSAGE1 = "道を切り拓く！",
+        DEAD_MESSAGE1 = "くっ…ここまでか…",
+    },
+    [2084191] = {
+        START_MESSAGE1 = "会敵",
+        DEAD_MESSAGE1 = "認めんぞ…",
+        START_MESSAGE2 = "シュリ：ダメージを大幅軽減",
+        INFO_START1 = "会敵",
+        INFO_START2 = "シュリ：ダメージを大幅軽減",
+        INFO_DEAD1 = "認めんぞ…",
+    },
+    [2084194] = {
+        START_MESSAGE1 = "二人で力を合わせれば負けないよ！",
+        DEAD_MESSAGE1 = "ミズキ…！　私が守れなかった…",
+    },
+    [2084190] = {
+        START_MESSAGE1 = "そなたらが敵か",
+        DEAD_MESSAGE1 = "これがさだめとでも…？",
+        START_MESSAGE2 = "ミズキ：ダメージを大幅軽減",
+        INFO_START1 = "そなたらが敵か",
+        INFO_START2 = "ミズキ：ダメージを大幅軽減",
+        INFO_DEAD1 = "これがさだめとでも…？",
+    },
+    [2084180] = {
+        START_MESSAGE1 = "進軍開始だ",
+        MINION_KILL_MSG = "ギンゾウ撃破！セティスの被ダメージアップ",
+        DEAD_MESSAGE1 = "リヴィエラ…ボクは…",
+        START_MESSAGE2 = "呼び覚ませ、魔血の真の力を",
+    },
+    [5000400] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+    },
+    [5000300] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+    },
+    [2083496] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "コラボユニットのダメージアップ",
+    },
+    [2083480] = {
+        START_MESSAGE1 = "投影開始",
+        SKILL3_MESSAGE1 = "スキル・装備CT速度ダウン：ブレイクで解除",
+        HP50_MESSAGE1 = "お前の技は見飽きたよ",
+        DEAD_MESSAGE1 = "ぐああああっ！",
+    },
+    [2083470] = {
+        START_MESSAGE1 = "斬決のサビにしてあげる",
+        HP50_MESSAGE1 = "ちょっと、本気を出そうかしら",
+        DEAD_MESSAGE1 = "きゃあああっ！",
+    },
+    [2083460] = {
+        START_MESSAGE1 = "斬決のサビにしてあげる",
+        HP50_MESSAGE1 = "ここからが真骨頂",
+        DEAD_MESSAGE1 = "レディーに…なんてことを……！",
+    },
+    [5000215] = {
+        START_MESSAGE1 = "HPが1になると回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+        START_MESSAGE3 = "クリティカル耐性",
+    },
+    [5000210] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+    },
+    [2083090] = {
+        SKILL3_MESSAGE1 = "スカイライト：ユニットの命中率ダウン",
+        SKILL4_MESSAGE1 = "グランヴィス：ユニットの攻撃力ダウン",
+        SKILL5_MESSAGE1 = "ダークブリンガー：ユニットのクリティカル耐性ダウン",
+        HP60_MESSAGE1 = "やってみる！",
+        HP30_MESSAGE1 = "因果を断て！",
+        HP30_MESSAGE2 = "奥義上昇量アップ",
+        DEAD_MESSAGE1 = "きゃああああ！",
+    },
+    [2083080] = {
+        HP50_MESSAGE1 = "紋章剣よ",
+        DEAD_MESSAGE1 = "失敗…しちゃった……",
+    },
+    [2083070] = {
+        START_MESSAGE1 = "いくよ、メルクリウス・サファイア",
+        SKILL4_MESSAGE1 = "与ダメージアップ",
+        SKILL5_MESSAGE1 = "オレオル・ステラ・スプランドゥール：防御力無視",
+        HP50_MESSAGE1 = "煌く星々よ",
+        DEAD_MESSAGE1 = "だ…め……",
+    },
+    [2083060] = {
+        START_MESSAGE1 = "いくよ、メルクリウス・サファイア",
+        SKILL4_MESSAGE1 = "与ダメージアップ",
+        HP50_MESSAGE1 = "プリマエーテルの杖よ",
+        DEAD_MESSAGE1 = "だ…め……",
+    },
+    [5000205] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+        START_MESSAGE3 = "クリティカル耐性",
+    },
+    [5000200] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "60秒で耐久してクリア",
+    },
+    --【EX1】フェン（サマーver）
+    [2082760] = {
+        START_MESSAGE1 = "来い、遊んでやろう。",
+        START_MESSAGE2 = "わくわくウキウキ♪",
+        HP50_MESSAGE1 = "この波を待っていた！",
+        DEAD_MESSAGE1 = "遊び過ぎたか…"
+    },
+    --【EX1】イリス（サマーver）
+    [2082763] = {
+        SKILL2_MESSAGE1 = "スキルCT速度大幅アップ",
+        DEAD_MESSAGE1 = "疲れちゃった…"
+    },
+    --【EX2】ロゼッタ（サマーver）
+    [2082770] = {
+        START_MESSAGE1 = "ロゼッタアーム、起動ーっ！",
+        START_MESSAGE2 = "いつでもどうぞ",
+        HP50_MESSAGE1 = "出ろーーー！",
+        HP50_MESSAGE2 = "グレート・ガナルディアァァァ！！",
+        DEAD_MESSAGE1 = "あちち、オーバーヒート～…"
+    },
+    --【EX2】シーリア（サマーver）
+    [2082773] = {
+        DEAD_MESSAGE1 = "遊び…すぎましたか……"
+    },
+    --【真EX】魔法少女シャル＆ヴァレリー（サマーver）
+    [2082780] = {
+        START_MESSAGE1 = "魔法少女、見参！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "人族・炎属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "バーニング・ユニゾンハート：発動回数に応じて効果量アップ",
+        SKILL3_MESSAGE1 = "HP回復",
+        SKILL4_MESSAGE1 = "攻撃力・防御力アップ",
+        HP50_MESSAGE1 = "だいっ放出奥義！",
+        HP50_MESSAGE2 = "だいっ放出奥義！",
+        DEAD_MESSAGE1 = "や～ら～れ～た～"
+    },
+    --ムーマ王（ジエン）デイリーEX
+    [2082790] = {
+        START_MESSAGE1 = "我が野望の前に立ち塞がるか。",
+        START_MESSAGE2 = "氷結耐性ダウン・氷結付与で戦闘不能",
+        START_MESSAGE3 = "一定時間経過で戦闘不能",
+        START_MESSAGE4 = "奥義ゲージ・CT速度超アップ",
+        SKILL5_MESSAGE1 = "フン、そろそろ終わりにするか。"
+    },
+    --虚月のマ女（ルアーナ）デイリーEX
+    [2082795] = {
+        START_MESSAGE1 = "……",
+        DEAD_MESSAGE1 = "……"
+    },
     --緑命龍エルプネウマス
     [49923] = {
         mess1 = "怒り状態：HP自然回復",
@@ -1502,7 +1891,7 @@ _M.ENEMIES = {
         SKILL3_MESSAGE2 = "決めたぜ、テメェは血祭決定だ",
         ITEM_MESSAGE_LIST = "魔骸翼使召喚：HP半減",
         HP70_MESSAGE1 = "弱ぇ！弱ぇ！弱ぇ！！",
-        HP70_MESSAGE2 = "奥義上昇量・クリティカル耐性アップ",
+        HP70_MESSAGE2 = "奥義上昇量アップ",
         HP70_MESSAGE3 = "被回復量低下",
         HP30_MESSAGE1 = "ハッハッハァ！たまんねぇなあっ！！",
         HP30_MESSAGE2 = "回避率・クリティカル耐性・物理耐性アップ",
@@ -2036,6 +2425,67 @@ _M.ENEMIES = {
         SKILL_MESSAGE1 = "被回復量低下",
         SUMMON_DEAD_MESSAGE1 = "パーティーの最大HPアップ！"
     },
+    [2000694] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "庇う無効・回避率アップ",
+        START_MESSAGE3 = "病気・燃焼状態の敵へのクリティカル率アップ",
+        START_MESSAGE4 = "累計ダメージの大きい者をターゲット",
+        START_MESSAGE5 = "ターゲットした者へのダメージアップ",
+        HP75_MESSAGE1 = "燃焼状態の敵にダメージアップ",
+        HP75_MESSAGE2 = "奥義上昇量アップ",
+        HP50_MESSAGE1 = "闇属性に変化",
+        HP50_MESSAGE2 = "燃焼状態の敵にダメージアップ",
+        HP50_MESSAGE3 = "回避率アップ",
+        HP25_MESSAGE1 = "行動速度アップ",
+        HP0_MESSAGE1 = "汝らに破滅を贈ろう",
+        HP0_MESSAGE2 = "病気状態の敵へのダメージアップ",
+        EX1_MESSAGE1 = "【炎熱モード】",
+        EX1_MESSAGE2 = "タイマーが1周する度にダメージアップ",
+        EX1_MESSAGE3 = "ブレイク・燃焼・毒ダメージでモード解除",
+        EX2_MESSAGE1 = "【邪闇モード】",
+        EX2_MESSAGE2 = "タイマーが1周する度にダメージアップ",
+        EX2_MESSAGE3 = "ブレイク・燃焼・毒ダメージでモード解除",
+        EX_BREAK_MESSAGE1 = "炎熱モード解除成功！",
+        EX_BREAK_MESSAGE2 = "邪闇モード解除成功！"
+    },
+    [2000695] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "忌術『衣纏』：一度ブレイクするまで被ダメージ軽減",
+        START_MESSAGE3 = "一定時間経過するたびに奥義ゲージアップ：暗闇で停止",
+        SKILL_MESSAGE1 = "パーティの燃焼・病気耐性ダウン",
+        BREAK_MESSAGE1 = "ブレイク成功！忌術『衣纏』を解除！",
+        HP60_MESSAGE1 = "暗闇耐性アップ",
+        HP30_MESSAGE1 = "暗闇耐性アップ"
+    },
+    [2000696] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "累計ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットした者へのクリティカル率アップ",
+        START_MESSAGE4 = "一定時間経過でオーブが点灯：毒で遅延",
+        HP60_MESSAGE1 = "毒耐性アップ・行動速度アップ",
+        HP30_MESSAGE1 = "クリティカル率アップ",
+        HP30_MESSAGE2 = "消灯数に応じてオーブが点灯：1つ点灯",
+        HP30_MESSAGE3 = "消灯数に応じてオーブが点灯：全て点灯",
+        LIGHTON1_MESSAGE1 = "ダメージアップ・防御力大幅アップ",
+        LIGHTON1_MESSAGE2 = "ブレイク・一定時間病気状態維持で消灯",
+        LIGHTON2_MESSAGE1 = "クリティカル耐性・奥義ゲージ上昇量・ダメージアップ",
+        LIGHTON2_MESSAGE2 = "ブレイク・一定時間病気状態維持で消灯",
+        LIGHTON3_MESSAGE1 = "被ダメージ大幅軽減・自然回復・ダメージアップ",
+        LIGHTON3_MESSAGE2 = "不死状態",
+        LIGHTON3_MESSAGE3 = "ブレイク・一定時間病気状態維持で消灯",
+        LIGHTOFF1_MESSAGE1 = "防御力・ダメージアップ：解除",
+        LIGHTOFF2_MESSAGE1 = "クリティカル耐性・奥義ゲージ上昇量・ダメージアップ：解除",
+        LIGHTOFF3_MESSAGE1 = "被ダメージ大幅軽減・自然回復・ダメージアップ：解除",
+        LIGHTOFF3_MESSAGE2 = "不死状態解除！"
+    },
+    [2000697] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "HP吸収",
+        START_MESSAGE3 = "一定時間経過するたびに奥義ゲージアップ：暗闇で遅延、麻痺で停止",
+        HP70_MESSAGE1 = "魔法耐性・麻痺耐性アップ",
+        HP40_MESSAGE1 = "暗闇・麻痺耐性アップ",
+        SKILL_MESSAGE1 = "パーティの命中率ダウン"
+    },
 
     --闇ドラ覚醒級
     [500110063] = {
@@ -2502,6 +2952,55 @@ _M.ENEMIES = {
         mess2 = "ダメージ軽減解除",
         mess3 = "メタルチキン：クリティカル以外軽減"
     },
+    [2006315] = {
+        START_MESSAGE1 = "さあ、ショーをはじめよう！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "ダメージ耐性：サーカス団員全員撃破で解除",
+        START_MESSAGE4 = "ブレイク中氷結耐性ダウン",
+        WAVESTART_MESSAGE1 = "団員A：クリティカル耐性・防御力大UP：ブレイク中解除",
+        WAVESTART_MESSAGE2 = "団員B：クリティカル以外ダメージ耐性：ブレイク中解除",
+        WAVESTART_MESSAGE3 = "団員C：ダメージ耐性：ブレイク中・燃焼・毒・暗闇・病気状態で解除",
+        TG_MESSAGE1 = "一定時間経過でサーカス団員を召喚：ピエンツが状態異常でない時遅延",
+        TG_MESSAGE2 = "サーカス団員全員撃破でタイマー解除",
+        BREAK_MESSAGE1 = "氷結耐性ダウン",
+        HP75_MESSAGE1 = "行動速度アップ",
+        HP50_MESSAGE1 = "自身を燃焼状態 ",
+        HP50_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        HP25_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP25_MESSAGE2 = "タイマー短縮",
+        HP0_MESSAGE1 = "転んでもタダじゃ起きない主義でね…！",
+        HP0_MESSAGE2 = "モンストルサーカス：サーカス団員の撃破数が多いほど与ダメージ低下"
+    },
+    [2011514] = {
+        START_MESSAGE1 = "何度でも葬ってやる",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・水属性耐性・ダメージをHP吸収",
+        START_MESSAGE4 = "ストラフの数が多いほど、グラニスの被ダメージが軽減",
+        START_MESSAGE5 = "時間経過でストラフが加勢：燃焼で遅延",
+        HP75_MESSAGE1 = "俺の氷は特別製だぜ！",
+        HP75_MESSAGE2 = "クリティカルダメージアップ",
+        HP50_MESSAGE1 = "氷は溶けても、恐ろしいのはその後だ",
+        HP50_MESSAGE2 = "ダメージ無効化無効",
+        HP25_MESSAGE1 = "もうお前らには、擦るだけで致命傷だ",
+        HP25_MESSAGE2 = "与ダメージ・奥義上昇量アップ",
+        DEAD_MESSAGE1 = "馬鹿な……俺の氷が……",
+        SUMMON_MESSAGE1 = "いい目をしている",
+        SUMMON_MESSAGE2 = "いい作品が創れそうです",
+        SUMMON_MESSAGE3 = "君は最高だ",
+        SUMMON_MESSAGE4 = "さぁ、私と共に行きましょう",
+        SUMMON_MESSAGE5 = "運命も私たちの味方なのです",
+        SUMMON_MESSAGE6 = "君は今日新しくなる",
+        SUMMON_MESSAGE7 = "もっと早く見つけたかった"
+    },
+    [2011515] = {
+        START_MESSAGE1 = "ストラフ：CRIダメージ耐性・ダメージをHP吸収"
+    },
+    [2011516] = {
+        START_MESSAGE1 = "ストラフ：CRIダメージ耐性・ダメージをHP吸収"
+    },
+    [2011517] = {
+        START_MESSAGE1 = "ストラフ：CRIダメージ耐性・ダメージをHP吸収"
+    },
 
     --紋章植物
     [4000317] = {
@@ -2591,6 +3090,44 @@ _M.ENEMIES = {
         mess3 = "兵器とは戦闘と共にあるもの",
         mess4 = "行動速度アップ"
     },
+    [2006915] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・物理耐性",
+        START_MESSAGE2 = "庇う無効・神族キラー",
+        START_MESSAGE3 = "累計ダメージの最も大きいユニットをターゲット",
+        START_MESSAGE4 = "ターゲットのスキルCT速度ダウン",
+        START_MESSAGE5 = "晴朗：属性倍率アップ",
+        HP10_MESSAGE1 = "行動速度アップ",
+        HP10_MESSAGE2 = "一定時間経過で敵全体の与ダメージダウン：燃焼で遅延",
+        HP5_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP5_MESSAGE2 = "ヴィシャス：%s属性耐性アップ",
+        HP0_MESSAGE1 = "ヴィシャス：再起：一定時間戦闘不能回避",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    [2006916] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "クリティカルダメージ耐性",
+        START_MESSAGE3 = "防御力アップ",
+        START_MESSAGE4 = "フェレス撃破が早いほどパーティの攻撃力アップ",
+        DEAD_MESSAGE1 = "パーティの攻撃力アップ"
+    },
+    [2006917] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "回避率アップ",
+        START_MESSAGE3 = "ジャック撃破が早いほどパーティのBE出現量アップ",
+        DEAD_MESSAGE1 = "パーティのBE出現量アップ"
+    },
+    [2006918] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージ耐性",
+        START_MESSAGE3 = "毒・暗闇・病気中：ダメージ耐性解除",
+        START_MESSAGE4 = "タリス撃破が早いほどパーティの防御力アップ",
+        DEAD_MESSAGE1 = "パーティの防御力アップ"
+    },
     [4000417] = {
         mess1 = "一定時間被ダメージ吸収",
         mess2 = "水陣の構え",
@@ -2641,7 +3178,7 @@ _M.ENEMIES = {
         mess5 = "燃焼状態解除・水属性耐性DOWN",
         mess6 = "燃焼中・奥義ゲージ増加速度UP"
     },
-     [4000527] = {
+    [4000527] = {
         mess1 = "精霊族・機族キラー",
         mess2 = "燃焼中・攻撃速度UP",
         mess3 = "燃焼解除・攻撃速度UP解除",
@@ -2649,7 +3186,7 @@ _M.ENEMIES = {
         mess5 = "燃焼状態解除・水属性耐性DOWN",
         mess6 = "燃焼中・奥義ゲージ増加速度UP"
     },
-     [4000537] = {
+    [4000537] = {
         mess1 = "精霊族・機族キラー",
         mess2 = "燃焼中・攻撃速度UP",
         mess3 = "燃焼解除・攻撃速度UP解除",
@@ -2657,7 +3194,7 @@ _M.ENEMIES = {
         mess5 = "燃焼状態解除・水属性耐性DOWN",
         mess6 = "燃焼中・奥義ゲージ増加速度UP"
     },
-     [4000547] = {
+    [4000547] = {
         mess1 = "精霊族・機族キラー",
         mess2 = "燃焼中・攻撃速度UP",
         mess3 = "燃焼解除・攻撃速度UP解除",
@@ -2714,6 +3251,31 @@ _M.ENEMIES = {
         RAGE_MESSAGE1 = "約束のとき...",
         RAGE_MESSAGE2 = "概念...両断！",
         RAGE_MESSAGE3 = "私はまだ...斬っていないのだ..."
+    },
+
+    [2007714] = {
+        START_MESSAGE1 = "聖剣に斬れぬものなし",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP70_MESSAGE1 = "聖剣よ、瞬け",
+        HP70_MESSAGE2 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "我が身は聖剣とともに",
+        EX_ON_MESSAGE1 = "ダメージ大幅軽減　一定ダメージで解除",
+        EX_SKILL_MESSAGE1 = "さぁ、祈れ",
+        EX_SUCCESS_MESSAGE1 = "なん…だと…？",
+        EX_FAILURE_MESSAGE1 = "約束の刻だ",
+        SUMMON1_MESSAGE1 = "滾る…滾るぞ",
+        SUMMON1_MESSAGE2 = "イフリート：炎属性耐性",
+        SUMMON1_MESSAGE3 = "ノギア：イフリートを撃破するまで無敵",
+        SUMMON2_MESSAGE1 = "いざ行かん！",
+        SUMMON2_MESSAGE2 = "ゼクシア：回避率アップ",
+        SUMMON2_MESSAGE3 = "ノギア：ゼクシアを撃破するまで無敵",
+        DEAD_MESSAGE1 = "見事…だ……"
+    },
+    [2007717] = {
+        SKILL_MESSAGE1 = "%sの攻撃力ダウン"
+    },
+    [2007718] = {
+        SKILL_MESSAGE1 = "%sの最大HPダウン"
     },
 
     [4000617] = {
@@ -5199,6 +5761,21 @@ _M.ENEMIES = {
         SKILL_MESSAGE1 = "をロック",
         SKILL_MESSAGE2 = "のロックを解除"
     },
+    [2005456] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "スーパークリティカル以外のダメージを軽減：ハンマー破壊で解除",
+        START_MESSAGE3 = "一定回数装備使用でハンマー破壊",
+        GLAB_MESSAGE1 = "奥義ゲージが高いユニットをホールド",
+        HAMMER_LOST_MESSAGE1 = "ハンマー破壊成功！：ダメージ軽減解除・気絶",
+        SUMMON_MESSAGE1 = "召喚数に応じてダメージを軽減・奥義ダメージアップ",
+        SUMMON_MESSAGE2 = "クリティカル大耐性・防御力大アップ",
+        ALL_DEAD_MESSAGE1 = "ダメージを軽減・奥義ダメージアップ：解除",
+        HP75_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE2 = "一定時間経過でブルーゴブル召喚：毒で遅延",
+        HP50_MESSAGE3 = "攻撃力ダウン・最大HPダウン",
+        HP50_MESSAGE4 = "スキル使用時奥義ゲージ減少"
+    },
 
     [2005539] = {
         TEXTHP80_MESSAGE1 = "我が鎌ハ決して曇らぬ…",
@@ -5236,6 +5813,29 @@ _M.ENEMIES = {
         HP50_MESSAGE1 = "我々は勝つ",
         HP0_MESSAGE1 = "我が皇道に一点の曇りなし",
         DEAD_MESSAGE1 = "な…に……？"
+    },
+    [2005995] = {
+        START_MESSAGE1 = "推して参る！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・物理耐性",
+        START_MESSAGE3 = "人族からの被ダメージアップ",
+        START_MESSAGE4 = "暗闇中、回避率ダウン",
+        EXGAGESTART_MESSAGE_MESSAGE1 = "これで終わりだ",
+        EXGAGESTART_MESSAGE_MESSAGE2 = "猿投山は力を溜めている――：被ダメージ軽減・奥義上昇量アップ",
+        EXGAGESTART_MESSAGE_MESSAGE3 = "一定ダメージで解除",
+        EXGAGEBROKEN_MESSAGE_MESSAGE1 = "力溜め解除成功！",
+        EXGAGESKILL_MESSAGE_MESSAGE1 = "剣の装の露と消えろ！：ダメージ無効化無効",
+        BUFF93_MESSAGE_MESSAGE1 = "回避率ダウン",
+        BUFF93_MESSAGE_MESSAGE2 = "回避率アップ",
+        HP80_MESSAGE1 = "お前の動きは読めている！",
+        HP80_MESSAGE2 = "心眼通：回避率アップ",
+        HP80_MESSAGE3 = "奥義上昇量アップ",
+        HP80_MESSAGE4 = "暗闇耐性アップ",
+        HP50_MESSAGE1 = "ほう？やるな",
+        HP50_MESSAGE2 = "心眼通：回避率アップ",
+        HP50_MESSAGE3 = "奥義上昇量アップ",
+        HP50_MESSAGE4 = "暗闇耐性アップ",
+        HP0_MESSAGE1 = "心眼通：回避率アップ",
+        DEAD_MESSAGE1 = "ぐあああああああ！！"
     },
 
     [2021331] = {
@@ -5665,6 +6265,165 @@ _M.ENEMIES = {
         GAUGE_DESTROY_MESSAGE2 = "炎破状態解除：被ダメージ軽減解除",
         GAUGE_REVIVAL_MESSAGE1 = "氷結耐性アップ",
         SKILL_MESSAGE1 = "ブレイジングインパクト：ダメージ無効化無効"
+    },
+    [600000115] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "物理回避",
+        GRAB_MESSAGE1 = "HPが高い者をホールド",
+        GRAB_MESSAGE2 = "%sのHP・装備CT速度低下",
+        GRAB_MESSAGE3 = "%sの奥義ゲージダウン",
+        SKILL6_MESSAGE1 = "リーダーユニットを毒状態",
+        SKILL7_MESSAGE1 = "クリムゾンビーディング：ダメージ無効化無効",
+        SKILL7_MESSAGE2 = "パーティの毒耐性ダウン"
+    },
+    [600000116] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "物理回避",
+        START_MESSAGE3 = "毒の吹雪が吹き荒れる",
+        POISONBLIZZARD_MESSAGE1 = "毒の吹雪が激しさを増す",
+        POISONBLIZZARDSTART_MESSAGE1 = "毒の吹雪：パーティを毒状態",
+        GRAB_MESSAGE1 = "HPが高い者をホールド",
+        GRAB_MESSAGE2 = "%sのHP・装備CT速度低下",
+        GRAB_MESSAGE3 = "%sの奥義ゲージダウン",
+        SKILL6_MESSAGE1 = "リーダーユニットを毒状態",
+        SKILL7_MESSAGE1 = "クリムゾンビーディング：ダメージ無効化無効",
+        SKILL7_MESSAGE2 = "パーティの毒耐性ダウン"
+    },
+    [600000117] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "暗闇状態のユニットからのダメージ軽減",
+        LIGHTON1_MESSAGE1 = "第一の光が灯る：麻痺で消灯",
+        LIGHTON1_MESSAGE2 = "クリティカル耐性アップ",
+        LIGHTON2_MESSAGE1 = "第二の光が灯る：麻痺で消灯",
+        LIGHTON2_MESSAGE2 = "クリティカル率アップ",
+        LIGHTON3_MESSAGE1 = "第三の光が灯る：麻痺で消灯",
+        LIGHTON3_MESSAGE2 = "奥義上昇量アップ",
+        LIGHTOFF1_MESSAGE1 = "麻痺で第一の光が消灯",
+        LIGHTOFF1_MESSAGE2 = "クリティカル耐性ダウン・麻痺耐性アップ",
+        LIGHTOFF2_MESSAGE1 = "麻痺で第二の光が消灯",
+        LIGHTOFF2_MESSAGE2 = "クリティカル率ダウン・麻痺耐性アップ",
+        LIGHTOFF3_MESSAGE1 = "麻痺で第三の光が消灯",
+        LIGHTOFF3_MESSAGE2 = "奥義上昇量ダウン・麻痺耐性アップ",
+        SKILL5_MESSAGE_LIST1 = "パーティの暗闇耐性ダウン",
+        SKILL6_MESSAGE_LIST1 = "プレイヤーユニットのステータスをランダムで低下"
+    },
+    [600000118] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "暗闇状態のユニットからのダメージ軽減",
+        LIGHTON1_MESSAGE1 = "第一の光が灯る：麻痺で消灯",
+        LIGHTON1_MESSAGE2 = "クリティカル耐性アップ",
+        LIGHTON2_MESSAGE1 = "第二の光が灯る：麻痺で消灯",
+        LIGHTON2_MESSAGE2 = "クリティカル率アップ",
+        LIGHTON3_MESSAGE1 = "第三の光が灯る：麻痺で消灯",
+        LIGHTON3_MESSAGE2 = "奥義上昇量アップ",
+        LIGHTOFF1_MESSAGE1 = "麻痺で第一の光が消灯",
+        LIGHTOFF1_MESSAGE2 = "クリティカル耐性ダウン・麻痺耐性アップ",
+        LIGHTOFF2_MESSAGE1 = "麻痺で第二の光が消灯",
+        LIGHTOFF2_MESSAGE2 = "クリティカル率ダウン・麻痺耐性アップ",
+        LIGHTOFF3_MESSAGE1 = "麻痺で第三の光が消灯",
+        LIGHTOFF3_MESSAGE2 = "奥義上昇量ダウン・麻痺耐性アップ",
+        SKILL5_MESSAGE_LIST1 = "パーティの暗闇耐性ダウン",
+        SKILL6_MESSAGE_LIST1 = "マーダーイクリプス：ダメージ無効化無効",
+        SKILL6_MESSAGE_LIST2 = "プレイヤーユニットのステータスをランダムで低下"
+    },
+    [600000121] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性・男性ユニットからのダメージ軽減",
+        START_MESSAGE2 = "封印状態の相手に対してダメージアップ",
+        START_MESSAGE3 = "一定ダメージでディシジョン発動",
+        START_MESSAGE4 = "一定時間でエンドレス発動：暗闇状態で遅延",
+        START_MESSAGE5 = "ダメージの大きい者をターゲット：ターゲットへのダメージアップ",
+        ATTACK4_MESSAGE1 = "状態異常回復",
+        ATTACK4_MESSAGE2 = "を気絶・奥義ゲージ・攻撃力ダウン",
+        SKILL_MESSAGE1 = "ダメージアップ",
+        SKILL_MESSAGE2 = "エンドレス：庇い無効",
+        SKILL_MESSAGE3 = "クリティカルダメージアップ",
+        SUMMON_MESSAGE1 = "竜牙兵：魔族・竜族 以外からのダメージを軽減",
+        SUMMON_MESSAGE2 = "エルザ：神族・精霊族 以外からのダメージを軽減",
+        SUMMON_MESSAGE3 = "ダラン：人族・巨人族 以外からのダメージを軽減"
+    },
+    [600000131] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ボスが状態異常のとき、被ダメージアップ",
+        START_MESSAGE3 = "一定ブレイクダメージでインフェルノヴィジョン発動",
+        SUMMON_MESSAGE1 = "ハイゴブル：炎属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE2 = "雷哮剣鬼ライザー：光属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE3 = "羅将オロチ：闇属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE4 = "ハイゴブル・ライザー・オロチの数が多いほどボスの奥義ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの攻撃力低下",
+        SKILL_MESSAGE2 = "ボスの物理耐性アップ",
+        SKILL_MESSAGE3 = "ボスの魔法耐性アップ",
+        SKILL3_MESSAGE1 = "パーティの最大HP低下・装備CTダウン",
+        SUMMON_DEAD_MESSAGE1 = "ハイゴブル撃破！",
+        SUMMON_DEAD_MESSAGE2 = "雷哮剣鬼ライザー撃破！",
+        SUMMON_DEAD_MESSAGE3 = "羅将オロチ撃破！",
+        SUMMON_DEAD_MESSAGE4 = "%s耐性ダウン！",
+        BUFF_MESSAGE1 = "%s耐性アップ",
+        DEBUFF_NAME1 = "気絶",
+        DEBUFF_NAME2 = "毒",
+        DEBUFF_NAME3 = "麻痺",
+        DEBUFF_NAME4 = "沈黙",
+        DEBUFF_NAME5 = "暗闇",
+        DEBUFF_NAME6 = "病気",
+        DEBUFF_NAME7 = "呪い",
+        DEBUFF_NAME8 = "氷結",
+        DEBUFF_NAME9 = "燃焼"
+    },
+    [600000132] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ボスが状態異常のとき、被ダメージアップ",
+        START_MESSAGE3 = "一定ブレイクダメージでインフェルノヴィジョン発動",
+        START_MESSAGE4 = "一定時間でマルチブレイズレーザー発動：魔法攻撃で短縮",
+        SUMMON_MESSAGE1 = "ハイゴブル：炎属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE2 = "雷哮剣鬼ライザー：光属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE3 = "羅将オロチ：闇属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE4 = "ハイゴブル・ライザー・オロチの数が多いほどボスの奥義ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの攻撃力低下",
+        SKILL_MESSAGE2 = "ボスの物理耐性アップ",
+        SKILL_MESSAGE3 = "ボスの魔法耐性アップ",
+        SKILL3_MESSAGE1 = "パーティの最大HP低下・装備CTダウン",
+        SUMMON_DEAD_MESSAGE1 = "ハイゴブル撃破！",
+        SUMMON_DEAD_MESSAGE2 = "雷哮剣鬼ライザー撃破！",
+        SUMMON_DEAD_MESSAGE3 = "羅将オロチ撃破！",
+        SUMMON_DEAD_MESSAGE4 = "%s耐性ダウン！",
+        BUFF_MESSAGE1 = "%s耐性アップ",
+        DEBUFF_NAME1 = "気絶",
+        DEBUFF_NAME2 = "毒",
+        DEBUFF_NAME3 = "麻痺",
+        DEBUFF_NAME4 = "沈黙",
+        DEBUFF_NAME5 = "暗闇",
+        DEBUFF_NAME6 = "病気",
+        DEBUFF_NAME7 = "呪い",
+        DEBUFF_NAME8 = "氷結",
+        DEBUFF_NAME9 = "燃焼"
+    },
+    [600000133] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ボスが状態異常のとき、被ダメージアップ",
+        START_MESSAGE3 = "一定ブレイクダメージでインフェルノヴィジョン発動",
+        START_MESSAGE4 = "一定時間でマルチブレイズレーザー発動：魔法攻撃で短縮",
+        START_MESSAGE5 = "一定時間でイグナイトブレス発動：物理攻撃で短縮",
+        SUMMON_MESSAGE1 = "ハイゴブル：炎属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE2 = "雷哮剣鬼ライザー：光属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE3 = "羅将オロチ：闇属性以外のダメージ・クリティカルダメージを軽減",
+        SUMMON_MESSAGE4 = "ハイゴブル・ライザー・オロチの数が多いほどボスの奥義ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの攻撃力低下",
+        SKILL_MESSAGE2 = "ボスの物理耐性アップ",
+        SKILL_MESSAGE3 = "ボスの魔法耐性アップ",
+        SKILL3_MESSAGE1 = "パーティの最大HP低下・装備CTダウン",
+        SUMMON_DEAD_MESSAGE1 = "ハイゴブル撃破！",
+        SUMMON_DEAD_MESSAGE2 = "雷哮剣鬼ライザー撃破！",
+        SUMMON_DEAD_MESSAGE3 = "羅将オロチ撃破！",
+        SUMMON_DEAD_MESSAGE4 = "%s耐性ダウン！",
+        BUFF_MESSAGE1 = "%s耐性アップ",
+        DEBUFF_NAME1 = "気絶",
+        DEBUFF_NAME2 = "毒",
+        DEBUFF_NAME3 = "麻痺",
+        DEBUFF_NAME4 = "沈黙",
+        DEBUFF_NAME5 = "暗闇",
+        DEBUFF_NAME6 = "病気",
+        DEBUFF_NAME7 = "呪い",
+        DEBUFF_NAME8 = "氷結",
+        DEBUFF_NAME9 = "燃焼"
     },
 
     [1105018] = {
@@ -6099,7 +6858,7 @@ _M.ENEMIES = {
         HP1_MESSAGE1 = "誓いは万条の光",
         DEAD_MESSAGE1 = "不…覚……！"
     },
-    
+
     [2604003] = {
         TRUE_MESSAGE1 = "レイアス。さぁ、剣を取れ。",
         FALSE_MESSAGE1 = "世界はこのイスリーダ皇帝が護ろう。",
@@ -7972,6 +8731,306 @@ _M.ENEMIES = {
         HP20_MESSAGE2 = "奥義上昇量・与ダメージアップ",
         DEAD_MESSAGE1 = "それが、答えか……"
     },
+    [3405023] = {
+        START_MESSAGE1 = "参ります",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "お別れですね",
+        DEAD_MESSAGE1 = "油断…しました"
+    },
+    [3405026] = {
+        START_MESSAGE1 = "汝が魂を救済しよう",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・光属性ユニットからの被ダメージアップ",
+        HP80_MESSAGE1 = "誰も抗えない",
+        HP80_MESSAGE2 = "奥義上昇量アップ",
+        HP20_MESSAGE1 = "恐れよ、讃えよ",
+        HP20_MESSAGE2 = "ダメージアップ",
+        DEAD_MESSAGE1 = "これが…終焉…そして、始まりか…"
+    },
+    [3405029] = {
+        START_MESSAGE1 = "ようこそ、赤き世界へ",
+        START_MESSAGE2 = "反射・HP吸収耐性",
+        START_MESSAGE3 = "炎・光属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "人族に対するクリティカル率アップ",
+        START_MESSAGE5 = "奥義発動中、被ダメージ軽減",
+        HP60_MESSAGE1 = "恐れよ、讃えよ",
+        HP60_MESSAGE2 = "クリティカル耐性アップ",
+        HP30_MESSAGE1 = "這い寄るは赤き影",
+        HP30_MESSAGE2 = "クリティカル耐性・奥義上昇量アップ",
+        DEAD_MESSAGE1 = "死…消滅…無意味…ああ…"
+    },
+    [3405032] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "防御力アップ",
+        SKILL_MESSAGE1 = "サマーソルト：一時的に回避率アップ"
+    },
+    [3405033] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ガウルの数に応じてクリティカル率アップ",
+        HP75_MESSAGE1 = "防御力アップ",
+        HP50_MESSAGE1 = "奥義上昇量アップ",
+        HP25_MESSAGE1 = "奥義上昇量アップ",
+        SKILL_MESSAGE1 = "サマーソルト：一時的に回避率アップ",
+        SUMMON_MESSAGE1 = "ガウル：クリティカルダメージ無効"
+    },
+    [3505020] = {
+        START_MESSAGE1 = "どれ、ゼルム様が相手してやろう",
+        START_MESSAGE2 = "反射・奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ヒョッヒョッヒョッ！",
+        DEAD_MESSAGE1 = "ワシの六魔将帥への道がぁあああ…！"
+    },
+    [3505023] = {
+        START_MESSAGE1 = "どれ、ゼルム様が相手してやろう",
+        START_MESSAGE2 = "反射・奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ヒョッヒョッヒョッ！",
+        DEAD_MESSAGE1 = "ワシの六魔将帥への道がぁあああ…！"
+    },
+    [3505026] = {
+        START_MESSAGE1 = "やってやるデース！",
+        START_MESSAGE2 = "闇属性からの被ダメージアップ",
+        START_MESSAGE3 = "獣族からの被ダメージアップ",
+        START_MESSAGE4 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE5 = "防御体勢：次の奥義発動後一定時間、被ダメージアップ",
+        TIMER_MESSAGE1 = "防御体勢解除：被ダメージアップ",
+        TIMER_MESSAGE2 = "防御体勢：次の奥義発動後一定時間、被ダメージアップ",
+        HP50_MESSAGE1 = "回れ、回れ、回れー！",
+        HP50_MESSAGE2 = "防御力・奥義上昇量アップ",
+        HP20_MESSAGE1 = "本気出すデース！",
+        HP20_MESSAGE2 = "回避率アップ",
+        DEAD_MESSAGE1 = "やーらーれーたー！"
+    },
+    [3505029] = {
+        START_MESSAGE1 = "やってやるデース！",
+        START_MESSAGE2 = "闇属性からの被ダメージアップ",
+        START_MESSAGE3 = "獣族からの被ダメージアップ",
+        START_MESSAGE4 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE5 = "防御体勢：次の奥義発動後一定時間、被ダメージアップ",
+        TIMER_MESSAGE1 = "防御体勢解除：被ダメージアップ",
+        TIMER_MESSAGE2 = "防御体勢：次の奥義発動後一定時間、被ダメージアップ",
+        HP80_MESSAGE1 = "オラオラデース！",
+        HP80_MESSAGE2 = "クリティカル耐性アップ",
+        HP50_MESSAGE1 = "うりゃうりゃデース！",
+        HP50_MESSAGE2 = "防御力・奥義上昇量アップ",
+        HP20_MESSAGE1 = "本気出すデース！",
+        HP20_MESSAGE2 = "回避率・奥義上昇量アップ",
+        DEAD_MESSAGE1 = "やーらーれーたー！"
+    },
+    [3505032] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・水属性耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットへのクリティカル率アップ",
+        START_MESSAGE4 = "時間経過でボスのクリダメアップ：暗闇で遅延",
+        HP60_MESSAGE1 = "%s属性耐性アップ",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    [3505033] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・水属性耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットへのクリティカル率アップ",
+        START_MESSAGE4 = "時間経過でボスのクリダメアップ：暗闇で遅延",
+        START_MESSAGE5 = "時間経過でパーティの最大HPダウン：気絶で停止",
+        SKILL_MESSAGE_LIST1 = "シャドウライトニング：ダメージ無効化無効",
+        SKILL_MESSAGE_LIST2 = "堕天の咆哮：ダメージ無効化無効",
+        HP60_MESSAGE1 = "状態異常耐性・%s属性耐性アップ",
+        HP20_MESSAGE1 = "状態異常耐性・奥義上昇量アップ",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    [3605013] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "時間経過でボスの被ダメージアップ：毒で加速",
+        START_MESSAGE3 = "時間経過でボスのクリティカル率アップ：燃焼で遅延",
+        HP30_MESSAGE1 = "クリティカル耐性アップ",
+        SKILL_MESSAGE1 = "ダークレイ：ダメージ無効化無効"
+    },
+    [3605014] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "時間経過でボスの被ダメージアップ：毒で加速",
+        START_MESSAGE3 = "時間経過でボスのクリティカル率アップ：燃焼で遅延",
+        START_MESSAGE4 = "時間経過でリバースエンド発動：ブレイクで経過時間リセット",
+        HP30_MESSAGE1 = "クリティカル耐性・奥義上昇量・全状態異常耐性アップ",
+        SKILL_MESSAGE1 = "ダークレイ：ダメージ無効化無効"
+    },
+    [3605020] = {
+        START_MESSAGE1 = "覚悟はいいな",
+        START_MESSAGE2 = "反射耐性",
+        HP50_MESSAGE1 = "本気でいくか…",
+        DEAD_MESSAGE1 = "無念…だ……"
+    },
+    [3605023] = {
+        START_MESSAGE1 = "覚悟はいいな",
+        START_MESSAGE2 = "反射耐性",
+        HP50_MESSAGE1 = "本気でいくか…",
+        DEAD_MESSAGE1 = "無念…だ……"
+    },
+    [3605026] = {
+        START_MESSAGE1 = "我が花園へようこそ",
+        START_MESSAGE2 = "光属性・魔族からの被ダメージアップ",
+        START_MESSAGE3 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE4 = "時間経過で大封印発動：病気・暗闇で遅延",
+        START_MESSAGE5 = "毒状態のユニットの数が多いほどダメージアップ",
+        TIME_MESSAGE1 = "大封印-2.0：敵・味方の状態異常回復、回復数が多いほどクリティカル率アップ",
+        HP50_MESSAGE1 = "虚無の世界より出でよ――",
+        HP50_MESSAGE2 = "攻撃力・奥義上昇量アップ",
+        HP20_MESSAGE1 = "大封印-2.0＜グランド・ロスト＞――",
+        HP20_MESSAGE2 = "魔法耐性アップ",
+        DEAD_MESSAGE1 = "この身は、朽ちぬ永劫の花――"
+    },
+    [3605029] = {
+        START_MESSAGE1 = "我が花園へようこそ",
+        START_MESSAGE2 = "光属性・魔族からの被ダメージアップ",
+        START_MESSAGE3 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE4 = "時間経過で大封印発動：病気・暗闇で遅延",
+        START_MESSAGE5 = "毒状態のユニットの数が多いほどダメージアップ",
+        TIME_MESSAGE1 = "大封印-2.0：敵・味方の状態異常回復、回復数が多いほどクリティカル率アップ",
+        HP80_MESSAGE1 = "禍つ星、八つ――",
+        HP80_MESSAGE2 = "クリティカル耐性アップ",
+        HP50_MESSAGE1 = "汝が世界は、閉ざされる――",
+        HP50_MESSAGE2 = "魔法耐性・奥義上昇量アップ",
+        HP20_MESSAGE1 = "大封印-2.0＜グランド・ロスト＞――",
+        HP20_MESSAGE2 = "回避率・奥義上昇量アップ",
+        DEAD_MESSAGE1 = "この身は、朽ちぬ永劫の花――"
+    },
+
+    [3705020] = {
+        START_MESSAGE1 = "蹴散らす！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "真なる力よ",
+        HP50_MESSAGE2 = "カイガン：攻撃力アップ",
+        DEAD_MESSAGE1 = "不覚…！"
+    },
+    [3705023] = {
+        START_MESSAGE1 = "蹴散らす！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "イマリの願いよ",
+        HP50_MESSAGE2 = "カイガン：攻撃力アップ",
+        DEAD_MESSAGE1 = "ぐああああああ！！"
+    },
+    [3705026] = {
+        START_MESSAGE1 = "十二代目ミズキ、参る！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下",
+        START_MESSAGE3 = "水属性・人族ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "反転術式：麻痺、氷結、気絶を反射",
+        HP50_MESSAGE1 = "色即是空──",
+        HP50_MESSAGE2 = "カイガン：与ダメージ・回避率アップ",
+        DEAD_MESSAGE1 = "油断…大敵、か…",
+        DEBUFF_CANCEL_MESSAGE1 = "%sに気絶を反射！",
+        DEBUFF_CANCEL_MESSAGE2 = "%sに麻痺を反射！",
+        DEBUFF_CANCEL_MESSAGE3 = "%sに氷結を反射！"
+    },
+    [3705029] = {
+        START_MESSAGE1 = "十二代目ミズキ、参る！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下",
+        START_MESSAGE3 = "水属性・人族ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "反転術式：麻痺、氷結、気絶を反射",
+        HP75_MESSAGE1 = "クリティカルダメージアップ",
+        HP50_MESSAGE1 = "開け、イマリの力！",
+        HP50_MESSAGE2 = "カイガン零式：与ダメージ・回避率アップ",
+        HP25_MESSAGE1 = "当代ミズキの名にかけて！",
+        HP25_MESSAGE2 = "一定時間回避率アップ：麻痺、氷結、気絶で解除",
+        DEAD_MESSAGE1 = "ぐああああ！",
+        DEBUFF_CANCEL_MESSAGE1 = "%sに気絶を反射！",
+        DEBUFF_CANCEL_MESSAGE2 = "%sに麻痺を反射！",
+        DEBUFF_CANCEL_MESSAGE3 = "%sに氷結を反射！"
+    },
+    [3705032] = {
+        START_MESSAGE1 = "お前は、敵…なのか！？",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        DEAD_MESSAGE1 = "騎士の剣よ…応えて…くれ…"
+    },
+    [3705033] = {
+        START_MESSAGE1 = "お前は、敵…なのか！？",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "クリティカル耐性",
+        START_MESSAGE4 = "ダメージの大きい者をターゲット",
+        START_MESSAGE5 = "ターゲットへのクリティカル率アップ",
+        SKILL1_MESSAGE1 = "%sからのダメージを軽減",
+        SKILL1_HP_DOWN_MESSAGE1 = "パーティの最大HPダウン",
+        HP_ATKDOWN_MESSAGE1 = "%sの攻撃力ダウン",
+        SKILL1_ODD_MESSAGE1 = "防御体勢：被ダメージ軽減、魔法ダメージで解除",
+        SKILL1_EVEN_MESSAGE1 = "防御体勢：被ダメージ軽減、物理ダメージで解除",
+        SUBBAR_BREAK_MESSAGE1 = "鉄壁状態：被ダメージ軽減、ブレイクで解除",
+        ARMOR_MESSAGE1 = "ブレイク成功！鉄壁状態を解除！",
+        HP80_MESSAGE1 = "グランスケルよ、閃光となれ！",
+        HP50_MESSAGE1 = "グランスケルよ、閃光となれ！",
+        HP50_MESSAGE2 = "奥義上昇量アップ",
+        HP20_MESSAGE1 = "グランスケルよ、閃光となれ！",
+        HP0_MESSAGE1 = "グランスケルよ、俺に力を！",
+        HP0_MESSAGE2 = "クリティカルダメージ・奥義上昇量アップ",
+        HP0_MESSAGE3 = "ダメージ無効化無効",
+        DEAD_MESSAGE1 = "騎士の剣よ…応えて…くれ…"
+    },
+
+    [3805020] = {
+        START_MESSAGE1 = "本気で行くよ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "見せてあげる",
+        DEAD_MESSAGE1 = "うあああああああ！！"
+    },
+    [3805023] = {
+        START_MESSAGE1 = "本気で行くよ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "限定解除≪リミテッド・カット≫――",
+        DEAD_MESSAGE1 = "弱いな…わたし…"
+    },
+    [3805026] = {
+        START_MESSAGE1 = "全力でいく！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・闇属性耐性",
+        START_MESSAGE3 = "人族・光属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "与ダメージ・被ダメージアップ",
+        START_MESSAGE5 = "暗闇状態中、与ダメージ・被ダメージダウン",
+        HP50_MESSAGE1 = "全力全開だ！",
+        DEAD_MESSAGE1 = "ぐああああ！！"
+    },
+    [3805029] = {
+        START_MESSAGE1 = "全力でいく！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・闇属性耐性",
+        START_MESSAGE3 = "与ダメージ・被ダメージアップ",
+        START_MESSAGE4 = "暗闇状態中、与ダメージ・被ダメージダウン",
+        START_MESSAGE5 = "人族・光属性ユニットからの被ダメージアップ",
+        HP75_MESSAGE1 = "輝け、意志の剣──",
+        HP50_MESSAGE1 = "全力全開だ！",
+        HP50_MESSAGE2 = "攻撃力・スーパークリティカル率アップ",
+        HP25_MESSAGE1 = "被ダメージ軽減・一定時間経過で強力なスターダスト・ブレイド発動！",
+        SKILL_MESSAGE1 = "うおおおおおおお！",
+        SKILL_MESSAGE2 = "奥義上昇量アップ",
+        DEAD_MESSAGE1 = "ぐああああ！！"
+    },
+    [3805032] = {
+        START_MESSAGE1 = "はじめましょう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        FRIEND_DEAD_MESSAGE1 = "マジ…かよ……！",
+        FRIEND_DEAD_MESSAGE2 = "パロット…仇は討ちます",
+        DEAD_MESSAGE1 = "敗れた…なぜ……"
+    },
+    [3805034] = {
+        START_MESSAGE1 = "はじめましょう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "プラチナ：魔法耐性",
+        START_MESSAGE4 = "パロット：物理耐性",
+        START_MESSAGE5 = "ダメージの大きい者をターゲット、ターゲットへのCRI率アップ",
+        HP70_MESSAGE1 = "救済の剣よ――",
+        HP70_MESSAGE2 = "クリティカルダメージアップ",
+        HP30_MESSAGE1 = "虚空に瞬け――",
+        HP30_MESSAGE2 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "神聖騎士団の力、思い知りなさい！",
+        HP0_MESSAGE2 = "ダメージ・奥義上昇量アップ",
+        HP0_MESSAGE3 = "ピアノの音が…聞こえる……",
+        FRIEND_DEAD_MESSAGE1 = "マジ…かよ……！",
+        FRIEND_DEAD_MESSAGE2 = "パロット…仇は討ちます",
+        EX_GAUGE_MESSAGE1 = "神聖騎士の守り：ダメージ耐性、物理ダメージで解除",
+        EX_GAUGE_MESSAGE2 = "神聖騎士の守り解除成功！",
+        DEAD_MESSAGE1 = "敗れた…なぜ……"
+    },
 
     [2050465] = {
         START_MESSAGE1 = "わくわくウキウキ♪",
@@ -7999,7 +9058,7 @@ _M.ENEMIES = {
         SKILL_MESSAGE1 = "攻撃力アップ",
         SKILL_MESSAGE2 = "防御力アップ"
     },
-    
+
     [2050665] = {
         START_MESSAGE1 = "キサラギ、参る",
         HP50_MESSAGE1 = "舞い踊れ",
@@ -8522,6 +9581,230 @@ _M.ENEMIES = {
         HP70_MESSAGE1 = "クリティカル耐性アップ",
         HP30_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ"
     },
+    [2061160] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP60_MESSAGE1 = "クリティカル耐性アップ"
+    },
+    [2061165] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージが大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットへのクリティカル率アップ",
+        START_MESSAGE4 = "パーティの属性数が多いほど、被ダメージアップ",
+        ATTACK4_MESSAGE1 = "奥義ゲージ低下",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP60_MESSAGE1 = "クリティカル耐性アップ",
+        HP30_MESSAGE1 = "奥義上昇量アップ・ダメージ無効化無効"
+    },
+    [2061166] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "毒状態の敵からの回避率アップ",
+        START_MESSAGE3 = "炎属性以外の被ダメージを軽減",
+        SKILL3_MESSAGE1 = "パーティの状態異常耐性ダウン",
+        HP60_MESSAGE1 = "奥義上昇量・クリティカル耐性アップ",
+        HP30_MESSAGE1 = "奥義上昇量・防御力アップ"
+    },
+    [2061170] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "封印状態の敵に対して奥義ダメージアップ",
+        HP60_MESSAGE1 = "行動速度アップ",
+        HP60_MESSAGE2 = "庇い中のユニットへのダメージアップ",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP30_MESSAGE2 = "庇い中のユニットへのダメージアップ",
+        EXGAGE_MESSAGE1 = "ダメージを軽減：魔法ダメージで解除",
+        EXGAGE_MESSAGE2 = "ダメージを軽減：物理ダメージで解除",
+        SKILL9_MESSAGE1 = "冥蟲を吸収してブレイクゲージを回復"
+    },
+    [2061177] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過すると奥義発動",
+        START_MESSAGE3 = "蟲を2匹以上倒すとステータスアップ",
+        DEAD_MESSAGE1 = "4匹以上の蟲を倒したことで力が漲る：パーティの全ステータスアップ",
+        DEAD_MESSAGE2 = "4匹以上の蟲を倒したことで力が漲る：リーダー防御力アップ",
+        DEAD_MESSAGE3 = "3匹の蟲を倒したことで力が漲る：パーティの全ステータスアップ",
+        DEAD_MESSAGE4 = "2匹の蟲を倒したことで力が漲る：パーティの攻撃力アップ",
+        DEAD_MESSAGE5 = "4匹の蟲が酸の霧を放出する：パーティの被ダメージアップ",
+        SKILL_MESSAGE1 = "5匹の蟲が破滅的な霧を放出する"
+    },
+    [2061180] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "封印状態の敵に対して奥義ダメージアップ",
+        HP60_MESSAGE1 = "行動速度アップ",
+        HP60_MESSAGE2 = "庇い中のユニットへのダメージアップ",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP30_MESSAGE2 = "庇い中のユニットへのダメージアップ",
+        EXGAGE_MESSAGE1 = "ダメージを軽減：魔法ダメージで解除",
+        EXGAGE_MESSAGE2 = "ダメージを軽減：物理ダメージで解除",
+        EXGAGE_MESSAGE3 = "一定時間経過で味方の攻撃力ダウン",
+        EXGAGE_MESSAGE4 = "ダメージ軽減解除でダウン量半減",
+        HP0_MESSAGE1 = "貴様も道連れにしてくれる…！",
+        HP0_MESSAGE2 = "庇うキラー",
+        SKILL9_MESSAGE1 = "冥蟲を吸収してブレイクゲージを回復",
+        SUMMON_MESSAGE1 = "金冥蟲：被クリティカルダメージ無効",
+        SUMMON_MESSAGE2 = "金冥蟲：防御力アップ"
+    },
+    [2061187] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過すると奥義発動",
+        START_MESSAGE3 = "蟲を2匹以上倒すとステータスアップ",
+        DEAD_MESSAGE1 = "4匹以上の蟲を倒したことで力が漲る：パーティの全ステータスアップ",
+        DEAD_MESSAGE2 = "4匹以上の蟲を倒したことで力が漲る：リーダー防御力アップ",
+        DEAD_MESSAGE3 = "3匹の蟲を倒したことで力が漲る：パーティの全ステータスアップ",
+        DEAD_MESSAGE4 = "2匹の蟲を倒したことで力が漲る：パーティの攻撃力アップ",
+        DEAD_MESSAGE5 = "4匹の蟲が酸の霧を放出する：パーティの被ダメージアップ",
+        SKILL_MESSAGE1 = "5匹の蟲が破滅的な霧を放出する"
+    },
+    [2061190] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HUMMER_MESSAGE1 = "ハンマー状態：魔法ダメージで解除",
+        HUMMER_LOST_MESSAGE1 = "ハンマー状態解除成功！",
+        HP50_MESSAGE1 = "行動速度アップ",
+        HP50_MESSAGE2 = "状態異常耐性ダウン"
+    },
+    [2061191] = {
+        START_MESSAGE1 = "毒ダメージ以外無効",
+        START_MESSAGE2 = "時間経過でパーティの最大HPダウン",
+        DEAD_MESSAGE1 = "%d秒経過！パーティの最大HP%dダウン"
+    },
+    [2061192] = {
+        START_MESSAGE1 = "毒ダメージ以外無効",
+        START_MESSAGE2 = "時間経過でパーティの攻撃力ダウン",
+        DEAD_MESSAGE1 = "%d秒経過！パーティの攻撃力%dダウン"
+    },
+    [2061193] = {
+        DEAD_MESSAGE1 = "%d秒経過！パーティの攻撃力%dダウン"
+    },
+    [2061195] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットへの与ダメージアップ",
+        START_MESSAGE4 = "時間経過でダメージアップ：暗闇で遅延",
+        START_MESSAGE5 = "状態異常の数が多いほど、プレイヤーユニットの被ダメージアップ",
+        GLAB_MESSAGE1 = "掴み投げ：庇う無効",
+        HUMMER_MESSAGE1 = "ハンマー状態：魔法ダメージで解除",
+        HUMMER_MESSAGE2 = "ハンマー状態：物理ダメージで解除",
+        HUMMER_MESSAGE3 = "ハンマー状態：クリティカルでないダメージで解除",
+        HUMMER_LOST_MESSAGE1 = "ハンマー状態解除成功！",
+        HP75_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP75_MESSAGE2 = "状態異常耐性ダウン",
+        HP50_MESSAGE1 = "行動速度アップ",
+        HP50_MESSAGE2 = "状態異常耐性ダウン",
+        HP25_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP25_MESSAGE2 = "状態異常耐性ダウン",
+        ELEMENT_MESSAGE1 = "属性ユニットからの被ダメージを軽減"
+    },
+    [2061196] = {
+        START_MESSAGE1 = "毒ダメージ以外無効",
+        START_MESSAGE2 = "時間経過でパーティの最大HPダウン",
+        DEAD_MESSAGE1 = "%d秒経過！パーティの最大HP%dダウン"
+    },
+    [2061197] = {
+        START_MESSAGE1 = "毒ダメージ以外無効",
+        START_MESSAGE2 = "時間経過でパーティの攻撃力ダウン",
+        DEAD_MESSAGE1 = "%d秒経過！パーティの攻撃力%dダウン"
+    },
+    [2061198] = {
+        DEAD_MESSAGE1 = "%d秒経過！パーティの攻撃力%dダウン"
+    },
+    [2061200] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        SKILL1_MESSAGE1 = "チューイングローズ：%dの固定ダメージ",
+        SKILL1_MESSAGE2 = "チューイングローズ・改：%dの固定ダメージ",
+        HP50_MESSAGE1 = "行動速度・奥義ゲージ上昇量アップ"
+    },
+    [2061205] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・水属性被ダメージ大回復",
+        START_MESSAGE2 = "一番ダメージの多いユニットをターゲット",
+        START_MESSAGE3 = "ターゲットした相手に対して被ダメージアップ",
+        START_MESSAGE4 = "一定時間経過でHP回復：ブレイクでリセット",
+        START_MESSAGE5 = "ゴールドーラが暗闇・燃焼時状態の場合、被ダメージアップ",
+        SKILL1_MESSAGE1 = "グランドクライ：毒状態の相手にダメージ無効無効化",
+        SKILL1_MESSAGE2 = "グランドクライ：モルドーラ召喚",
+        SKILL1_MESSAGE3 = "モルドーラ：気絶中以外被ダメージ激減",
+        SKILL1_MESSAGE4 = "チューイングローズ：%dの固定ダメージ",
+        SKILL1_MESSAGE5 = "チューイングローズ・改：%dの固定ダメージ",
+        HP75_MESSAGE1 = "チューイングローズ・転：現在の残HPを反転",
+        HP75_MESSAGE2 = "燃焼・暗闇回避率アップ",
+        HP50_MESSAGE1 = "チューイングローズ・転：現在の残HPを反転",
+        HP50_MESSAGE2 = "行動速度・奥義ゲージ上昇量アップ",
+        HP50_MESSAGE3 = "燃焼・暗闇回避率アップ",
+        HP25_MESSAGE1 = "チューイングローズ・転：現在の残HPを反転",
+        HP25_MESSAGE2 = "燃焼・暗闇回避率アップ"
+    },
+    [2061206] = {
+        REVIVE_MESSAGE1 = "秘薬を使う――魔導師よ、甦れ",
+        REVIVE_MESSAGE2 = "ミュゼ：復活"
+    },
+    [2061207] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ミュゼ：毒ダメージ以外無効",
+        START_MESSAGE3 = "アシュ・トト：回避率アップ",
+        START_MESSAGE4 = "アシュ・トトとミュゼ同時撃破でwaveクリア",
+        REVIVE_MESSAGE1 = "蘇生魔術発動――弓士さん、もう一度よ",
+        REVIVE_MESSAGE2 = "アシュ・トト：復活"
+    },
+    [2061210] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ボス燃焼時、CRI率アップ",
+        SKILL_MESSAGE1 = "一定時間氷結耐性ダウン",
+        HP50_MESSAGE1 = "クリティカルダメージアップ"
+    },
+    [2061211] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ブレイク中以外被ダメージ耐性",
+        BREAK_MESSAGE1 = "ブレイク成功！",
+        BREAK_MESSAGE2 = "被ダメージ耐性：解除",
+        BREAK_RECOVERY_MESSAGE1 = "ブレイク中以外被ダメージ耐性"
+    },
+    [2061215] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ボス燃焼時、CRI率アップ",
+        START_MESSAGE3 = "庇う無効",
+        START_MESSAGE4 = "炎獄",
+        START_MESSAGE5 = "一定時間経過で炎獄強化：ボス燃焼中加速",
+        START_MESSAGE6 = "一定時間経過で炎獄強化：ボス氷結中停止",
+        FIELD_MESSAGE1 = "炎獄強化%d回目",
+        SKILL_MESSAGE1 = "一定時間氷結耐性ダウン",
+        ICE_MESSAGE1 = "氷結耐性：ブレイクで解除",
+        HP75_MESSAGE1 = "ヴァルカンナックルを止めろ！！",
+        HP75_MESSAGE2 = "ミルザ一定数撃破で阻止",
+        HP75_MESSAGE3 = "行動速度アップ",
+        HP75_MESSAGE4 = "焔統神イフリート：ミルザ一定数撃破or失敗まで被ダメージ耐性",
+        HP50_MESSAGE1 = "クリティカルダメージアップ",
+        HP50_MESSAGE2 = "累計ダメージが多いユニットをターゲット",
+        HP50_MESSAGE3 = "ターゲットに対して同属性のユニット数に応じて被ダメージアップ",
+        HP25_MESSAGE1 = "ヴァルカンナックルを止めろ！！",
+        HP25_MESSAGE2 = "ミルザ一定数撃破で阻止",
+        HP25_MESSAGE3 = "奥義ゲージ上昇量大アップ",
+        HP25_MESSAGE4 = "焔統神イフリート：ミルザ一定数撃破or失敗まで被ダメージ耐性",
+        SUMMON_MESSAGE1 = "ミルザ：反射・HP吸収・奥義ゲージ低下耐性・庇う無効",
+        SUMMON_MESSAGE2 = "ミルザ：撃破時、累計ダメージの多い属性の耐性アップ",
+        SUMMON_MESSAGE3 = "ミルザ：最大2属性まで属性耐性保持・超過時、古い順に解除"
+    },
+    [2061216] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・庇う無効",
+        START_MESSAGE2 = "ブレイク中以外被ダメージ耐性",
+        START_MESSAGE3 = "ブレイク耐性：病気中解除",
+        START_MESSAGE4 = "パルラミシア撃破が早いほどパーティの最大HPアップ",
+        BREAK_MESSAGE1 = "ブレイク成功！",
+        BREAK_MESSAGE2 = "被ダメージ耐性：解除",
+        BREAK_RECOVERY_MESSAGE1 = "ブレイク中以外被ダメージ耐性",
+        KILL_TIME_MESSAGE1 = "最大HPアップ"
+    },
+    [2061217] = {
+        DEAD_UP_MESSAGE0 = "ミルザ：無属性耐性アップ",
+        DEAD_UP_MESSAGE1 = "ミルザ：炎属性耐性アップ",
+        DEAD_UP_MESSAGE2 = "ミルザ：水属性耐性アップ",
+        DEAD_UP_MESSAGE3 = "ミルザ：樹属性耐性アップ",
+        DEAD_UP_MESSAGE4 = "ミルザ：光属性耐性アップ",
+        DEAD_UP_MESSAGE5 = "ミルザ：闇属性耐性アップ",
+        DEAD_DOWN_MESSAGE0 = "ミルザ：無属性耐性解除",
+        DEAD_DOWN_MESSAGE1 = "ミルザ：炎属性耐性解除",
+        DEAD_DOWN_MESSAGE2 = "ミルザ：水属性耐性解除",
+        DEAD_DOWN_MESSAGE3 = "ミルザ：樹属性耐性解除",
+        DEAD_DOWN_MESSAGE4 = "ミルザ：光属性耐性解除",
+        DEAD_DOWN_MESSAGE5 = "ミルザ：闇属性耐性解除"
+    },
 
     [2061560] = {
         START_MESSAGE1 = "行くよ、ディード！",
@@ -8742,6 +10025,197 @@ _M.ENEMIES = {
         HP60_MESSAGE1 = "リーダーユニットの攻撃力ダウン",
         HP10_MESSAGE1 = "リーダーユニットの装備CT速度ダウン"
     },
+    [2063960] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        SKILL_MESSAGE_LIST1 = "ヴァインドアイレ：ターゲットを気絶＆奥義ゲージダウン",
+        SKILL_MESSAGE_LIST2 = "フォールタングル：ターゲットを気絶＆奥義ゲージダウン",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP60_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ"
+    },
+    [2063965] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットへのクリティカル率アップ",
+        START_MESSAGE4 = "装備を使用するたび、ユニットの最大HP低下",
+        SKILL_MESSAGE_LIST1 = "ヴァインドアイレ：ターゲットを気絶＆奥義ゲージダウン",
+        SKILL_MESSAGE_LIST2 = "フォールタングル：ターゲットを気絶＆奥義ゲージダウン",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP60_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ",
+        HP30_MESSAGE1 = "奥義上昇量アップ",
+        HP30_MESSAGE2 = "ダメージ無効化無効"
+    },
+    [2063966] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "水属性以外の被ダメージを軽減",
+        SKILL3_MESSAGE1 = "パーティの状態異常耐性ダウン",
+        SKILL_MESSAGE1 = "回避率アップ",
+        SKILL_MESSAGE2 = "クリティカル率アップ",
+        HP50_MESSAGE1 = "奥義上昇量・クリティカル耐性アップ",
+        HP20_MESSAGE1 = "奥義上昇量・防御力アップ"
+    },
+    [2063970] = {
+        START_MESSAGE1 = "汝が魂ハ闇へト堕ちル",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP70_MESSAGE1 = "行動速度・物理耐性アップ",
+        HP70_MESSAGE2 = "燃焼・毒・暗闇耐性アップ",
+        HP40_MESSAGE1 = "奥義ゲージ上昇量・魔法耐性アップ",
+        HP40_MESSAGE2 = "燃焼・毒・暗闇耐性アップ",
+        HP40_MESSAGE3 = "物理耐性：解除"
+    },
+    [2063971] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ブレイク時、奥義ゲージ減少",
+        START_MESSAGE3 = "60秒以内にダークコロックをブレイクした分、ステータスアップ",
+        BREAK0_MESSAGE1 = "ダークコロック：おまえじゃたぶんむり",
+        BREAK1_MESSAGE1 = "ダークコロック：わるいヤツたおして",
+        BREAK1_MESSAGE2 = "パーティの防御力アップ",
+        BREAK2_MESSAGE1 = "ダークコロック：わるいヤツたおしておねがい",
+        BREAK2_MESSAGE2 = "パーティの防御力大アップ",
+        BREAK3_MESSAGE1 = "ダークコロック：なかまタスケテおねがい",
+        BREAK3_MESSAGE2 = "パーティの防御力特大アップ・クリティカルダメージアップ",
+        BREAK4_MESSAGE1 = "ダークコロック：ちからかす！なかまタマシイかいほうおねがい",
+        BREAK4_MESSAGE2 = "パーティの防御力特大アップ・クリティカルダメージ大アップ"
+    },
+    [2063975] = {
+        START_MESSAGE1 = "汝が魂ハ闇へト堕ちル",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "一定時間経過するたびに奥義発動時割合ダメージ追加：燃焼・毒・暗闇で遅延",
+        START_MESSAGE4 = "割合ダメージ：防御力アップで軽減",
+        HP70_MESSAGE1 = "行動速度・物理耐性アップ",
+        HP70_MESSAGE2 = "燃焼・毒・暗闇耐性アップ",
+        HP70_MESSAGE3 = "割合ダメージ：防御力アップで軽減",
+        HP40_MESSAGE1 = "奥義ゲージ上昇量・魔法耐性アップ",
+        HP40_MESSAGE2 = "燃焼・毒・暗闇耐性アップ",
+        HP40_MESSAGE3 = "物理耐性：解除",
+        HP40_MESSAGE4 = "割合ダメージ：防御力アップで軽減",
+        HP0_MESSAGE1 = "全て…滅セよ…",
+        HP0_MESSAGE2 = "割合ダメージ：防御力アップで軽減",
+        DBUFF_MESSAGE1 = "次に燃焼・毒・暗闇状態になるまで毒耐性アップ",
+        DBUFF_MESSAGE2 = "次に燃焼・毒・暗闇状態になるまで燃焼耐性アップ",
+        DBUFF_MESSAGE3 = "次に燃焼・毒・暗闇状態になるまで暗闇耐性アップ"
+    },
+    [2063976] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ブレイク時、奥義ゲージ減少",
+        START_MESSAGE3 = "60秒以内にダークコロックをブレイクした分、ステータスアップ",
+        BREAK0_MESSAGE1 = "ダークコロック：おまえじゃたぶんむり",
+        BREAK1_MESSAGE1 = "ダークコロック：わるいヤツたおして",
+        BREAK1_MESSAGE2 = "パーティの防御力アップ",
+        BREAK2_MESSAGE1 = "ダークコロック：わるいヤツたおしておねがい",
+        BREAK2_MESSAGE2 = "パーティの防御力大アップ",
+        BREAK3_MESSAGE1 = "ダークコロック：なかまタスケテおねがい",
+        BREAK3_MESSAGE2 = "パーティの防御力特大アップ・クリティカルダメージアップ",
+        BREAK4_MESSAGE1 = "ダークコロック：ちからかす！なかまタマシイかいほうおねがい",
+        BREAK4_MESSAGE2 = "パーティの防御力特大アップ・クリティカルダメージ大アップ"
+    },
+    [2063990] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過でダメージアップ",
+        START_MESSAGE3 = "毒で遅延・暗闇で停止",
+        START_MESSAGE4 = "暗闇状態中、ボスの命中率ダウン",
+        START_WAVE_MESSAGE1 = "瘴気があたりを包む",
+        DEBUFF_MESSAGE1 = "暗闇回復・暗闇耐性アップ：ブレイクで解除",
+        BREAK_MESSAGE1 = "暗闇耐性ダウン",
+        SKILL_MESSAGE1 = "全状態異常耐性ダウン",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE2 = "毒耐性アップ"
+    },
+    [2063995] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・物理耐性・庇う無効",
+        START_MESSAGE2 = "一定時間経過でダメージアップ：毒で遅延・暗闇で停止",
+        START_MESSAGE3 = "暗闇状態中、ボスの命中率ダウン",
+        START_MESSAGE4 = "累計ダメージの大きい者をターゲット",
+        START_MESSAGE5 = "ターゲットの与ダメージダウン",
+        START_MESSAGE6 = "パーティのダメージダウン",
+        START_WAVE_MESSAGE1 = "瘴気があたりを包む",
+        DEBUFF_MESSAGE1 = "暗闇回復・暗闇耐性アップ：ブレイクで解除",
+        BREAK_MESSAGE1 = "暗闇耐性ダウン",
+        SKILL_MESSAGE1 = "全状態異常耐性ダウン",
+        HP75_MESSAGE1 = "行動速度アップ",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE2 = "毒耐性アップ",
+        HP25_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP0_MESSAGE1 = "ボスの与ダメージが大きいほど命中率アップ"
+    },
+    [2063999] = {
+        START_MESSAGE1 = "30秒で魔族を倒した数に応じてパーティ強化",
+        START_MESSAGE2 = "状態異常の数が多いほど魔族の被ダメージアップ",
+        TG_MESSAGE1 = "%dダメージ無効化",
+        TG_MESSAGE2 = "%d％ダメージアップ",
+        TG_MESSAGE3 = "%d体撃破！"
+    },
+
+    [2064000] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        SKILL_MESSAGE1 = "破滅の咆哮：%dの固定ダメージ",
+        HP70_MESSAGE1 = "シャドウライトニングの構え：魔法ダメージで解除",
+        HP20_MESSAGE1 = "シャドウライトニングの構え：魔法ダメージで解除",
+        EX_GAUGE_BROKEN_MESSAGE1 = "構え解除成功！"
+    },
+    [2064001] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        SKILL_MESSAGE1 = "装備CT速度・最大HP低下",
+        HP50_MESSAGE1 = "魔法耐性・クリティカルダメージアップ",
+        HP50_MESSAGE2 = "鉄壁状態：ブレイクで解除",
+        BREAK_MESSAGE1 = "ブレイクで鉄壁状態解除！"
+    },
+    [2064005] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "光属性耐性・庇うキラー",
+        START_MESSAGE3 = "時間経過で呪い：徐々に加速",
+        START_MESSAGE4 = "時間経過で攻撃力低下：徐々に加速",
+        START_MESSAGE5 = "出血で遅延：出血Lvアップで遅延大",
+        ATTACK_MESSAGE1 = "累計ダメージの大きいユニットを気絶",
+        SKILL_MESSAGE1 = "破滅の咆哮：%dの固定ダメージ",
+        HP70_MESSAGE1 = "シャドウライトニングの構え：魔法ダメージで解除",
+        HP20_MESSAGE1 = "シャドウライトニングの構え：魔法ダメージで解除",
+        EX_GAUGE_BROKEN_MESSAGE1 = "構え解除成功！"
+    },
+    [2064006] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "光属性耐性・庇うキラー",
+        START_MESSAGE3 = "ブレイクダメージの大きい者をターゲット",
+        START_MESSAGE4 = "ターゲットへのクリティカル率アップ",
+        SKILL_MESSAGE1 = "装備CT速度・最大HP低下",
+        HP50_MESSAGE1 = "魔法耐性・クリティカルダメージアップ",
+        HP50_MESSAGE2 = "鉄壁状態：ブレイクで解除",
+        BREAK_MESSAGE1 = "ブレイクで鉄壁状態解除！"
+    },
+
+    [2064010] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP50_RESIST_MESSAGE1 = "物理耐性アップ・奥義ゲージ上昇量アップ",
+        HP50_RESIST_MESSAGE2 = "魔法耐性アップ・奥義ゲージ上昇量アップ"
+    },
+    [2064015] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "時間経過でパーティの被ダメージアップ",
+        START_MESSAGE3 = "装備ダメージで一定時間遅延",
+        HP75_RESIST_MESSAGE1 = "物理耐性アップ・行動速度アップ",
+        HP75_RESIST_MESSAGE2 = "魔法耐性アップ・行動速度アップ",
+        HP75_MESSAGE1 = "ジンガルム：ダメージ耐性",
+        HP75_MESSAGE2 = "一定数ギリウス撃破でダメージ耐性解除",
+        HP75_MESSAGE3 = "ギリウス：氷結で撃破",
+        HP75_MESSAGE4 = "ギリウス：被クリティカルダメージ耐性",
+        HP75_GAUGE_BREAK_MESSAGE1 = "ジンガルム：ダメージ耐性解除成功！",
+        HP75_GAUGE_BREAK_MESSAGE2 = "ジンガルム：気絶・一定時間弱体化",
+        HP50_RESIST_MESSAGE1 = "物理耐性アップ・奥義ゲージ上昇量アップ",
+        HP50_RESIST_MESSAGE2 = "魔法耐性アップ・奥義ゲージ上昇量アップ",
+        HP25_RESIST_MESSAGE1 = "物理耐性アップ・奥義ゲージ上昇量アップ",
+        HP25_RESIST_MESSAGE2 = "魔法耐性アップ・奥義ゲージ上昇量アップ",
+        HP25_MESSAGE1 = "ジンガルム：ダメージ耐性",
+        HP25_MESSAGE2 = "獄門を完全破壊でダメージ耐性解除",
+        HP25_MESSAGE3 = "血肉ノ獄門：奥義使用で減少",
+        HP25_MESSAGE4 = "怨嗟ノ獄門：毒・燃焼・暗闇・病気付与で減少",
+        BLOOD_GATE_BREAK_MESSAGE1 = "血肉ノ獄門破壊：怨嗟ノ獄門を破壊せよ！",
+        BLOOD_GATE_BREAK_MESSAGE2 = "怨嗟ノ獄門破壊が遅いほどジンガルムの与ダメージアップ",
+        CURSE_GATE_BREAK_MESSAGE1 = "怨嗟ノ獄門破壊：血肉ノ獄門を破壊せよ！",
+        CURSE_GATE_BREAK_MESSAGE2 = "血肉ノ獄門破壊が遅いほどジンガルムのHP回復",
+        HP25_GAUGE_BREAK_MESSAGE1 = "ジンガルム：獄門破壊成功！ダメージ耐性解除！",
+        HP25_GAUGE_BREAK_MESSAGE2 = "ジンガルム：気絶・一定時間弱体化",
+        GIRISU_DEAD_MESSAGE1 = "%d体撃破！"
+    },
 
     [2064460] = {
         START_MESSAGE1 = "いいぜ、やったらァ",
@@ -8819,6 +10293,100 @@ _M.ENEMIES = {
         HP70_MESSAGE1 = "物理耐性・奥義上昇量アップ",
         HP20_MESSAGE1 = "物理耐性・奥義上昇量アップ"
     },
+    [2064540] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "物理耐性",
+        SKILL_MESSAGE1 = "攻撃力ダウン",
+        HP50_MESSAGE1 = "物理耐性ダウン",
+        HP50_MESSAGE2 = "魔法耐性",
+        HP0_MESSAGE1 = "フォトンブレス：ダメージ無効化無効"
+    },
+    [2064545] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "物理耐性",
+        START_MESSAGE3 = "HPが低いユニットの命中率ダウン",
+        SKILL_MESSAGE1 = "攻撃力ダウン",
+        SKILL_MESSAGE2 = "リーダー以外のユニットを気絶",
+        HP50_MESSAGE1 = "物理耐性ダウン",
+        HP50_MESSAGE2 = "魔法・クリティカル耐性",
+        HP20_MESSAGE1 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "フォトンブレス：ダメージ無効化無効"
+    },
+    [2064546] = {
+        START_MESSAGE1 = "反射・HP吸収耐性",
+        START_MESSAGE2 = "ブレイクするたびにパーティーの回復量アップ",
+        SKILL_MESSAGE1 = "パーティの麻痺耐性ダウン",
+        BREAK_MESSAGE1 = "パーティーの回復量アップ！",
+        HP50_MESSAGE1 = "奥義上昇量アップ"
+    },
+    [2064560] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "毒・燃焼・暗闇・病気の数に応じてボスのダメージ低下",
+        START_MESSAGE3 = "一定時間経過するたびに状態異常耐性アップ：クリティカルで停止"
+    },
+    [2064565] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "毒・燃焼・暗闇・病気の数に応じてボスのダメージ低下",
+        START_MESSAGE3 = "一定時間経過するたびに状態異常耐性アップ：クリティカルで停止",
+        START_MESSAGE4 = "庇う無効・ダメージ無効化無効",
+        START_MESSAGE5 = "奥義中、被ダメージ軽減",
+        HP80_MESSAGE1 = "回復量低下",
+        HP60_MESSAGE1 = "回復量低下",
+        HP60_MESSAGE2 = "奥義上昇量アップ",
+        HP40_MESSAGE1 = "回復量低下",
+        HP40_MESSAGE2 = "行動速度アップ",
+        HP20_MESSAGE1 = "回復量低下",
+        HP20_MESSAGE2 = "状態異常耐性アップ"
+    },
+    [2064570] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "氷結状態の敵に対してクリティカル",
+        PILE_SET_MESSAGE1 = "%sを氷結：グラーシーザを破壊・状態異常回復で解除",
+        PILE_SET_MESSAGE2 = "奥義上昇量アップ：グラーシーザ破壊で解除",
+        PILE_DESTROY_MESSAGE1 = "グラーシーザ破壊成功！",
+        PILE_DESTROY_MESSAGE2 = "奥義上昇量アップ解除",
+        PILE_DESTROY_MESSAGE3 = "気絶状態",
+        HP80_MESSAGE1 = "防御力アップ",
+        HP20_MESSAGE1 = "防御力大アップ"
+    },
+    [2064575] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "氷結状態の敵に対してクリティカル",
+        START_MESSAGE3 = "一定時間経過するたびに吹雪発動：毒状態で遅延",
+        START_MESSAGE4 = "奥義中、被ダメージ軽減",
+        START_MESSAGE5 = "クリティカルダメージ耐性",
+        PILE_SET_MESSAGE1 = "%sを氷結：グラーシーザを破壊・状態異常回復で解除",
+        PILE_SET_MESSAGE2 = "奥義上昇量アップ：グラーシーザ破壊で解除",
+        PILE_SET_MESSAGE3 = "グラーシーザ：燃焼ダメージ以外ダメージ耐性",
+        PILE_SET_MESSAGE4 = "グラーシーザ病気でボス：ダメージ耐性・クリティカルダメージアップ",
+        PILE_SET_MESSAGE5 = "グラーシーザの病気：燃焼で解除",
+        PILE_DESTROY_MESSAGE1 = "グラーシーザ破壊成功！",
+        PILE_DESTROY_MESSAGE2 = "奥義上昇量アップ解除",
+        PILE_DESTROY_MESSAGE3 = "気絶状態",
+        SKILL_MESSAGE_LIST1 = "ダメージ耐性・クリティカルダメージアップ：解除",
+        HP80_MESSAGE1 = "防御力アップ",
+        HP60_MESSAGE1 = "ダメージアップ",
+        HP40_MESSAGE1 = "行動速度アップ",
+        HP20_MESSAGE1 = "防御力大アップ"
+    },
+    [2064590] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "鉄壁：ブレイクで解除",
+        START_MESSAGE3 = "一定時間経過でクリティカルダメージアップ：病気で遅延"
+    },
+    [2064595] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・庇うキラー",
+        START_MESSAGE2 = "鉄壁：ブレイクで解除",
+        START_MESSAGE3 = "一定時間経過でクリティカルダメージアップ：病気で遅延",
+        START_MESSAGE4 = "一定時間経過でブレイク耐性アップ：毒で遅延",
+        START_MESSAGE5 = "状態異常にさせた数が多い者をターゲット：ターゲットへのクリティカル率アップ",
+        HP75_MESSAGE1 = "鉄壁：ブレイクで解除",
+        HP75_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        HP50_MESSAGE1 = "鉄壁：ブレイクで解除",
+        HP50_MESSAGE2 = "状態異常・クリティカル耐性アップ",
+        HP25_MESSAGE1 = "鉄壁：ブレイクで解除",
+        HP25_MESSAGE2 = "クリティカル率アップ"
+    },
 
     [2064960] = {
         START_MESSAGE1 = "参りましょう！",
@@ -8873,6 +10441,10 @@ _M.ENEMIES = {
         DEAD_MESSAGE1 = "クワハハ！油断してしまったぞ"
     },
     [2065490] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "転生したらスライムだった件ユニットのダメージアップ"
+    },
+    [2064990] = {
         START_MESSAGE1 = "超回復",
         START_MESSAGE2 = "転生したらスライムだった件ユニットのダメージアップ"
     },
@@ -9142,7 +10714,997 @@ _M.ENEMIES = {
         START_MESSAGE2 = "とある魔術の禁書目録ユニットのダメージアップ",
         START_MESSAGE3 = "庇う使用者のダメージアップ"
     },
+    [2070660] = {
+        START_MESSAGE1 = "よし、じゃあ一丁やるか",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ビビッて損したぜ",
+        DEAD_MESSAGE1 = "俺は倒れているのか…"
+    },
+    [2070670] = {
+        START_MESSAGE1 = "よし、じゃあ一丁やるか",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ビビッて損したぜ",
+        DEAD_MESSAGE1 = "…なんだよ…無茶苦茶じゃねえか…"
+    },
+    [2070680] = {
+        START_MESSAGE1 = "私は魔法使いフリーレン。よろしくね",
+        START_MESSAGE2 = "人族からの被ダメージアップ",
+        START_MESSAGE3 = "炎・光属性からの被ダメージアップ",
+        START_MESSAGE4 = "魔族キラー",
+        START_MESSAGE5 = "奥義ゲージ低下・反射・魔法耐性",
+        SKILL4_MESSAGE1 = "地獄の業火を出す魔法：パーティの攻撃力ダウン",
+        HP50_MESSAGE1 = "そろそろ片付けようか",
+        HP50_MESSAGE2 = "クリティカル耐性アップ ",
+        HP20_MESSAGE1 = "さっさと終わらせようか",
+        DEAD_MESSAGE1 = "ヘソクリなくなっちゃった…"
+    },
+    [2070690] = {
+        START_MESSAGE1 = "この魔力…魔導書かも",
+        START_MESSAGE2 = "人族、炎・光属性からの被ダメージアップ",
+        START_MESSAGE3 = "奥義ゲージ低下・反射・魔法耐性",
+        START_MESSAGE4 = "魔族キラー",
+        START_MESSAGE5 = "ダメージ無効化無効",
+        SKILL4_MESSAGE1 = "地獄の業火を出す魔法：パーティの攻撃力ダウン",
+        SKILL5_MESSAGE1 = "それじゃあ、さっさと終わらせようか",
+        CHARGE_MESSAGE1 = "一般攻撃魔法発動準備",
+        CHARGE_MESSAGE2 = "暗闇、病気、宝箱、ブレイクで解除",
+        CHARGE_MESSAGE3 = "発動解除成功！",
+        CHARGE_MESSAGE4 = "暗闇耐性アップ",
+        CHARGE_MESSAGE5 = "病気耐性アップ",
+        CHARGE_MESSAGE6 = "気絶耐性アップ",
+        HP80_MESSAGE1 = "さて、これはどう？",
+        HP80_MESSAGE2 = "クリティカル耐性アップ",
+        HP50_MESSAGE1 = "いいね、面白くなってきた",
+        HP50_MESSAGE2 = "回避率アップ",
+        HP20_MESSAGE1 = "いいね、魔法使いはこうでなくちゃ",
+        HP20_MESSAGE2 = "奥義上昇量アップ",
+        DEAD_MESSAGE1 = "うー…"
+    },
+    [2070870] = {
+        START_MESSAGE1 = "それじゃあ、始めようか",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "大体なんでも切る魔法（レイルザイデン）",
+        DEAD_MESSAGE1 = "うーん…ここで終わりか"
+    },
+    [2070880] = {
+        START_MESSAGE1 = "では、始めます",
+        START_MESSAGE2 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "魔族キラー",
+        START_MESSAGE4 = "水・樹属性ユニットからの被ダメージアップ",
+        HP60_MESSAGE1 = "この距離ならあなたの心臓を撃ち抜けます",
+        HP60_MESSAGE2 = "奥義上昇量アップ・物理耐性",
+        HP30_MESSAGE1 = "魔族を殺す魔法（ゾルトラーク）",
+        HP30_MESSAGE2 = "奥義上昇量アップ・物理耐性",
+        DEAD_MESSAGE1 = "いけない…"
+    },
+    [2070890] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "葬送のフリーレンユニットのダメージアップ"
+    },
+    [2070895] = {
+        START_MESSAGE1 = "反射耐性",
+        START_MESSAGE2 = "人・精霊族からの被ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの命中率低下",
+        PERFECT_MESSAGE1 = "パーフェクトボーナス！",
+        PERFECT_MESSAGE2 = "奥義ゲージMAX・奥義ゲージ自然上昇アップ"
+    },
+    [2070896] = {
+        START_MESSAGE1 = "画面タップでジャンプ！",
+        START_MESSAGE2 = "長押しするとジャンプ力アップ！",
+        START_MESSAGE3 = "被弾でボスのクリティカルダメージ耐性アップ",
+        SUMMARY_MESSAGE1 = "%ダメージ！",
+        SUMMARY_MESSAGE2 = "%回復！",
+        SUMMARY_MESSAGE3 = "与ダメージ！",
+        SUMMARY_MESSAGE4 = "%！",
+        SUMMARY_MESSAGE5 = "DOWN",
+        SUMMARY_MESSAGE6 = "UP",
+        BOX_GET_MESSAGE1 = "ミミックだ！ 与ダメージ30%ダウン！",
+        BOX_GET_MESSAGE2 = "宝箱ゲット♪ 与ダメージ150%アップ！！",
+        BOX_MESSAGE1 = "しまった！宝箱を取りのがした！！"
+    },
+    [2072570] = {
+        START_MESSAGE1 = "勝負しようぜコラア！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "ウチの、勝ちだ！",
+        DEAD_MESSAGE1 = "ヤバ…これ、もうダメかも…"
+    },
+    [2072580] = {
+        START_MESSAGE1 = "萎えるぜ…",
+        START_MESSAGE2 = "人族、水・樹属性からの被ダメージアップ",
+        START_MESSAGE3 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE4 = "高速移動状態：回避率アップ、被ダメージ軽減",
+        START_MESSAGE5 = "高速移動状態：燃焼・暗闇・麻痺・氷結状態で解除",
+        HISPEEDMODE_MESSAGE1 = "燃焼で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE2 = "暗闇で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE3 = "麻痺で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE4 = "氷結で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE5 = "高速移動状態：回避率アップ、被ダメージ軽減",
+        HISPEEDMODE_MESSAGE6 = "燃焼耐性アップ",
+        HISPEEDMODE_MESSAGE7 = "暗闇耐性アップ",
+        HISPEEDMODE_MESSAGE8 = "麻痺耐性アップ",
+        HISPEEDMODE_MESSAGE9 = "氷結耐性アップ",
+        HP50_MESSAGE1 = "これがターボババアの力かよ",
+        DEAD_MESSAGE1 = "チッ…やっちまったな"
+    },
+    [2072590] = {
+        START_MESSAGE1 = "てめえはジブンを怒らせた…",
+        START_MESSAGE2 = "人族、水・樹属性からの被ダメージアップ",
+        START_MESSAGE3 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE4 = "高速移動状態：回避率アップ、被ダメージ軽減",
+        START_MESSAGE5 = "高速移動状態：燃焼・暗闇・麻痺・氷結状態で解除",
+        HISPEEDMODE_MESSAGE1 = "燃焼で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE2 = "暗闇で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE3 = "麻痺で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE4 = "氷結で高速移動状態解除成功！",
+        HISPEEDMODE_MESSAGE5 = "高速移動状態：回避率アップ、被ダメージ軽減",
+        HISPEEDMODE_MESSAGE6 = "燃焼耐性アップ",
+        HISPEEDMODE_MESSAGE7 = "暗闇耐性アップ",
+        HISPEEDMODE_MESSAGE8 = "麻痺耐性アップ",
+        HISPEEDMODE_MESSAGE9 = "氷結耐性アップ",
+        HP60_MESSAGE1 = "あ～～鬱だ…",
+        HP60_MESSAGE2 = "クリティカル耐性アップ",
+        HP30_MESSAGE1 = "めんどくせええ",
+        HP30_MESSAGE2 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "めんどくせええええええええ",
+        DEAD_MESSAGE1 = "チッ…やっちまったな"
+    },
+    [2072596] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "ダンダダンユニットのダメージアップ"
+    },
+    [2072870] = {
+        START_MESSAGE1 = "おかかっていらっしゃい",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "アタックのチャンスは何度でも――",
+        DEAD_MESSAGE1 = "私は選ばれた…存在な…の……"
+    },
+    [2072880] = {
+        START_MESSAGE1 = "人間は皆殺しじゃあ",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "炎・闇属性・精霊族・魔族からの被ダメージアップ",
+        START_MESSAGE4 = "ダメージの大きい者をターゲット",
+        SKILL5_MESSAGE1 = "呪いのボール：奥義ゲージ減少",
+        TG_MESSAGE1 = "ターゲットを強制気絶：一定ダメージで解除",
+        TG_MESSAGE2 = "一定時間を過ぎると%s死亡",
+        TG_MESSAGE3 = "気絶解除成功！",
+        HP60_MESSAGE1 = "地獄を見せてやるからのお",
+        HP60_MESSAGE2 = "物理耐性アップ",
+        HP20_MESSAGE1 = "もっとじゃ、もっとやろう",
+        HP20_MESSAGE2 = "クリティカル耐性アップ",
+        DEAD_MESSAGE1 = "つまらぬ…このあそび、もう終わりか"
+    },
+    [2072890] = {
+        START_MESSAGE1 = "人間は皆殺しじゃあ",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "炎・闇属性・精霊族・魔族からの被ダメージアップ",
+        START_MESSAGE4 = "ダメージの大きい者をターゲット",
+        START_MESSAGE5 = "ターゲットへのクリティカル率アップ",
+        SKILL5_MESSAGE1 = "呪いのボール:ダメージ無効化無効",
+        SKILL5_MESSAGE2 = "呪いのボール:ダメージ無効化無効・奥義ゲージ減少",
+        TG_MESSAGE1 = "ターゲットを強制気絶：一定ダメージで解除",
+        TG_MESSAGE2 = "一定時間を過ぎると%s死亡",
+        TG_MESSAGE3 = "気絶解除成功！",
+        HP90_MESSAGE1 = "地獄を見せてやるからのお",
+        HP90_MESSAGE2 = "物理耐性アップ",
+        HP60_MESSAGE1 = "もっとじゃ、もっとやろう",
+        HP60_MESSAGE2 = "クリティカル・ブレイク耐性アップ",
+        HP20_MESSAGE1 = "この恨みは、決して晴れん",
+        HP20_MESSAGE2 = "奥義上昇量アップ",
+        DEAD_MESSAGE1 = "つまらぬ…このあそび、もう終わりか"
+    },
+    [2072896] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "クモの数が多いほど、ボスの与ダメージアップ",
+        START_MESSAGE3 = "クモの属性数が多いほど、ボスの被ダメージダウン",
+        HP40_MESSAGE1 = "HP自然回復",
+        HP40_MESSAGE2 = "奥義上昇量アップ",
+        HP20_MESSAGE1 = "物理耐性・奥義上昇量アップ",
+        SUMMON_MESSAGE1 = "紅冥蟲が加勢した",
+        SUMMON_MESSAGE2 = "碧冥蟲が加勢した",
+        SUMMON_MESSAGE3 = "翠冥蟲が加勢した",
+        SUMMON_MESSAGE4 = "金冥蟲が加勢した",
+        SUMMON_MESSAGE5 = "紫冥蟲が加勢した"
+    },
+    [2073560] = {
+        START_MESSAGE1 = "シャウラちゃん様登場！",
+        HP30_MESSAGE1 = "イェイ、イェイ、ウーッ！",
+        DEAD_MESSAGE1 = "ちょ、ちょっ！？"
+    },
+    [2073570] = {
+        START_MESSAGE1 = "エチカちゃんだいすき侍シャウラ参上！",
+        HP60_MESSAGE1 = "これはビーム部の怒り！",
+        HP20_MESSAGE1 = "ハイパーしゅちゅりょく",
+        DEAD_MESSAGE1 = "ヤバ…ちょっとナメすぎたかも…"
+    },
+    [2073580] = {
+        START_MESSAGE1 = "反射耐性",
+        START_MESSAGE2 = "精霊族からの被ダメージアップ",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP50_MESSAGE1 = "与ダメージアップ"
+    },
+    [2073590] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "精霊族からの被ダメージアップ",
+        HP80_MESSAGE1 = "物理耐性アップ",
+        HP50_MESSAGE1 = "同担排除するよー！イェイ♪",
+        HP50_MESSAGE2 = "クリティカル率アップ",
+        HP0_MESSAGE1 = "じゃ…じゃあ後はヨロシクゥ！さらば！！",
+        HP0_MESSAGE2 = "力を溜めている",
+        HP0_MESSAGE3 = "一定ダメージで解除",
+        CHARGE_END_MESSAGE1 = "力溜め解除成功！"
+    },
+    [2074160] = {
+        START_MESSAGE1 = "狩りの時間だ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "見せてあげる。アタシたちの狩りを",
+        DEAD_MESSAGE1 = "くっそぉー…"
+    },
+    [2074170] = {
+        START_MESSAGE1 = "狩りの時間だ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "見せてあげる。アタシたちの狩りを",
+        DEAD_MESSAGE1 = "くっそぉー…"
+    },
+    [2074180] = {
+        START_MESSAGE1 = "我らが王の敵は、この俺が排除する！！",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "獣族からの被ダメージアップ",
+        START_MESSAGE4 = "樹属性からの被ダメージアップ",
+        HP60_MESSAGE1 = "行動速度アップ",
+        HP60_MESSAGE2 = "崩震の怨鎖よ、我が叫びに応えよ――",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP30_MESSAGE2 = "崩震の怨鎖よ、我が叫びに応えよ――",
+        DEAD_MESSAGE1 = "我が斬血の刃を凌駕する…だと……",
+        CHARGE_MESSAGE1 = "10秒以内に仲間を救え：樹属性ダメージで解除",
+        SKILL7_MESSAGE1 = "解除失敗：味方全体が気絶状態",
+        SKILL7_MESSAGE2 = "解除成功：ボスが気絶状態"
+    },
+    [2074190] = {
+        START_MESSAGE1 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE2 = "獣族・樹属性からの被ダメージアップ",
+        SKILL14_MESSAGE1 = "水天の構え",
+        SKILL13_MESSAGE1 = "水陣の構え"
+    },
+    [2074760] = {
+        START_MESSAGE1 = "シャウラちゃんさま再臨ッ！",
+        HP30_MESSAGE1 = "イェイ、イェイ、ウーッ！",
+        DEAD_MESSAGE1 = "また来るしっ…！"
+    },
+    [2074770] = {
+        START_MESSAGE1 = "シャウラちゃんさま再臨ッ！再臨ッ！！",
+        HP60_MESSAGE1 = "これはビーム部の怒り！",
+        HP20_MESSAGE1 = "ハイパーしゅちゅりょく",
+        DEAD_MESSAGE1 = "しょ、しょんなぁ～～～～～"
+    },
+    [2074780] = {
+        START_MESSAGE1 = "フン、どうやら俺の出番らしいな",
+        START_MESSAGE2 = "反射・奥義ゲージ低下・魔法耐性",
+        START_MESSAGE4 = "精霊族からの被ダメージアップ",
+        SKILL3_MESSAGE1 = "パーティの最大HPダウン",
+        HP70_MESSAGE1 = "ヨワイヌが！",
+        HP70_MESSAGE2 = "物理耐性アップ",
+        HP20_MESSAGE1 = "認めてやるよ――",
+        HP20_MESSAGE2 = "ダメージ・物理回避率アップ",
+        DEAD_MESSAGE1 = "トドメを…させ……"
+    },
+    [2074790] = {
+        START_MESSAGE1 = "決してやるよ、雌雄をな",
+        START_MESSAGE2 = "反射・奥義ゲージ低下・HP吸収・魔法耐性",
+        START_MESSAGE3 = "一定時間クリティカル率UP：ブレイクで解除",
+        START_MESSAGE4 = "精霊族からの被ダメージアップ",
+        SKILL3_MESSAGE1 = "パーティの最大HPダウン",
+        HP70_MESSAGE1 = "ヨワイヌが！",
+        HP70_MESSAGE2 = "クリティカルダメージ・物理回避率アップ",
+        HP30_MESSAGE1 = "ヨワイヌがァアア！！",
+        HP30_MESSAGE2 = "クリティカルダメージアップ",
+        HP0_MESSAGE1 = "認めてやるよ、お前はオトコだ",
+        HP0_MESSAGE2 = "HP自然回復・奥義上昇量アップ",
+        HP0_MESSAGE3 = "鉄壁状態：ブレイクで解除",
+        BREAK_MESSAGE1 = "ブレイクで鉄壁状態解除！",
+        DEAD_MESSAGE1 = "負けか…ま、悪くねぇ"
+    },
+    [2075160] = {
+        START_MESSAGE1 = "さぁ、行きましょうか",
+        HP30_MESSAGE1 = "覇王の剣よ、道を切り開け！",
+        DEAD_MESSAGE1 = "私の予測を超えるなんて…やるわね！"
+    },
+    [2075170] = {
+        START_MESSAGE1 = "さぁ、行きましょうか",
+        HP30_MESSAGE1 = "覇王の剣よ、道を切り開け！",
+        DEAD_MESSAGE1 = "私の予測を超えるなんて…やるわね！"
+    },
+    [2075180] = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "人族からの被ダメージアップ",
+        START_MESSAGE3 = "水属性ユニットからの被ダメージアップ",
+        HP50_MESSAGE1 = "防御力アップ",
+        HP0_MESSAGE1 = "クリティカル率アップ",
+        ATTACK8_MESSAGE1 = "奥義ゲージダウン"
+    },
+    [2075190] = {
+        START_MESSAGE1 = "技術開発班長ノルン、参る！",
+        START_MESSAGE2 = "人族からの被ダメージアップ",
+        START_MESSAGE3 = "水属性ユニットからの被ダメージアップ",
+        DEAD_MESSAGE1 = "今度発売される携帯伝達機をどうかよろしく"
+    },
+    [2075460] = {
+        START_MESSAGE1 = "すべては、剣によって！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "精霊王の翼よ！",
+        DEAD_MESSAGE1 = "イヤぁあああああッ！！"
+    },
+    [2075470] = {
+        START_MESSAGE1 = "すべては、剣によって！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "精霊王の翼よ！",
+        DEAD_MESSAGE1 = "イヤぁあああああッ！！"
+    },
+    [2075480] = {
+        START_MESSAGE1 = "すべては、剣によって！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・物理耐性",
+        START_MESSAGE3 = "精霊族・光属性からの被ダメージアップ",
+        START_MESSAGE4 = "一定時間経過でパーティのダメージダウン",
+        START_MESSAGE5 = "パーティのHP回復でタイマー遅延",
+        HP60_MESSAGE1 = "精霊王の翼よ！",
+        HP60_MESSAGE2 = "精霊王の翼状態",
+        HP60_MESSAGE3 = "行動速度・奥義ゲージ上昇量アップ",
+        HP60_MESSAGE4 = "ダメージの一番多いユニットをターゲット",
+        HP60_MESSAGE5 = "ターゲットした相手の継続ダメージを2倍にする",
+        HP30_MESSAGE1 = "我が刃にて裁きましょう！！",
+        HP30_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        DEAD_MESSAGE1 = "イヤぁあああああッ！！"
+    },
+    [2075490] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "精霊族・光属性からの被ダメージアップ"
+    },
+    [2076060] = {
+        START_MESSAGE1 = "ふうぅ…まずは深呼吸だね",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "わたしは信じる",
+        DEAD_MESSAGE1 = "みんな…ごめんね"
+    },
+    [2076070] = {
+        START_MESSAGE1 = "ふうぅ…まずは深呼吸だね",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "わたしは信じる",
+        DEAD_MESSAGE1 = "みんな…ごめんね"
+    },
+    [2076080] = {
+        START_MESSAGE1 = "さあ、始めましょう",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "光・闇属性からの被ダメージアップ",
+        START_MESSAGE4 = "人族からの被ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの最大HPダウン",
+        HP60_MESSAGE1 = "どんな罪を背負おうと――",
+        HP60_MESSAGE2 = "防御力アップ",
+        HP20_MESSAGE1 = "たった一つの祈りのために――",
+        HP20_MESSAGE2 = "物理耐性アップ",
+        DEAD_MESSAGE1 = "何度倒れても私は立ち上がる"
+    },
+    [2076090] = {
+        START_MESSAGE1 = "さあ、始めましょう",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "光・闇属性・人族からの被ダメージアップ",
+        SKILL_MESSAGE1 = "パーティの最大HPダウン",
+        TG_MESSAGE1 = "時間停止準備：光・闇属性ダメージ、ブレイクで解除",
+        TG_MESSAGE2 = "時間停止解除成功！",
+        TG_MESSAGE3 = "魔法少女の絶望を、味わわせてあげるわ",
+        TG_MESSAGE4 = "奥義ゲージ低下",
+        HP80_MESSAGE1 = "どんな罪を背負おうと――",
+        HP80_MESSAGE2 = "攻撃力アップ",
+        HP50_MESSAGE1 = "たった一つの祈りのために――",
+        HP50_MESSAGE2 = "防御力アップ",
+        HP20_MESSAGE1 = "戦い続ける…！",
+        HP20_MESSAGE2 = "奥義上昇量アップ",
+        DEAD_MESSAGE1 = "何度倒れても私は立ち上がる"
+    },
+    [2076360] = {
+        START_MESSAGE1 = "さっさといくよ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "あたしの全力、くらいやがれ！",
+        DEAD_MESSAGE1 = "超…ムカつく！"
+    },
+    [2076370] = {
+        START_MESSAGE1 = "任せて、気合いは十分！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP30_MESSAGE1 = "あたしの全てを、魔法少女に賭ける！",
+        DEAD_MESSAGE1 = "こんなところで…終わるの…？"
+    },
+    [2076380] = {
+        START_MESSAGE1 = "速攻で片づけるわよ！",
+        START_MESSAGE2 = "奥義ゲージ低下・反射耐性",
+        START_MESSAGE3 = "炎・水・光属性からの被ダメージアップ",
+        START_MESSAGE4 = "人族からの被ダメージアップ",
+        HP50_MESSAGE1 = "一気に決めさせてもらうわよ！",
+        HP50_MESSAGE2 = "パーティの攻撃力ダウン",
+        HP50_MESSAGE3 = "人族以外のダメージ軽減",
+        HP0_MESSAGE1 = "ティロ・フィナーレ！",
+        HP0_MESSAGE2 = "パーティの防御力ダウン",
+        HP0_MESSAGE3 = "人族以外のダメージ軽減",
+        DEAD_MESSAGE1 = "かっこいいところ見せたいのに…"
+    },
+    [2076390] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "魔法少女まどか☆マギカユニットのダメージアップ"
+    },
+    [2076760] = {
+        START_MESSAGE1 = "御託はいい、来い",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "相手が悪かったな",
+        DEAD_MESSAGE1 = "俺の剣は…決して折れぬ！"
+    },
+    [2076770] = {
+        START_MESSAGE1 = "御託はいい、来い",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "相手が悪かったな",
+        DEAD_MESSAGE1 = "俺の剣は…決して折れぬ！"
+    },
+    [2076780] = {
+        START_MESSAGE1 = "遊んでやるよ 、来な",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・物理耐性",
+        START_MESSAGE3 = "一定時間経過するたびに超奥義発動：燃焼、毒、病気、氷結で遅延",
+        HP60_MESSAGE1 = "ド派手に行くぜー！",
+        HP60_MESSAGE2 = "全状態異常耐性アップ",
+        HP20_MESSAGE1 = "その面も見飽きたぜ",
+        HP20_MESSAGE2 = "与ダメージ・奥義上昇量アップ",
+        TG_MESSAGE1 = "与ダメージアップ",
+        DEAD_MESSAGE1 = "やるじゃねぇか…"
+    },
+    [2076790] = {
+        START_MESSAGE1 = "本気でいくぜ？",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・物理耐性",
+        START_MESSAGE3 = "一定時間経過するたびに超奥義発動：燃焼、毒、病気、氷結で遅延",
+        HP75_MESSAGE1 = "ド派手に行くぜー！",
+        HP75_MESSAGE2 = "全状態異常耐性アップ",
+        HP50_MESSAGE1 = "その面も見飽きたぜ",
+        HP50_MESSAGE2 = "与ダメージ・奥義上昇量・防御力アップ",
+        HP20_MESSAGE1 = "とっておきを見せてやる――",
+        HP20_MESSAGE2 = "無影状態：ダメージ軽減：一定ダメージかブレイクで解除",
+        TG_MESSAGE1 = "なにっ…！？",
+        TG_MESSAGE2 = "無影状態解除成功！ボスの被ダメージアップ！",
+        TG_MESSAGE3 = "与ダメージアップ",
+        TG_MESSAGE4 = "全ステータスダウン",
+        DEAD_MESSAGE1 = "まだ…足りないか……"
+    },
+    [2077560] = {
+        START_MESSAGE1 = "勉強させていただきますね。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "やりますね。",
+        DEAD_MESSAGE1 = "あちゃー、しくじっちゃいました…"
+    },
+    [2077570] = {
+        START_MESSAGE1 = "勉強させていただきますね。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "フフフ、もう逃げられませんよ？",
+        HP50_MESSAGE2 = "魔法耐性ダウン",
+        DEAD_MESSAGE1 = "あちゃー、しくじっちゃいました…"
+    },
+    [2077580] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "光属性・竜族ユニットからの被ダメージアップ",
+        START_MESSAGE3 = "一定時間経過するたびにフォールンペイン発動",
+        START_MESSAGE4 = "ボスの奥義発動時、魔法ダメージアップ",
+        START_MESSAGE5 = "状態異常の敵からのダメージを軽減",
+        HP50_MESSAGE1 = "BE出現量低下",
+        HP20_MESSAGE1 = "奥義上昇量アップ",
+        SKILL10_MESSAGE1 = "ヴァニタス・ポース：ダメージ無効化無効"
+    },
+    [2077590] = {
+        START_MESSAGE1 = "はいはい、了解っと。",
+        START_MESSAGE2 = "出番よ、隊長！",
+        START_MESSAGE3 = "ダリア：無敵状態"
+    },
+    [2077591] = {
+        START_MESSAGE1 = "作戦開始だ。",
+        START_MESSAGE2 = "さっさとやろうか！",
+        START_MESSAGE3 = "悪く思うな。"
+    },
+    [2077594] = {
+        SKILL4_MESSAGE1 = "じゃ、後は頑張ってね。",
+        SKILL4_MESSAGE2 = "あ、ちょっと！　勝手に帰るな！",
+        SKILL4_MESSAGE3 = "ダリアの無敵状態解除！",
+        DEAD_MESSAGE1 = "馬鹿ニースめぇっ！"
+    },
+    [2077760] = {
+        START_MESSAGE1 = "すべては、剣によって！",
+        START_MESSAGE2 = "ミーナスからの被ダメージアップ",
+        HP50_MESSAGE1 = "この剣は愛する人にささげます",
+        DEAD_MESSAGE1 = "これが…純な拳……"
+    },
+    [2077770] = {
+        START_MESSAGE1 = "シャウラ、作戦通りにいくぞ！",
+        START_MESSAGE2 = "はぁ！？何指図してんの？？",
+        START_MESSAGE3 = "ミーナスからの被ダメージアップ",
+        HP50_MESSAGE1 = "校則第百条！！",
+        DEAD_MESSAGE1 = "ばたん…"
+    },
+    [2077775] = {
+        HP50_MESSAGE1 = "誰も覚えてないっての！！",
+        DEAD_MESSAGE1 = "きゅぅ……"
+    },
+    [2077780] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "MSHユニットからの被ダメージアップ・ミーナスからは更にアップ",
+        START_MESSAGE3 = "クリティカル攻撃からの被ブレイクダメージアップ",
+        WAVESTART_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        WAVESTART_MESSAGE2 = "ミーナス、おやすみの時間だよ",
+        WAVESTART_MESSAGE3 = "眠るのはオメーだぁああ！！",
+        SKILL3_MESSAGE1 = "被ダメージアップ",
+        BREAK_MESSAGE1 = "ひどいよ…ハートブレイクだ…",
+        HP50_MESSAGE1 = "思ってること、わかるよ",
+        DEAD_MESSAGE1 = "フーン、悔しくないよ。フンフンフーンだ"
+    },
+    [2077790] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・被クリティカル攻撃耐性",
+        START_MESSAGE2 = "MSHユニットからの被ダメージアップ・ミーナスからは更にアップ",
+        START_MESSAGE3 = "累計ダメージの大きいユニットをターゲット",
+        START_MESSAGE4 = "ターゲットへのクリティカル率アップ：ブレイクで解除",
+        START_MESSAGE5 = "クリティカル攻撃からの被ブレイクダメージアップ",
+        WAVESTART_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        WAVESTART_MESSAGE2 = "ミーナス、おやすみの時間だよ",
+        WAVESTART_MESSAGE3 = "眠るのはオメーだぁああ！！",
+        SKILL3_MESSAGE1 = "被ダメージアップ・奥義ゲージ減少",
+        BREAK_MESSAGE1 = "ひどいよ…ハートブレイクだ…",
+        HP70_MESSAGE1 = "逃がさない！",
+        HP70_MESSAGE2 = "クリティカルダメージアップ",
+        HP50_MESSAGE1 = "思ってること、わかるよ",
+        HP10_MESSAGE1 = "これが運命の赤い糸さ！！",
+        DEAD_MESSAGE1 = "負けた……ウソだろ、そんなはず……"
+    },
+    [2078060] = {
+        START_MESSAGE1 = "異世界の異変だって、この私が解決するわ！",
+        START_MESSAGE2 = "炎・光属性ユニットからの被ダメージ・被ブレイクダメージアップ",
+        START_MESSAGE3 = "高ブレイクの装備でボスをブレイク状態にして弱体化させよう！",
+        BREAK_MESSAGE1 = "ブレイク成功！ボスの防御力大幅ダウン！",
+        HP50_MESSAGE1 = "そこは既に、封印の中！",
+        DEAD_MESSAGE1 = "なんて…こと…"
+    },
+    [2078070] = {
+        START_MESSAGE1 = "異世界の異変だって、この私が解決するわ！",
+        START_MESSAGE2 = "炎・光属性ユニットからの被ダメージアップ",
+        HP50_MESSAGE1 = "ついてこられるかしら？",
+        HP50_MESSAGE2 = "夢想天生：発動中ダメージを軽減・防御力無視",
+        HP50_MESSAGE3 = "ダメージを軽減できる装備や奥義で防ごう！",
+        DEAD_MESSAGE1 = "なんて…こと…"
+    },
+    [2078080] = {
+        START_MESSAGE1 = "フルスロットルでいくぜ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・光属性ユニットからの被ダメージアップ",
+        HPTRIGGER_MESSAGE1 = "与ダメージアップ",
+        HP20_MESSAGE1 = "こいつを使う羽目になるとはな",
+        DEAD_MESSAGE1 = "油断大敵…くっそぉ…"
+    },
+    [2078090] = {
+        START_MESSAGE1 = "フルスロットルでいくぜ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・光属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "HPが低いユニットへのダメージアップ",
+        START_MESSAGE5 = "一定時間経過するたびにユニットの最大HPダウン：ユニットの総HPが多い時、遅延",
+        HPTRIGGER_MESSAGE1 = "与ダメージ・クリティカル耐性アップ",
+        HP20_MESSAGE1 = "こいつを使う羽目になるとはな",
+        HP0_MESSAGE1 = "正真正銘、最後の切り札だぜ！",
+        HP0_MESSAGE2 = "HP半減",
+        DEAD_MESSAGE1 = "油断大敵…くっそぉ…"
+    },
+    [2078096] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "コラボユニットのダメージアップ"
+    },
+    [2078360] = {
+        START_MESSAGE1 = "寄らば斬ります！寄らずとも斬ります！",
+        HP50_MESSAGE1 = "空を断ち、理を断ち、時をも断つ――",
+        DEAD_MESSAGE1 = "不覚…です……"
+    },
+    [2078370] = {
+        START_MESSAGE1 = "寄らば斬ります！寄らずとも斬ります！",
+        HP50_MESSAGE1 = "我が修行の集大成――",
+        DEAD_MESSAGE1 = "不覚…です……"
+    },
+    [2078380] = {
+        START_MESSAGE1 = "どんな色の風を吹かせてくれるのかしら",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "樹・闇属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "HP自然回復",
+        HP70_MESSAGE1 = "針なき毒なき蝶なれど――",
+        HP30_MESSAGE1 = "決して花をつけない桜が色づく時――",
+        DEAD_MESSAGE1 = "いやんっ、負けちゃった…"
+    },
+    [2078390] = {
+        START_MESSAGE1 = "どんな色の風を吹かせてくれるのかしら",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "樹・闇属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "HP自然回復",
+        HP70_MESSAGE1 = "針なき毒なき蝶なれど――",
+        HP70_MESSAGE2 = "防御力アップ",
+        HP30_MESSAGE1 = "この幻惑は霊魂に効く",
+        HP30_MESSAGE2 = "最大HPの多いユニットのHP半減",
+        HP0_MESSAGE1 = "真の反魂と真の死が顕現するわ",
+        HP0_MESSAGE2 = "お任せください！",
+        HP0_MESSAGE3 = "幽々子の行動パターン変化！",
+        DEAD_MESSAGE1 = "いやんっ、負けちゃった…"
+    },
+    [2078391] = {
+        DEAD_MESSAGE1 = "不覚…です……"
+    },
+    [2078396] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過するたびにボスの被ダメージアップ：状態異常で加速",
+        START_MESSAGE3 = "コラボユニットのダメージアップ",
+        HP50_MESSAGE1 = "ベルギラスの本性が解き放たれた！：クリティカル率アップ",
+        HP50_MESSAGE2 = "一定時間経過するたびにラグドベイオス召喚：状態異常で加速",
+        HP20_MESSAGE1 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "ダメージ無効化無効",
+        DBUFFREC_MESSAGE1 = "毒短縮率アップ",
+        DBUFFREC_MESSAGE2 = "麻痺短縮率アップ",
+        DBUFFREC_MESSAGE3 = "暗闇短縮率アップ",
+        DBUFFREC_MESSAGE4 = "病気短縮率アップ",
+        DBUFFREC_MESSAGE5 = "燃焼短縮率アップ",
+        SKILL_MESSAGE1 = "防御力大幅ダウン！",
+        SUMMON_MESSAGE1 = "ラグドベイオス：物理耐性"
+    },
+    [2078660] = {
+        START_MESSAGE1 = "可憐なる少女戦士、ゼファー見・参！",
+        HP50_MESSAGE1 = "全力・全開デース！",
+        DEAD_MESSAGE1 = "うっきゅぅ…！"
+    },
+    [2078670] = {
+        START_MESSAGE1 = "最凶にして最強の獣族、ゼファー見・参！！",
+        HP50_MESSAGE1 = "せーの！　落ちろ、黒き星！！",
+        HP50_MESSAGE2 = "月獣闘気：与ダメージアップ",
+        DEAD_MESSAGE1 = "こ、降参デース……！"
+    },
+    [2078680] = {
+        START_MESSAGE1 = "僕がやろう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "舞い踊れ――",
+        HP5_MESSAGE1 = "天之揺々祇よ――",
+        HP5_MESSAGE2 = "%sに%dの固定ダメージ！",
+        SKILL_MESSAGE1 = "累計ダメージの多いユニットに出血",
+        SKILL2_MESSAGE1 = "奥義ゲージ自然減少",
+        DEAD_MESSAGE1 = "見事だ……"
+    },
+    [2078690] = {
+        START_MESSAGE1 = "僕がやろう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "一定ダメージで白玄龍 天之揺々祇　顕現",
+        START_MESSAGE4 = "クリティカルダメージで顕現速度アップ",
+        HP80_MESSAGE1 = "いくよ、ユララギ",
+        HP80_MESSAGE2 = "クリティカルダメージアップ",
+        HP50_MESSAGE1 = "舞い踊れ――",
+        HP50_MESSAGE2 = "物理耐性アップ",
+        HP20_MESSAGE1 = "白玄龍よ、吠え叫べ",
+        HP20_MESSAGE2 = "回避率アップ",
+        HP0_MESSAGE1 = "天之揺々祇よ、地を這い、天を翔けよ",
+        HP0_MESSAGE2 = "%sに%dの固定ダメージ！",
+        RAGE_MESSAGE1 = "天之揺々祇 顕現！：一定時間、またはブレイクで解除",
+        RAGE_MESSAGE2 = "行動パターン変化・行動速度アップ",
+        RAGE_MESSAGE3 = "CRIダメージ無効・クリティカル率大幅アップ",
+        SKILL2_MESSAGE1 = "奥義ゲージ自然減少",
+        SKILL6_MESSAGE1 = "累計ダメージの多いユニットに出血",
+        DEAD_MESSAGE1 = "やる…ね……！"
+    },
+    [2078860] = {
+        START_MESSAGE1 = "跳兎祭の開幕なのだ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "許さないのだ",
+        DEAD_MESSAGE1 = "うう…まだ跳べるのだ…"
+    },
+    [2078870] = {
+        START_MESSAGE1 = "跳兎祭の開幕なのだ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "きらきら☆なのだ！",
+        HP50_MESSAGE2 = "竜星煌々：発動中回避率アップ",
+        SKILL_MESSAGE1 = "攻撃力アップ",
+        DEAD_MESSAGE1 = "うう…まだ跳べるのだ…"
+    },
+    [2078880] = {
+        START_MESSAGE1 = "さあ、祭りの始まりだ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・闇属性、魔族ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "ユニットの属性数が多いほど、ボスの被ダメージアップ",
+        HP75_MESSAGE1 = "クライマックスといこう！",
+        HP75_MESSAGE2 = "攻撃力・防御力アップ",
+        HP25_MESSAGE1 = "派手に振る舞え！",
+        HP25_MESSAGE2 = "%s属性耐性アップ！",
+        HP25_MESSAGE3 = "暴食之渦：ダメージ無効化無効・HP吸収",
+        DEAD_MESSAGE1 = "いやぁ、楽しかったな！",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    [2078890] = {
+        START_MESSAGE1 = "さあ、祭りの始まりだ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "炎・闇属性、魔族ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "ユニットの属性数が多いほど、ボスの被ダメージアップ",
+        START_MESSAGE5 = "累計ダメージの多いユニットの命中率ダウン",
+        HP75_MESSAGE1 = "クライマックスといこう！",
+        HP75_MESSAGE2 = "攻撃力・防御力アップ",
+        HP50_MESSAGE1 = "派手に振る舞え！",
+        HP50_MESSAGE2 = "%s属性耐性アップ！",
+        HP50_MESSAGE3 = "%s一定時間行動不能！",
+        HP25_MESSAGE1 = "フィナーレといこう。",
+        HP25_MESSAGE2 = "奥義上昇量アップ",
+        HP25_MESSAGE3 = "暴食之渦：ダメージ無効化無効・HP吸収",
+        DEAD_MESSAGE1 = "いやぁ、楽しかったな！",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    [2078896] = {
+        START_MESSAGE1 = "うぬらの力、見極めさせてもらうでぇ！",
+        START_MESSAGE2 = "壊毒：効果時間が長い程HP・防御力低下",
+        START_MESSAGE3 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE4 = "毒の数が多いユニットからの被ダメージアップ",
+        START_MESSAGE5 = "魔族ユニットからの被ダメージアップ",
+        HP60_MESSAGE1 = "ダメージ吸収",
+        HP20_MESSAGE1 = "小休止や！　お前ら、相手してもうたれ！",
+        HP20_MESSAGE2 = "モルドーラを撃破するほどユニットの最大HPアップ",
+        HP20_MESSAGE3 = "一定時間経過か、一定数撃破で打ち止め",
+        HP0_MESSAGE1 = "庇い・ダメージ無効化無効",
+        SKILL_MESSAGE1 = "リーダーに強制で壊毒状態",
+        SKILL_MESSAGE2 = "リーダー以外に強制で壊毒状態",
+        SKILL_MESSAGE3 = "なかなかやるやんけ！　こっちも本気や！",
+        FRIEND_DEAD_MESSAGE1 = "モルドーラ%s体撃破！",
+        FRIEND_DEAD_MESSAGE2 = "ユニットの最大HP%dアップ！",
+        DEAD_MESSAGE1 = "わ、わいの負けやぁーー"
+    },
+    [2079260] = {
+        START_MESSAGE1 = "僕が片づけましょう",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "お好みの焼き加減はウェルダンで？",
+        DEAD_MESSAGE1 = "不測の事態です…"
+    },
+    [2079270] = {
+        START_MESSAGE1 = "僕が片づけましょう",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        START_MESSAGE3 = "奥義使用一定回数まで奥義使用中被ダメージ軽減",
+        HP50_MESSAGE1 = "さあ、戦争でも始める気で行きますよ",
+        HP50_MESSAGE2 = "燃焼状態のユニットの被ダメージアップ",
+        DEAD_MESSAGE1 = "なんて強大な魔力…"
+    },
+    [2079280] = {
+        START_MESSAGE1 = "狩りの始まりだ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・毒耐性",
+        START_MESSAGE3 = "炎・闇属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "スキルを発動するたびにステータス強化",
+        SKILL_MESSAGE1 = "攻撃力アップ！",
+        SKILL_MESSAGE2 = "防御力アップ！",
+        SKILL_MESSAGE3 = "与ダメージアップ！",
+        SKILL_MESSAGE4 = "クリティカル率アップ！",
+        SKILL_MESSAGE5 = "被ダメージ軽減量アップ！",
+        HP80_MESSAGE1 = "ハンターがハンターと呼ばれる理由…",
+        HP80_MESSAGE2 = "教えてやろう",
+        HP80_MESSAGE3 = "回避率アップ",
+        HP20_MESSAGE1 = "怒りを感じることすら無駄だ",
+        HP20_MESSAGE2 = "さらに回避率アップ・奥義上昇量アップ",
+        DEAD_MESSAGE1 = "俺が弱すぎるのか…"
+    },
+    [2079290] = {
+        START_MESSAGE1 = "狩りの始まりだ！",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下・毒・ブレイク耐性",
+        START_MESSAGE3 = "炎・闇属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "スキルを発動するたびにステータス強化",
+        SKILL_MESSAGE1 = "攻撃力アップ！",
+        SKILL_MESSAGE2 = "防御力アップ！",
+        SKILL_MESSAGE3 = "与ダメージアップ！",
+        SKILL_MESSAGE4 = "クリティカル率アップ！",
+        SKILL_MESSAGE5 = "被ダメージ軽減量アップ！",
+        HP1_MESSAGE1 = "怒りを感じることすら無駄だ",
+        HP1_MESSAGE2 = "行動速度・スキルの回復量アップ",
+        HP0_MESSAGE1 = "こんなところで息絶えてたまるか…！",
+        HP0_MESSAGE2 = "行動速度・奥義上昇量・スキルの回復量アップ",
+        HP0_MESSAGE3 = "ブレイク耐性低下",
+        HP0_MESSAGE4 = "ブレイク中以外戦闘不能回避",
+        DEAD_MESSAGE1 = "まだ力不足なのか…"
+    },
+    [2079860] = {
+        START_MESSAGE1 = "怪我人は出させないわ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "私は人にこう呼ばれています",
+        HP50_MESSAGE2 = "舞姫と",
+        DEAD_MESSAGE1 = "S級、失格…"
+    },
+    [2079870] = {
+        START_MESSAGE1 = "怪我人は出させないわ",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "戦地で鼻を覆っているわけにはいきませんので！",
+        HP50_MESSAGE2 = "行動速度アップ",
+        DEAD_MESSAGE1 = "うぅっ…臭い"
+    },
+    [2079880] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "光・闇属性ユニットからの被ダメージアップ",
+        HP50_MESSAGE1 = "いい圧力だ…！",
+        HP50_MESSAGE2 = "水篠 旬が加勢",
+        HP50_MESSAGE3 = "一定時間経過毎にさらに追い打ち",
+        HP10_MESSAGE1 = "攻撃力アップ",
+        DEAD_MESSAGE1 = "まぐれ、かもな。"
+    },
+    [2079896] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "コラボユニットのダメージアップ"
+    },
+    [2080301] = {
+        SKILL_MESSAGE1 = "一番奥義ゲージの多いユニットの奥義ゲージ%d減少",
+        SKILL_MESSAGE2 = "一番奥義ゲージの多いユニットを気絶"
+    },
+    [2080302] = {
+        SKILL_MESSAGE1 = "一番攻撃力の高いユニットの攻撃力ダウン"
+    },
+    [2080260] = {
+        START_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "ボクらの愛の巣――",
+        HP50_MESSAGE2 = "蜘蛛の巣だ！",
+        DEAD_MESSAGE1 = "フーン、悔しくないよ。フンフンフーンだ。"
+    },
+    [2080270] = {
+        START_MESSAGE1 = "喧嘩の時間だよ。夜露死苦ゥ！",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "思ってること、わかるよ",
+        HP50_MESSAGE2 = "「お願い、夢なら覚めて…」 そうだろぉ！！",
+        DEAD_MESSAGE1 = "負けた……ウソだろ、そんなはず……"
+    },
+    [2080280] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "精霊族ユニットからの被ダメージアップ",
+        START_MESSAGE3 = "ミーナスからはさらに被ダメージアップ",
+        START_MESSAGE4 = "累計ダメージの大きいユニットをターゲット",
+        WAVESTART_MESSAGE1 = "間もなく夢は現実となる",
+        WAVESTART_MESSAGE2 = "さぁ、ミーナス。剣を――いや、槍を取りたまえ",
+        WAVESTART_MESSAGE3 = "いいぜ、やったらァ",
+        HP60_MESSAGE1 = "全ては偽りなき現実",
+        HP30_MESSAGE1 = "永劫の夢を彷徨え",
+        HP30_MESSAGE2 = "与ダメージアップ",
+        HP10_MESSAGE1 = "逝くな…まだ…逝くな───",
+        HP10_MESSAGE2 = "オオオオオオオオッ！！",
+        HP10_MESSAGE3 = "奥義上昇量アップ",
+        SKILL_MESSAGE1 = "%sに悪夢を付与",
+        SKILL_MESSAGE2 = "悪夢：全ステータスダウン",
+        DEAD_MESSAGE1 = "怖くはない。死ぬのは初めてではない"
+    },
+    [2080290] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "精霊族ユニットからの被ダメージアップ",
+        START_MESSAGE3 = "ミーナスからはさらに被ダメージアップ",
+        START_MESSAGE4 = "累計ダメージの大きいユニットをターゲット",
+        WAVESTART_MESSAGE1 = "間もなく夢は現実となる",
+        WAVESTART_MESSAGE2 = "さぁ、ミーナス。剣を――いや、槍を取りたまえ",
+        WAVESTART_MESSAGE3 = "いいぜ、やったらァ",
+        HP60_MESSAGE1 = "全ては偽りなき現実",
+        HP30_MESSAGE1 = "逝くな…まだ…逝くな───",
+        HP30_MESSAGE2 = "オオオオオオオオッ！！",
+        HP30_MESSAGE3 = "与ダメージ・奥義上昇量アップ",
+        HP30_MESSAGE4 = "パーティ全員に悪夢を付与",
+        HP1_MESSAGE1 = "永劫の夢を彷徨え",
+        HP1_MESSAGE2 = "デイ・ライト・カタストロフ：クリティカル耐性無視",
+        NIGHTMARE_MESSAGE1 = "胸騒ぎが離れない…",
+        NIGHTMARE_MESSAGE2 = "意識が悪夢に沈み始める…",
+        NIGHTMARE_MESSAGE3 = "もはや目覚めは訪れない…",
+        SKILL4_MESSAGE1 = "%sに悪夢を付与",
+        SKILL4_MESSAGE2 = "悪夢：全ステータスダウン",
+        SKILL5_MESSAGE1 = "眠りたまえ、永遠に",
+        SKILL5_MESSAGE2 = "悪夢カウントが3のユニットを即死",
+        DEAD_MESSAGE1 = "これが…夢の…終わり…"
+    },
 
+    [2081360] = {
+        START_MESSAGE1 = "頑張って、やり遂げましょう。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "これは私からの絶縁状だと思って。",
+        HP50_MESSAGE2 = "状態異常耐性ダウン",
+        DEAD_MESSAGE1 = "油断……しちゃった……"
+    },
+    [2081370] = {
+        START_MESSAGE1 = "頑張って、やり遂げましょう。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "負けない……",
+        SKILL3_MESSAGE1 = "状態異常耐性ダウン",
+        DEAD_MESSAGE1 = "油断……しちゃった……"
+    },
+    [2081380] = {
+        START_MESSAGE1 = "騎士として、受けて立とう。",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "HPが50%以上のユニットからの被ダメージアップ",
+        START_MESSAGE4 = "HPが50%未満のユニットからの被ダメージダウン",
+        START_MESSAGE5 = "人・神・魔族ユニットからの被ダメージアップ",
+        HP50_MESSAGE1 = "正しいことをする。",
+        HP50_MESSAGE2 = "与ダメージアップ",
+        DEAD_MESSAGE1 = "……やっかいだな。"
+    },
+    [2081390] = {
+        START_MESSAGE1 = "騎士として、受けて立とう。",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "HPが50%以上のユニットからの被ダメージアップ",
+        START_MESSAGE4 = "HPが50%未満のユニットからの被ダメージダウン",
+        START_MESSAGE5 = "人・神・魔族ユニットからの被ダメージアップ",
+        SKILL3_MESSAGE1 = "%dの固定ダメージ",
+        HP50_MESSAGE1 = "正しいことをする。そのことを悔やむことはない。",
+        HP50_MESSAGE2 = "与ダメージ・回避率アップ",
+        HP1_MESSAGE1 = "『不死鳥の加護』。",
+        HP1_MESSAGE2 = "攻撃力・防御力アップ",
+        HP0_5_MESSAGE1 = "ここで退いたら、脅威は残り続けてしまうよ。",
+        HP0_5_MESSAGE2 = "回避率・与ダメージアップ",
+        HP0_MESSAGE1 = "戻れるか……？",
+        HP0_MESSAGE2 = "回避率・クリティカル率アップ",
+        DEAD_MESSAGE1 = "……やっかいだな。"
+    },
+
+    [2081560] = {
+        START_MESSAGE1 = "これもメイドの作法です。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        SKILL2_MESSAGE1 = "傷つくのは、もう……レムだけで十分です！",
+        SKILL2_MESSAGE2 = "氷の障壁：一定時間、一定ダメージ無効化",
+        HP50_MESSAGE1 = "姉様に守られるだけではメイドの名折れです！",
+        DEAD_MESSAGE1 = "全部、レムのせい……"
+    },
+    [2081570] = {
+        START_MESSAGE1 = "これもメイドの作法です。",
+        START_MESSAGE2 = "奥義ゲージ低下耐性",
+        SKILL2_MESSAGE1 = "傷つくのは、もう……レムだけで十分です！",
+        SKILL2_MESSAGE2 = "氷の障壁：一定時間、一定ダメージ無効化",
+        HP50_MESSAGE1 = "全力で行きます！",
+        DEAD_MESSAGE1 = "全部、レムのせい……"
+    },
+    [2081580] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "人・神・魔族ユニットからの被ダメージアップ",
+        START_MESSAGE3 = "ボスブレイク時、プレイヤーユニットの全状態異常耐性アップ",
+        START_MESSAGE4 = "状態異常の敵からの被ダメージ軽減",
+        SKILL5_MESSAGE1 = "ボクはただ君の紡ぐ物語を、特等席で見ていたいんだよ。",
+        SKILL5_MESSAGE2 = "敵味方全員のHP自然回復・奥義ゲージ自然上昇",
+        BREAK_MESSAGE1 = "ブレイク成功！",
+        BREAK_MESSAGE2 = "ひどいじゃないか",
+        BREAK_MESSAGE3 = "全状態異常耐性アップ",
+        HP50_MESSAGE1 = "ボクはとても悪い魔法使いなんだぜ？",
+        HP50_MESSAGE2 = "魔法ダメージアップ",
+        DEAD_MESSAGE1 = "傷付くなぁ……"
+    },
+    [2081596] = {
+        START_MESSAGE1 = "超回復",
+        START_MESSAGE2 = "コラボユニットのダメージアップ"
+    },
+
+    [2081870] = {
+        START_MESSAGE1 = "奥義ゲージ低下耐性",
+        HP50_MESSAGE1 = "竜牙兵が配下のスケルトンを呼び寄せた！"
+    },
+    [2081880] = {
+        START_MESSAGE1 = "怪盗の夜を始めよう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "人族・水属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "累計ダメージの大きいユニットをターゲット",
+        START_MESSAGE5 = "ターゲットへのクリティカルダメージアップ",
+        TIMER_MESSAGE1 = "クリティカル率アップ",
+        HP50_MESSAGE1 = "アーク・解放、千年鎖の剣――",
+        HP50_MESSAGE2 = "%sに宝箱状態を付与",
+        HP0_MESSAGE1 = "さぁ、ショータイムだ！",
+        HP0_MESSAGE2 = "黄金の刻：ダメージ無効化無効",
+        DEAD_MESSAGE1 = "月が…見えないな……"
+    },
+    [2081890] = {
+        START_MESSAGE1 = "怪盗の夜を始めよう",
+        START_MESSAGE2 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE3 = "人族・水属性ユニットからの被ダメージアップ",
+        START_MESSAGE4 = "累計ダメージの大きいユニットをターゲット",
+        START_MESSAGE5 = "ターゲットへのクリティカルダメージアップ",
+        TIMER_MESSAGE1 = "クリティカル率アップ",
+        HP50_MESSAGE1 = "アーク・解放、千年鎖の剣――",
+        HP50_MESSAGE2 = "%sに宝箱状態を付与",
+        HP0_MESSAGE1 = "さぁ、ショータイムだ！",
+        HP0_MESSAGE2 = "黄金の刻：ダメージ無効化無効",
+        DEAD_MESSAGE1 = "ぐああああ！！"
+    },
+    
     [200080902] = {
         START_MESSAGE1 = "眠いけど、頑張る",
         START_MESSAGE2 = "反射・奥義ゲージ低下・クリティカル耐性",
@@ -9345,6 +11907,84 @@ _M.ENEMIES = {
         HP50_MESSAGE1 = "奥義上昇量アップ",
         HP20_MESSAGE1 = "HP自然回復"
     },
+    [2004549] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過で強力な奥義発動：三剣聖を一人倒すと阻止",
+        START_MESSAGE3 = "燃焼状態時、被ダメージアップ",
+        START_MESSAGE4 = "病気・暗闇状態時、被ダメージアップ",
+        START_MESSAGE5 = "毒状態時、被ダメージアップ",
+        TIMEUP_MESSAGE1 = "修行不足だ、出直してきな！",
+        TIMEUP_MESSAGE2 = "時期尚早でしたか…残念です",
+        TIMEUP_MESSAGE3 = "おっと、試験はここまでかな",
+        DEAD_MESSAGE1 = "面白れぇ。俺の力持っていきな！",
+        DEAD_MESSAGE2 = "パーティに「燃焼状態の相手に対してクリティカル率アップ」を付与"
+    },
+    [2004550] = {
+        DEAD_MESSAGE1 = "お見事。私の剣を預けましょう",
+        DEAD_MESSAGE2 = "パーティに「病気・暗闇状態の相手に対してクリティカル率アップ」を付与"
+    },
+    [2004551] = {
+        DEAD_MESSAGE1 = "合格だ。剣聖の加護をキミに",
+        DEAD_MESSAGE2 = "パーティに「毒状態の相手に対してクリティカル率アップ」を付与"
+    },
+    [2004552] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "庇う無効・クリティカル耐性・被ダメージ軽減",
+        START_MESSAGE3 = "被クリティカルダメージアップ",
+        START_MESSAGE4 = "状態異常にさせた数が多い者をターゲット",
+        START_MESSAGE5 = "ターゲットへのダメージアップ",
+        TGSTART_MESSAGE1 = "一定時間経過するたびに自然回復量UP：オグナード全滅で経過時間リセット",
+        HP75_MESSAGE1 = "奥義ゲージ上昇量・回復量アップ",
+        HP50_MESSAGE1 = "自然回復一時停止",
+        HP50_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        HP25_MESSAGE1 = "奥義ゲージ上昇量・状態異常耐性アップ",
+        SKILL11_12_MESSAGE1 = "自然回復一時停止",
+        SUMMON_MESSAGE1 = "オグナード：ダメージ軽減",
+        SUMMON_MESSAGE2 = "オグナード：被装備ダメージアップ",
+        SUMMON_MESSAGE3 = "オージュにダメージ軽減：オグナードを全滅で解除"
+    },
+    [2004554] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過で強力な奥義発動：双騎士を一人倒すと阻止",
+        START_MESSAGE3 = "フィーナ：毒・燃焼状態時、被ダメージアップ",
+        START_MESSAGE4 = "レグルス：暗闇・病気状態時、被ダメージアップ",
+        TIMEUP_MESSAGE1 = "見込み違い…でしたか…",
+        TIMEUP_MESSAGE2 = "可能性は感じる…だが、まだだな",
+        DEAD_MESSAGE1 = "神よ、この方に託しましょう",
+        DEAD_MESSAGE2 = "パーティに「燃焼・毒状態の相手に対してクリティカル率アップ」を付与"
+    },
+    [2004555] = {
+        DEAD_MESSAGE1 = "素晴らしい…我が力を貸してやろう",
+        DEAD_MESSAGE2 = "パーティに「病気・暗闇状態の相手に対してクリティカル率アップ」を付与"
+    },
+    [2004556] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間で鉄壁解除：防御無視で加速",
+        START_MESSAGE3 = "一定時間で鉄壁解除：クリティカルダメージで遅延",
+        START_MESSAGE4 = "累計ダメージの多いユニットをターゲット",
+        SKILL_MESSAGE1 = "%sの与ダメージダウン",
+        HP70_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP40_MESSAGE1 = "リバースエンド：HP回復・行動速度アップ",
+        HP40_MESSAGE2 = "一定時間でブラスト・ゼロ発動",
+        HP40_MESSAGE3 = "毒・燃焼・暗闇状態で遅延",
+        ELEMNT_MESSAGE1 = "パーティの与ダメージダウン",
+        ELEMNT_MESSAGE2 = "クリティカル率・クリティカルダメージアップ",
+        ELEMNT_MESSAGE3 = "物理耐性・HP自然回復",
+        DEBUFF_MESSAGE1 = "毒耐性アップ：毒・暗闇・燃焼の耐性値が一定以上で解除",
+        DEBUFF_MESSAGE2 = "暗闇耐性アップ：毒・暗闇・燃焼の耐性値が一定以上で解除",
+        DEBUFF_MESSAGE3 = "燃焼耐性アップ：毒・暗闇・燃焼の耐性値が一定以上で解除",
+        DEBUFF_CANCEL_MESSAGE1 = "毒耐性：解除",
+        DEBUFF_CANCEL_MESSAGE2 = "暗闇耐性：解除",
+        DEBUFF_CANCEL_MESSAGE3 = "燃焼耐性：解除",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP30_MESSAGE2 = "リバースエンドを止めろ！！",
+        HP30_MESSAGE3 = "刻牢を同時破壊で阻止",
+        HP30_MESSAGE4 = "紅ノ刻牢：クリティカルダメージで減少",
+        HP30_MESSAGE5 = "銀ノ刻牢：クリティカル以外のダメージで減少",
+        GAUGE_MESSAGE1 = "リバースエンド：HP回復・クリティカル率・ダメージアップ",
+        GAUGE_MESSAGE2 = "リバースエンド阻止成功：フォンギオンが気絶",
+        GAUGE_BUFF_MESSAGE1 = "自然回復一時停止"
+    },
 
     [1305025] = {
         START_MESSAGE1 = "そう…逆らうのね",
@@ -9500,7 +12140,7 @@ _M.ENEMIES = {
         BREAK_MESSAGE1 = "ブレイク成功！被ダメージアップ！",
         BREAK_END_MESSAGE1 = "ブレイク耐性アップ"
     },
-    
+
     [4001900] = {
         START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
         START_MESSAGE2 = "ダメージ無効化無効",
@@ -9541,7 +12181,7 @@ _M.ENEMIES = {
     [4002005] = {
         START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
         START_MESSAGE2 = "ダメージ無効：ブレイクダメージでHP減少",
-        START_MESSAGE3 = "毒・病気の時のとき、HP減少量アップ",
+        START_MESSAGE3 = "毒・病気の時、HP減少量アップ",
         BREAK_MESSAGE1 = "ブレイク中HP減少量アップ",
         SKILL2_MESSAGE1 = "攻撃力低下",
         SKILL3_MESSAGE1 = "回復量低下",
@@ -9600,7 +12240,159 @@ _M.ENEMIES = {
         HP40_MESSAGE1 = "奥義上昇量・クリティカル率アップ",
         SKILL_MESSAGE1 = "最大HP低下"
     },
-    
+    [4002300] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットに対するダメージアップ",
+        START_MESSAGE4 = "キュオン種の数が多いほど、被ダメージ軽減",
+        SKILL_MESSAGE1 = "ターゲットの奥義ゲージ減少",
+        HP60_MESSAGE1 = "クリティカル耐性",
+        SUMMON_MESSAGE1 = "キングレキュオン：炎属性以外のダメージを軽減",
+        SUMMON_MESSAGE2 = "キングミキュオン：水属性以外のダメージを軽減",
+        SUMMON_MESSAGE3 = "キングモキュオン：樹属性以外のダメージを軽減"
+    },
+    [4002302] = {
+        STAR_MESSAGE1 = "キングレキュオン：炎属性以外のダメージを軽減",
+        DEAD_MESSAGE1 = "キングレキュオン撃破成功！最大HP上昇！"
+    },
+    [4002304] = {
+        STAR_MESSAGE1 = "キングミキュオン：水属性以外のダメージを軽減",
+        DEAD_MESSAGE1 = "キングミキュオン撃破成功！最大HP上昇！"
+    },
+    [4002305] = {
+        STAR_MESSAGE1 = "キングモキュオン：樹属性以外のダメージを軽減",
+        DEAD_MESSAGE1 = "キングモキュオン撃破成功！最大HP上昇！"
+    },
+    [4002306] = {
+        START_MESSAGE1 = "氷結状態のとき、被ダメージアップ",
+        SKILL3_MESSAGE1 = "攻撃力低下"
+    },
+    [4002307] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "クリティカル耐性"
+    },
+    [4002400] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        HP60_MESSAGE1 = "クリティカル率アップ",
+        SKILL_MESSAGE1 = "%dの固定ダメージ",
+        SKILL_MESSAGE2 = "呪い状態ユニットの攻撃力ダウン"
+    },
+    [4002401] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "HP自然回復キラー",
+        HP60_MESSAGE1 = "クリティカル率アップ",
+        HP30_MESSAGE1 = "スーパークリティカル率アップ",
+        HP0_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ",
+        ITEM_MESSAGE1 = "闇のオーラ：奥義ゲージ・呪い耐性低下",
+        SKILL_MESSAGE1 = "%dの固定ダメージ",
+        SKILL_MESSAGE2 = "呪い状態ユニットの攻撃力ダウン"
+    },
+    [4002402] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "HP自然回復キラー",
+        START_MESSAGE3 = "鉄壁状態：被ダメージ大幅軽減",
+        START_MESSAGE4 = "ブレイクで鉄壁状態解除",
+        HP60_MESSAGE1 = "クリティカル率アップ",
+        HP30_MESSAGE1 = "スーパークリティカル率アップ",
+        HP0_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ",
+        BREAK_MESSAGE1 = "ブレイクで鉄壁状態解除！",
+        BREAK_END_MESSAGE1 = "ブレイク耐性アップ",
+        BREAK_END_MESSAGE2 = "呪い状態の敵からの被ダメージ軽減",
+        BREAK_END_MESSAGE3 = "時間経過で与ダメージアップ：徐々に加速",
+        BREAK_END_MESSAGE4 = "出血で遅延",
+        ITEM_MESSAGE1 = "闇のオーラ：奥義ゲージ・呪い耐性低下",
+        SKILL_MESSAGE1 = "%dの固定ダメージ",
+        SKILL_MESSAGE2 = "呪い状態ユニットの攻撃力ダウン"
+    },
+    [4002405] = {
+        START_MESSAGE1 = "クリティカル耐性",
+        START_MESSAGE2 = "人族からのダメージを軽減",
+        SKILL_MESSAGE1 = "奥義上昇量アップ",
+        SKILL_MESSAGE2 = "徐々にHPが減少"
+    },
+    [4002408] = {
+        START_MESSAGE1 = "光属性キラー",
+        HP50_MESSAGE1 = "奥義上昇量アップ"
+    },
+
+    [4002500] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性、庇うキラー",
+        START_MESSAGE2 = "累計ダメージが多いユニットをターゲット、ターゲットへのダメージアップ",
+        START_MESSAGE4 = "時間経過でユニットの状態異常耐性ダウン、暗闇で遅延",
+        TIMERA_MESSAGE1 = "状態異常耐性ダウン",
+        FREEZE_MESSAGE1 = "ターゲットを氷衰",
+        HP50_MESSAGE1 = "凍身回復：フレイダルが自身を氷結状態に移行",
+        HP50_MESSAGE2 = "フレイダルが氷結状態のとき、HP自然回復、一定ダメージで解除",
+        FLIGHT_MESSAGE1 = "飛行状態：攻撃速度・奥義上昇量・物理回避率アップ"
+    },
+    [4002501] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・庇うキラー",
+        START_MESSAGE2 = "累計ダメージが多いユニットをターゲット：ターゲットへのダメージアップ",
+        START_MESSAGE3 = "凍傷：氷結時間が長いほどユニットのHP・攻撃力低下",
+        START_MESSAGE4 = "時間経過でユニットの状態異常耐性ダウン：暗闇で遅延",
+        START_MESSAGE5 = "ユニットが氷結状態のとき、フレイダルの攻撃で奥義ゲージダウン",
+        TIMERA_MESSAGE1 = "状態異常耐性ダウン",
+        FREEZE_MESSAGE1 = "ターゲットを氷衰",
+        HP50_MESSAGE1 = "凍身回復：フレイダルが自身を氷結状態に移行",
+        HP50_MESSAGE2 = "フレイダルが氷結状態のとき、HP自然回復：一定ダメージで解除",
+        FLIGHT_MESSAGE1 = "飛行状態：攻撃速度・奥義上昇量・物理回避率アップ",
+        HP0_MESSAGE1 = "凍身回復：フレイダルが自身を氷結状態に移行",
+        HP0_MESSAGE2 = "フレイダルが氷結状態のとき、HP自然回復：一定ダメージで解除",
+        TIMER2_MESSAGE1 = "フレイダルの氷結時間が長いほどユニットの被CRIダメージアップ",
+        RAGE_FLIGHT_MESSAGE1 = "絶蒼鳥の怒り：ダメージ無効化無効",
+        RAGE_FLIGHT_MESSAGE2 = "攻撃速度・奥義上昇量・物理回避率アップ"
+    },
+    [4002502] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性・庇うキラー",
+        START_MESSAGE2 = "累計ダメージが多いユニットをターゲット：ターゲットへのダメージアップ",
+        START_MESSAGE3 = "凍傷：氷結時間が長いほどユニットのHP・攻撃力低下",
+        START_MESSAGE4 = "時間経過でユニットの状態異常耐性ダウン：暗闇で遅延",
+        START_MESSAGE5 = "ユニットが氷結状態のとき、フレイダルの攻撃で奥義ゲージダウン",
+        TIMERA_MESSAGE1 = "状態異常耐性ダウン",
+        FREEZE_MESSAGE1 = "ターゲットを氷衰",
+        HP50_MESSAGE1 = "凍身回復：フレイダルが自身を氷結状態に移行",
+        HP50_MESSAGE2 = "フレイダルが氷結状態のとき、HP自然回復：一定ダメージで解除",
+        FLIGHT_MESSAGE1 = "飛行状態：攻撃速度・奥義上昇量・物理回避率アップ",
+        HP0_MESSAGE1 = "凍身回復：フレイダルが自身を氷結状態に移行",
+        HP0_MESSAGE2 = "フレイダルが氷結状態のとき、HP自然回復：一定ダメージで解除",
+        TIMER2_MESSAGE1 = "フレイダルの氷結時間が長いほどユニットの被CRIダメージアップ",
+        RAGE_FLIGHT_MESSAGE1 = "絶蒼鳥の怒り：ダメージ無効化無効",
+        RAGE_FLIGHT_MESSAGE2 = "攻撃速度・奥義上昇量・物理回避率アップ"
+    },
+    [4002504] = {
+        START_MESSAGE1 = "氷結状態のユニットに対してクリティカル率アップ",
+        SKILL4_MESSAGE1 = "プレイヤーユニットの氷結耐性ダウン"
+    },
+    [4002505] = {
+        START_MESSAGE1 = "CRIダメージ・樹属性耐性",
+        SKILL3_MESSAGE1 = "奥義上昇量アップ",
+        SKILL3_MESSAGE2 = "装備CT速度ダウン",
+        SKILL4_MESSAGE1 = "パーティユニットを氷衰"
+    },
+    [4002506] = {
+        START_MESSAGE1 = "水属性耐性",
+        SKILL4_MESSAGE1 = "徐々にHPが減少",
+        HP50_MESSAGE1 = "物理耐性・奥義上昇量アップ"
+    },
+    [4002507] = {
+        START_MESSAGE1 = "水属性耐性",
+        SKILL4_MESSAGE1 = "徐々にHPが減少",
+        HP50_MESSAGE1 = "物理耐性・奥義上昇量アップ"
+    },
+    [4002508] = {
+        START_MESSAGE1 = "水属性耐性",
+        SKILL4_MESSAGE1 = "徐々にHPが減少",
+        HP50_MESSAGE1 = "物理耐性・奥義上昇量アップ"
+    },
+    [4002510] = {
+        START_MESSAGE1 = "氷結状態のユニットに対してクリティカル率アップ",
+        SKILL4_MESSAGE1 = "プレイヤーユニットの氷結耐性ダウン"
+    },
+    [4002512] = {
+        START_MESSAGE1 = "氷結状態のユニットに対してクリティカル率アップ",
+        SKILL4_MESSAGE1 = "プレイヤーユニットの氷結耐性ダウン"
+    },
+
     [5041000] = {
         START_MESSAGE1 = "魔法ダメージ耐性",
         HP30_MESSAGE1 = "攻撃力アップ"
@@ -9894,7 +12686,13 @@ _M.ENEMIES = {
         HP50_MESSAGE1 = "クリティカル耐性アップ",
         HP50_MESSAGE2 = "イヴィル・エッジ：ダメージ無効化無効",
         HP0_MESSAGE1 = "イヴィル・エッジ：ダメージ無効化無効",
-        BREAK_HEAL_MESSAGE1 = "属性からのブレイクダメージを軽減"
+        BREAK_HEAL_MESSAGE1 = "%s属性からのブレイクダメージを軽減",
+        ELEMENT0 = "無",
+        ELEMENT1 = "火",
+        ELEMENT2 = "水",
+        ELEMENT3 = "樹",
+        ELEMENT4 = "光",
+        ELEMENT5 = "闇",
     },
     [5041417] = {
         START_MESSAGE1 = "ここは、通さない…",
@@ -10193,9 +12991,7 @@ _M.ENEMIES = {
         START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
         START_MESSAGE2 = "クリティカル耐性",
         START_MESSAGE3 = "人族キラー",
-        SKILL_MESSAGE1 = "与ダメージアップ",
-        HP20_MESSAGE1 = "装備CT速度低下",
-        HP20_MESSAGE2 = "奥義上昇量アップ",
+        HP20_MESSAGE1 = "ユニットの装備CT速度低下・ボスの奥義上昇量アップ",
         SUMMON_MESSAGE1 = "サポートユニットが加勢した",
         SUMMON1_MESSAGE1 = "SX-202型の数が多いほど奥義ダメージアップ",
         SUMMON1_MESSAGE2 = "SX-202型：燃焼状態のとき、被ダメージアップ",
@@ -10204,6 +13000,32 @@ _M.ENEMIES = {
         TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
         TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
     },
+    mine_5026 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・魔法耐性",
+        START_MESSAGE2 = "一定時間経過するたびにボスのHP回復：病気状態で停止",
+        START_MESSAGE3 = "病気回避率アップ",
+        SICK_MESSAGE1 = "病気耐性アップ",
+        CHANGED_MESSAGE1 = "クリティカル以外のダメージを軽減",
+        SKILL10_MESSAGE1 = "燃焼・氷結・病気の敵に対して魔法耐性ダウン",
+        BREAK_MESSAGE1 = "ブレイク成功！病気耐性リセット",
+        HP60_MESSAGE1 = "行動速度アップ",
+        TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
+        TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
+    },
+
+    mine_5027 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下・樹属性耐性",
+        START_MESSAGE2 = "一定時間経過でイグニスが燃焼状態になる",
+        START_MESSAGE3 = "イグニスが燃焼状態のとき、ダメージ軽減",
+        START_MESSAGE4 = "点灯しているランプが多いほど、イグニスのクリティカル率アップ",
+        START_MESSAGE5 = "イグニスが氷結・気絶状態になるたびランプが消灯",
+        HP50_MESSAGE1 = "炎玉ランプがすべて点灯",
+        HP50_MESSAGE2 = "奥義上昇量アップ",
+        HP50_MESSAGE3 = "ダメージ無効化無効",
+        TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
+        TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
+    },
+
     mine_60001 = {
         START_MESSAGE1 = "麻痺状態時以外ダメージ無効",
         BOOST_MESSAGE1 = "攻撃力アップ",
@@ -10420,6 +13242,37 @@ _M.ENEMIES = {
         TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
         TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
     },
+    mine_6024 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "クリティカル耐性",
+        START_MESSAGE3 = "人族キラー",
+        START_MESSAGE4 = "燃焼状態のユニットからの回避率アップ",
+        START_MESSAGE5 = "サポートユニットが多いとき、ボスのダメージ無効化無効",
+        HP20_MESSAGE1 = "ユニットの装備CT速度低下・ボスの奥義上昇量アップ",
+        SUMMON_MESSAGE1 = "サポートユニットが加勢した",
+        SUMMON1_MESSAGE1 = "SX-202型の数が多いほど奥義ダメージアップ",
+        SUMMON1_MESSAGE2 = "SX-202型：燃焼状態のとき、被ダメージアップ",
+        SUMMON2_MESSAGE1 = "SX-602型の数が多いほど被ダメージ軽減",
+        SUMMON2_MESSAGE2 = "SX-602型：暗闇状態のとき、被ダメージアップ",
+        TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
+        TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
+    },
+    mine_6025 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "魔法耐性・庇う無効",
+        START_MESSAGE3 = "クリティカルダメージを軽減",
+        START_MESSAGE4 = "時間経過でHP回復：徐々に加速、病気で停止",
+        SICK_MESSAGE1 = "病気耐性アップ",
+        CHANGED_MESSAGE1 = "クリティカル以外のダメージを軽減",
+        CHANGED_MESSAGE2 = "魔法耐性ダウン",
+        SKILL10_MESSAGE1 = "氷結・病気・燃焼状態のユニットの魔法耐性ダウン",
+        BREAK_MESSAGE1 = "ブレイク成功！病気耐性解除",
+        HP60_MESSAGE1 = "行動速度アップ",
+        HP0_MESSAGE1 = "クリティカルダメージを軽減",
+        HP0_MESSAGE2 = "エクスプロージョン：ダメージ無効化無効",
+        TIMEUP_BUFF_MESSAGE1 = "攻撃力アップ",
+        TIMEUP_BUFF_MESSAGE2 = "ダメージアップ"
+    },
 
     --グランドバトル
     gbBossBase = {
@@ -10428,7 +13281,9 @@ _M.ENEMIES = {
         START_MESSAGE3 = "気絶状態のとき、被ダメージアップ",
         START_MESSAGE4 = "氷結状態のとき、被ダメージアップ",
         START_MESSAGE5 = "燃焼状態のとき、被ダメージアップ",
-        START_BUFF_MESSAGE1 = "沼地の毒が侵食する"
+        START_MESSAGE6 = "暗闇状態のとき、被ダメージアップ",
+        START_BUFF_MESSAGE1 = "沼地の毒が侵食する",
+        START_BUFF_MESSAGE2 = "火山の熱が体力を奪う"
     },
 
     gb_101601 = {
@@ -10581,6 +13436,137 @@ _M.ENEMIES = {
         HP50_MESSAGE1 = "奥義上昇量アップ",
         HP20_MESSAGE1 = "奥義上昇量アップ"
     },
+    gb_501601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのクリティカル率アップ",
+        START_MESSAGE3 = "一定時間経過するたびに敵全体の奥義ゲージ減少：病気で停止",
+        HP50_MESSAGE1 = "状態異常回復・行動速度アップ",
+        SKILL_MESSAGE1 = "ジャッジメントブレス：庇う無効",
+        SKILL_MESSAGE2 = "シャイニングクライ：庇う無効",
+        SUMMON_MESSAGE1 = "精霊の加護が竜を強化する",
+        SUMMON_MESSAGE2 = "ピキュオンが多いほどクリティカルダメージアップ",
+        SUMMON_MESSAGE3 = "ピキュオン：クリティカル耐性",
+        FRIEND_DEAD_MESSAGE1 = "精霊の加護が消失",
+        FRIEND_DEAD_MESSAGE2 = "クリティカルダメージ耐性ダウン"
+    },
+    gb_502601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのクリティカル率アップ",
+        START_MESSAGE3 = "燃焼中被ダメージの一定割合分を回復",
+        LIGHTON1_MESSAGE1 = "第一の光が灯る：氷結で消灯",
+        LIGHTON1_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        LIGHTON2_MESSAGE1 = "第二の光が灯る：氷結で消灯",
+        LIGHTON2_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        LIGHTON3_MESSAGE1 = "第三の光が灯る：氷結で消灯",
+        LIGHTON3_MESSAGE2 = "奥義ゲージ上昇量アップ",
+        LIGHTON3_MESSAGE3 = "クリティカルダメージアップ",
+        LIGHTOFF1_MESSAGE1 = "氷結で第一の光が消灯",
+        LIGHTOFF1_MESSAGE2 = "奥義ゲージ上昇量ダウン・氷結耐性",
+        LIGHTOFF2_MESSAGE1 = "氷結で第二の光が消灯",
+        LIGHTOFF2_MESSAGE2 = "奥義ゲージ上昇量ダウン・氷結耐性",
+        LIGHTOFF3_MESSAGE1 = "氷結で第三の光が消灯",
+        LIGHTOFF3_MESSAGE2 = "奥義ゲージ上昇量ダウン・氷結耐性",
+        LIGHTOFF3_MESSAGE3 = "クリティカルダメージダウン",
+        SKILL_MESSAGE_LIST1 = "インフェルノブラスト：庇う無効",
+        SKILL_MESSAGE_LIST2 = "ブレイジングインパクト：庇う無効"
+    },
+    gb_503601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのクリティカル率アップ",
+        START_MESSAGE3 = "麻痺状態の敵に対してダメージアップ",
+        START_MESSAGE4 = "一定時間経過するたびに回避率アップ：暗闇で遅延",
+        HP50_MESSAGE1 = "敵の麻痺耐性ダウン",
+        HP25_MESSAGE1 = "奥義上昇量アップ",
+        SKILL_MESSAGE_LIST1 = "ネポスフルトゥーナ：庇う無効",
+        SKILL_MESSAGE_LIST2 = "プテラボルト：庇う無効",
+        SKILL_MESSAGE_LIST3 = "テュノスブランテー：庇う無効"
+    },
+    gb_504601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者をターゲット",
+        START_MESSAGE3 = "ターゲットに対するクリティカル率アップ",
+        PILE_SET_MESSAGE1 = "%sをロック：グラーシーザを破壊して解除",
+        PILE_SET_MESSAGE2 = "グラーシーザ：%s属性耐性",
+        PILE_SET_MESSAGE3 = "グラーシーザ：麻痺状態のとき被ダメージアップ",
+        PILE_SET_MESSAGE4 = "奥義上昇量アップ・被ダメージ軽減",
+        PILE_DESTROY_MESSAGE1 = "グラーシーザ破壊成功！",
+        SKILL_MESSAGE_LIST1 = "ダーインスレイヴ：庇う無効",
+        SKILL_MESSAGE_LIST2 = "ダーインスレイヴ：パーティの燃焼耐性ダウン",
+        SKILL_MESSAGE_LIST3 = "カールスナウト：庇う無効",
+        SKILL_MESSAGE_LIST4 = "カールスナウト：燃焼状態のユニットを麻痺",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    gb_505601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのクリティカル率アップ",
+        START_MESSAGE3 = "一定時間経過するたびに吹雪：燃焼で停止",
+        SKILL1_MESSAGE1 = "マッドプレデター：庇う無効",
+        SKILL2_MESSAGE1 = "クリムゾンビーティング：庇う無効"
+    },
+    gb_601601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下・物理耐性",
+        START_MESSAGE2 = "一定時間経過するたびに割合ダメージ",
+        START_MESSAGE3 = "毒で遅延・ブレイク、麻痺で停止",
+        START_MESSAGE4 = "毒状態の敵に対してクリティカル率アップ",
+        START_MESSAGE5 = "ラグドベイオスが多いほどボスの被ダメージ軽減",
+        SKILL_MESSAGE1 = "与ダメージアップ",
+        HP40_MESSAGE1 = "毒耐性・スーパークリティカル率アップ",
+        SUMMON_MESSAGE1 = "ラグドベイオス：魔法耐性",
+        TG_MESSAGE1 = "最大HP%d％の割合ダメージ"
+    },
+    gb_602601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過するたびに割合ダメージ",
+        START_MESSAGE3 = "毒で遅延・ブレイク、麻痺で停止",
+        START_MESSAGE4 = "闇属性耐性・無効化状態の敵にダメージアップ",
+        START_MESSAGE5 = "ダメージを軽減：ブレイクで解除",
+        BREAK_MESSAGE1 = "ブレイク耐性アップ",
+        HP30_MESSAGE1 = "呪い状態の敵を気絶・継続ダメージ",
+        TG_MESSAGE1 = "最大HP%d％の割合ダメージ"
+    },
+    gb_603601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過するたびに割合ダメージ",
+        START_MESSAGE3 = "毒で遅延・ブレイク、麻痺で停止",
+        START_MESSAGE4 = "毒・燃焼状態の敵に対してクリティカル率アップ",
+        START_MESSAGE5 = "毒・燃焼状態のユニットからの被ダメージ軽減",
+        ATTACK4_MESSAGE1 = "ハンマー攻撃：庇う無効",
+        ATTACK5_MESSAGE1 = "掴み：庇う無効",
+        ATTACK8_MESSAGE1 = "%sの状態異常耐性ダウン・奥義ゲージ減少",
+        SKILL_MESSAGE1 = "与ダメージアップ",
+        SKILL_MESSAGE2 = "飛びかかる：庇う無効",
+        RAGE_MESSAGE1 = "怒り状態：奥義ゲージ上昇量・行動速度アップ",
+        TG_MESSAGE1 = "最大HP%d％の割合ダメージ"
+    },
+    gb_604601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過で割合ダメージ",
+        START_MESSAGE3 = "毒状態でタイマー遅延",
+        START_MESSAGE4 = "ブレイク中・麻痺状態でタイマー停止",
+        FRY_MESSAGE1 = "飛行モード：物理回避率アップ",
+        FRY_MESSAGE2 = "ブレイク・麻痺で飛行モード解除",
+        PARALYSIS_MESSAGE1 = "麻痺耐性アップ",
+        BREAK_MESSAGE1 = "ブレイク耐性アップ",
+        HP50_MESSAGE1 = "状態異常回復・回避率アップ",
+        TG_MESSAGE1 = "最大HP%d％の割合ダメージ"
+    },
+    gb_605601 = {
+        START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過するたびに割合ダメージ",
+        START_MESSAGE3 = "毒で遅延・ブレイク、麻痺で停止",
+        SKILL_MESSAGE1 = "与ダメージアップ",
+        SKILL2_MESSAGE1 = "シャドウライトニング・改：クリティカル率アップ",
+        EX_GAUGE_MESSAGE1 = "力を溜めている……",
+        EX_GAUGE_MESSAGE2 = "一定ダメージ・ブレイクで解除",
+        EX_GAUGE_MESSAGE3 = "炎・水・樹属性ユニットからの被ダメージアップ",
+        EX_GAUGE_BROKEN_MESSAGE1 = "力溜め解除成功！",
+        TG_MESSAGE1 = "最大HP%d％の割合ダメージ"
+    },
 
     gb_901000011 = {
         START_MESSAGE1 = "反射・奥義ゲージ低下耐性",
@@ -10634,6 +13620,87 @@ _M.ENEMIES = {
         ELEMENT_MESSAGE5 = "光",
         ELEMENT_MESSAGE6 = "闇",
     },
+    gb_901050012 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのダメージアップ",
+        START_MESSAGE3 = "与ダメージの大きい者をターゲット",
+        SKILL1_MESSAGE1 = "%s耐性",
+        SKILL_MESSAGE1 = "ターゲットを強制麻痺",
+        TIME_MESSAGE1 = "パーティの最大HPダウン",
+        EX_GAUGE_MESSAGE1 = "一定時間経過でパーティの最大HPダウン：ダメージで解除",
+        EX_GAUGE_MESSAGE2 = "物理耐性",
+        SUMMON_MESSAGE1 = "ブラッディバット：魔法耐性",
+        SUMMON_MESSAGE2 = "ブラッディバットの数が多いほどボスの奥義ダメージアップ",
+        HP80_MESSAGE1 = "防御力アップ",
+        HP60_MESSAGE1 = "ダメージ無効化無効",
+        HP30_MESSAGE1 = "クリティカル耐性・奥義上昇量アップ",
+        HP0_MESSAGE1 = "HP回復・奥義上昇量アップ",
+        RACE_MESSAGE0 = "種族なし",
+        RACE_MESSAGE1 = "人族",
+        RACE_MESSAGE2 = "獣人族",
+        RACE_MESSAGE3 = "精霊族",
+        RACE_MESSAGE4 = "巨人族",
+        RACE_MESSAGE5 = "機族",
+        RACE_MESSAGE6 = "竜族",
+        RACE_MESSAGE7 = "神族",
+        RACE_MESSAGE8 = "魔族"
+    },
+    gb_901060012 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのダメージアップ",
+        START_MESSAGE3 = "与ダメージの大きい者をターゲット",
+        SKILL1_MESSAGE1 = "%s属性耐性",
+        SKILL1_MESSAGE2 = "%s属性ユニットを強制気絶",
+        SKILL1_MESSAGE3 = "%s属性ユニットの奥義ゲージダウン",
+        SKILL2_MESSAGE1 = "パーティの最大HPダウン",
+        SKILL3_MESSAGE1 = "シャドウライトニング改：ダメージ無効化無効",
+        EX_GAUGE_MESSAGE1 = "力を溜めている：物理耐性",
+        EX_GAUGE_MESSAGE2 = "一定ダメージで解除、暗闇状態のとき被ダメージアップ",
+        EX_GAUGE_BROKEN_MESSAGE1 = "力溜め解除成功！",
+        EX_GAUGE_BROKEN_MESSAGE2 = "暗闇耐性アップ",
+        SUMMON_MESSAGE1 = "メルキオン：ブレイクダメージでHP減少",
+        SUMMON_MESSAGE2 = "竜牙兵：神族からの被ダメージアップ",
+        SUMMON_MESSAGE3 = "メルキオン・竜牙兵が多いほどボスの被ダメージ軽減",
+        SUMMON_MESSAGE4 = "メルキオン・竜牙兵撃破で奥義アップ＆ボスの暗闇耐性ダウン",
+        HP60_MESSAGE1 = "クリティカル耐性アップ",
+        HP30_MESSAGE1 = "暗闇耐性・奥義上昇量アップ",
+        HP0_MESSAGE1 = "HP回復・奥義上昇量アップ",
+        ELEMENT_MESSAGE1 = "無",
+        ELEMENT_MESSAGE2 = "炎",
+        ELEMENT_MESSAGE3 = "水",
+        ELEMENT_MESSAGE4 = "樹",
+        ELEMENT_MESSAGE5 = "光",
+        ELEMENT_MESSAGE6 = "闇"
+    },
+    gb_901070012 = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "与ダメージの大きい者へのダメージアップ",
+        START_MESSAGE3 = "与ダメージの大きい者をターゲット",
+        START_MESSAGE4 = "パーティの種族が多いほど、ボスへのダメージがアップ",
+        START_MESSAGE5 = "パーティの属性が多いほど、奥義ゲージ上昇量アップ",
+        SKILL_MESSAGE1 = "パーティの最大HPダウン",
+        SKILL_MESSAGE2 = "%sユニットの奥義ゲージダウン",
+        EX_GAUGE_MESSAGE1 = "特殊防壁展開：SEEKERへのダメージを大幅軽減",
+        EX_GAUGE_MESSAGE2 = "一定ダメージで解除、ブレイクダメージで破壊可能",
+        EX_GAUGE_BROKEN_MESSAGE1 = "特殊防壁解除成功！",
+        TIMER_MESSAGE1 = "特殊防壁展開時間が長いほど、SEEKERが強化",
+        TIMER_MESSAGE2 = "時間経過でパーティの麻痺耐性ダウン",
+        TIMER_MESSAGE3 = "時間経過でSEEKERクリティカル率アップ",
+        TIMER_MESSAGE4 = "時間経過でパーティの麻痺耐性ダウン",
+        TIMER_MESSAGE5 = "時間経過でSEEKERのCRIダメージアップ",
+        HP50_MESSAGE1 = "クリティカル耐性アップ",
+        HP30_MESSAGE1 = "奥義上昇量アップ",
+        HP0_MESSAGE1 = "HP回復・奥義上昇量アップ",
+        RACE_MESSAGE0 = "種族なし",
+        RACE_MESSAGE1 = "人族",
+        RACE_MESSAGE2 = "獣人族",
+        RACE_MESSAGE3 = "精霊族",
+        RACE_MESSAGE4 = "巨人族",
+        RACE_MESSAGE5 = "機族",
+        RACE_MESSAGE6 = "竜族",
+        RACE_MESSAGE7 = "神族",
+        RACE_MESSAGE8 = "魔族"
+    },
 
     gb_900090013 = {
         DEAD_MESSAGE = "SX-602型Limitedを撃破！パーティの奥義上昇",
@@ -10670,6 +13737,91 @@ _M.ENEMIES = {
         DEAD_MESSAGE = "グランガロードを撃破！パーティの奥義上昇",
     },
 
+    gb_901060013 = {
+        DEAD_MESSAGE1 = "メルキオンを撃破！パーティの奥義上昇",
+        DEAD_MESSAGE2 = "メルキオン撃破でヴァルザンデスの暗闇耐性ダウン"
+    },
+    gb_901060014 = {
+        DEAD_MESSAGE1 = "竜牙兵を撃破！パーティの奥義上昇",
+        DEAD_MESSAGE2 = "竜牙兵撃破でヴァルザンデスの暗闇耐性ダウン"
+    },
+
+    --葬魂神オルデウス HARD
+    [2064605] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過で30秒間、パーティの攻撃力ダウン：暗闇で遅延",
+        EXTRA_GAUGE_DEAD_MESSAGE1 = "破壊成功！：気絶状態",
+        SKILL4_MESSAGE1 = "滅魂宿世：12000の固定ダメージ",
+        HP70_MESSAGE1 = "行動速度アップ",
+        HP70_MESSAGE2 = "累計ダメージが多いユニットの属性耐性アップ",
+        HP70_MESSAGE3 = "闇の衣：ダメージ耐性：毒・燃焼ダメージで解除",
+        HP70_MESSAGE4 = "一定時間経過で滅魂宿世発動",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ・クリティカル耐性アップ",
+        HP30_MESSAGE3 = "闇の衣：ダメージ耐性：毒・燃焼ダメージで解除",
+        HP30_MESSAGE4 = "一定時間経過で滅魂宿世発動",
+        RESIST_MESSAGE1 = "%s属性耐性アップ"
+    },
+
+    --葬魂神オルデウス NORMAL
+    [2064600] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "一定時間経過で30秒間、パーティの攻撃力ダウン：暗闇で遅延",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ"
+    },
+
+    --焔巨砦ゴルマーグ HARD
+    [2064615] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "リーダーに対してターゲット",
+        START_MESSAGE3 = "ターゲットしたユニットに対してCRI率アップ",
+        START_MESSAGE4 = "一定時間経過でダメージアップ",
+        START_MESSAGE5 = "CRIダメージで一定時間遅延",
+        HP60_MESSAGE1 = "行動速度アップ・CRIダメージアップ",
+        HP60_MESSAGE2 = "飛びかかるを止めろ！！",
+        HP60_MESSAGE3 = "一騎打ち勝利で阻止",
+        HP60_MESSAGE4 = "一騎打ち中CRIダメージ反射",
+        HP60_MESSAGE5 = "庇っているユニットのダメージアップ",
+        HP60_CLEAR_MESSAGE1 = "一騎打ち勝利！",
+        HP60_CLEAR_MESSAGE2 = "ゴルマーグ：気絶状態",
+        HP60_FAILED_MESSAGE1 = "飛びかかる・強：庇う無効・無効化無効",
+        HP30_MESSAGE1 = "奥義ゲージ上昇量アップ・CRIダメージアップ",
+        HP30_MESSAGE2 = "飛びかかるを止めろ！！",
+        HP30_MESSAGE3 = "一騎打ち勝利で阻止",
+        HP30_MESSAGE4 = "一騎打ち中CRIダメージ反射",
+        HP30_MESSAGE5 = "庇っているユニットのダメージアップ",
+        HP30_CLEAR_MESSAGE1 = "一騎打ち勝利！",
+        HP30_CLEAR_MESSAGE2 = "ゴルマーグ：気絶状態",
+        HP30_FAILED_MESSAGE1 = "飛びかかる・強：庇う無効・無効化無効",
+        RESIST_TYPE_MESSAGE1 = "累計ダメージの大きい%s耐性アップ",
+        RESIST_ELEMENT_MESSAGE1 = "累計ダメージの大きい%s属性耐性アップ"
+    },
+
+    --焔巨砦ゴルマーグ NORMAL
+    [2064610] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "リーダーに対してターゲット",
+        START_MESSAGE3 = "ターゲットしたユニットに対して",
+        START_MESSAGE4 = "CRI率アップ",
+        HP50_MESSAGE1 = "奥義ゲージ上昇量アップ"
+    },
+
+    --ハイゴブル HARD
+    [2064616] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE2 = "ゴブルがいると被ダメージ軽減",
+        START_MESSAGE3 = "ゴブルが倒されるとダメージアップ",
+        START_MESSAGE4 = "ハイゴブルを早く倒すほどパーティの攻撃力・防御力アップ",
+        START_MESSAGE5 = "無効化・庇われているユニット以外からの被ダメージ軽減",
+        DEAD_MESSAGE1 = "パーティの攻撃力・防御力%d%%アップ"
+    },
+
+    --ハイゴブル NORMAL
+    [2064611] = {
+        START_MESSAGE1 = "反射・HP吸収・奥義ゲージ低下耐性",
+        START_MESSAGE4 = "ハイゴブルを早く倒すほどパーティの攻撃力・防御力アップ",
+        DEAD_MESSAGE1 = "パーティの攻撃力・防御力%d%%アップ"
+    },
 }
 
 
@@ -10754,13 +13906,24 @@ _M.QUESTS = {
         START_MESSAGE2 = "一定時間内に倒した数でステータスアップ",
         DEAD_MESSAGE0 = "パーティのHPアップ！",
         DEAD_MESSAGE1 = "パーティの攻撃力アップ！"
+    },
+    [2078310] = {
+        START_MESSAGE1 = "寄らば斬ります！寄らずとも斬ります！"
     }
-
 }
 
 _M.MAP_THEME = {
     [7] = {
         TIMER_MESSAGE1 = "沼地の毒が侵食する"
+    },
+    [17] = {
+        TIMER_MESSAGE1 = "火山の熱が体力を奪う"
+    },
+    [24] = {
+        TIMER_MESSAGE1 = "洞窟の暗闇に視界を奪われる"
+    },
+    [30] = {
+        TIMER_MESSAGE1 = "樹海の瘴気に体が蝕まれる"
     }
 }
 

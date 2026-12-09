@@ -95,12 +95,12 @@ function class:attackDamageValue(event)
        sp_percent = 0;
     end
     sp_value = sp_value * sp_percent;
-    if event.enemy:getBurstPoint() - sp_value > 0 then
-      event.enemy:setBurstPoint(event.enemy:getBurstPoint() - sp_value);
-      event.unit:addSPNonPvpCorrection(sp_value);
-    else
-      event.unit:addSPNonPvpCorrection(event.enemy:getBurstPoint());
-      event.enemy:setBurstPoint(0);
+    -- 実際に減った分だけ吸収する（天命型などの奥義ゲージ下限でクランプされ減らなかった分は吸収しない）
+    local before = event.enemy:getBurstPoint();
+    event.enemy:setBurstPoint(before - sp_value);
+    local drained = before - event.enemy:getBurstPoint();
+    if drained > 0 then
+      event.unit:addSPNonPvpCorrection(drained);
     end
   end
 	return event.value;

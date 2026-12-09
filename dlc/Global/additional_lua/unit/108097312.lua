@@ -40,7 +40,7 @@ function class:teamBurstHeal(unit)
     for i = 0,6 do
         local myTeamUnit = unit:getTeam():getTeamUnit(i)
         if myTeamUnit ~= nil then
-            myTeamUnit:addSPWithPvpCorrection(100)
+            myTeamUnit:addSPWithPvpCorrection(150)
         end
     end
 end

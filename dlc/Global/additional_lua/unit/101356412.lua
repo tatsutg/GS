@@ -5,19 +5,19 @@ local class = summoner.Bootstrap.createUnitClass({label="リオティス", versi
 function class:start(event)
    self.isLightning = false
    self.timer = 0
-   self.AURA_INTERVAL = 60
-   self.OGI_DEFAULT = 150
-   self.OGI_ADD = 200
+   self.AURA_INTERVAL = 150
+   self.OGI_DEFAULT = 200
+   self.OGI_ADD = 400
    self.skill3FLG = false
    self.BUFF_BOX_LIST = {
       [1] = {
          ID = 1013564121,
          BUFF_ID = 17, -- 光ダメージ
-         VALUE = 50,
-         DURATION = 30,
+         VALUE = 100,
+         DURATION = 40,
          ICON = 26,
          GROUP_ID = 3580,
-         PRIORITY = 50,
+         PRIORITY = 100,
          SCRIPT = {
             SCRIPT_ID = 70,
             VALUE1 = 4
@@ -26,11 +26,11 @@ function class:start(event)
       [2] = {
          ID = 1013564122,
          BUFF_ID = 17, -- 魔法ダメージ
-         VALUE = 50,
-         DURATION = 30,
+         VALUE = 100,
+         DURATION = 40,
          ICON = 29,
          GROUP_ID = 1008,
-         PRIORITY = 50,
+         PRIORITY = 100,
          SCRIPT = {
             SCRIPT_ID = 5
          }
@@ -58,6 +58,7 @@ function class:update(event)
          self.timer = 0
          self.isLightning = false
          event.unit:setParameter("135_Raitei","0")
+         event.unit:addSPWithPvpCorrection(50)
       else
          self.timer = self.timer + event.deltaTime
       end
@@ -68,9 +69,9 @@ end
 function class:run(event)
    if event.spineEvent == "skillEffect" then
       if self.isLightning then
-         self:skill1(event.unit,0.1)
+         self:skill1(event.unit,0.2)
       else
-         self:skill1(event.unit,0.05)
+         self:skill1(event.unit,0.1)
       end
    end
    if event.spineEvent == "skill3" then
@@ -139,7 +140,10 @@ function class:skill1(unit,value)
    for i = 0,6 do
       local teamUnit = megast.Battle:getInstance():getTeam(unit:getisPlayer()):getTeamUnit(i);
       if teamUnit ~= nil then
-         teamUnit:takeHeal(unit:getCalcAttack()*value,unit)
+         local rate115 = 1 + unit:getTeamUnitCondition():findConditionValue(115)/100
+         local rate110 = 1 + teamUnit:getTeamUnitCondition():findConditionValue(110)/100
+         local rate = rate115 * rate110
+         teamUnit:takeHeal(unit:getCalcAttack() * value * rate,unit)
       end
    end
 end

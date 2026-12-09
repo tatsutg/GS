@@ -6,6 +6,7 @@
 local _NAME = "summoner.Text"
 local _M = {}
 local _G = _G
+local locale = LuaUtilities.getLanguage()
 
 ------
 -- デフォルト言語
@@ -21,7 +22,7 @@ _M.MODULE_PREFIX = "summoner.locale."
 -- 言語によってロードするファイルを切り替える
 -- UNITS、ENEMIES、QUESTSのキーがなければ空のテーブルをセットする
 ------
-local moduleName = _M.MODULE_PREFIX .. LuaUtilities.getLanguage()
+local moduleName = _M.MODULE_PREFIX .. (locale or _M.DEFAULT_LOCALE)
 _M.TEXTS = require(moduleName)
 for key in ipairs({"UNITS", "ENEMIES", "QUESTS"}) do
     if _M.TEXTS[key] == nil then

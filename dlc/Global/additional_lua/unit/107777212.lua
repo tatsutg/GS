@@ -101,7 +101,7 @@ function class:start(event)
     self.orbitTime = 8
     self.count = self.orbitTime
     self.orbitDamage = 100
-    self.skill5Damage = 1650
+    self.skill5Damage = 1700
 
     if event.unit:getBurstSkill2() ~= nil then
         self:setDefaultBurstSkillRate2(event.unit)
@@ -133,7 +133,6 @@ function class:update(event)
             self:antiBadCondition(59,107772)
             self:execAddBuff(event.unit,self.BUFF_BOX_LIST[7])
         end
-        BattleControl:get():changeBackgroundMusic("GS602_EMIYA",event.unit);
     end
 
     ---背景変更前に怯んだ場合
@@ -238,6 +237,7 @@ function class:takeSkill(event)
             local buff = self:execAddBuff(event.unit,self.BUFF_BOX_LIST[5])
             buff:setRemoveOnResetState(true)
             self.preBGChangeFLG = true
+            BattleControl:get():changeBackgroundMusic("GS602_EMIYA",event.unit);
         else
             event.unit:setNextAnimationName("skill5_2")
             event.unit:setNextAnimationEffectName("skill5_2")

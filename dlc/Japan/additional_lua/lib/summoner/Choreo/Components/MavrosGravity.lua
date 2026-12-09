@@ -36,6 +36,8 @@
 --                     HP トリガーの奥義で出して「撃ち終わりまで無敵」にするときは true にし、
 --                     SkillFinishWatch の onFinish で Invincible{ 0 } する
 --   zeroSP    bool    拘束中は対象の奥義ゲージを0に固定する
+--   wipeWhenAlone bool 拘束中の対象しか生存していないとき、対象を戦闘不能にして全滅させる（既定 false。生存回数や戦闘不能の拒否は通さない）。
+--                     拘束が長く releaseOn を起こせる味方がいなくなると、解除も全滅もできず膠着するのを防ぐ
 --   releaseOn table   ボスがこの状態になったら拘束を解く { 'stun'（ボスが気絶）, 'break'（ボスがブレイク） }
 --   bossDebuffs table 拘束中だけボスに付ける condition 列 {{id=,type=,value=,icon=}, ...}（解除で外す）。
 --                     例: 気絶耐性200%ダウン = {{ type = 101, value = -200 }, { type = 52, value = -200 }}
@@ -146,6 +148,7 @@ local function MavrosGravity(config)
     local releaseDebuffs = config.releaseDebuffs or DEFAULT_RELEASE_DEBUFFS
     local messageColor = toColor(config.messageColor, Color.red)
     local bossDebuffs = config.bossDebuffs or {}
+    local wipeWhenAlone = config.wipeWhenAlone == true
     local releaseOnStun, releaseOnBreak = false, false
     for _, r in ipairs(config.releaseOn or {}) do
         if r == 'stun' then releaseOnStun = true end
@@ -311,6 +314,7 @@ local function MavrosGravity(config)
             Action.runActions(self, event, config.onRelease)
             return
         end
+        local held, others = nil, 0
         for i = 0, 6 do
             local u = team:getTeamUnit(i)
             if u ~= nil then
@@ -321,14 +325,23 @@ local function MavrosGravity(config)
                         if config.zeroSP then
                             u:setBurstPoint(0)
                         end
+                        held = u
                     else
                         release(self, event, u)                  -- 気絶が切れた＝復帰
                         if freed then
                             showMessages(config.releaseMessages, u)
                         end
+                        others = others + 1
                     end
+                else
+                    others = others + 1
                 end
             end
+        end
+        -- 拘束中の対象しか生存していない: 解除条件を満たせる味方がいないので全滅させる（退場演出中は判定しない）
+        if wipeWhenAlone and held ~= nil and others == 0 and not self._mavGravActive then
+            held:setHP(0)
+            held:getTeam():deadUnit(held:getIndex())
         end
     end
 

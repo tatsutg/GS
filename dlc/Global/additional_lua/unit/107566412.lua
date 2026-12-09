@@ -7,7 +7,7 @@ function class:setBuffBoxList()
             ID = 10756641201,
             BUFF_ID = 10, --奥義ゲージ自然上昇
             VALUE = 0,
-            DURATION = 20,
+            DURATION = 15,
             ICON = 36,
             GROUP_ID  = 3550,
             PRIORITY = 0

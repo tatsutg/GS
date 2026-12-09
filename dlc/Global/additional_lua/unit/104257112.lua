@@ -236,7 +236,12 @@ function class:setSkill2Buff(unit,elementNum)
     end
 end
 
-function class:teamAddBuff(unit,buffBox,raceType)
+function class:teamAddBuff(unit,buffBox,raceType,once)
+    ---【MEGA_D-9599】味方全体への防御無視・クリティカル率UPは、バフ無効化に当たるなら配らない（演出は配った人の頭上）
+    ---固有アビ状態（SKILL_BOX_LIST）は update から毎フレーム配り直すので、演出はバトル中1回だけ（once=true）
+    if isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(unit, buffBox.BUFF_ID, buffBox.ICON, once == true) then
+        return
+    end
     local targetTeam = self:getMyTaem(unit);
     for i = 0,6 do
         local myTeamUnit = targetTeam:getTeamUnit(i);
@@ -339,8 +344,8 @@ function class:setSkills(unit,setIndex)
         if cond ~= nil then
             self:taemBuffRemover(unit);
         end
-        self:teamAddBuff(unit,self.SKILL_BOX_LIST[1],0);
-        self:teamAddBuff(unit,self.SKILL_BOX_LIST[2],0);
+        self:teamAddBuff(unit,self.SKILL_BOX_LIST[1],0,true);
+        self:teamAddBuff(unit,self.SKILL_BOX_LIST[2],0,true);
         if self:isHost() then
             -- megast.Battle:getInstance():sendEventToLua(self.scriptID,1,2);
         end
@@ -350,8 +355,8 @@ function class:setSkills(unit,setIndex)
         if cond ~= nil then
             self:taemBuffRemover(unit);
         end
-        self:teamAddBuff(unit,self.SKILL_BOX_LIST[3],3);
-        self:teamAddBuff(unit,self.SKILL_BOX_LIST[4],3);
+        self:teamAddBuff(unit,self.SKILL_BOX_LIST[3],3,true);
+        self:teamAddBuff(unit,self.SKILL_BOX_LIST[4],3,true);
         if self:isHost() then
             -- megast.Battle:getInstance():sendEventToLua(self.scriptID,1,3);
         end
@@ -390,11 +395,11 @@ end
 
 function class:receive1(args)
     if args.arg == 2 then
-        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[1],0);
-        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[2],0);
+        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[1],0,true);
+        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[2],0,true);
     elseif args.arg == 3 then
-        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[3],3);
-        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[4],3);
+        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[3],3,true);
+        self:teamAddBuff(self.gameUnit,self.SKILL_BOX_LIST[4],3,true);
     end
     return 1;
 end
@@ -508,8 +513,8 @@ function class:deadBuffRemover(unit)
             return;
         elseif myParam > dienParam then--自身以外に「夢の終わり」状態のユニットが居た場合
             self:taemBuffRemover(unit);
-            self:teamAddBuff(unit,self.SKILL_BOX_LIST[1],0);
-            self:teamAddBuff(unit,self.SKILL_BOX_LIST[2],0);
+            self:teamAddBuff(unit,self.SKILL_BOX_LIST[1],0,true);
+            self:teamAddBuff(unit,self.SKILL_BOX_LIST[2],0,true);
             return;
         end
     end

@@ -735,10 +735,10 @@ function class:clearCheck(unit,deltaTime)
       self.forceClearTimer = self.forceClearTimer + deltaTime;
    end
 
-   if self.forceClearTimer >= 5 then
-      megast.Battle:getInstance():waveEnd(true);
-      self.isClear = true;
-   end
+   -- if self.forceClearTimer >= 5 then
+   --    megast.Battle:getInstance():waveEnd(true);
+   --    self.isClear = true;
+   -- end
 
 
    return 1;

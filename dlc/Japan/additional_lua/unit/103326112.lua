@@ -61,7 +61,7 @@ function class:checkElement(unit)
     local addValue = 0
     for i = 0,6 do
         local teamUnit = megast.Battle:getInstance():getTeam(unit:getisPlayer()):getTeamUnit(i)
-        if teamUnit ~= nil and teamUnit:getElementType() == kElementType_Fire then
+        if teamUnit ~= nil and teamUnit:hasElement(kElementType_Fire) then
             addValue = addValue + 50
         end
     end

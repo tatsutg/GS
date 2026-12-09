@@ -6,7 +6,7 @@ function class:setBuffBoxList()
         [1] = {
             ID = 10379701,  --固有アビリティ
             BUFF_ID = 17,
-            VALUE = 50 * self.raceCount,
+            VALUE = 60 * self.raceCount,
             DURATION = 0.5,
             ICON = 0
         }

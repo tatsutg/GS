@@ -69,7 +69,7 @@ function class:unitTypeCount(unit)
                 self.humanCount = self.humanCount + 1
             end
 
-            if myTeamUnit:getElementType() == 4 then  --光属性
+            if myTeamUnit:hasElement(4) then  --光属性
                 self.lightCount = self.lightCount + 1
             end
         end

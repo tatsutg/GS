@@ -118,8 +118,7 @@ function class:setMessageBoxList()
                              COLOR = Color.green}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "反射・HP吸収・奥義ゲージ低下耐性"}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "庇う・HP自然回復キラー"}),
-        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "魔族からのダメージを軽減"}),
-        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE5 or "状態異常中のダメージを軽減"})
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "魔族からのダメージ・状態異常中のダメージを軽減"})
     }
     self.HP20_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP20_MESSAGE1 or "奥義上昇量・与ダメージ・クリティカル耐性アップ"})

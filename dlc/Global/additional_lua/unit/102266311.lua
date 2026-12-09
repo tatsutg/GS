@@ -1,28 +1,35 @@
 local class = summoner.Bootstrap.createUnitClass({label="ヴィシャス", version=1.3, id=102266312});
 
-class.HEAT_TIME = 12;
+class.HEAT_TIME = 15;
 
 class.ACTIONS = {
 	[0] = {
 		animation = 5,
 		action = function (unit)
 			unit:setSkillEffectEnabled(false);
-			local buff = unit:getTeamUnitCondition():addCondition(102261,17,20,2,26);
-			buff:setScriptID(76);
+			local buff = unit:getTeamUnitCondition():addCondition(102261,17,100,99,26);
+			buff:setScriptID(105);
+			buff:setValue1(1);
+			buff:setValue2(1);
+			buff:setValue3(1);
 		end
 	},
 	[1] = {
 		animation = 4,
 		action = function (unit)
 			unit:setSkillEffectEnabled(true);
+			local buff = unit:getTeamUnitCondition():addCondition(102261,0,0,0,0);
 		end
 	},
 	[2] = {
 		animation = 3,
 		action = function (unit)
 			unit:setSkillEffectEnabled(false);
-			local buff = unit:getTeamUnitCondition():addCondition(102262,25,50,2,9);
-			buff:setScriptID(76);
+			local buff = unit:getTeamUnitCondition():addCondition(102261,25,100,99,9);
+			buff:setScriptID(105);
+			buff:setValue1(1);
+			buff:setValue2(1);
+			buff:setValue3(1);
 		end
 	},
 }

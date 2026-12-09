@@ -220,7 +220,7 @@ function new(id)
                         if teamUnit:getHP() <= 0 then
                             unit:getTeam():reviveUnit(teamUnit:getIndex());
                             local targetHP = teamUnit:getCalcHPMAX()/3 >= 1 and teamUnit:getCalcHPMAX()/3 or 1;
-                            teamUnit:setHP(targetHP);
+                            teamUnit:setReviveHP(targetHP);
     
                             unit:setParameter("isRinascita","TRUE");   --復活！
                             
@@ -251,7 +251,7 @@ function new(id)
             this.ThisUnit:getTeam():reviveUnit(intparam);
             local teamUnit = this.ThisUnit:getTeam():getTeamUnit(intparam,true);
             local targetHP = teamUnit:getCalcHPMAX()/3 >= 1 and teamUnit:getCalcHPMAX()/3 or 1;
-            teamUnit:setHP(targetHP);
+            teamUnit:setReviveHP(targetHP);
             this.ThisUnit:setParameter("isRinascita","TRUE");   --復活！
             local buff =  this.ThisUnit:getTeamUnitCondition():findConditionWithID(-44);
             if not(buff == nil) then

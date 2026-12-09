@@ -96,7 +96,7 @@ function class:excuteRinascita(unit,index)
     end
     unit:getTeam():reviveUnit(teamUnit:getIndex())
     local targetHP = teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO >= 1 and teamUnit:getCalcHPMAX() * self.RIVIVE_RATIO or 1;
-    teamUnit:setHP(targetHP);
+    teamUnit:setReviveHP(targetHP);
     teamUnit:addSPWithPvpCorrection(self.RIVIVE_ADDSP);
 end
 

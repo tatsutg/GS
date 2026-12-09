@@ -36,8 +36,12 @@ function quest_init()
     end
 
     phase = 0;
+    FLG = false
+    once = false
+    rangeMinBox = {}
     isroySkillSetup = 0;
     phaseTimer = 0;
+    excuteActionFLG = 0
     megast.Battle:getInstance():setBossAlertEnable(false);
     return 1;
 end
@@ -248,8 +252,8 @@ function phase14()
     
     local boss = megast.Battle:getInstance():getEnemyTeam():getTeamUnit(6);
     local per = boss:getHPPercent();
-    boss:setBaseHP(34000 / per);
-    boss:setHP(34000);
+    boss:setBaseHP(224000 / per);
+    boss:setHP(224000);
     BattleControl:get():showStatus();
     BattleControl:get():showTop();
     statusLock();    
@@ -258,26 +262,65 @@ end
 
 function phase15()
     print("Lua:run pahse15()");
-    statusUnLock();   
+    if not FLG then
+        ---フェーズ15:1週目
+        if not once then
+            once = true---何故か複数回呼ばれるのでフラグを立てる
+            BattleControl:get():callLuaMethod(10103 ,"playAddScenario", 0);---追加アニメーション
+        end
+    else
+        ---フェーズ15:2週目
+        statusUnLock();
+        BattleControl:get():resume();
+        waitTime()
+        local boss = megast.Battle:getInstance():getEnemyTeam():getTeamUnit(6);
+        boss:setBaseDefence(5000);
+        boss:getTeamUnitCondition():removeAllCondition();
+        boss:getTeamUnitCondition():addCondition(-2,27, -100, 99999, 0, 0);
+        for i = 0,3 do
+            local unit = megast.Battle:getInstance():getPlayerTeam():getTeamUnit(i)
+            unit:getTeamUnitCondition():addCondition(0,10,8,99999,36);
+        end
+        excuteActionFLG = 1
+        --BattleControl:get():callLuaMethod(10103 ,"excuteAction", 2);
+    end
+end
 
+---チュートリアル改修
+function playAddScenario()
+    print("Lua:run pahse15to16()");
+    phase = 14---phaseを15に戻す
+    FLG = true---phaseを15に戻すがフラグを立てて別の動きをさせる
+    BattleControl:get():pause();
+    BattleControl:get():playScenario(501010309);---追加アニメーション
+    return 1
+end
+
+function waitTime()
     local boss = megast.Battle:getInstance():getEnemyTeam():getTeamUnit(6);
-    boss:setAttackTimer(1.5);
-    boss:setBaseDefence(5000);
-    boss:getTeamUnitCondition():removeAllCondition();
-    boss:getTeamUnitCondition():addCondition(-2,27, -100, 99, 0, 0);
-
-    BattleControl:get():callLuaMethod(10103 ,"excuteAction", 2);
-
+    boss:takeIdle();
+    boss:setAttackTimer(99999);
+    for i = 0,4 do
+        local unit = megast.Battle:getInstance():getPlayerTeam():getTeamUnit(i)
+        unit:takeIdle();
+        unit:setAttackTimer(99999);
+        rangeMinBox[i] = unit:getRange_Min();
+        unit:setRange_Min(0);---バックステップ対策
+    end
+    return 1
 end
 
 function excuteAction()
     megast.Battle:getInstance():setBattleState(kBattleState_active);   
 
-    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(0):excuteAction();
-    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(1):excuteAction();
-    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(2):excuteAction();
-    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(3):excuteAction();
-    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(4):excuteAction();
+    for i = 0,4 do
+        local unit = megast.Battle:getInstance():getPlayerTeam():getTeamUnit(i)
+        unit:setAttackTimer(0);
+        unit:setRange_Min(rangeMinBox[i]);
+        if unit:getUnitState() == kUnitState_idle then
+            unit:excuteAction();
+        end
+    end
     local boss = megast.Battle:getInstance():getEnemyTeam():getTeamUnit(6);
     boss:setAttackTimer(0);
     boss:excuteAction();
@@ -340,6 +383,7 @@ function phase19()
     BattleControl:get():callLuaMethod(10103 ,"bossloop", 0.2);
     boss:setBaseDefence(100);
     BattleControl:get():callLuaMethod(10103 ,"shiftPhase", 2);
+    boss:setBaseHP(34000);
     boss:setHP(20000);
 end
 
@@ -549,9 +593,9 @@ function superSummon()
    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(0):setHP(600);
    megast.Battle:getInstance():getPlayerTeam():getTeamUnit(4):setPosition(310,-60);
 
-   local unit1 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100014111,1,1,100581510,100601510,0);--クライドを追加
-   local unit2 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100024211,1,2,101642510,101221510,0);--コルセアを追加
-   local unit3 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100034311,1,3,101391510,101402510,0);--アルスを追加
+   local unit1 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100016111,1,1,100581510,100601510,0);--クライドを追加
+   local unit2 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100026211,1,2,101642510,101221510,0);--コルセアを追加
+   local unit3 = megast.Battle:getInstance():getPlayerTeam():addTeamUnitWithItem(100036311,1,3,101391510,101402510,0);--アルスを追加
    unit1:setOpacity(0);
    unit2:setOpacity(0);
    unit3:setOpacity(0);
@@ -560,13 +604,18 @@ function superSummon()
    unit2:setPosition(100,80);
    unit3:setPosition(100,-80);
 
-   unit1:setBurstPoint(100);
-   unit2:setBurstPoint(100);
-   unit3:setBurstPoint(100);
+   unit1:setBurstPoint(200);
+   unit2:setBurstPoint(200);
+   unit3:setBurstPoint(200);
 
    unit1:setBaseDefence(5000);
    unit2:setBaseDefence(5000);
    unit3:setBaseDefence(5000);
+
+    ---進化段階を覚醒に合わせる
+    unit1:setEvolutionStage(5);
+    unit2:setEvolutionStage(5);
+    unit3:setEvolutionStage(5);
 
    return 1;
 end
@@ -683,6 +732,14 @@ function waveRun(wave)
 end
 
 function quest_update(wave , delta ,time)
+    if wave == 3 and excuteActionFLG > 0 then
+        if megast.Battle:getInstance():getBattleState() == kBattleState_active then
+            excuteActionFLG = excuteActionFLG - delta
+            if excuteActionFLG <= 0 then
+                excuteAction()
+            end
+        end
+    end
     if wave == 3 and phase == 7 then
         if megast.Battle:getInstance():getBattleState() ~= kBattleState_active then
             return 0;

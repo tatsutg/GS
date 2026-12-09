@@ -188,7 +188,7 @@ function class:hp20(status)
     if status == "use3" then
         self.saveBP = self.gameUnit:getBurstPoint()
         self.gameUnit:addSP(100)
-        self:showMessage(self.HP40_MESSAGE_LIST)
+        self:showMessage(self.HP20_MESSAGE_LIST)
         self.hpSkill = 3
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[4])
         local target = self:checkTargetUnit()

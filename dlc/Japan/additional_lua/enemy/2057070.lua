@@ -440,6 +440,17 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1)
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
+            end
+        end
+    end
     return 1
 end
 

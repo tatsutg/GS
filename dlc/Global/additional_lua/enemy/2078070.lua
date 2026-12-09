@@ -57,6 +57,7 @@ end
 function class:setMessageBoxList()
     self.START_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE1 or "異世界の異変だって、この私が解決するわ！", COLOR = Color.red}),
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "炎・光属性ユニットからの被ダメージアップ", COLOR = Color.yellow}),
     }
     self.HP50_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP50_MESSAGE1 or "ついてこられるかしら？", COLOR = Color.red}),

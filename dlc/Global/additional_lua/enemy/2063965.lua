@@ -141,7 +141,7 @@ function class:setMessageBoxList()
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE1 or "反射・HP吸収・奥義ゲージ低下耐性", COLOR = Color.yellow}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "ダメージの大きい者をターゲット", COLOR = Color.yellow}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE3 or "ターゲットへのクリティカル率アップ", COLOR = Color.yellow}),
-        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "絡まる檻：装備を使用するたび、ユニットの最大HP低下", COLOR = Color.yellow}),
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "装備を使用するたび、ユニットの最大HP低下", COLOR = Color.yellow}),
     }
     self.SKILL_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.SKILL_MESSAGE_LIST1 or "ヴァインドアイレ：ターゲットを気絶＆奥義ゲージダウン", COLOR = Color.green}),
@@ -209,7 +209,7 @@ function class:hp80(status)
         self:hateCheck(self.gameUnit)
         self.cutInFLG = true
         self:refresh(self.gameUnit)
-        self.gameUnit:setInvincibleTime(10)
+        self.gameUnit:setInvincibleTime(20)
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[4])
         self:showMessage(self.HP80_MESSAGE_LIST)
     end
@@ -227,7 +227,7 @@ function class:hp60(status)
         self.cutInFLG = true
         self.spValue = self.GD.hp60addSP;
         self:refresh(self.gameUnit)
-        self.gameUnit:setInvincibleTime(10)
+        self.gameUnit:setInvincibleTime(20)
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[5])
         self:showMessage(self.HP60_MESSAGE_LIST)
     end
@@ -246,7 +246,7 @@ function class:hp30(status)
         self.cutInFLG = true
         self.spValue = self.GD.hp30addSP;
         self:refresh(self.gameUnit)
-        self.gameUnit:setInvincibleTime(10)
+        self.gameUnit:setInvincibleTime(20)
         self:execAddBuff(self.gameUnit,self.BUFF_BOX_LIST[6])
         self:showMessage(self.HP30_MESSAGE_LIST)
     end

@@ -56,6 +56,13 @@ _M.RETURNS_VALUE = {
 }
 
 ------
+-- 既定の戻り値が 1 ではないイベント（引数の値でもない）。unitManager.lua の既定戻り値に一致させること。
+------
+_M.RETURNS_DEFAULT = {
+    takeOverHeal = 0,                    -- ver2.8（MEGA_D-9934）: 既定 0（オーバーヒールを出さない）。1 だと受け口の無いユニットで「1」が出る
+}
+
+------
 -- 初期化処理
 --
 -- table: components       追加済み Component 名の配列
@@ -197,6 +204,9 @@ function _M.makeEventMaker(eventName, args, returnKey)
     local eventMaker = function(...)
         local event = setmetatable({name=eventName}, {__index=_M.Event})
         event.returnKey = returnKey
+        if _M.RETURNS_DEFAULT[eventName] ~= nil then
+            event.returnValue = _M.RETURNS_DEFAULT[eventName]
+        end
         for i, name in ipairs(args) do
             local value = select(i, ...)
             event[name] = value

@@ -240,7 +240,7 @@ function new(id)
                         if teamUnit:getHP() <= 0 then
                             unit:getTeam():reviveUnit(teamUnit:getIndex());
                             local targetHP = teamUnit:getCalcHPMAX() / 3 >= 1 and teamUnit:getCalcHPMAX() / 3 or 1;
-                            teamUnit:setHP(targetHP);
+                            teamUnit:setReviveHP(targetHP);
     
                             unit:setParameter("isRinascita","TRUE");   --復活！
                             
@@ -381,7 +381,7 @@ function new(id)
             this.ThisUnit:getTeam():reviveUnit(intparam);
             local teamUnit = this.ThisUnit:getTeam():getTeamUnit(intparam,true);
             local targetHP = teamUnit:getCalcHPMAX()/3 >= 1 and teamUnit:getCalcHPMAX()/3 or 1;
-            teamUnit:setHP(targetHP);
+            teamUnit:setReviveHP(targetHP);
             this.ThisUnit:setParameter("isRinascita","TRUE");   --復活！
             local buff =  this.ThisUnit:getTeamUnitCondition():findConditionWithID(-44);
             if not(buff == nil) then
@@ -488,12 +488,16 @@ function new(id)
 				enemySP = enemySP * sp_percent;
 
 				if enemySP > 0 then
+					local before = enemy:getBurstPoint();
                		enemy:setBurstPoint(enemySP/2);
-
-                	local spParcent = 100 * enemySP/2/enemySPMax;
-                	unit:addSPNonPvpCorrection(spParcent);
-                	unit:playSummary(summoner.Text:fetchByUnitID(101786512).text1 , true);
-                	enemy:playSummary(summoner.Text:fetchByUnitID(101786512).text1 , true);
+					-- 実際に減った分だけ吸収する（天命型などの奥義ゲージ下限でクランプされ減らなかった分は吸収しない）
+					local drained = before - enemy:getBurstPoint();
+					if drained > 0 then
+                		local spParcent = 100 * drained/enemySPMax;
+                		unit:addSPNonPvpCorrection(spParcent);
+                		unit:playSummary(summoner.Text:fetchByUnitID(101786512).text1 , true);
+                		enemy:playSummary(summoner.Text:fetchByUnitID(101786512).text1 , true);
+					end
 				end
             end
             

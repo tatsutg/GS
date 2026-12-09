@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="", version=1.3, id=2005537});
+local class = summoner.Bootstrap.createEnemyClass({label="闇冥の遺跡_11層_ヴィラカーズ", version=1.3, id=2005537});
 class:inheritFromUnit("unitBossBase");
 
 --使用する通常攻撃とその確率
@@ -232,6 +232,7 @@ function class:start(event)
 end
 
 function class:startWave(event)
+    self:hp100(event.unit)
     BattleControl:get():showCountDownTime("unit/animation/timeLimit.png", 300 ,30, 620 , -100 ,0.8);
     self:showMessage(self.START_MESSAGES);
     return 1;
@@ -387,12 +388,6 @@ function class:HPTriggersCheck(unit)
 end
 
 function class:excuteTrigger(unit,trigger)
-    if trigger == "hp100" then
-        self:hp100(unit);
-        return true;
-    end
-
-
     if trigger == "hp80" then
         self:hp80(unit);
         return true;

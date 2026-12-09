@@ -613,7 +613,7 @@ function class:attackReroll(unit)
     self:movePatternState(self.ATTACK_SET_LIST,self.STATE_ATTACK)
     unit:takeAttack(attackIndex);
     megast.Battle:getInstance():sendEventToLua(self.scriptID,1,attackIndex);
-    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,self.startHp);
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,9,self.startHp);
     return 0;
 end
 
@@ -735,7 +735,7 @@ function class:skillReroll(unit)
     end
 
     megast.Battle:getInstance():sendEventToLua(self.scriptID,2,tonumber(skillIndex));
-    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,self.startHp);
+    megast.Battle:getInstance():sendEventToLua(self.scriptID,9,self.startHp);
     return 0;
 end
 

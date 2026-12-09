@@ -7,7 +7,7 @@ class.SKILL3_DATA = {
     VALUE = 5,
     DURATION = 25,
     ICON = 36,
-    GROUP_ID = 1034,
+    GROUP_ID = 1055,
     PRIORITY = 0
 }
 class.SKILL3_DATA.PRIORITY = class.SKILL3_DATA.VALUE*class.SKILL3_DATA.DURATION

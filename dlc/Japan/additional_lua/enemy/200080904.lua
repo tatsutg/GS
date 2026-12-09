@@ -563,6 +563,9 @@ function class:targetUnitStan(buffBox)
                     self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
                 end
             end
+            if megast.Battle:getInstance():isHost() then
+                megast.Battle:getInstance():sendEventToLua(self.scriptID,8,0)---ゲストもヘイトを切る
+            end
         end
     else
         --ターゲットが居ない場合
@@ -571,6 +574,9 @@ function class:targetUnitStan(buffBox)
             if myTeamUnit ~= nil then
                 myTeamUnit:setPosition(self.unitPositionXList[myTeamUnit:getIndex()],self.unitPositionYList[myTeamUnit:getIndex()])
                 self:execAddBuff(myTeamUnit,buffBox)
+                if megast.Battle:getInstance():isHost() then
+                    megast.Battle:getInstance():sendEventToLua(self.scriptID,7,myTeamUnit:getIndex())---ゲストに気絶させた相手を送る
+                end
                 return
             end
         end
@@ -643,8 +649,29 @@ function class:receive7(args)
                 self:execAddBuff(myTeamUnit,self.BUFF_BOX_LIST[1])
                 local enemyUnit = self:getAncestorUnit(myTeamUnit)
                 local index = enemyUnit:getIndex() + (enemyUnit:getBaseID3() * 10)
-                self.targetUnitList[index].dps = 0
+                ---ターゲットが居ないときの気絶は、まだボスにダメージを与えていないユニットにも届く
+                if self.targetUnitList[index] ~= nil then
+                    self.targetUnitList[index].dps = 0
+                end
             end
+        end
+    end
+    return 1
+end
+
+function class:receive8(args)
+    ---全員のダメージが0のときはヘイトを切る
+    self.hateFlg = false
+    self.gameUnit:setHateTarget(nil)
+    BattleControl:get():visibleHateTarget(false);
+    BattleControl:get():setHateTargetIcon(0);
+    self.gameUnit:setEnableHate(false);
+    self.gameUnit:updateHateTarget();
+    local myTeam = megast.Battle:getInstance():getTeam(true);
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
         end
     end
     return 1
@@ -766,6 +793,17 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    ---ターゲットにバフ
+    for i = 0,3 do
+        local myTeamUnit = myTeam:getTeamUnit(i)
+        if myTeamUnit ~= nil then
+            if i == args.arg then
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST1)
+            else
+                self:execAddBuff(myTeamUnit,self.TARGET_BUFF_LIST0)
+            end
+        end
+    end
     return 1
 end
 

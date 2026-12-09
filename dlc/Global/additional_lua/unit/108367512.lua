@@ -36,6 +36,16 @@ function class:start(event)
         buff:setNumber(tonumber(event.unit:getParameter("revivalStop")));
         megast.Battle:getInstance():updateConditionView();
     end
+
+    --固有アビリティ対応
+    local ID = 52000 + (event.unit:getIndex() * 10);
+    local buff = event.unit:getTeamUnitCondition():addCondition(ID,238,0,999999,0);
+    buff:setScriptID(520);
+    buff:setValue1(4);
+    buff:setValue2(40364700);
+    buff:setValue3(20);
+    buff:setValue4(106);
+    buff:setValue5(0);
     return 1;
 end
 

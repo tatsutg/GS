@@ -116,6 +116,22 @@ local function ruleMatches(unit, when)
     if when.smashing ~= nil and ((unit:getUnitState() == kUnitState_skill) ~= when.smashing) then
         return false
     end
+    -- 場の指定敵の数（例: 召喚体が6体いる間は停止）。enemies = { id = 702102 | {..}, min = 6 }
+    if when.enemies ~= nil then
+        local ids = when.enemies.id
+        if type(ids) ~= 'table' then ids = { ids } end
+        local n = 0
+        local team = unit:getTeam()
+        for i = 0, 7 do
+            local u = team:getTeamUnit(i)
+            if u ~= nil then
+                for j = 1, #ids do
+                    if u:getEnemyID() == ids[j] then n = n + 1 break end
+                end
+            end
+        end
+        if n < (when.enemies.min or 1) then return false end
+    end
     if when.status ~= nil then
         local cond = unit:getTeamUnitCondition()
         local hit = false

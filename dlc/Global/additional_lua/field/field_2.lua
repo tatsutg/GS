@@ -183,7 +183,16 @@ function class:excution(playerTeam)
                 unit:setSkillCoolTime(self.units[i] - self.units[i] * condValue/100);
                 self.units[i] = unit:getSkillCoolTime();
             end
-
+            ---ゼファー対策
+            local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();
+            if conditionSize ~= 0 then
+                for index = 0,(conditionSize - 1) do
+                    local cond = unit:getTeamUnitCondition():getAllConditionsAt(index);
+                    if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                        cond:setValue(unit:getNormalSkill():getCoolTimer());
+                    end
+                end
+            end
         end
     end
 end
@@ -200,6 +209,16 @@ function class:takeSkillDelay(playerTeam,deltaTime)
             unit:resetSkillCoolTime();
             if self.units[unit:getIndex()] ~= nil then
                 unit:setSkillCoolTime(self.units[unit:getIndex()] - self.skillDelayTimer * self.SKILL_SPEED);
+            end
+            ---ゼファー対策
+            local conditionSize = unit:getTeamUnitCondition():getAllConditionsSize();
+            if conditionSize ~= 0 then
+                for index = 0,(conditionSize - 1) do
+                    local cond = unit:getTeamUnitCondition():getAllConditionsAt(index);
+                    if cond ~= nil and cond:getConditionTypeAsInt() == 238 and cond:getScriptID() == 477 then
+                        cond:setValue(unit:getNormalSkill():getCoolTimer());
+                    end
+                end
             end
             --耐性チェック
             local condValue = unit:getTeamUnitCondition():findConditionValue(self.REGISTID);

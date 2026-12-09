@@ -37,8 +37,12 @@ end
 function class:update(event)
     if self.skill2Flg then
         self.skill2Flg = false
-        self:execAddBuff(event.unit,self.BUFF_BOX_LIST[4])
-        self:addBuffRightUnit(event.unit,self.BUFF_BOX_LIST[4])
+        ---【MEGA_D-9599】自身と右隣へのクリティカル率UPも、バフ無効化に当たるなら配らない
+        local buffBox = self.BUFF_BOX_LIST[4]
+        if not (isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(event.unit, buffBox.BUFF_ID, buffBox.ICON, false)) then
+            self:execAddBuff(event.unit,buffBox)
+            self:addBuffRightUnit(event.unit,buffBox)
+        end
     end
     return 1
 end

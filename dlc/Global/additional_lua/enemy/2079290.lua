@@ -566,6 +566,12 @@ function class:takeBreakeDamageValue(event)
     end
     ---オービット判定
     local enemyUnit = self:getAncestorUnit(event.enemy)
+
+    local cond = self.gameUnit:getTeamUnitCondition():findConditionWithID(self.HPBUFF_BOX_LIST[1].ID)
+    if cond ~= nil then
+        event.value = 1
+    end
+    
     return event.value
 end
 

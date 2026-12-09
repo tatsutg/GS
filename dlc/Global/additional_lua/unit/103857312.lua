@@ -2,7 +2,7 @@ local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", 
 local class = summoner.Bootstrap.createUnitClass({label="超覚醒_バレンタインリザ", version=1.3, id=103857312});
 
 function class:setBuffBoxList()
-    self.abilityTime = 120
+    self.abilityTime = 180
     self.BUFF_BOX_LIST = {
         [1] = {
             ID = 103856301,

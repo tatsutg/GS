@@ -5,16 +5,17 @@ function class:setBuffBoxList(unit)
     local buffValue = 15
     local hpRate = summoner.Utility.getUnitHealthRate(unit) * 100;
     if unit:getLevel() >= 90 and hpRate >= 50 then
-        buffValue = buffValue * 1.5
+        buffValue = buffValue * 2
     end
+    --- 炎属性耐性はデータ側で対応するよう修正
     self.SPECIAL2_BUFF = {
-        ID = 107406112,
+        ID = -1,
         BUFF_ID = 61, -- 炎属性耐性
         VALUE = -40,
         DURATION = buffValue,
         ICON = 43,
-        GROUP_ID = 2010,
-        PRIORITY = 40
+        --GROUP_ID = 2010,
+        --PRIORITY = 40
     }
     self.SPECIAL3_BUFF = {
         ID = 1074061122,
@@ -51,13 +52,15 @@ function class:run(event)
 
     self:setBuffBoxList(self.gameUnit)
     if event.spineEvent == "special2Mirimu" then
-        self.isSpecial2 = true
+       self.isSpecial2 = true
     end
     if event.spineEvent == "special3Mirimu" then
+        ---【MEGA_D-9599】味方全体へのクリティカル率UPは、バフ無効化に当たるなら配らない（奥義ゲージの効果は配る）
+        local critBlocked = isTeamConditionBlockedByLua ~= nil and isTeamConditionBlockedByLua(event.unit, self.SPECIAL3_BUFF.BUFF_ID, self.SPECIAL3_BUFF.ICON, false)
         for i = 0,6 do
             local localUnit =  megast.Battle:getInstance():getTeam(event.unit:getisPlayer()):getTeamUnit(i)
             if localUnit ~= nil then
-                self:execAddBuff(localUnit,self.SPECIAL3_BUFF)
+                if not critBlocked then self:execAddBuff(localUnit,self.SPECIAL3_BUFF) end
                 self:execAddBuff(localUnit,self.SPECIAL3_BUFF2)
             end
         end
@@ -79,9 +82,9 @@ end
 -- attackDamageValue
 ---------------------------------------------------------------------------------
 function class:attackDamageValue(event)
-    if self.isSpecial2 then
-        self:execAddBuff(event.enemy,self.SPECIAL2_BUFF)
-    end
+    --if self.isSpecial2 then
+    --    self:execAddBuff(event.enemy,self.SPECIAL2_BUFF)
+    --end
     return event.value
 end
 

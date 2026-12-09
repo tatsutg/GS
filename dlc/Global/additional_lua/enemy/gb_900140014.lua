@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createEnemyClass({label="グランドバトル_EXボス_星6_グランガロード", version=2.0, id=900140014});
+local class = summoner.Bootstrap.createEnemyClass({label="グランドバトル_EXボス_星6_グランガロード", version=2.0, id="gb_900140014"});
 class:inheritFromUnit("unitBossBase");
 
 --使用する通常攻撃とその確率

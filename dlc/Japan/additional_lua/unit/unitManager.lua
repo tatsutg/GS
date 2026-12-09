@@ -47,6 +47,21 @@ end
 
 --共通処理
 
+--version 2.8
+--【MEGA_D-9934】オーバーヒール（最大 HP を超えた回復）。超えたときだけ呼ばれる。
+--  overheal: 超えた量 / heal: 回復量（超えた分も含む・倍率をすべて掛けた後）/ caster: 回復させたユニット /
+--  isRegen: 自然回復か / hpBefore・hpMax: 回復の前の HP と最大 HP
+--  戻り値: 0（既定）なら何も出さない。0 より大きい数を返すと、その数を回復の数字の上に濃い緑で出す
+--  受け口が何も返さない（nil）・数でない値を返すときは 0（C++ の runScript は戻り値を数として読み、nil だと落ちるため）。
+--  受け口の有無を確かめるのは、古い Bootstrap.dat（HOOK_FUNCTIONS に takeOverHeal が無い）と組み合わさっても安全にするため
+function UnitManager_takeOverHeal(id,unit,overheal,heal,caster,isRegen,hpBefore,hpMax)
+    if allUnits[id].version >= 2.8 and allUnits[id].unitInstance.takeOverHeal ~= nil then
+        local r = allUnits[id].unitInstance:takeOverHeal(unit,overheal,heal,caster,isRegen,hpBefore,hpMax);
+        return tonumber(r) or 0;
+    end
+    return 0;
+end
+
 --version 2.7
 function UnitManager_takeCastItem(id,unit)
     if allUnits[id].version >= 2.7 then

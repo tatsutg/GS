@@ -22,7 +22,7 @@ boss:add(C.TimeLimit{ seconds = 180, redtime = 30, png = "unit/animation/timeLim
 
 -- 出典: ギミック②: 樹属性(3)のダメージに対して takeDamageValue補正×[1÷(3+階層×0.05)]
 boss:add(C.Defense{
-  { attackerElement = 3, mult = { base = 3, perFloor = 0.05, inverse = true } },
+  { attackerMainElement = 3, mult = { base = 3, perFloor = 0.05, inverse = true } },
 })
 
 -- 出典: 行動パターン: スキル1 → スキル2 → スキル3 → スキル4 → 繰り返し

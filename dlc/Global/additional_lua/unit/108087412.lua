@@ -160,7 +160,7 @@ function class:excuteRinascita(unit,index)
         ---蘇生処理
         unit:getTeam():reviveUnit(teamUnit:getIndex())
         local targetHP = teamUnit:getCalcHPMAX();
-        teamUnit:setHP(targetHP);
+        teamUnit:setReviveHP(targetHP);
     end
 end
 

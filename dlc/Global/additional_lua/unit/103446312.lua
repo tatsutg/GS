@@ -115,6 +115,9 @@ function class:start(event)
     ---自動蘇生、コンティニュー分岐用フラグ
     self.deadFLG = -1
     self:setBuffBoxList()
+
+    --超レオーネアビリティ対応
+    self.mdTime = self.AURA_INTERVAL;
     return 1
 end
 
@@ -336,6 +339,8 @@ function class:takeSkill(event)
         end
     end
     if event.index == 3 then
+        --超レオーネアビリティ対応
+        self:checkPlusMdTime(event.unit);
         if not self.isAura then
             ---MD1移行モーション
             event.unit:setNextAnimationName("MD1begin")
@@ -381,6 +386,22 @@ function class:showMDTimer(unit,buffId)
     unit:setTimerConditionId(buffId)
     unit:setBattleStatusTimerAutoInvisible(true)
 end
+
+function class:checkPlusMdTime(unit)
+    local cond = unit:getTeamUnitCondition():findConditionWithType(172);
+    if cond ~= nil then
+        self.AURA_INTERVAL = self.mdTime + cond:getValue();
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[8].DURATION = self.AURA_INTERVAL;
+    else
+        self.AURA_INTERVAL = self.mdTime;
+        self.BUFF_BOX_LIST[1].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[2].DURATION = self.AURA_INTERVAL;
+        self.BUFF_BOX_LIST[8].DURATION = self.AURA_INTERVAL;
+    end
+end
+
 ---------------------------------------------------------------------------------
 -- dead
 ---------------------------------------------------------------------------------
