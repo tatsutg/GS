@@ -745,7 +745,10 @@ MESSAGE_BOX_CONTENT_RAID_DESTROY_REWARD,"レイド討伐数報酬
 {item_name}で商品名
 {item_num}で商品個数"
 MESSAGE_BOX_CONTENT_TWITTER_FOLLOW,クリスタル1個,アンケート用プレゼントBOX内容
-MESSAGE_BOX_TITLE_RAID_DESTROY_REWARD,{item_name}×{item_num},レイドの討伐数による報酬で送られるプレゼントタイトル{num}で討伐数を文字列に組み込める{item_name}で商品名{item_num}で商品個数
+MESSAGE_BOX_TITLE_RAID_DESTROY_REWARD,{item_name}×{item_num},"レイドの討伐数による報酬で送られるプレゼントタイトル
+{num}で討伐数を文字列に組み込める
+{item_name}で商品名
+{item_num}で商品個数"
 MESSAGE_BOX_TITLE_TWITTER_FOLLOW,アンケートのお礼です,アンケート用プレゼントBOXタイトル
 MINE_AUTO_PROGRESS_FLOOR,21,一度でもこの階に到達すれば鉱山自動進行を表示する
 MINE_AUTO_PROGRESS_WAIT_TIME,5,鉱山自動進行のドロップ画面表示時間

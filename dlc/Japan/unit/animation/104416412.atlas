@@ -6,28 +6,28 @@ filter: Linear,Linear
 repeat: none
 CaneLine/CaneLine_A/CaneLine_A_at1_00
   rotate: false
-  xy: 2028, 1602
+  xy: 487, 342
   size: 19, 50
   orig: 256, 256
   offset: 136, 111
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_at1_01
   rotate: false
-  xy: 506, 434
+  xy: 506, 484
   size: 19, 50
   orig: 256, 256
   offset: 135, 110
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_at1_02
   rotate: false
-  xy: 506, 434
+  xy: 506, 484
   size: 19, 50
   orig: 256, 256
   offset: 137, 111
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_back_00
-  rotate: true
-  xy: 951, 1232
+  rotate: false
+  xy: 1745, 1528
   size: 18, 47
   orig: 256, 256
   offset: 135, 118
@@ -40,43 +40,43 @@ CaneLine/CaneLine_A/CaneLine_A_damage_00
   offset: 129, 120
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_front_00
-  rotate: true
-  xy: 999, 1237
+  rotate: false
+  xy: 1656, 1424
   size: 18, 47
   orig: 256, 256
   offset: 137, 110
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_idle_00
-  rotate: true
-  xy: 949, 1272
+  rotate: false
+  xy: 940, 1080
   size: 19, 49
   orig: 256, 256
   offset: 141, 107
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_idle_01
-  rotate: true
-  xy: 949, 1272
+  rotate: false
+  xy: 940, 1080
   size: 19, 49
   orig: 256, 256
   offset: 141, 106
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_idle_02
-  rotate: true
-  xy: 949, 1272
+  rotate: false
+  xy: 940, 1080
   size: 19, 49
   orig: 256, 256
   offset: 141, 107
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_idle_03
-  rotate: true
-  xy: 949, 1272
+  rotate: false
+  xy: 940, 1080
   size: 19, 49
   orig: 256, 256
   offset: 141, 108
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill1_00
   rotate: false
-  xy: 716, 750
+  xy: 939, 939
   size: 19, 49
   orig: 256, 256
   offset: 128, 143
@@ -89,176 +89,176 @@ CaneLine/CaneLine_A/CaneLine_A_skill1_01
   offset: 117, 148
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill1_02
-  rotate: true
-  xy: 507, 340
+  rotate: false
+  xy: 1672, 1517
   size: 50, 19
   orig: 256, 256
   offset: 81, 129
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill2_00
   rotate: false
-  xy: 1594, 1334
+  xy: 493, 589
   size: 21, 50
   orig: 256, 256
   offset: 106, 115
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill2_01
-  rotate: true
-  xy: 824, 781
+  rotate: false
+  xy: 1637, 1419
   size: 18, 50
   orig: 256, 256
   offset: 114, 142
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill2_02
-  rotate: true
-  xy: 670, 720
+  rotate: false
+  xy: 900, 842
   size: 29, 48
   orig: 256, 256
   offset: 136, 140
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill2_03
-  rotate: true
-  xy: 846, 847
+  rotate: false
+  xy: 1619, 1510
   size: 23, 49
   orig: 256, 256
   offset: 145, 121
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill5_00
-  rotate: true
-  xy: 949, 1251
+  rotate: false
+  xy: 937, 1030
   size: 20, 49
   orig: 256, 256
   offset: 132, 148
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill5_01
-  rotate: true
-  xy: 773, 761
+  rotate: false
+  xy: 930, 841
   size: 18, 50
   orig: 256, 256
   offset: 122, 116
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill5_02
-  rotate: false
-  xy: 773, 780
+  rotate: true
+  xy: 960, 1083
   size: 50, 19
   orig: 256, 256
   offset: 98, 129
   index: -1
 CaneLine/CaneLine_A/CaneLine_A_skill5_03
-  rotate: true
-  xy: 824, 761
+  rotate: false
+  xy: 1647, 1472
   size: 19, 49
   orig: 256, 256
   offset: 129, 113
   index: -1
 CaneLine/CaneLine_at1_00
   rotate: false
-  xy: 304, 222
+  xy: 307, 143
   size: 11, 42
   orig: 256, 256
   offset: 140, 115
   index: -1
 CaneLine/CaneLine_at1_01
   rotate: false
-  xy: 304, 222
+  xy: 307, 143
   size: 11, 42
   orig: 256, 256
   offset: 139, 114
   index: -1
 CaneLine/CaneLine_at1_02
   rotate: false
-  xy: 304, 222
+  xy: 307, 143
   size: 11, 42
   orig: 256, 256
   offset: 141, 115
   index: -1
 CaneLine/CaneLine_back_00
-  rotate: true
-  xy: 1480, 1325
+  rotate: false
+  xy: 309, 203
   size: 10, 39
   orig: 256, 256
   offset: 139, 122
   index: -1
 CaneLine/CaneLine_damage_00
   rotate: false
-  xy: 1652, 1523
+  xy: 290, 203
   size: 18, 39
   orig: 256, 256
   offset: 133, 124
   index: -1
 CaneLine/CaneLine_front_00
   rotate: true
-  xy: 1520, 1325
+  xy: 1218, 1283
   size: 10, 39
   orig: 256, 256
   offset: 141, 114
   index: -1
 CaneLine/CaneLine_idle_00
-  rotate: true
-  xy: 1255, 1256
+  rotate: false
+  xy: 770, 827
   size: 11, 41
   orig: 256, 256
   offset: 145, 111
   index: -1
 CaneLine/CaneLine_idle_01
-  rotate: true
-  xy: 1255, 1256
+  rotate: false
+  xy: 770, 827
   size: 11, 41
   orig: 256, 256
   offset: 145, 110
   index: -1
 CaneLine/CaneLine_idle_02
-  rotate: true
-  xy: 1255, 1256
+  rotate: false
+  xy: 770, 827
   size: 11, 41
   orig: 256, 256
   offset: 145, 111
   index: -1
 CaneLine/CaneLine_idle_03
-  rotate: true
-  xy: 1255, 1256
+  rotate: false
+  xy: 770, 827
   size: 11, 41
   orig: 256, 256
   offset: 145, 112
   index: -1
 CaneLine/CaneLine_skill1_00
-  rotate: false
-  xy: 1654, 1481
+  rotate: true
+  xy: 1147, 1291
   size: 11, 41
   orig: 256, 256
   offset: 132, 147
   index: -1
 CaneLine/CaneLine_skill1_03
   rotate: true
-  xy: 506, 391
+  xy: 923, 892
   size: 42, 18
   orig: 256, 256
   offset: 121, 152
   index: -1
 CaneLine/CaneLine_skill1_04
   rotate: true
-  xy: 307, 143
+  xy: 307, 100
   size: 42, 11
   orig: 256, 256
   offset: 85, 133
   index: -1
 CaneLine/CaneLine_skill2_00
-  rotate: false
-  xy: 290, 222
+  rotate: true
+  xy: 1000, 1243
   size: 13, 42
   orig: 256, 256
   offset: 110, 119
   index: -1
 CaneLine/CaneLine_skill2_03
-  rotate: false
-  xy: 305, 268
+  rotate: true
+  xy: 1924, 1525
   size: 10, 42
   orig: 256, 256
   offset: 118, 146
   index: -1
 CaneLine/CaneLine_skill2_04
   rotate: false
-  xy: 493, 537
+  xy: 937, 989
   size: 21, 40
   orig: 256, 256
   offset: 140, 144
@@ -271,29 +271,29 @@ CaneLine/CaneLine_skill2_05
   offset: 149, 125
   index: -1
 CaneLine/CaneLine_skill5_00
-  rotate: false
-  xy: 419, 309
+  rotate: true
+  xy: 1675, 1429
   size: 12, 41
   orig: 256, 256
   offset: 136, 152
   index: -1
 CaneLine/CaneLine_skill5_01
   rotate: true
-  xy: 1764, 1570
+  xy: 1967, 1523
   size: 10, 42
   orig: 256, 256
   offset: 126, 120
   index: -1
 CaneLine/CaneLine_skill5_02
   rotate: true
-  xy: 307, 100
+  xy: 949, 850
   size: 42, 11
   orig: 256, 256
   offset: 102, 133
   index: -1
 CaneLine/CaneLine_skill5_06
   rotate: true
-  xy: 1862, 1573
+  xy: 1147, 1279
   size: 11, 41
   orig: 256, 256
   offset: 133, 117
@@ -468,7 +468,7 @@ EF/magic_6
   index: -1
 EF/weapon/weapon_001
   rotate: true
-  xy: 881, 1230
+  xy: 881, 1231
   size: 42, 26
   orig: 256, 256
   offset: 110, 117
@@ -509,8 +509,8 @@ EF/weapon/weapon_006
   offset: 114, 101
   index: -1
 EF/weapon/weapon_007
-  rotate: false
-  xy: 897, 1162
+  rotate: true
+  xy: 1481, 1340
   size: 12, 67
   orig: 256, 256
   offset: 121, 109
@@ -545,7 +545,7 @@ EF/weapon/weapon_011
   index: -1
 EF/weapon/weapon_012
   rotate: false
-  xy: 591, 911
+  xy: 592, 911
   size: 43, 43
   orig: 256, 256
   offset: 104, 104
@@ -642,8 +642,8 @@ EF/weapon/weapon_025
   offset: 110, 105
   index: -1
 EF/weapon/weapon_026
-  rotate: false
-  xy: 1454, 1319
+  rotate: true
+  xy: 1126, 1278
   size: 25, 20
   orig: 256, 256
   offset: 115, 118
@@ -656,8 +656,8 @@ EF/weapon/weapon_027
   offset: 104, 106
   index: -1
 EF/weapon/weapon_028
-  rotate: true
-  xy: 908, 1230
+  rotate: false
+  xy: 729, 821
   size: 15, 42
   orig: 256, 256
   offset: 120, 117
@@ -755,7 +755,7 @@ EF/weapon/weapon_041
   index: -1
 EF/weapon/weapon_042
   rotate: true
-  xy: 845, 800
+  xy: 1549, 1339
   size: 15, 57
   orig: 256, 256
   offset: 121, 103
@@ -846,7 +846,7 @@ EF/weapon/weapon_054
   index: -1
 EF/weapon/weapon_055
   rotate: false
-  xy: 670, 750
+  xy: 1821, 1530
   size: 45, 49
   orig: 256, 256
   offset: 105, 104
@@ -880,8 +880,8 @@ EF/weapon/weapon_059
   offset: 110, 91
   index: -1
 EF/weapon/weapon_060
-  rotate: true
-  xy: 1067, 1265
+  rotate: false
+  xy: 978, 1264
   size: 21, 64
   orig: 256, 256
   offset: 112, 107
@@ -908,15 +908,15 @@ EF/weapon/weapon_063
   offset: 112, 103
   index: -1
 EF/weapon/weapon_064
-  rotate: true
-  xy: 597, 688
+  rotate: false
+  xy: 977, 1239
   size: 22, 24
   orig: 256, 256
   offset: 115, 118
   index: -1
 EF/weapon/weapon_065
-  rotate: false
-  xy: 886, 1152
+  rotate: true
+  xy: 628, 679
   size: 10, 77
   orig: 256, 256
   offset: 124, 93
@@ -929,22 +929,22 @@ EF/weapon/weapon_066
   offset: 112, 90
   index: -1
 EF/weapon/weapon_067
-  rotate: true
-  xy: 1764, 1581
+  rotate: false
+  xy: 923, 989
   size: 13, 56
   orig: 256, 256
   offset: 120, 110
   index: -1
 EF/weapon/weapon_068
   rotate: true
-  xy: 2025, 1529
+  xy: 1614, 1420
   size: 49, 22
   orig: 256, 256
   offset: 93, 117
   index: -1
 EF/weapon/weapon_069
-  rotate: true
-  xy: 1255, 1268
+  rotate: false
+  xy: 725, 780
   size: 15, 40
   orig: 256, 256
   offset: 121, 114
@@ -965,7 +965,7 @@ EF/weapon/weapon_071
   index: -1
 EF/weapon/weapon_072
   rotate: true
-  xy: 1962, 1553
+  xy: 1063, 1278
   size: 25, 62
   orig: 256, 256
   offset: 116, 102
@@ -978,8 +978,8 @@ EF/weapon/weapon_073
   offset: 69, 110
   index: -1
 EF/weapon/weapon_074
-  rotate: false
-  xy: 2032, 1653
+  rotate: true
+  xy: 1000, 1257
   size: 15, 62
   orig: 256, 256
   offset: 120, 111
@@ -1027,22 +1027,22 @@ EF/weapon/weapon_080
   offset: 86, 102
   index: -1
 EF/weapon/weapon_081
-  rotate: true
-  xy: 845, 816
+  rotate: false
+  xy: 880, 1274
   size: 30, 52
   orig: 256, 256
   offset: 114, 107
   index: -1
 EF/weapon/weapon_082
   rotate: true
-  xy: 1535, 1336
+  xy: 538, 630
   size: 49, 26
   orig: 256, 256
   offset: 92, 113
   index: -1
 EF/weapon/weapon_083
   rotate: true
-  xy: 775, 848
+  xy: 1454, 1317
   size: 22, 70
   orig: 256, 256
   offset: 118, 96
@@ -1063,14 +1063,14 @@ EF/weapon/weapon_085
   index: -1
 EF/weapon/weapon_086
   rotate: true
-  xy: 886, 1134
+  xy: 745, 818
   size: 17, 24
   orig: 256, 256
   offset: 120, 116
   index: -1
 EF/weapon/weapon_087
-  rotate: true
-  xy: 999, 1256
+  rotate: false
+  xy: 2029, 1544
   size: 18, 61
   orig: 256, 256
   offset: 118, 100
@@ -1084,7 +1084,7 @@ EF/weapon/weapon_088
   index: -1
 EF/weapon/weapon_089
   rotate: false
-  xy: 471, 340
+  xy: 914, 1130
   size: 35, 48
   orig: 256, 256
   offset: 111, 108
@@ -1132,22 +1132,22 @@ EF/weapon/weapon_095
   offset: 102, 99
   index: -1
 EF/weapon/weapon_096
-  rotate: true
-  xy: 1619, 1522
+  rotate: false
+  xy: 1672, 1537
   size: 37, 32
   orig: 256, 256
   offset: 111, 110
   index: -1
 EF/weapon/weapon_097
   rotate: false
-  xy: 506, 485
+  xy: 493, 537
   size: 12, 51
   orig: 256, 256
   offset: 123, 112
   index: -1
 EF/weapon/weapon_098
-  rotate: false
-  xy: 582, 766
+  rotate: true
+  xy: 1995, 1885
   size: 14, 16
   orig: 256, 256
   offset: 120, 119
@@ -1210,7 +1210,7 @@ EF/weapon/weapon_106
   index: -1
 EF/weapon/weapon_107
   rotate: false
-  xy: 290, 265
+  xy: 942, 893
   size: 14, 45
   orig: 256, 256
   offset: 122, 111
@@ -1251,8 +1251,8 @@ EF/weapon/weapon_112
   offset: 82, 97
   index: -1
 EF/weapon/weapon_113
-  rotate: false
-  xy: 775, 871
+  rotate: true
+  xy: 637, 754
   size: 69, 35
   orig: 256, 256
   offset: 93, 107
@@ -1287,7 +1287,7 @@ EF/weapon/weapon_117
   index: -1
 EF/weapon/weapon_118
   rotate: true
-  xy: 896, 850
+  xy: 1643, 1522
   size: 40, 28
   orig: 256, 256
   offset: 101, 114
@@ -1322,7 +1322,7 @@ EF/weapon/weapon_122
   index: -1
 EF/weapon/weapon_123
   rotate: true
-  xy: 1132, 1258
+  xy: 1063, 1251
   size: 26, 61
   orig: 256, 256
   offset: 116, 107
@@ -1336,7 +1336,7 @@ EF/weapon/weapon_124
   index: -1
 EF/weapon/weapon_125
   rotate: true
-  xy: 432, 343
+  xy: 901, 1080
   size: 49, 38
   orig: 256, 256
   offset: 108, 93
@@ -1392,7 +1392,7 @@ EF/weapon/weapon_132
   index: -1
 EF/weapon/weapon_133
   rotate: true
-  xy: 498, 894
+  xy: 1075, 1304
   size: 26, 71
   orig: 256, 256
   offset: 114, 108
@@ -1441,7 +1441,7 @@ EF/weapon/weapon_139
   index: -1
 EF/weapon/weapon_140
   rotate: false
-  xy: 622, 705
+  xy: 708, 684
   size: 17, 77
   orig: 256, 256
   offset: 119, 98
@@ -1483,7 +1483,7 @@ EF/weapon/weapon_145
   index: -1
 EF/weapon/weapon_146
   rotate: true
-  xy: 1963, 1579
+  xy: 1219, 1294
   size: 22, 79
   orig: 256, 256
   offset: 118, 106
@@ -1518,7 +1518,7 @@ EF/weapon/weapon_150
   index: -1
 EF/weapon/weapon_151
   rotate: true
-  xy: 1223, 1284
+  xy: 513, 922
   size: 32, 78
   orig: 256, 256
   offset: 112, 94
@@ -1539,14 +1539,14 @@ EF/weapon/weapon_153
   index: -1
 EF/weapon/weapon_154
   rotate: true
-  xy: 1194, 1253
+  xy: 290, 243
   size: 31, 27
   orig: 256, 256
   offset: 110, 116
   index: -1
 EF/weapon/weapon_155
   rotate: true
-  xy: 513, 921
+  xy: 526, 824
   size: 33, 77
   orig: 256, 256
   offset: 111, 109
@@ -1616,7 +1616,7 @@ EF/weapon/weapon_164
   index: -1
 EF/weapon/weapon_165
   rotate: true
-  xy: 875, 788
+  xy: 1836, 1518
   size: 11, 27
   orig: 256, 256
   offset: 122, 117
@@ -1629,8 +1629,8 @@ EF/weapon/weapon_166
   offset: 100, 53
   index: -1
 EF/weapon/weapon_167
-  rotate: true
-  xy: 999, 1275
+  rotate: false
+  xy: 2029, 1606
   size: 18, 67
   orig: 256, 256
   offset: 121, 93
@@ -1665,7 +1665,7 @@ EF/weapon/weapon_171
   index: -1
 EF/weapon/weapon_172
   rotate: true
-  xy: 313, 318
+  xy: 945, 1231
   size: 35, 31
   orig: 256, 256
   offset: 110, 113
@@ -1678,8 +1678,8 @@ EF/weapon/weapon_173
   offset: 82, 99
   index: -1
 EF/weapon/weapon_174
-  rotate: false
-  xy: 670, 800
+  rotate: true
+  xy: 845, 842
   size: 51, 54
   orig: 256, 256
   offset: 89, 104
@@ -1692,8 +1692,8 @@ EF/weapon/weapon_175
   offset: 108, 88
   index: -1
 EF/weapon/weapon_176
-  rotate: true
-  xy: 1862, 1585
+  rotate: false
+  xy: 1902, 1676
   size: 75, 43
   orig: 256, 256
   offset: 71, 96
@@ -1714,7 +1714,7 @@ EF/weapon/weapon_178
   index: -1
 EF/weapon/weapon_179
   rotate: false
-  xy: 537, 686
+  xy: 537, 680
   size: 29, 79
   orig: 256, 256
   offset: 115, 98
@@ -1756,7 +1756,7 @@ EF/weapon/weapon_184
   index: -1
 EF/weapon/weapon_185
   rotate: true
-  xy: 903, 799
+  xy: 290, 186
   size: 16, 31
   orig: 256, 256
   offset: 119, 110
@@ -1783,8 +1783,8 @@ EF/weapon/weapon_188
   offset: 77, 82
   index: -1
 EF/weapon/weapon_189
-  rotate: false
-  xy: 949, 1292
+  rotate: true
+  xy: 745, 869
   size: 49, 36
   orig: 256, 256
   offset: 103, 110
@@ -1840,14 +1840,14 @@ EF/weapon/weapon_196
   index: -1
 EF/weapon/weapon_197
   rotate: false
-  xy: 910, 1284
+  xy: 942, 1182
   size: 38, 48
   orig: 256, 256
   offset: 110, 101
   index: -1
 EF/weapon/weapon_198
   rotate: false
-  xy: 880, 1273
+  xy: 474, 393
   size: 29, 53
   orig: 256, 256
   offset: 114, 102
@@ -1909,8 +1909,8 @@ EF/weapon/weapon_206
   offset: 89, 117
   index: -1
 EF/weapon/weapon_207
-  rotate: true
-  xy: 773, 800
+  rotate: false
+  xy: 2026, 1472
   size: 21, 71
   orig: 256, 256
   offset: 118, 103
@@ -1924,14 +1924,14 @@ EF/weapon/weapon_208
   index: -1
 EF/weapon/weapon_209
   rotate: false
-  xy: 1562, 1337
+  xy: 950, 1134
   size: 31, 47
   orig: 256, 256
   offset: 113, 102
   index: -1
 EF/weapon/weapon_210
-  rotate: true
-  xy: 1061, 1249
+  rotate: false
+  xy: 886, 1169
   size: 15, 61
   orig: 256, 256
   offset: 120, 107
@@ -1951,22 +1951,22 @@ EF/weapon/weapon_212
   offset: 86, 44
   index: -1
 EF/weapon/weapon_213
-  rotate: false
-  xy: 1906, 1569
+  rotate: true
+  xy: 914, 1179
   size: 55, 27
   orig: 256, 256
   offset: 94, 112
   index: -1
 EF/weapon/weapon_214
-  rotate: false
-  xy: 1481, 1336
+  rotate: true
+  xy: 506, 535
   size: 53, 12
   orig: 256, 256
   offset: 88, 119
   index: -1
 EF/weapon/weapon_215
-  rotate: true
-  xy: 845, 871
+  rotate: false
+  xy: 515, 616
   size: 22, 50
   orig: 256, 256
   offset: 118, 100
@@ -2008,7 +2008,7 @@ EF/weapon/weapon_220
   index: -1
 EF/weapon/weapon_221
   rotate: false
-  xy: 493, 578
+  xy: 902, 1169
   size: 11, 61
   orig: 256, 256
   offset: 123, 113
@@ -2022,28 +2022,28 @@ EF/weapon/weapon_222
   index: -1
 EF/weapon/weapon_223
   rotate: true
-  xy: 773, 822
+  xy: 1147, 1303
   size: 25, 71
   orig: 256, 256
   offset: 115, 106
   index: -1
 EF/weapon/weapon_224
   rotate: true
-  xy: 999, 1294
+  xy: 1764, 1518
   size: 11, 71
   orig: 256, 256
   offset: 124, 106
   index: -1
 EF/weapon/weapon_225
   rotate: false
-  xy: 597, 711
+  xy: 683, 690
   size: 24, 71
   orig: 256, 256
   offset: 115, 106
   index: -1
 EF/weapon/weapon_226
   rotate: true
-  xy: 637, 785
+  xy: 945, 1267
   size: 61, 32
   orig: 256, 256
   offset: 90, 107
@@ -2057,7 +2057,7 @@ EF/weapon/weapon_227
   index: -1
 EF/weapon/weapon_228
   rotate: true
-  xy: 640, 707
+  xy: 479, 907
   size: 15, 24
   orig: 256, 256
   offset: 119, 116
@@ -2071,14 +2071,14 @@ EF/weapon/weapon_229
   index: -1
 EF/weapon/weapon_230
   rotate: false
-  xy: 285, 311
+  xy: 886, 1134
   size: 27, 34
   orig: 256, 256
   offset: 115, 113
   index: -1
 EF/weapon/weapon_231
-  rotate: true
-  xy: 474, 389
+  rotate: false
+  xy: 1968, 1534
   size: 57, 31
   orig: 256, 256
   offset: 101, 114
@@ -2134,7 +2134,7 @@ EF/weapon/weapon_238
   index: -1
 EF/weapon/weapon_239
   rotate: false
-  xy: 567, 687
+  xy: 567, 681
   size: 29, 78
   orig: 256, 256
   offset: 113, 98
@@ -2175,8 +2175,8 @@ EF/weapon/weapon_244
   offset: 83, 100
   index: -1
 EF/weapon/weapon_245
-  rotate: true
-  xy: 640, 723
+  rotate: false
+  xy: 1544, 1355
   size: 61, 29
   orig: 256, 256
   offset: 90, 108
@@ -2204,21 +2204,21 @@ EF/weapon/weapon_248
   index: -1
 EF/weapon/weapon_249
   rotate: true
-  xy: 636, 847
+  xy: 597, 681
   size: 78, 30
   orig: 256, 256
   offset: 91, 112
   index: -1
 EF/weapon/weapon_250
-  rotate: true
-  xy: 1481, 1349
+  rotate: false
+  xy: 644, 872
   size: 36, 53
   orig: 256, 256
   offset: 113, 107
   index: -1
 EF/weapon/weapon_251
-  rotate: true
-  xy: 722, 801
+  rotate: false
+  xy: 432, 342
   size: 54, 50
   orig: 256, 256
   offset: 87, 103
@@ -2245,15 +2245,15 @@ EF/weapon/weapon_254
   offset: 110, 95
   index: -1
 EF/weapon/weapon_255
-  rotate: false
-  xy: 910, 1201
+  rotate: true
+  xy: 1618, 1470
   size: 39, 28
   orig: 256, 256
   offset: 101, 108
   index: -1
 EF/weapon/weapon_256
   rotate: true
-  xy: 568, 666
+  xy: 1189, 1282
   size: 20, 28
   orig: 256, 256
   offset: 114, 112
@@ -2267,7 +2267,7 @@ EF/weapon/weapon_257
   index: -1
 EF/weapon/weapon_258
   rotate: false
-  xy: 505, 586
+  xy: 923, 935
   size: 15, 53
   orig: 256, 256
   offset: 117, 100
@@ -2294,8 +2294,8 @@ EF/weapon/weapon_261
   offset: 123, 118
   index: -1
 EF/weapon/weapon_262
-  rotate: true
-  xy: 382, 321
+  rotate: false
+  xy: 506, 447
   size: 29, 36
   orig: 256, 256
   offset: 117, 109
@@ -2323,70 +2323,70 @@ EF/weapon/weapon_265
   index: -1
 HairEF/HairEF_skill1_00
   rotate: false
-  xy: 290, 186
+  xy: 290, 275
   size: 29, 35
   orig: 256, 256
   offset: 117, 123
   index: -1
 HairEF/HairEF_skill1_01
   rotate: true
-  xy: 898, 816
+  xy: 901, 1046
   size: 33, 35
   orig: 256, 256
   offset: 116, 123
   index: -1
 HairEF/HairEF_skill1_02
-  rotate: false
-  xy: 1618, 1485
+  rotate: true
+  xy: 908, 1235
   size: 35, 36
   orig: 256, 256
   offset: 115, 122
   index: -1
 HairEF/HairEF_skill1_03
-  rotate: true
-  xy: 736, 765
+  rotate: false
+  xy: 1675, 1442
   size: 35, 36
   orig: 256, 256
   offset: 118, 121
   index: -1
 HairEF/HairEF_skill1_04
-  rotate: true
-  xy: 314, 68
+  rotate: false
+  xy: 285, 311
   size: 31, 34
   orig: 256, 256
   offset: 120, 124
   index: -1
 HairEF/HairEF_skill1_05
-  rotate: false
-  xy: 910, 1166
+  rotate: true
+  xy: 1710, 1537
   size: 33, 34
   orig: 256, 256
   offset: 119, 124
   index: -1
 HairEF/HairEF_skill1_06
-  rotate: false
-  xy: 345, 320
+  rotate: true
+  xy: 504, 410
   size: 36, 30
   orig: 256, 256
   offset: 120, 128
   index: -1
 HairEF/HairEF_skill5_01
-  rotate: true
-  xy: 537, 662
+  rotate: false
+  xy: 806, 832
   size: 23, 30
   orig: 256, 256
   offset: 118, 125
   index: -1
 HairEF/HairEF_skill5_02
-  rotate: true
-  xy: 1222, 1259
+  rotate: false
+  xy: 745, 836
   size: 24, 32
   orig: 256, 256
   offset: 118, 124
   index: -1
 HairEF/HairEF_skill5_03
   rotate: false
-  xy: 432, 310
+  xy: 782, 830
   size: 23, 32
   orig: 256, 256
   offset: 118, 125
@@ -2400,7 +2400,7 @@ HairEF/HairEF_skill5_04
   index: -1
 HairEF/HairEF_skill5_05
   rotate: false
-  xy: 910, 1246
+  xy: 1667, 1479
   size: 38, 37
   orig: 256, 256
   offset: 114, 120
@@ -2483,22 +2483,22 @@ SphereEF/SphereEF_skill1_03
   offset: 154, 157
   index: -1
 SphereEF/SphereEF_skill1_04
-  rotate: true
-  xy: 226, 306
+  rotate: false
+  xy: 1963, 1610
   size: 4, 6
   orig: 256, 256
   offset: 89, 134
   index: -1
 SphereEF/SphereEF_skill5_02
-  rotate: true
-  xy: 226, 306
+  rotate: false
+  xy: 1963, 1610
   size: 4, 6
   orig: 256, 256
   offset: 106, 134
   index: -1
 SphereEF/SphereEF_skill2_00
   rotate: false
-  xy: 544, 1379
+  xy: 226, 306
   size: 6, 4
   orig: 256, 256
   offset: 114, 153
@@ -2566,6 +2566,13 @@ attack1_04
   orig: 256, 256
   offset: 104, 94
   index: -1
+back2_00
+  rotate: true
+  xy: 1968, 1566
+  size: 50, 60
+  orig: 256, 256
+  offset: 100, 98
+  index: -1
 back_00
   rotate: false
   xy: 1995, 1812
@@ -2580,6 +2587,13 @@ damage_00
   orig: 256, 256
   offset: 99, 94
   index: -1
+front2_00
+  rotate: false
+  xy: 673, 762
+  size: 51, 62
+  orig: 256, 256
+  offset: 107, 96
+  index: -1
 front_00
   rotate: false
   xy: 310, 1
@@ -2588,15 +2602,22 @@ front_00
   offset: 107, 96
   index: -1
 idle2_00
-  rotate: false
-  xy: 722, 856
+  rotate: true
+  xy: 581, 858
   size: 52, 62
   orig: 256, 256
   offset: 111, 96
   index: -1
-idle_00
+idle3_00
   rotate: true
-  xy: 1967, 1659
+  xy: 782, 863
+  size: 43, 62
+  orig: 256, 256
+  offset: 111, 96
+  index: -1
+idle_00
+  rotate: false
+  xy: 1764, 1530
   size: 56, 64
   orig: 256, 256
   offset: 108, 94
@@ -2609,8 +2630,8 @@ idle_01
   offset: 108, 93
   index: -1
 idle_02
-  rotate: true
-  xy: 1963, 1602
+  rotate: false
+  xy: 1867, 1529
   size: 56, 64
   orig: 256, 256
   offset: 108, 94
@@ -2742,8 +2763,8 @@ skill5_00_f
   offset: 106, 92
   index: -1
 skill5_01
-  rotate: true
-  xy: 1075, 1287
+  rotate: false
+  xy: 1862, 1594
   size: 43, 73
   orig: 256, 256
   offset: 107, 94
@@ -2785,35 +2806,35 @@ skill5_03_f
   index: -1
 skill5_04
   rotate: false
-  xy: 526, 830
+  xy: 526, 858
   size: 54, 63
   orig: 256, 256
   offset: 101, 94
   index: -1
 skill5_04_f
-  rotate: true
-  xy: 1901, 1663
+  rotate: false
+  xy: 1906, 1610
   size: 56, 65
   orig: 256, 256
   offset: 100, 93
   index: -1
 skill5_05
   rotate: false
-  xy: 527, 766
+  xy: 527, 760
   size: 54, 63
   orig: 256, 256
   offset: 101, 94
   index: -1
 skill5_05_f
-  rotate: false
-  xy: 1906, 1597
+  rotate: true
+  xy: 1963, 1617
   size: 56, 65
   orig: 256, 256
   offset: 100, 93
   index: -1
 skill5_06
-  rotate: false
-  xy: 1859, 1661
+  rotate: true
+  xy: 1978, 1674
   size: 41, 69
   orig: 256, 256
   offset: 113, 95
@@ -2826,8 +2847,8 @@ skill5_07
   offset: 112, 95
   index: -1
 skill5_08
-  rotate: true
-  xy: 1149, 1285
+  rotate: false
+  xy: 1924, 1536
   size: 43, 73
   orig: 256, 256
   offset: 107, 94
@@ -2883,21 +2904,21 @@ skill5_12
   index: -1
 skill5_13
   rotate: false
-  xy: 581, 847
+  xy: 582, 760
   size: 54, 63
   orig: 256, 256
   offset: 101, 94
   index: -1
 skill5_14
   rotate: false
-  xy: 582, 783
+  xy: 628, 690
   size: 54, 63
   orig: 256, 256
   offset: 101, 94
   index: -1
 skill5_15
-  rotate: false
-  xy: 667, 855
+  rotate: true
+  xy: 681, 864
   size: 54, 63
   orig: 256, 256
   offset: 101, 94
@@ -2908,6 +2929,48 @@ universe_Iris_ring
   size: 102, 102
   orig: 256, 256
   offset: 77, 77
+  index: -1
+walk_00
+  rotate: true
+  xy: 1481, 1353
+  size: 32, 62
+  orig: 256, 256
+  offset: 119, 96
+  index: -1
+walk_01
+  rotate: false
+  xy: 1859, 1668
+  size: 42, 62
+  orig: 256, 256
+  offset: 111, 97
+  index: -1
+walk_02
+  rotate: true
+  xy: 667, 825
+  size: 38, 61
+  orig: 256, 256
+  offset: 114, 96
+  index: -1
+walk_03
+  rotate: true
+  xy: 1000, 1273
+  size: 32, 62
+  orig: 256, 256
+  offset: 119, 96
+  index: -1
+walk_04
+  rotate: true
+  xy: 604, 824
+  size: 33, 62
+  orig: 256, 256
+  offset: 117, 97
+  index: -1
+walk_05
+  rotate: false
+  xy: 911, 1271
+  size: 33, 61
+  orig: 256, 256
+  offset: 119, 96
   index: -1
 weapon_00
   rotate: false
