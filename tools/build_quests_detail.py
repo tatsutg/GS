@@ -131,6 +131,16 @@ BOSS_FIX = {
     # Free Practice (Training dungeon 1001500, in NO_ID_RULE so nothing is auto-placed): the practice dummy shown
     # in-game is Fallen Beast God Valzandeth. Enemy 600000xxx practice pool; Lv10 = 7.5M HP, DEF 700, Dark.
     1001512: [600000001],
+    # Pride of the Warrior (1000200): only AWK / DREAM have enemy rows, at quest_id*100 + n (outside the id rule's
+    # range). Quests 1-8 have none in the export (portrait only via bossX).
+    1000209: [100020904],   # [AWK] Howl of the Warrior: Awoken Ganan 15M
+    1000210: [100021002],   # [DREAM] The Legendary Guildmaster: Awoken Ganan 30M
+    # Luminous Ruins (2005400): the stride-5 rule was off by one and left Areas 10+ empty. Floor -> boss per Altema
+    # (koinoiseki, updated 2026-03-01), HP matches enemy_master on every floor. Area 16+ (Riffili 13M, Barossa 20M,
+    # Pluto 42M, JP Zagnus 150M) not listed there: NEEDS CONFIRMATION, left in the roster.
+    2005401: [2005405], 2005402: [2005410], 2005403: [2005415], 2005404: [2005420], 2005405: [2005427],
+    2005406: [2005432], 2005407: [2005433], 2005408: [2005434], 2005409: [2005435], 2005410: [2005436],
+    2005411: [2005437], 2005412: [2005438], 2005413: [2005439], 2005414: [2005440], 2005415: [2005442],
 }
 
 # Boss mechanics the game battle-messages / enemy lua do not carry (stage settings, e.g. the Free Practice
