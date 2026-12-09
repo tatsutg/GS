@@ -141,6 +141,14 @@ BOSS_FIX = {
     2005401: [2005405], 2005402: [2005410], 2005403: [2005415], 2005404: [2005420], 2005405: [2005427],
     2005406: [2005432], 2005407: [2005433], 2005408: [2005434], 2005409: [2005435], 2005410: [2005436],
     2005411: [2005437], 2005412: [2005438], 2005413: [2005439], 2005414: [2005440], 2005415: [2005442],
+    # Rotating bosses: HP + all 8 ailment resistances match altema.jp (pages homurashinnoshiren / seiseinokengeki /
+    # kakuseinomagai / sakumei / kyokutennoyakusai / kouseinoseiiki) on every difficulty. Checked 2026-12-09.
+    4910002: [4910024], 4910001: [49101],          # Botanical Beast Goldola PRO 2M / AWK 4M
+    4920002: [4920024], 4920001: [49201],          # Phantom Ragsherum PRO 1M / AWK 2M
+    5001001: [500100000], 5001002: [500100020], 5001003: [500100041], 5001004: [505101068],  # Ifrit 0.8M / 1.5M / 2M / 3M
+    5002001: [500200000], 5002002: [500200020], 5002003: [500200041], 5002004: [49501],      # Palamicia 400k / 700k / 900k / AWK 2M (Global row 1.5M)
+    4890002: [4890024], 4890001: [48901],          # Geo Zagnus PRO 2M / AWK 4.8M
+    4871001: [487100000], 4871002: [487100020], 4871003: [487100041], 4871004: [487101068],  # Wilks 0.8M / 1.2M / 3M / 5M
 }
 
 # Boss mechanics the game battle-messages / enemy lua do not carry (stage settings, e.g. the Free Practice
