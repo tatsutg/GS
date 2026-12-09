@@ -2,3 +2,5 @@
 New Folder/
 # Game download packs (.zip) - the game unpacks them; the unpacked files are what we keep
 dlc/**/*.zip
+# game Lua key, local only
+tools/lua_key.txt

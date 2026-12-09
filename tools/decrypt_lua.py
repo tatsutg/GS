@@ -81,7 +81,8 @@ for region in regions:
                 print('could not decrypt', os.path.relpath(os.path.join(root, f), GS))
                 continue
             path = os.path.join(dst, os.path.relpath(root, src), f[:-4] + '.lua')
-            if os.path.exists(path) and open(path, 'rb').read() == out:
+            # git checkout may turn LF into CRLF; that alone is not a change
+            if os.path.exists(path) and open(path, 'rb').read().replace(b'\r\n', b'\n') == out.replace(b'\r\n', b'\n'):
                 same += 1
                 continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
