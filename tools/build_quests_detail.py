@@ -49,8 +49,10 @@ NAME_FIX = {
 WEEKDAY = {8001: 'Monday', 8002: 'Tuesday', 8003: 'Wednesday', 8004: 'Thursday', 8005: 'Friday', 8006: 'Saturday', 8007: 'Sunday'}
 CAT = {0: 'Story', 2: 'Events', 6: 'Side Stories', 8: 'Summoners Road', 2002: 'Exploring', 7: 'Crest Palace', 4001: 'Material Quests'}
 # reward / drop "type" codes used by quest_master and display_item_list
-# (checked against the tables the ids belong to: 7 item_recipe, 14 cooking_recipe, 8 item, 9 unit, 13 food, 22 event_item, 24 tool)
-RTYPE = {2: 'Gren', 5: 'Material', 7: 'Equip recipe', 8: 'Equip', 9: 'Unit', 11: 'Crystals', 13: 'Food', 14: 'Cooking recipe',
+# (types 1-14 follow the game's own list commonstring TXT_NAME_* ids 50001-50014; 15 = Unit LB Stone, 16 = Equip LB
+#  Stone ids 1-10, named in dungeon_mission_master's 'Reward:' texts; checked against the tables: 7 item_recipe, 12 stamp,
+#  14 cooking_recipe, 8 item, 9 unit, 13 food, 22 event_item, 24 tool)
+RTYPE = {2: 'Gren', 5: 'Material', 7: 'Equip recipe', 8: 'Equip', 9: 'Unit', 11: 'Crystals', 12: 'Sticker', 13: 'Food', 14: 'Cooking recipe', 15: 'Unit LB Stone', 16: 'Equip LB Stone',
          17: 'Key', 18: 'Alch', 22: 'Event item', 24: 'Item', 25: 'Rainbow Gems'}
 # some boss_info_master rows still carry the JP resistance names
 RES_EN = {'毒耐性': 'Poison Res.', '暗闇耐性': 'Blind Res.', '封印耐性': 'Seal Res.', '麻痺耐性': 'Paralysis Res.', '病気耐性': 'Disease Res.',
@@ -236,6 +238,14 @@ def main():
     # recipes have their own names ("Brilliant Ring Recipe"); the equip with the same id can be a different item
     names[7] = {r['id']: clean(r['name']) for r in load('item_recipe_master')}
     names[14] = {r['id']: clean(r['name']) for r in load('cooking_recipe_master')}
+    names[12] = {r['id']: clean(r['name']) + ' (Sticker)' for r in load('stamp_master')}
+    cs = {r['text_key']: (r['english_value'] if REGION == 'Global' else r['japanese_value']) for r in load('commonstring_master')}
+    names[15] = {0: cs.get('TXT_NAME_ITEM_UINIT_LIMIT_BREAK_01') or 'Unit LB Stone'}
+    names[16] = {n: cs.get(f'TXT_NAME_ITEM_WEAPON_LIMIT_BREAK_{n:02d}') for n in range(1, 6) if cs.get(f'TXT_NAME_ITEM_WEAPON_LIMIT_BREAK_{n:02d}')}
+    for r in load('dungeon_mission_master'):   # ids 6-10 (the 6-star stones) are only named in these texts
+        m = re.search(r'(?:Reward: ?|報酬[:：])\s*(.+?)\s*[x×]\s*\d+\s*$', r.get('description') or '')
+        if num(r.get('reward_type')) == 16 and m:
+            names[16].setdefault(num(r.get('reward_id')), clean(m.group(1)))
     units = {u['id']: clean(u['name']) for u in load('unit_master')}
     # unit pictures: the build's region first, then the other region (GL ships no dlc/Global/unit/thumbnail,
     # and enemy / unit ids are the same on both servers)
@@ -287,6 +297,8 @@ def main():
     def icon_of(t, i):
         if t in FIXED:
             return img(FIXED[t])
+        if t == 16:   # equip LB stones: the game's orb shop pictures 01-10
+            return img(f'Global/town/alchemy/orb_shop/thumbnail/stone_item_thumbnail_{i:02d}.png')
         if t == 17:   # dungeon keys (key_master): the game's orb shop key pictures
             return img(f'{REGION}/town/alchemy/orb_shop/thumbnail/dungeon_key_thumbnail_{i}.png')
         if t == 8:
