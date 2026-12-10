@@ -460,6 +460,20 @@ def added_sentences(jp, gl):
     return out
 
 
+LVTOK = re.compile(r'Lv\.?\s*(\d+)')
+
+
+def lv_diff(en, gl, jp):
+    """ability name whose level JP raised ("Paralysis Resistance Lv10" where GL says Lv8): mark the Lv"""
+    if not en or not gl or JPCHR.search(gl):
+        return None
+    g, j, e = (list(LVTOK.finditer(t)) for t in (gl, jp, en))
+    if not (g and j and e) or int(j[-1].group(1)) <= int(g[-1].group(1)) or e[-1].group(1) != j[-1].group(1):
+        return None
+    mark = lambda t, m: [[m.group(), nth_of(t, m.start(), m.group()), g[-1].group()]]
+    return {'e': mark(en, e[-1]), 'j': mark(jp, j[-1])}
+
+
 def buff_diff(en, gl, jp, how, added=None):
     """marks for one field: {"e": [[literal, nth, old|null]], "j": [...]} (old None = a whole new sentence)"""
     if not en or not gl or JPCHR.search(gl) or JPCHR.search(en):
@@ -627,6 +641,10 @@ def main():
                 out[k] = re.sub(r'\s+', ' ', en).strip()
                 if diff is not None and DETAIL.search(k) and gl_unit:
                     d = buff_diff(out[k], gl_unit.get(k), v, how, added or None)
+                    if d:
+                        diff[k] = d
+                if diff is not None and NAME_FIELDS.match(k) and gl_unit:
+                    d = lv_diff(out[k], gl_unit.get(k), v)
                     if d:
                         diff[k] = d
         return out
