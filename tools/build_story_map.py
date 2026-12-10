@@ -73,7 +73,7 @@ def lwf_tables(path):
     }
 
 
-def repack(tex, frags, name):
+def repack(tex, frags, name, out=None):
     """Shelf-pack every fragment of tex at ANIM_SCALE; returns the atlas and [x, y, w, h] per fragment."""
     t = Image.open(tex).convert('RGBA')
     cuts = []
@@ -94,18 +94,22 @@ def repack(tex, frags, name):
     atlas = Image.new('RGBA', (width, y + row))
     for c, p in zip(cuts, pos):
         atlas.paste(c, (p[0], p[1]))
-    atlas.save(OUT / f'{name}.webp', 'WEBP', quality=80, method=6)
+    atlas.save((out or OUT) / f'{name}.webp', 'WEBP', quality=80, method=6)
     return pos
 
 
-def export_anim(lwf_name, out_name):
-    d = lwf_tables(LWF / f'{lwf_name}.lwf')
-    b = (LWF / f'{lwf_name}.lwf').read_bytes()
+def export_anim(lwf_name, out_name, src=None, out=None):
+    src, out = src or LWF, out or OUT
+    d = lwf_tables(src / f'{lwf_name}.lwf')
+    b = (src / f'{lwf_name}.lwf').read_bytes()
     tex_name = d['strs'][struct.unpack_from('<i', b, struct.unpack_from('<i', b, 32 + 8 * 8)[0])[0]]   # texture[0].stringId
-    d['atlas'] = repack(LWF / tex_name, d['frag'], out_name)
+    for k in ('mx', 'tr'):   # 3 decimals is far below a pixel; full floats tripled the file size
+        d[k] = [[round(v, 3) for v in r] for r in d[k]]
+    d['atlas'] = repack(src / tex_name, d['frag'], out_name, out)
     d['img'] = f'{out_name}.webp'
-    (OUT / f'{out_name}.json').write_text(json.dumps(d, separators=(',', ':')), encoding='utf-8')
-    print(out_name, (OUT / f'{out_name}.json').stat().st_size // 1024, 'KB json,', (OUT / f'{out_name}.webp').stat().st_size // 1024, 'KB atlas')
+    (out / f'{out_name}.json').write_text(json.dumps(d, separators=(',', ':')), encoding='utf-8')
+    print(out_name, (out / f'{out_name}.json').stat().st_size // 1024, 'KB json,', (out / f'{out_name}.webp').stat().st_size // 1024, 'KB atlas')
+    return d
 
 
 if __name__ == '__main__':
