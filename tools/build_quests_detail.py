@@ -49,8 +49,8 @@ NAME_FIX = {
 WEEKDAY = {8001: 'Monday', 8002: 'Tuesday', 8003: 'Wednesday', 8004: 'Thursday', 8005: 'Friday', 8006: 'Saturday', 8007: 'Sunday'}
 CAT = {0: 'Story', 2: 'Events', 6: 'Side Stories', 8: 'Summoners Road', 2002: 'Exploring', 7: 'Crest Palace', 4001: 'Material Quests'}
 # reward / drop "type" codes used by quest_master and display_item_list
-# (checked against the tables the ids belong to: 7 item_recipe, 8 item, 9 unit, 13 food, 22 event_item, 24 tool)
-RTYPE = {2: 'Gren', 5: 'Material', 7: 'Equip recipe', 8: 'Equip', 9: 'Unit', 11: 'Crystals', 13: 'Food',
+# (checked against the tables the ids belong to: 7 item_recipe, 14 cooking_recipe, 8 item, 9 unit, 13 food, 22 event_item, 24 tool)
+RTYPE = {2: 'Gren', 5: 'Material', 7: 'Equip recipe', 8: 'Equip', 9: 'Unit', 11: 'Crystals', 13: 'Food', 14: 'Cooking recipe',
          17: 'Key', 18: 'Alch', 22: 'Event item', 24: 'Item', 25: 'Rainbow Gems'}
 # some boss_info_master rows still carry the JP resistance names
 RES_EN = {'毒耐性': 'Poison Res.', '暗闇耐性': 'Blind Res.', '封印耐性': 'Seal Res.', '麻痺耐性': 'Paralysis Res.', '病気耐性': 'Disease Res.',
@@ -232,7 +232,10 @@ def main():
     eq = {}
     for x in sorted(load('item_master'), key=lambda x: x['evolution_stage'] if x['evolution_stage'] != 99 else -1):
         eq[x['id']] = clean(x['name'])
-    names[7] = names[8] = eq
+    names[8] = eq
+    # recipes have their own names ("Brilliant Ring Recipe"); the equip with the same id can be a different item
+    names[7] = {r['id']: clean(r['name']) for r in load('item_recipe_master')}
+    names[14] = {r['id']: clean(r['name']) for r in load('cooking_recipe_master')}
     units = {u['id']: clean(u['name']) for u in load('unit_master')}
     # unit pictures: the build's region first, then the other region (GL ships no dlc/Global/unit/thumbnail,
     # and enemy / unit ids are the same on both servers)
@@ -276,7 +279,9 @@ def main():
         item_img = {}
     # currencies: the game's orb shop thumbnails (big, framed like the item tiles)
     FIXED = {2: f'{REGION}/town/alchemy/orb_shop/thumbnail/gran_thumbnail.png', 11: f'{REGION}/town/alchemy/orb_shop/thumbnail/crystal_thumbnail.png', 18: f'{REGION}/town/alchemy/orb_shop/thumbnail/orb_thumbnail.png',
-             25: 'ASSETS/icon_rainbow_gem.png', 15: f'{REGION}/town/alchemy/orb_shop/thumbnail/stone_unit_thumbnail.png'}
+             25: 'ASSETS/icon_rainbow_gem.png',
+             # the game's recipe pictures (only GL ships them in the orb shop folder)
+             7: 'Global/town/alchemy/orb_shop/thumbnail/weapon_recipe_thumbnail.png', 14: 'Global/town/alchemy/orb_shop/thumbnail/cook_recipe_thumbnail.png', 15: f'{REGION}/town/alchemy/orb_shop/thumbnail/stone_unit_thumbnail.png'}
     icons = {}
 
     def icon_of(t, i):
@@ -284,7 +289,7 @@ def main():
             return img(FIXED[t])
         if t == 17:   # dungeon keys (key_master): the game's orb shop key pictures
             return img(f'{REGION}/town/alchemy/orb_shop/thumbnail/dungeon_key_thumbnail_{i}.png')
-        if t in (7, 8):
+        if t == 8:
             s = str(i)
             if len(s) >= 9:
                 b = int(s[1:5])
