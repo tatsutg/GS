@@ -87,7 +87,7 @@ def build(m, dungeons):
                     im = Image.open(f).convert('RGBA')
                     c.alpha_composite(im, place(im.width, im.height, n)) if min(place(im.width, im.height, n)) >= 0 else c.paste(im, place(im.width, im.height, n), im)
             name = f'area_{m}_{p}_{len(layers)}.webp'
-            c.save(OUT / name, 'WEBP', quality=82, method=6)
+            c.save(OUT / name, 'WEBP', lossless=True, quality=100, method=6)   # same pixels as the game's PNGs, ~1/3 the size
             layers.append({'img': name})
             if stop in anims:
                 a = f'area_{m}_{p}_{stop:02d}'
