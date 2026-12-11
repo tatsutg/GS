@@ -11,7 +11,7 @@
 # Skips db/ (handled by decrypt_db.py) and audio/adx2 raw banks (~1.8GB).
 # Global keeps only GL-exclusive files: a GL file byte-identical to the same path in
 # dlc/Japan is skipped (JP runs first so its new files count).
-import os, sys, hashlib, shutil, datetime, subprocess
+import os, sys, hashlib, shutil, datetime, subprocess, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..')
@@ -53,6 +53,8 @@ def run(rk, cutoff):
           % (rk, src, dst_root, len(tops), cutoff.date()))
     same = changed = new = skip_gap = skip_untracked = skip_jp = 0
     newfiles = []
+    total = sum(len(f) for _, _, f in os.walk(src))   # for the progress line only
+    i, last = 0, 0
     for root, _, files in os.walk(src):
         rel_dir = os.path.relpath(root, src)
         rel_dir = '' if rel_dir == '.' else rel_dir
@@ -60,6 +62,11 @@ def run(rk, cutoff):
             continue
         top = rel_dir.split(os.sep)[0] if rel_dir else ''
         for fn in files:
+            i += 1
+            if time.time() - last >= 0.5:        # one progress line, redrawn twice a second (the GUI reads it too)
+                last = time.time()
+                sys.stdout.write('\r[%s] %d / %d files (%d%%)   ' % (rk, i, total, i * 100 // max(total, 1)))
+                sys.stdout.flush()
             if fn.lower().endswith('.zip'):      # game's download packs; unpacked copies are synced
                 continue
             rel = os.path.join(rel_dir, fn)
@@ -81,6 +88,7 @@ def run(rk, cutoff):
                 new += 1; newfiles.append(rel)
             os.makedirs(os.path.dirname(d), exist_ok=True)
             shutil.copy2(s, d)
+    print('\r[%s] %d / %d files (100%%)   ' % (rk, total, total))
     print('[%s] same %d / changed %d / new %d  (skipped: %d untracked-dir, %d old-gap%s)'
           % (rk, same, changed, new, skip_untracked, skip_gap,
              ', %d same-as-Japan' % skip_jp if jp_root else ''))
