@@ -45,6 +45,10 @@ JP = re.compile(r'[぀-ヿ一-鿿]') if REGION == 'Global' else re.compile(r'(?!
 # GL ships a placeholder name for some dungeons (only the banner has the real title): (region, dungeon id) -> name
 NAME_FIX = {
     ('Global', 6010): 'Awakening Power',   # dungeon_master says "Side Story Dungeon"; Rayas' side story, banner title
+    # Knights of Blood side stories: dungeon_master leaves out the series + act the banner shows (other acts have it)
+    ('Global', 2010400): 'Knights of Blood Act 1: "The Crimson Crests of Granadia" -Part 1-',
+    ('Global', 2010700): 'Knights of Blood Act 1: "The Crimson Crests of Granadia" -Part 2-',
+    ('Global', 2014600): 'Knights of Blood Act 4: "Bloody Battle of the Capital" -Part 1-',
 }
 WEEKDAY = {8001: 'Monday', 8002: 'Tuesday', 8003: 'Wednesday', 8004: 'Thursday', 8005: 'Friday', 8006: 'Saturday', 8007: 'Sunday'}
 CAT = {0: 'Story', 2: 'Events', 6: 'Side Stories', 8: 'Summoners Road', 2002: 'Exploring', 7: 'Crest Palace', 4001: 'Material Quests'}
