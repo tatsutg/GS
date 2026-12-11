@@ -48,7 +48,19 @@
 --   pos       {x,y}   バーの画面固定座標（未指定＝ボス追従。出典 200360080 は固定座標 -300,250）
 --   mirror    table   { conditionType = N } … **表示専用モード**。自前で蓄積せず、その condition の
 --                     残量（findConditionValue）をバーへ映す。実効はエンジンが持つ。
+--                     { hp = true } … 自分の HP（getHP ÷ getCalcHPMAX）を映す。HP が 0 になったらバーを消して onBreak。
+--                     出典: enemy/2064571.lua ほか グラーシーザ（設置兵器）の pileSubBarControl（足元の 25 下に HP のバー）。
 --   interval  number  mirror の更新間隔秒（既定 0.2。出典 200360080 の barrierUpdateTimer）
+--   source    string  'break' … **ブレイク値で溜める**（武器の HP）。ShowSubGauge から受けたブレイクダメージ
+--                     （getRecordBreakPoint の増分）で削れ、本体のダメージには一切干渉しない（protect・only・rates は効かない）。
+--                     壊れたかはホストが決めて全端末へ配る。出典: unit/501031213.lua（氷城塞ジオ＝ザグナス）の
+--                     weaponCheck / subBarControll（WEAPON_HP 100000）、unit/500031113.lua（焔巨砦ゴルマーグ）の
+--                     excuteAction（getBaseBreakCapacity の 1.5 倍）
+--   capacityRate number  source = 'break' の最大値 = getBaseBreakCapacity × capacityRate（max の代わり）
+--   bone      string  バーをボスのボーンの位置に出す（offsetY は既定 0。ジオ＝ザグナスは 'weapon2'）
+--   hidden    bool    バーを出さない（ゴルマーグの武器はバーが無い）
+--   deferWhileBreak  bool  ボスのブレイク中は壊さない（ブレイクが明けてから壊す。ジオ＝ザグナスの m_breaktime <= 0）
+--   deferWhileAction bool  ボスが通常攻撃・奥義の最中は壊さない（行動の合間に壊す。ゴルマーグは excuteAction で判定）
 --
 -- ⚠ mirror 指定時は takeDamageValue に一切干渉しない（`protect` も `rates` も効かない）。ダメージ軽減/吸収は
 --    engine 側の condition（例: BARRIER type 98）が行い、こちらは残量バーを描くだけ。
@@ -72,12 +84,33 @@
 --         onBreak = { AttachBuff{ target = Targeting{pick="self"}, type = 89, time = 1 },
 --                     GainSP{ value = 300, target = Targeting{side="player", pick="leader"} } },
 --     })
+--
+-- @example 武器の HP（ハンマーを構えてからのブレイクダメージ 100000 で壊れる。バーは武器のボーンに出す）
+--     boss:add(SubGauge{ key = "weapon", source = "break", max = 100000, bone = "weapon2", deferWhileBreak = true,
+--                        onBreak = { SetMode{ "broken" } } })
+--     -- ハンマーを構えたら: ShowSubGauge{ "weapon" }
 ------
 local _NAME = 'summoner.Choreo.Components.SubGauge'
 local _G = _G
 
 local Events = require('summoner.Choreo.Events')
 local Action = require('summoner.Choreo.Action')
+local Sync = require('summoner.Choreo.Components.Sync')
+
+-- ボスのブレイク中（Phases と同じく素の m_breaktime を見る）
+local function isBreaking(unit)
+    return unit.m_breaktime ~= nil and unit.m_breaktime > 0
+end
+
+-- ボスが通常攻撃・奥義の最中
+local function isActing(unit)
+    if unit.getUnitState == nil then
+        return false
+    end
+    local state = unit:getUnitState()
+    return (kUnitState_attack ~= nil and state == kUnitState_attack)
+        or (kUnitState_skill ~= nil and state == kUnitState_skill)
+end
 
 -- このヒットがゲージに乗るか（only フィルタ: getDamageAffectInfo() の critical / skillAttribute）
 local function hitCounts(event, only)
@@ -166,11 +199,15 @@ local SubGauge = setmetatable({}, {
     __call = function(_, config) return makeSubGauge(config) end
 })
 
--- バーの配置（pos 指定＝画面固定 / 未指定＝ボス追従）
+-- バーの配置（pos 指定＝画面固定 / bone 指定＝ボスのボーン / 未指定＝ボス追従）
 local function placeBar(config, bar, unit)
     if config.pos ~= nil then
         bar:setPositionX(config.pos[1] or config.pos.x or 0)
         bar:setPositionY(config.pos[2] or config.pos.y or 0)
+    elseif config.bone ~= nil then
+        local sk = unit:getSkeleton()
+        bar:setPositionX(unit:getPositionX() + sk:getBoneWorldPositionX(config.bone))
+        bar:setPositionY(unit:getPositionY() + sk:getBoneWorldPositionY(config.bone) + (config.offsetY or 0))
     else
         bar:setPositionX(unit:getPositionX())
         bar:setPositionY(unit:getPositionY() + (config.offsetY or 25))
@@ -180,6 +217,8 @@ end
 function makeSubGauge(config)
     local key = config.key or 'sub'
     local mirror = config.mirror
+    local byBreak = config.source == 'break'
+    local channel = 'subGauge:' .. key
     local component = { name = 'SubGauge:' .. key }
 
     local function onLoad(self, event)
@@ -208,18 +247,51 @@ function makeSubGauge(config)
         local max
         if mirror ~= nil then
             max = config.max
+        elseif byBreak then
+            max = config.max or (event.unit:getBaseBreakCapacity() * (config.capacityRate or 1))
         else
             max = config.max or (event.unit:getCalcHPMAX() * (config.hpRate or 0.2))
         end
+        local active = config.active and true or false
         self._subGauges[key] = {
             bar = bar, max = max, damage = 0, timer = 0, seen = false, config = config,
-            active = config.active and true or false, broken = false,
+            active = active, broken = false,
+            breakStart = (byBreak and active) and event.unit:getRecordBreakPoint() or 0,
         }
     end
 
+    -- 壊す（全端末で同じに。source = 'break' はホストが決めて配る）
+    local function breakGauge(self, event)
+        local g = get(self, key)
+        if g == nil or g.broken then return end
+        g.broken = true
+        g.active = false
+        if g.bar ~= nil then g.bar:setVisible(false) end
+        if config.onBreak ~= nil then
+            Action.runActions(self, event or { unit = self.unit, name = 'SubGaugeBreak' }, config.onBreak)
+        end
+    end
+
+    -- ブレイク値で溜める（source = 'break'）。バーは各端末で描き、壊すのはホストが決める
+    local function breakUpdate(self, event, g, unit)
+        g.damage = unit:getRecordBreakPoint() - (g.breakStart or 0)
+        if not config.hidden then
+            local bar = g.bar
+            placeBar(config, bar, unit)
+            bar:setVisible(true)
+            local rest = g.max - g.damage
+            if rest < 0 then rest = 0 end
+            bar:setPercent(g.max > 0 and (100 * rest / g.max) or 0)
+        end
+        if g.damage < g.max or not self.isHostPlayer then return end
+        if config.deferWhileBreak and isBreaking(unit) then return end
+        if config.deferWhileAction and isActing(unit) then return end
+        self:hostDecide(channel, 1)
+    end
+
     local function onDamage(self, event)
-        if mirror ~= nil then
-            return                             -- 表示専用モード: ダメージには一切干渉しない
+        if mirror ~= nil or byBreak then
+            return                             -- 表示専用・ブレイク値で溜めるときは、ダメージに一切干渉しない
         end
         local g = get(self, key)
         if g == nil or not g.active or g.broken then return end
@@ -242,10 +314,18 @@ function makeSubGauge(config)
         g.timer = (g.timer or 0) + (event.deltaTime or 0)
         if g.timer < (config.interval or 0.2) then return end
         g.timer = 0
-        local value = unit:getTeamUnitCondition():findConditionValue(mirror.conditionType) or 0
-        if value > 0 then
-            g.seen = true
-            if g.max == nil or value > g.max then g.max = value end
+        local value
+        if mirror.hp then
+            -- 自分の HP を映す（設置兵器のサブの HP バー）。最大は毎回 getCalcHPMAX（召喚の後に setBaseHP されても追う）
+            value = unit:getHP()
+            g.max = unit:getCalcHPMAX()
+            if value > 0 then g.seen = true end
+        else
+            value = unit:getTeamUnitCondition():findConditionValue(mirror.conditionType) or 0
+            if value > 0 then
+                g.seen = true
+                if g.max == nil or value > g.max then g.max = value end
+            end
         end
         local bar = g.bar
         placeBar(config, bar, unit)
@@ -274,6 +354,9 @@ function makeSubGauge(config)
         if mirror ~= nil then
             return mirrorUpdate(self, event, g, unit)
         end
+        if byBreak then
+            return breakUpdate(self, event, g, unit)
+        end
         local bar = g.bar
         placeBar(config, bar, unit)
         bar:setVisible(true)
@@ -289,6 +372,14 @@ function makeSubGauge(config)
     end
 
     function component.initialize(dispatcher)
+        if byBreak then
+            if not dispatcher:hasComponent('Sync') then
+                dispatcher:add(Sync.create())
+            end
+            dispatcher:openChannel(channel, function(self, value)
+                breakGauge(self, nil)
+            end)
+        end
         dispatcher:addEventListener(Events.OnLoad, onLoad)
         dispatcher:addEventListener(Events.takeDamageValue, onDamage)
         dispatcher:addEventListener(Events.OnUpdate, onUpdate)
@@ -310,6 +401,13 @@ SubGauge.Show = Action.define('ShowSubGauge', function(a, d, e)
         if g.config ~= nil and g.config.mirror ~= nil then
             g.seen = false              -- 再表示ごとに「残量を見た」状態を戻す（即 onBreak を防ぐ）
             g.max = g.config.max        -- max 未指定なら次の観測ピークで埋め直す
+        end
+        if g.config ~= nil and g.config.source == 'break' then
+            local unit = d.unit
+            if unit == nil or unit == false then unit = e ~= nil and e.unit or nil end
+            if unit ~= nil and unit ~= false then
+                g.breakStart = unit:getRecordBreakPoint()   -- ここから受けたブレイクダメージで削れる
+            end
         end
     end
 end)

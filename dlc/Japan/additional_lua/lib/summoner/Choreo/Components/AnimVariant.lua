@@ -35,11 +35,19 @@
 -- 設定:
 --   initial      string  初期バリアント名（variants のキー）
 --   variants     table   バリアント名 => サフィックス文字列（例 { N = '_N', R = '_R' }）、
---                        または { prefix = 接頭辞, suffix = サフィックス, setup = セットアップ名 }（各省略可）
+--                        または { prefix = 接頭辞, suffix = サフィックス, setup = セットアップ名, names = 名前の表 }（各省略可）
+--                        names: 生アニメのキー（idle/back/damage/front/out）=> アニメ名そのもの。その形態では接頭辞・サフィックスを付けずにこの名前を使う。
+--                               ベース名＋接頭辞・サフィックスで作れない組（通常 damage1・怒り damage2 と、待機は idle・idle2）を書く。
+--                               出典: unit/500221413.lua（魔神帥オージュ）の takeDamage（通常 damage1・怒り damage2。spine に damage は無い）。
+--                               apply に無いキーも書ける（その形態に名前が無ければエンジンの既定のまま）。
 --   apply        table   生アニメの差し替え表 key => ベース名。key は idle/back/damage/front/out。
 --                        既定 { idle = 'idle', back = 'back', damage = 'damage' }
 --   setup        string  セットアップアニメのベース名（例 'Setup'）。バリアントの setup が優先。nil=切替しない
 --   setupAtStart bool    開幕にも初期バリアントのセットアップを適用する（既定 false）
+--   effects      table   生アニメのキー（idle/back/front/out）=> エフェクト spine のアニメ名（どのバリアントでも同じ）。
+--                        その生アニメで setNextAnimationEffectName する（C++ の takeIdle・takeBack・takeFront は Lua の後で
+--                        この名前をエフェクトに流す）。出典: unit/501191413.lua（崩天神マールゼクス）の takeBack
+--                        （本体は形態ごとの back1〜back4、エフェクトは back）。⚠ takeDamage は C++ がエフェクトの名前を使わない
 --
 -- @example
 --     boss:add(AnimVariant{
@@ -59,6 +67,13 @@
 --         setupAtStart = true,
 --     })
 --     boss:add(Phases{ { at = 20, actions = { SetAnimVariant{ 'fire' } } } })
+--
+-- @example 名前を直接書く型（通常は待機 idle・被ダメージ damage1、怒りは idle2・back2・damage2）
+--     boss:add(AnimVariant{
+--         initial = 'normal',
+--         variants = { normal = { names = { damage = 'damage1' } },
+--                      rage   = { names = { idle = 'idle2', back = 'back2', damage = 'damage2' }, setup = 'setUpDown' } },
+--     })
 ------
 local _NAME = 'summoner.Choreo.Components.AnimVariant'
 local _G = _G
@@ -83,6 +98,14 @@ local function variantParts(spec)
         return spec.prefix or '', spec.suffix or '', spec.setup
     end
     return '', spec or '', nil
+end
+
+-- そのバリアントの名前の表（生アニメのキー => アニメ名）。無ければ nil
+local function variantNames(spec)
+    if type(spec) == 'table' then
+        return spec.names
+    end
+    return nil
 end
 
 -- そのバリアントで当てるセットアップ名。バリアントの setup が優先、無ければ setup ベース名 .. サフィックス
@@ -110,14 +133,43 @@ function makeAnimVariant(config)
     local apply = config.apply or DEFAULT_APPLY
     local setup = config.setup
     local setupAtStart = config.setupAtStart
+    local effects = config.effects
     local component = { name = 'AnimVariant' }
 
+    -- 差し替える生アニメのキー => ベース名（names だけに書いたキーは false＝名前が無い形態ではエンジンの既定のまま）
+    local keys = {}
+    for key, base in pairs(apply) do
+        keys[key] = base
+    end
+    for _, spec in pairs(variants) do
+        local names = variantNames(spec)
+        if names ~= nil then
+            assert(type(names) == 'table', 'Choreo: AnimVariant の names は { キー = アニメ名 }')
+            for key, name in pairs(names) do
+                assert(RAW_EVENTS[key] ~= nil,
+                       'Choreo: AnimVariant の names の未知キー ' .. tostring(key) .. '（idle/back/damage/front/out）')
+                assert(type(name) == 'string' and name ~= '', 'Choreo: AnimVariant の names の値はアニメ名（文字列）')
+                if keys[key] == nil then keys[key] = false end
+            end
+        end
+    end
+
+    if effects ~= nil then
+        assert(type(effects) == 'table', 'Choreo: AnimVariant の effects は { キー = エフェクトのアニメ名 }')
+        for key, name in pairs(effects) do
+            assert(RAW_EVENTS[key] ~= nil,
+                   'Choreo: AnimVariant の effects の未知キー ' .. tostring(key) .. '（idle/back/damage/front/out）')
+            assert(type(name) == 'string' and name ~= '', 'Choreo: AnimVariant の effects の値はアニメ名（文字列）')
+            if keys[key] == nil then keys[key] = false end
+        end
+    end
     -- start: per-instance 状態を初期化（規約 §6-3）。Action から参照する設定も dispatcher へ載せる。
     local function onLoad(self, event)
         self._animVariants = variants
         self._animSetup = setup
         self._animVariant = initial
         self._animPrefix, self._animSuffix = variantParts(variants[initial])
+        self._animNames = variantNames(variants[initial])
         if setupAtStart then
             local name = setupNameOf(setup, variants[initial])
             if name ~= nil then
@@ -128,13 +180,23 @@ function makeAnimVariant(config)
 
     function component.initialize(dispatcher)
         dispatcher:addEventListener(Events.OnLoad, onLoad)
-        for key, base in pairs(apply) do
+        for key, base in pairs(keys) do
             local eventName = RAW_EVENTS[key]
             assert(eventName ~= nil,
                    'Choreo: AnimVariant.apply の未知キー ' .. tostring(key) ..
                    '（idle/back/damage/front/out）')
             dispatcher:addEventListener(eventName, function(self, event)
-                event.unit:setNextAnimationName((self._animPrefix or '') .. base .. (self._animSuffix or ''))
+                local names = self._animNames
+                local name = names ~= nil and names[key] or nil
+                if name ~= nil then
+                    event.unit:setNextAnimationName(name)
+                elseif base then
+                    event.unit:setNextAnimationName((self._animPrefix or '') .. base .. (self._animSuffix or ''))
+                end
+                local effect = effects ~= nil and effects[key] or nil
+                if effect ~= nil then
+                    event.unit:setNextAnimationEffectName(effect)
+                end
             end)
         end
     end
@@ -163,6 +225,7 @@ AnimVariant.Set = Action.define('SetAnimVariant', function(a, d, e)
     end
     d._animVariant = name
     d._animPrefix, d._animSuffix = variantParts(spec)
+    d._animNames = variantNames(spec)
     local unit = d.unit
     if unit == nil or unit == false then
         unit = e ~= nil and e.unit or nil

@@ -112,7 +112,7 @@ function phase6()
     print("Lua:run pahse6()");
 
     BattleControl:get():focusNode("//skill_counter_panel" , "");
-    BattleControl:get():showFocusFrame("//skill_counter_panel","",131,15,200,50);
+    BattleControl:get():showFocusFrame("//skill_counter_panel","",131,7,200,50);
 
 end
 

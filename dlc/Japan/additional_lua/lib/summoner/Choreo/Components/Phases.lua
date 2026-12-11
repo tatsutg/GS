@@ -25,9 +25,18 @@
 --     deferWhileBreak bool    ブレイク中は発火を保留し、ブレイク明け最初の update で発火（既定 false）
 --     deferWhileSkill bool    奥義中(getUnitState()==kUnitState_skill)は発火を保留し、撃ち終わり最初の
 --                             update で発火（既定 false）
+--     skipInBreak     bool    ブレイク中にしきい値を越えたら、actions を実行せずに使用済みにする（マーカーは割れる演出で消す）。
+--                             仕様書の「ブレイクスルー（ブレイク中に越えると発動しない）」。原典の isEnableSkip の
+--                             execTrigger（unit/502021160.lua）と同じ。マーカーの色は breakthrough と併記して付ける（既定 false）
+--     mode            string|table  Mode の状態名（列ならいずれか）。その状態の間だけ発火し、stop の HP の固定もする。
+--                             ほかの状態の間は発火も固定もせず、使用済みにもしない（HP を何本かに分けるボスで、特定の本の HP で発火させる。
+--                             出典: unit/500211013.lua（魔導生壁イード）の excuteAction「防衛 Lv3 で HP90% 以下ならカウントダウン開始」）。
+--                             HP マーカーは状態に関係なく出るので、ふつうは marker = false と一緒に書く
 --
 -- ⚠ breakthrough と deferWhileBreak は別の軸。breakthrough は「ブレイク中に HP を固定するか」、
 --    deferWhileBreak は「ブレイク中に発火するか」を決める（両立するが用途は普通どちらか一方）。
+--    breakthrough だけでは、ブレイク中に越えても発火する。ブレイク中に越えたら発動させないなら skipInBreak を書く。
+--    skipInBreak と deferWhileBreak は一緒に書かない（保留が先に効いて、使用済みにならない）。
 --
 -- ⚠ deferWhileBreak / deferWhileSkill は **stop との併用が必須**。保留中は HP が境界に張り付いていて
 --    `getHP() > border` が成立せず、継続クランプ（下の pinned）が無いと以降のヒットが素通りして
@@ -60,6 +69,23 @@ local function isSmashing(unit)
        and unit:getUnitState() == kUnitState_skill
 end
 
+-- mode を書いたフェーズは、Mode がその状態（列ならいずれか）の間だけ有効
+local function inMode(self, p)
+    local m = p.mode
+    if m == nil then
+        return true
+    end
+    if type(m) == 'string' then
+        return self._mode == m
+    end
+    for i = 1, #m do
+        if self._mode == m[i] then
+            return true
+        end
+    end
+    return false
+end
+
 local function Phases(list)
     -- HP しきい値の高い順に並べる（コピーして破壊しない）
     local phases = {}
@@ -74,8 +100,11 @@ local function Phases(list)
         if phases[i].stop then hasStop = true end
     end
 
-    -- フェーズ idx を実行（ホスト即時 / ゲスト受信時の両方で呼ばれる）
+    -- フェーズ idx を実行（ホスト即時 / ゲスト受信時の両方で呼ばれる）。
+    -- idx が負なら skipInBreak の使用済み（actions を実行せず、マーカーを割れる演出で消す）。
     local function firePhase(self, idx)
+        local skip = idx < 0
+        if skip then idx = -idx end
         local phase = phases[idx]
         if phase == nil or self._phaseFired[idx] then
             return
@@ -84,8 +113,23 @@ local function Phases(list)
         -- マーカー除去（ブレイクスルー時は既に除去済み＝nil なのでスキップ）
         local marker = self._phaseMarkers[idx]
         if marker ~= nil then
-            self.unit:removeHpMarker(marker)
+            if skip then
+                self.unit:removeHpMarker(marker, true)
+            else
+                self.unit:removeHpMarker(marker)
+            end
             self._phaseMarkers[idx] = nil
+        end
+        if skip then
+            -- skipInBreak で使用済みになったフェーズは「発火していない」扱い（actions も走らない）ので、
+            -- _phaseFiredAt にも残さない＝Defense の afterPhase はこのフェーズの後でも効かない。
+            -- afterPhase を HP を越えたら必ず効かせたいなら、そのフェーズに skipInBreak を書かない
+            return
+        end
+        -- 発火した at を残す（Defense の afterPhase が読む。MEGA_D-9989）。at の無い項目は残さない
+        if phase.at ~= nil then
+            self._phaseFiredAt = self._phaseFiredAt or {}
+            self._phaseFiredAt[phase.at] = true
         end
         -- Action 実行
         local event = { unit = self.unit, name = 'OnPhase', phaseIndex = idx, at = phase.at }
@@ -97,6 +141,7 @@ local function Phases(list)
     --       （実ボスの isEnableSkip 慣用＝breakthrough 専用。skip可/stop はデフォルト色）
     local function onLoad(self, event)
         self._phaseFired = {}
+        self._phaseFiredAt = {}
         self._phaseMarkers = {}
         for i = 1, #phases do
             local p = phases[i]
@@ -131,7 +176,7 @@ local function Phases(list)
         local hp = Utility.getUnitHealthRate(event.unit) * 100
         for i = 1, #phases do
             local p = phases[i]
-            if not self._phaseFired[i] and (p.at or 0) >= hp then
+            if not self._phaseFired[i] and (p.at or 0) >= hp and inMode(self, p) then
                 -- deferWhileBreak: ブレイク中は発火を保留し、ブレイク明けの update で発火する。
                 -- deferWhileSkill: 奥義中は発火を保留し、撃ち終わりの update で発火する。
                 -- 判定は毎フレーム走るので、ブレイク/奥義が明けた最初の update で自動的に成立する
@@ -141,7 +186,11 @@ local function Phases(list)
                 local hold = (p.deferWhileBreak and isBreaking(event.unit))
                           or (p.deferWhileSkill and isSmashing(event.unit))
                 if not hold then
-                    self:hostDecide('phase', i)   -- firePhase を全端末で実行（配信）
+                    if p.skipInBreak and isBreaking(event.unit) then
+                        self:hostDecide('phase', -i)  -- ブレイク中に越えた: 発動せずに使用済み（全端末へ配信）
+                    else
+                        self:hostDecide('phase', i)   -- firePhase を全端末で実行（配信）
+                    end
                 end
             end
         end
@@ -154,7 +203,7 @@ local function Phases(list)
         local afterHp = unit:getHP() - event.value
         for i = 1, #phases do
             local p = phases[i]
-            if p.stop and not self._phaseFired[i] then
+            if p.stop and not self._phaseFired[i] and inMode(self, p) then
                 local border = unit:getCalcHPMAX() * (p.at or 0) * 0.01
                 -- crossing: ライン上から、この一撃で割る場合
                 -- pinned:   deferWhileBreak / deferWhileSkill の発火保留中

@@ -25,10 +25,20 @@
 --     boss:add(Defense{ { byCount = {[1]=0.5,[2]=0.8,[3]=1.0,[4]=1.2}, countParty = { by='race', live=true } } })
 --     -- ブレイク中でないときだけ被ダメ×0.01（ブレイクダメージは takeBreakeDamageValue なので掛からない）:
 --     boss:add(Defense{ { mult = 0.01, breaking = false } })
+--     -- 指定キャラからの被ブレイクを ×0.01（kind = 'break'。被ダメージには掛からない。MEGA_D-9989 20 層 威圧返し）:
+--     boss:add(Defense{ { mult = 0.01, attackerBaseID = { 114, 252, 404 } },
+--                       { mult = 0.01, attackerBaseID = { 114, 252, 404 }, kind = 'break' } })
 --
 -- ルールのキー:
---   効果: mult=倍率 / set=固定値 / cap=上限（1 ルールに 1 つ。set > cap > mult の順に見る）
+--   当てる先:
+--     kind           'damage'（既定。被ダメージ takeDamageValue）/ 'break'（被ブレイク takeBreakeDamageValue）。
+--                    'break' のルールは被ダメージには掛からず、'damage' のルールは被ブレイクには掛からない。
+--                    条件・効果・絞り込みは同じものが使える（攻撃側は event.enemy。オービット弾は祖先）。
+--                    ⚠ 'break' は takeBreakeDamageValue を使うため boss version >= 1.3（yaml_to_lua が上げる）。
+--                    ⚠ Break（breakByCount 等）と一緒に使うと掛け算（登録の順に掛かる。順は結果に影響しない）。
+--   効果: mult=倍率 / set=固定値 / pow=べき乗（0.5 で平方根。0 以下のダメージは変えない）/ cap=上限。1 ルールに 1 つ（set → pow → cap → mult の順に見て、最初の 1 つだけ使う）
 --         mult は数値・関数・動的値テーブル（Actions.resolveValue と同じ書式）。
+--         例: Mode が transform の間は被ダメを平方根に → { pow = 0.5, mode = 'transform' }（覇罪皇ギアベールの変身中）
 --         例: 樹属性の被ダメ ×[1÷(3+階層×0.05)] → { mult = { base = 3, perFloor = 0.05, inverse = true }, attackerMainElement = 3 }（デグルマグナ。主属性だけ）
 --         cap は 1HIT のダメージ上限（超えた分を切る。値は整数に切り捨て）。数値・関数・動的値テーブル。
 --         出典: 実ボスの takeDamageValue 慣用（`event.value > 9999 and 9999 or event.value`。unit/501491111.lua ほか）／
@@ -47,7 +57,10 @@
 --     countStack     number   自分の condition（この ID）の段数（getNumber。StackBuff で積んだ数）を count とする。
 --                             無ければ 0。例: 奥義を撃つたびに StackBuff で積む「ひび」の数で被ダメージ倍率を変える
 --                             （草案 メイン39章HARD クオ・ヴァディスの白亜の殻）
---     maxCount       number   count の上限（countStatus / countBleed / countParty / countStack 共通）
+--     countMinions   bool     [[Minions]]（trackCount）が数えた場の雑魚の生存数（self._minionCount）を count とする。
+--                             ホストが数えて配信した数なので全端末で同じ。Minions が無い・まだ数えていなければ 0。
+--                             例: 場の冥蟲の数でボスの被ダメージ ×1.0・0.8・0.5…（MEGA_D-9989 10 層 冥蟲姫ラドアクネ）
+--     maxCount       number   count の上限（countStatus / countBleed / countParty / countStack / countMinions 共通）
 --     countParty     table    プレイヤー編成の distinct 数を count とする（汎用形）:
 --                               by    'element'(属性。主・副とも数える。D24) | 'mainElement'(主属性だけ。D40・D41) | 'race'(種族/getRaceType)  既定 'element'
 --                               live  true=被弾ごとに生存ユニットのみ再カウント（死亡で減少）
@@ -58,7 +71,8 @@
 --                                          端末ごとに数がずれる。確定は update でホストが行う。
 --     countPartyElements bool  countParty = { by='element', live=false } の従来別名（編成時固定の属性数）。
 --   条件（複数指定時は when > mode > attackerBaseID > attackerRace > attackerElement > attackerMainElement >
---         attackerAttribute > attackerStatus > bossStatus の順で1つだけ評価）:
+--         attackerAttribute > attackerStatus > attackerTarget > attackerProtagonist > protagonistPresent >
+--         attackerLeaderElement > bossStatus の順で1つだけ評価）:
 --     when           function(self, event) -> bool   任意条件（エスケープ）
 --     mode           string|table  [[Mode]] の現在状態名（リストはいずれか一致）。
 --                                  「怒り/飛行/暴走 状態のあいだだけ被ダメ補正」を escape 無しで書くための条件。
@@ -73,6 +87,20 @@
 --                                  { set = 1, attackerAttribute = { 'physical', 'magic' }, negate = true }
 --     attackerStatus number|table  攻撃側が持つ condition type（いずれか）。オービット弾は祖先で判定。
 --                                  「状態異常の敵からのダメージを軽減」の定型（escape 不要）。
+--     attackerProtagonist bool  攻撃側（オービット弾は祖先）が主人公化中（getIsProtagonistMode）。MEGA_D-9982
+--                                  「主人公化ユニットからの被ダメージアップ」: { mult = 1.5, attackerProtagonist = true }
+--     protagonistPresent bool   プレイヤー側に主人公化中のユニットがいる（Team:getProtagonistUnit。攻撃者は問わない）。MEGA_D-9982
+--                                  「主人公化ユニットがいると被ダメージアップ」: { mult = 1.2, protagonistPresent = true }
+--       protagonistType number|table  上の 2 つをタイプで絞る（Team:getProtagonistType。1 覇道・4 天命・5 終焉・6 破壊・7 進撃）。省略でどのタイプでも
+--       ⚠ 主人公化中は 1 チームに 1 体だけ（別タイプが発動すると入れ替わる）。解けるのは死亡とクロスの交代だけ。
+--       ⚠ 攻撃元が無い（attackerProtagonist）・チームが取れない・主人公化の API が無いアプリでは、true/false によらず不成立
+--         （古いアプリで DLC の Lua が動いても落とさない。false 指定でも掛からない）。
+--       ⚠ 1 ルールに条件は 1 つだけ（protagonistType だけ・ほかの条件と同じルールは yaml_to_lua がエラーにする）。
+--       ⚠ 倍率は takeDamageValue で 1 回だけ掛かる（ダメージは攻撃した端末で計算され、確定値が他の端末へ届く）。
+--     attackerLeaderElement bool  攻撃側（オービット弾は祖先）の主属性が、プレイヤー側のリーダーの主属性と同じ（副属性は見ない）。
+--                                  リーダーは getIsLeader（戦闘不能でも枠を見る＝getTeamUnit(i, true)）。見つからなければ一番小さい枠。
+--                                  攻撃元・リーダーが取れなければ true/false によらず不成立。MEGA_D-9989 30 層 餓霊樹モルドーラ
+--                                  「リーダーと同じ属性からのダメージを 1」: { set = 1, attackerLeaderElement = true }
 --     bossStatus     number|table  自分が持つ condition type（いずれか）
 --     （無指定）      常時
 --   条件の反転:
@@ -82,6 +110,10 @@
 --   ブレイク状態での絞り込み（上の条件と AND。negate の対象外）:
 --     breaking       bool     true=ブレイク中だけ / false=ブレイク中でないときだけ（unit:isBreak()）。
 --                             例: { mult = 0.01, breaking = false } / { mult = 2, attackerElement = 1, breaking = true }
+--   HP トリガーでの絞り込み（breaking と同じく上の条件と AND。negate の対象外）:
+--     afterPhase     number   [[Phases]] の at がこの値のフェーズが発火した後だけ（self._phaseFiredAt。全端末で同じ）。
+--                             skipInBreak でブレイク中に使用済みになったフェーズは発火に数えない（効かないまま）。
+--                             例: HP20% の後だけリーダーと同じ属性からは 1 → { set = 1, attackerLeaderElement = true, afterPhase = 20 }
 --   クリティカルでの絞り込み（breaking と同じく上の条件と AND。negate の対象外）:
 --     critical       bool     true=クリティカル（スパクリを含む）の被弾だけ / false=クリティカルでない被弾だけ
 --     superCritical  bool     true=スーパークリティカルの被弾だけ / false=スーパークリティカルでない被弾だけ
@@ -142,6 +174,9 @@ local countPartyDistinct = Party.countDistinct
 -- カウントを計算（状態異常の数 / パーティの属性数・種族数）
 --   cachedFrozen: 編成時固定(live=false)用にホストが確定・配信した数。{ element = n, race = n }
 local function computeCount(self, event, rule, cachedFrozen)
+    if rule.countMinions then
+        return self._minionCount or 0                 -- Minions（trackCount）がホストで数えて配った数
+    end
     if rule.countStack ~= nil then
         -- StackBuff が積んだ段数（アイコンの数値＝getNumber）。外されていれば 0
         local c = (event.unit or self.unit):getTeamUnitCondition():findConditionWithID(rule.countStack)
@@ -190,6 +225,35 @@ local function attackerUnit(event)
         a = a:getParentTeamUnit()
     end
     return a
+end
+
+-- プレイヤー側のリーダー（getIsLeader）。戦闘不能でも枠で見る（getTeamUnit(i, true)）。いなければ一番小さい枠（Team::getLeader と同じ規約）。
+-- ⚠ マルチでは getIsLeader が index 0 固定（Targeting の leader と同じ）。MEGA_D-9989
+local function leaderUnit()
+    local battle = megast.Battle:getInstance()
+    local team = battle ~= nil and battle.getTeam ~= nil and battle:getTeam(true) or nil
+    if team == nil then return nil end
+    local first = nil
+    for i = 0, 7 do
+        local u = team:getTeamUnit(i, true)
+        if u ~= nil then
+            if u:getIsLeader() then return u end
+            if first == nil then first = u end
+        end
+    end
+    return first
+end
+
+-- 主人公化のタイプの絞り（rule.protagonistType）に team の主人公化のタイプが合うか（絞りが無ければ true）。MEGA_D-9982
+local function protagonistTypeMatches(rule, team)
+    local want = rule.protagonistType
+    if want == nil then return true end
+    if type(want) == 'number' then want = { want } end
+    local t = (team ~= nil and team.getProtagonistType ~= nil) and team:getProtagonistType() or 0
+    for i = 1, #want do
+        if t == want[i] then return true end
+    end
+    return false
 end
 
 local function conditionMatches(self, event, rule)
@@ -258,6 +322,44 @@ local function conditionMatches(self, event, rule)
         end
         return false
     end
+    if rule.attackerTarget ~= nil then
+        -- 攻撃側（オービット弾は祖先）が HateTarget のターゲット（count で上位 N 体にしたときはその全員）か。
+        -- 出典: サマナーエコーズ 22層 醒魔槍神アルヴィナの「ターゲットからの被ダメージ×0.5」。
+        local a = attackerUnit(event)
+        if a == nil then return false end
+        local ok, idx = pcall(a.getIndex, a)
+        local set = self._hateTargetSet
+        local isTarget = ok and idx ~= nil and set ~= nil and set[idx] == true
+        return isTarget == (rule.attackerTarget ~= false)
+    end
+    if rule.attackerProtagonist ~= nil then
+        -- 攻撃側（オービット弾は祖先）が主人公化中か。MEGA_D-9982
+        -- 攻撃元が無い・主人公化の API が無いアプリでは true/false によらず不成立（attackerTarget と同じ扱い）
+        local a = attackerUnit(event)
+        if a == nil or a.getIsProtagonistMode == nil then return false end
+        local isP = a:getIsProtagonistMode() == true
+        if isP then
+            isP = protagonistTypeMatches(rule, a:getTeam())
+        end
+        return isP == (rule.attackerProtagonist ~= false)
+    end
+    if rule.protagonistPresent ~= nil then
+        -- プレイヤー側に主人公化中のユニットがいるか（攻撃者は問わない）。MEGA_D-9982
+        -- チームが取れない・主人公化の API が無いアプリでは true/false によらず不成立
+        local team = megast.Battle:getInstance():getTeam(true)
+        if team == nil or team.getProtagonistUnit == nil then return false end
+        local u = team:getProtagonistUnit()
+        local present = u ~= nil and u ~= false and protagonistTypeMatches(rule, team)
+        return present == (rule.protagonistPresent ~= false)
+    end
+    if rule.attackerLeaderElement ~= nil then
+        -- 攻撃側（オービット弾は祖先）の主属性がリーダーの主属性と同じか。MEGA_D-9989
+        local a = attackerUnit(event)
+        local leader = leaderUnit()
+        if a == nil or leader == nil then return false end
+        local same = a:getElementType() == leader:getElementType()
+        return same == (rule.attackerLeaderElement ~= false)
+    end
     if rule.bossStatus ~= nil then
         local cond = (event.unit or self.unit):getTeamUnitCondition()
         local types = rule.bossStatus
@@ -285,6 +387,9 @@ end
 -- negate=true で条件成立を反転（「◯◯以外」）。breaking・critical・superCritical はその外側で AND（反転しない）。
 local function ruleMatches(self, event, rule)
     if rule.breaking ~= nil and (event.unit or self.unit):isBreak() ~= rule.breaking then
+        return false
+    end
+    if rule.afterPhase ~= nil and not (self._phaseFiredAt ~= nil and self._phaseFiredAt[rule.afterPhase] == true) then
         return false
     end
     if rule.critical ~= nil or rule.superCritical ~= nil then
@@ -346,9 +451,22 @@ local function Defense(rules)
         self._defFrozenDone = true
     end
 
-    local function onDamage(self, event)
-        for i = 1, #rules do
-            local rule = rules[i]
+    -- 当てる先（kind）ごとにルールを分ける。'damage' は既定
+    local damageRules, breakRules = {}, {}
+    for i = 1, #rules do
+        local kind = rules[i].kind
+        if kind == nil or kind == 'damage' then
+            table.insert(damageRules, rules[i])
+        elseif kind == 'break' then
+            table.insert(breakRules, rules[i])
+        else
+            error("Choreo.Defense: kind は 'damage' か 'break': " .. tostring(kind))
+        end
+    end
+
+    local function applyRules(self, event, list)
+        for i = 1, #list do
+            local rule = list[i]
             if ruleMatches(self, event, rule) then
                 if rule.byCount ~= nil then
                     -- カウント依存倍率（状態異常数 / 出血Lv / 属性数 / 種族数 → テーブル）
@@ -363,6 +481,11 @@ local function Defense(rules)
                     end
                 elseif rule.set ~= nil then
                     event.value = rule.set
+                elseif rule.pow ~= nil then
+                    -- べき乗（0.5 で平方根）。0 以下のダメージはそのまま
+                    if event.value > 0 then
+                        event.value = event.value ^ rule.pow
+                    end
                 elseif rule.cap ~= nil then
                     -- 1HIT のダメージ上限（整数に切り捨て。0.2 刻みの率の誤差よけに微小値を足す）
                     local c = Actions.resolveValue(rule.cap, self, event)
@@ -381,6 +504,14 @@ local function Defense(rules)
         end
     end
 
+    local function onDamage(self, event)
+        applyRules(self, event, damageRules)
+    end
+
+    local function onBreakDamage(self, event)
+        applyRules(self, event, breakRules)
+    end
+
     function component.initialize(dispatcher)
         if anyFrozen then
             -- 編成時固定はホストが決めて全端末へ配信する（Phases と同じ Sync 経路）。
@@ -396,7 +527,12 @@ local function Defense(rules)
             end
             dispatcher:addEventListener(Events.OnUpdate, onUpdate)
         end
-        dispatcher:addEventListener(Events.takeDamageValue, onDamage)
+        if #damageRules > 0 then
+            dispatcher:addEventListener(Events.takeDamageValue, onDamage)
+        end
+        if #breakRules > 0 then
+            dispatcher:addEventListener(Events.takeBreakeDamageValue, onBreakDamage)
+        end
     end
 
     return component

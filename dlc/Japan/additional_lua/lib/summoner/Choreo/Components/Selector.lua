@@ -20,7 +20,13 @@
 --                          anim 未指定の index のアニメ名を組み立てるのに使う
 --     trigger     function function(unit, index)  index 付きで C++ 行動を再発火
 --     onExecute   function (任意) function(dispatcher, unit, index)  実行時の追加処理（例: Burst）
---     config      table    boss が渡した設定（weights | sets, activeSkills, skillInvocationWeight 等）
+--     config      table    boss が渡した設定（weights | sets | deck, activeSkills, skillInvocationWeight 等）
+--
+-- deck（index の列）: 重複なしの抽選。残りから一様に引き、引いたものは外す。全部引いたら列に戻して引き直す。
+--   書く場所は Attack/Smash の直下か byMode の行。残りはホストだけが持つ（抽選はホストだけがする）。戦闘ごとに列へ戻す。
+--   出典: unit/501191413.lua（崩天神マールゼクス）の randomPopFromModeList（形態の切り替えは 3 つの形態から重複なし）。
+-- byMode の行の previous = true: 直前の Mode（Mode の _modePrev）の行で選ぶ。
+--   「切り替え待ちの状態の間は、前の状態と同じ行動にする」用（崩天神は待ちの間の奥義が前の形態の奥義）。
 --
 -- ⚠ 開幕(start)にエンジン自動スキル発動を停止する（setSkillInvocationWeight(0)。マスタの
 --   skill_invocation_weight を無効化）。変えたい場合のみ config.skillInvocationWeight を数値指定。
@@ -65,12 +71,15 @@ function _M.makeComponent(opts)
     local config = opts.config or {}
     local weights = config.weights
     local sets = config.sets
+    local deck = config.deck              -- index の列: 重複なしの抽選（全部引いたら引き直し）
     local activeSkills = config.activeSkills
     local cutin = config.cutin            -- index => カットイン種別(BurstType)。Smash で使用
     local onUse = config.onUse            -- index => Action|list。そのスキル/奥義 使用時に実行
     local every = config.every            -- { skill=, interval=, first= }: N回ごとに skill を強制（周期ローテ）
     local byHP = config.byHP              -- { {above=, skill=}, ..., {skill=} }: HP帯で index を切替
-    local byMode = config.byMode          -- { <mode> = { sets= | weights= | skill= } }: Mode 状態別の行動
+    local byMode = config.byMode          -- { <mode> = { sets= | weights= | skill= | deck=, restart=, previous= } }: Mode 状態別の行動
+                                          --   restart=true: その Mode に入って最初の抽選で sets を先頭から数え直す
+                                          --   previous=true: 直前の Mode の行で選ぶ
     local byPartyStatus = config.byPartyStatus   -- { [index] = { {type,...}, ... } }: プレイヤーの強化の種類の数で index を選ぶ
     local anim = config.anim              -- index => 本体アニメ名("attack1"/"skill3" 等。Spine=<unit_id>.json）。あれば setNextAnimationName で明示上書き（効果スロット index とは独立。enemy/1404016.lua 方式）。指定なし=既定(unitBossBase 互換)
     local animeff = config.animeff        -- index => エフェクトアニメ名(Spine=<baseID>ef.json の "1-skill3" 等)。未指定なら anim から "<stage>-<anim>" を算出
@@ -81,8 +90,8 @@ function _M.makeComponent(opts)
     --   数値指定時のみその値をセット。Attack/Smash 両搭載で片方だけ指定した場合は指定側が勝つ（宣言順に依存しない）
 
     -- 抽選ソースが1つも無いと pickIndex が Random.sampleWeighted(nil) でクラッシュ → 構築時に弾く
-    assert(sets or weights or byMode or byHP or byPartyStatus,
-           'Choreo: ' .. opts.name .. ' は sets / weights / byMode / byHP / byPartyStatus のいずれかが必要')
+    assert(sets or weights or deck or byMode or byHP or byPartyStatus,
+           'Choreo: ' .. opts.name .. ' は sets / weights / deck / byMode / byHP / byPartyStatus のいずれかが必要')
 
     -- byPartyStatus の index を昇順に並べる（同数のときの巡回順。全端末・毎回同じ順にする）
     local partyIndices = nil
@@ -102,8 +111,28 @@ function _M.makeComponent(opts)
     local everyKey = '_' .. opts.name .. 'Every'      -- 周期カウンタ（every 用）
     local cutinOnceKey = '_' .. opts.name .. 'CutinOnce'   -- 1回限りのカットイン上書き（UseSkill{cutin=} 用）
     local useCountKey = '_' .. opts.name .. 'UseCount'     -- index => 通算使用回数（onUse の event.useCount）
+    local stepModeKey = '_' .. opts.name .. 'StepMode'     -- 直前の抽選の Mode（byMode の restart 用）
+    local deckKey = '_' .. opts.name .. 'Deck'             -- 行の名前（直下は ''・byMode は Mode 名）=> deck の残り
     local partyPrevKey = '_' .. opts.name .. 'PartyPrev'   -- byPartyStatus で前回選んだ index（同数のときの巡回用）
-    local modeSeenKey = '_' .. opts.name .. 'ModeSeen'     -- byMode で前回の抽選に使ったモード（restart 用）
+
+    -- deck から重複なしで 1 つ引く（残りが空なら列に戻してから引く）
+    local function drawDeck(self, rowName, list)
+        local decks = self[deckKey]
+        if decks == nil then
+            decks = {}
+            self[deckKey] = decks
+        end
+        local rest = decks[rowName]
+        if rest == nil or #rest == 0 then
+            rest = {}
+            for i = 1, #list do rest[i] = list[i] end
+            decks[rowName] = rest
+        end
+        local i = Random.range(0, #rest) + 1
+        local index = rest[i]
+        table.remove(rest, i)
+        return index
+    end
 
     -- プレイヤーの強化の種類の数がいちばん多い index。同数なら前回の次（昇順で巡回）、初回は最小の index
     local function pickByPartyStatus(self)
@@ -154,15 +183,21 @@ function _M.makeComponent(opts)
         end
         -- Mode 状態別の行動（self._mode で sets/weights/skill を切替）
         if byMode ~= nil and self._mode ~= nil then
-            local m = byMode[self._mode]
+            local entered = self[stepModeKey] ~= self._mode
+            self[stepModeKey] = self._mode
+            local rowName = self._mode
+            local m = byMode[rowName]
+            if m ~= nil and m.previous then
+                rowName = self._modePrev
+                m = rowName ~= nil and byMode[rowName] or nil   -- 直前の Mode の行（無ければ下の通常の抽選）
+            end
             if m ~= nil then
-                if m.restart and self[modeSeenKey] ~= self._mode then
-                    self[stepKey] = 1                      -- このモードに切り替わった直後は sets を最初から
-                end
-                self[modeSeenKey] = self._mode
                 if m.skill ~= nil then
                     return m.skill
+                elseif m.deck ~= nil then
+                    return drawDeck(self, rowName, m.deck)
                 elseif m.sets ~= nil then
+                    if m.restart and entered and rowName == self._mode then self[stepKey] = 1 end   -- この Mode に入って最初の抽選は先頭から（previous で借りた行は数え直さない）
                     local step = m.sets[self[stepKey]]
                     if step == nil then self[stepKey] = 1; step = m.sets[1] end
                     local index = step[Random.range(0, #step) + 1]
@@ -188,6 +223,9 @@ function _M.makeComponent(opts)
             if forced then
                 return every.skill
             end
+        end
+        if deck ~= nil then
+            return drawDeck(self, '', deck)
         end
         if sets then
             if self[stepKey] == nil or self[stepKey] > #sets then  -- byMode 切替等で stepKey が範囲外 → 巻き戻し（行動不能を防ぐ）
@@ -297,12 +335,13 @@ function _M.makeComponent(opts)
     -- start: インスタンス毎の状態を初期化
     local function onLoad(self, event)
         self[stepKey] = 1
+        self[stepModeKey] = nil
+        self[deckKey] = {}         -- deck の残りは戦闘ごとに列へ戻す
         self[decidedKey] = false
         self[everyKey] = 0
         self[cutinOnceKey] = nil   -- 毎戦闘リセット（リトライで前回の1回限り上書きを持ち越さない。規約 §6-3）
         self[useCountKey] = {}     -- 使用回数も戦闘ごとに数え直す
         self[partyPrevKey] = nil   -- byPartyStatus の「前回」も戦闘ごとに消す（初回は最小の index）
-        self[modeSeenKey] = nil    -- byMode の restart も戦闘ごとに数え直す
         -- エンジン自動スキル発動を停止（既定0。決定的セットなので host 分岐不要＝各端末で同値）
         local unit = event.unit or self.unit
         if skillInvocationWeight ~= nil then

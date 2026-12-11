@@ -155,6 +155,13 @@ DUNGEON_BGM_INFO,"{
 }",特定のダンジョンに入ったときになるBGMの指定
 DUNGEON_DAILY_CHALLENGES,3,超覚醒ダンジョンの一日の挑戦回数
 DUST_ID,9001,生ゴミのID
+ECHOES_BONUS_BUFF_VALUE,2,エコークエストのみで恒常的にかかるエコーボーナスのバフ（float）
+ECHOES_BOOST_CT,720,エコーブーストのクールダウン（分）
+ECHOES_BOOST_TARGET_FLOOR_MAX,20,エコーブ－ストを使用できる最上階のquest_no
+ECHOES_BOOST_UNLOCK_FLOOR,6000005,エコーブ－ストの解除条件になるquest_id
+ECHOES_BOOST_VALUE,1.5,エコーボーナスに対する倍率（float）
+ECHOES_RESULT_TOAST_CHARA_FACE,chara_face_2239_100.png,
+ECHOES_SUPPORT_REWARD_UNIT_MAX,3,エコーズ・助っ人報酬を1週間に受け取れるユーザーユニット数の上限
 ELEMENT_TEXT_COLOR_DARK,#df85fd,ガチャで入手したときにならすBGM名の文字色指定（闇）
 ELEMENT_TEXT_COLOR_EARTH,#a4fd85,ガチャで入手したときにならすBGM名の文字色指定（樹）
 ELEMENT_TEXT_COLOR_FIRE,#fd858d ,ガチャで入手したときにならすBGM名の文字色指定（炎）
@@ -873,9 +880,9 @@ TITLE_CALL_SETTING,"{
     ""events"" :
     [
         {
-            ""cue_name"" : ""10th_anniv"",
-            ""start_time"" : ""2026-11-30 15:00:00"",
-            ""end_time"" : ""2027-12-30 14:59:59""
+            ""cue_name"" : ""unit_442"",
+            ""start_time"" : ""2026-12-11 15:00:00"",
+            ""end_time"" : ""2026-12-23 14:59:59""
         }
     ]
 }",
@@ -883,14 +890,14 @@ TITLE_LWF_SETTING,"{
     ""events"" :
     [
        {
-            ""lwf_path"" : ""lwf/title_event_heliord_20261116/title_event_heliord_20261116.lwf"",
-            ""lua_path"" : ""lwf/title_event_heliord_20261116/title_event_heliord_20261116.lua"",
+            ""lwf_path"" : ""lwf/title_event_krom_20261211/title_event_krom_20261211.lwf"",
+            ""lua_path"" : ""lwf/title_event_krom_20261211/title_event_krom_20261211.lua"",
             ""skip_pass"" : ""bbxx"",
             ""tap_image_path"" : """",
             ""tap_image_posX"" : 0,
             ""tap_image_posY"" : 0,
-            ""start_time"" : ""2026-11-16 15:00:00"",
-            ""end_time"" : ""2026-11-30 14:59:59""
+            ""start_time"" : ""2026-12-11 15:00:00"",
+            ""end_time"" : ""2026-12-23 14:59:59""
         }
    ],
     ""default"" :

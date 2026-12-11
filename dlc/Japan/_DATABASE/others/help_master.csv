@@ -118,6 +118,14 @@ id,key,value1,value2,pos_x,pos_y,layer_id,rel_url,scenario_id,image_files
 100076,PageHelp_WallpaperList,0,0,0,0,0,0,0,"[""information/pagehelp_wallpaperlist.png""]"
 100077,PageHelp_SpIllustList,0,0,0,0,0,0,0,"[""information/pagehelp_illustchange_1.png"",""information/pagehelp_illustchange_2.png"",""information/pagehelp_illustchange_3.png""]"
 100078,PageHelp_MiniGame,1005,0,0,0,0,0,0,"[""information/pagehelp_minigame_7.png""]"
+100079,PageHelp_EchoesQuest,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest.png"",""information/pagehelp_echoesquest2.png"",""information/pagehelp_echoesquest3.png""]"
+100080,PageHelp_MiniGame,1006,0,0,0,0,0,0,"[""information/pagehelp_minigame_8.png""]"
+100081,PageHelp_EchoesQuestMode,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest.png"",""information/pagehelp_echoesquest2.png"",""information/pagehelp_echoesquest3.png""]"
+100082,PageHelp_EchoesUnitTeamCheck,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest.png"",""information/pagehelp_echoesquest2.png"",""information/pagehelp_echoesquest3.png""]"
+100083,PageHelp_EchoesBonusTree,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest.png""]"
+100084,PageHelp_EchoesTop,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest.png"",""information/pagehelp_echoesquest2.png"",""information/pagehelp_echoesquest3.png""]"
+100085,PageHelp_EchoesSupporterSelect,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest3.png""]"
+100086,PageHelp_EchoesRecommendFormation,0,0,0,0,0,0,0,"[""information/pagehelp_echoesquest3.png""]"
 990100,ExtraQuestSelect,990000,990100,640,210,0,web/help/ExtraQuestSelect_990000_990100.html,0,
 990200,ExtraQuestSelect,990000,990200,640,210,0,web/help/ExtraQuestSelect_990000_990200.html,0,
 990300,ExtraQuestSelect,990000,990300,640,210,0,web/help/ExtraQuestSelect_990000_990300.html,0,
@@ -374,7 +382,7 @@ id,key,value1,value2,pos_x,pos_y,layer_id,rel_url,scenario_id,image_files
 2085000,ExtraQuestSelect,990000,2085000,640,210,0,web/help/ExtraQuestSelect_990000_2085000.html,0,
 2085700,ExtraQuestSelect,990000,2085700,640,210,0,web/help/ExtraQuestSelect_990000_2085700.html,0,
 2086000,ExtraQuestSelect,990000,2086000,640,210,0,web/help/ExtraQuestSelect_990000_2086000.html,0,
-2086400,ExtraQuestSelect,990000,2086400,640,210,0,web/help/ExtraQuestSelect_990000_2086400.html,0,
+2087200,ExtraQuestSelect,990000,2087200,640,210,0,web/help/ExtraQuestSelect_990000_2087200.html,0,
 3000001,ExtraQuestSelect,990000,3000001,640,210,0,web/help/ExtraQuestSelect_990000_3000001.html,0,
 3000003,ExtraQuestSelect,990000,3000003,640,210,0,web/help/ExtraQuestSelect_990000_3000003.html,0,
 3000004,ExtraQuestSelect,990000,3000004,640,210,0,web/help/ExtraQuestSelect_990000_3000004.html,0,

@@ -19,6 +19,18 @@ local Formula = require('summoner.Choreo.Formula')
 
 local resolveTarget = Action.resolveTarget
 
+-- 対象（1 体・列・nil）ごとに fn を呼ぶ。method を持たない table は列（Targeting の pick: all・held などが返す配列）とみなす。
+local function eachTarget(target, method, fn)
+    if target == nil then return end
+    if type(target) == 'table' and target[method] == nil then
+        for i = 1, #target do
+            fn(target[i])
+        end
+        return
+    end
+    fn(target)
+end
+
 ------
 -- 動的な値の解決（AttachBuff / StackBuff / StackDebuff の value と time）。
 -- 数値はそのまま。テーブルなら宣言に従って実行時に算出する（「パーティの属性数×10%」等）。
@@ -316,7 +328,8 @@ end)
 --     最後にグループの優先度を見る。付かなければ何もしない（出典: execAddBuff の WEIGHT。enemy/2000694.lua ほか）。
 --   対象がいない（pick に当てはまるユニットがいない・hit を OnHit の外で使った）ときは何もしない。
 ------
-local function attachOne(a, unit, value, time)
+local function attachOne(a, unit, value, time, id)
+    if id == nil then id = a.id end
     local cond = unit:getTeamUnitCondition()
 
     -- group 規約: 省略時 = 効果タイプ（同種=同グループ）/ priority 省略時 = value（強い方が勝つ）。
@@ -355,7 +368,7 @@ local function attachOne(a, unit, value, time)
 
     local script = a.script
     return Buff{
-        id = a.id,
+        id = id,
         type = a.type,
         value = value,
         time = time or 99999,
@@ -385,15 +398,68 @@ _M.AttachBuff = Action.define('AttachBuff', function(a, d, e)
     if (a.value ~= nil and value == nil) or (a.time ~= nil and time == nil) then
         return                                  -- 動的値が決まらない（level の相方がいない等）。既定値で付けない
     end
+    -- id も動的値可（表のときだけ。{ base = N, perUse = 1 } で撃つたびに別の ID＝別のバフ・別のアイコン。
+    -- MEGA_D-9989 10 層 フォーレンライト）。数値の id は今までどおり
+    -- 上限は max（{ base = N, perUse = 1, max = N + 99 }。次の ID の帯と重ならないように）。
+    -- 数値にならない表（認識しないキーだけ・打ち間違い）は付けない（Lua エラーで技を止めない）
+    local id = a.id
+    if type(id) == 'table' then
+        id = resolveValue(id, d, e)
+        if type(id) ~= 'number' then return end
+        id = math.floor(id + 0.000001)
+    end
     if type(target) == 'table' and target.getTeamUnitCondition == nil then
         -- Targeting{ pick = 'all' } は TeamUnit の配列を返す
         for i = 1, #target do
-            attachOne(a, target[i], value, time)
+            attachOne(a, target[i], value, time, id)
         end
         megast.Battle:getInstance():updateConditionView()
         return
     end
-    return attachOne(a, target, value, time)
+    -- 対象不在（pick: hate/byBaseID/leader は Targeting が nil を返す）なら何もしない。
+    -- ⚠ ここを素通りすると attachOne 等で 'attempt to index local (a nil value)' で実機が落ちる。
+    --    pick: 'all' が空配列で素通りするのと揃える。
+    if target == nil then return end
+    return attachOne(a, target, value, time, id)
+end)
+
+------
+-- AddBarrier — 被ダメージ無効化（condition type 98 BARRIER）を「残りに足す」付け方（MEGA_D-9989。WAVE 2 から先のボスの
+--   HP トリガーのバリア・10 層 冥蟲姫ラドアクネ）
+--   id      : condition の ID（必須）。同じ ID の残りがあればその値に足す（無ければ新しく付ける）
+--   value   : 足す量（数値・動的値）／ hpRate : 対象の最大 HP（getCalcHPMAX）× hpRate（value が無いとき）
+--   time    : 秒（既定 999999＝永続。新しく付けるときだけ。足すときは今の残り時間のまま）
+--   icon    : アイコン（既定 24「一定ダメージ分のバリア」）
+--   target  : 対象（既定は event.unit。無ければ self。Phases の actions では event.unit＝ボス自身）
+--   残りのゲージは SubGauge{ mirror = { conditionType = 98 } } ＋ ShowSubGauge（足した後の残りを 100% として描き直す）。
+--   減り方は engine のまま（BattleLogic の「バリア」: takeDamageValue の倍率を掛けた後のダメージで減り、0 で外れる）。
+--   ⚠ group は -1（ほかのダメージ無効化を外さない。engine は type 98 を全部順に削る）。
+--   同期不要: 全端末で同じ契機（Phases の actions）から同じ量を足す決定的処理。
+--   @example AddBarrier{ id = 601002690, hpRate = 0.1 }   -- 最大 HP の 10% を残りに足す
+------
+_M.AddBarrier = Action.define('AddBarrier', function(a, d, e)
+    assert(a.id ~= nil, 'Choreo.AddBarrier: id が要る')
+    local unit = resolveTarget(a, d, e)
+    if unit == nil or unit == false or unit.getTeamUnitCondition == nil then return end
+    local amount
+    if a.value ~= nil then
+        amount = resolveValue(a.value, d, e)
+    elseif a.hpRate ~= nil then
+        amount = unit:getCalcHPMAX() * a.hpRate
+    end
+    if type(amount) ~= 'number' or amount <= 0 then return end   -- 数値にならない表（打ち間違い）は何もしない
+    amount = math.floor(amount + 0.000001)
+    local cond = unit:getTeamUnitCondition()
+    local c = cond:findConditionWithID(a.id)
+    if c ~= nil and c:getValue() > 0 then
+        c:setValue(c:getValue() + amount)
+    else
+        if c ~= nil then cond:removeCondition(c) end
+        Buff{ id = a.id, type = 98, value = amount, time = a.time or 999999, icon = a.icon or 24,
+              group = -1, priority = amount }:attach(unit)
+    end
+    megast.Battle:getInstance():updateConditionView()
+    return amount
 end)
 
 ------
@@ -414,13 +480,50 @@ end)
 
 ------
 -- 2. GainSP — SP加算（正準は value または位置引数。amount も受ける＝silent no-op の罠を防ぐ）
+--   afterAction = true: 足す相手が通常攻撃・スキル・奥義の最中なら、その行動が終わった最初の update で足す
+--     （奥義ゲージが満タンになると、ボスは行動の途中でも打ち切って奥義に入るため。TeamUnit.cpp の checkEnemySkill）。
+--     出典: サマナーエコーズ 21〜30 層の「タイマーのゲージは行動が終わってから足す」（タイマーの onRound に置く）。
 ------
+local function isActing(unit)
+    if unit == nil or unit.getUnitState == nil then return false end
+    local st = unit:getUnitState()
+    return (kUnitState_attack ~= nil and st == kUnitState_attack)
+        or (kUnitState_skill ~= nil and st == kUnitState_skill)
+end
+
+-- 行動が終わったものから足す（update ごと）
+local function flushPendingSP(d, ev)
+    local queue = d._gainSPQueue
+    if queue == nil or #queue == 0 then return end
+    local rest = {}
+    for i = 1, #queue do
+        local item = queue[i]
+        if isActing(item.unit) then
+            rest[#rest + 1] = item
+        else
+            item.unit:addSP(item.value)
+        end
+    end
+    d._gainSPQueue = rest
+end
+
 _M.GainSP = Action.define('GainSP', function(a, d, e)
     if a.hostOnly and not d.isHostPlayer then
         return
     end
     local unit = resolveTarget(a, d, e)
-    unit:addSP(a.value or a[1] or a.amount or 0)
+    local value = a.value or a[1] or a.amount or 0
+    if a.afterAction and isActing(unit) then
+        if d._gainSPQueue == nil then
+            -- 初回だけ update（足す）と start（次の戦闘へ持ち越さない）を足す。表は戦闘をまたいで残るので二重に足さない
+            d._gainSPQueue = {}
+            d:addEventListener('update', flushPendingSP)
+            d:addEventListener('start', function(dd) dd._gainSPQueue = {} end)
+        end
+        table.insert(d._gainSPQueue, { unit = unit, value = value })
+        return
+    end
+    unit:addSP(value)
 end)
 
 ------
@@ -441,6 +544,11 @@ end
 
 ------
 -- 3. Say — 台詞/メッセージ
+--   name  true で、イベントのユニット（event.unit）の名前を文の頭に付ける
+--         （PhantasmLock の onLock＝ロックした味方、PlayerStatus の onEnter＝その味方。ふつうの場所ではボス）。
+--         出典: enemy/600000085.lua ほか ゼ＝レムナの execShowFixedMessage（getUnitName() .. "をロック：…"）。
+--   target  name と一緒に書くと、名前をそのユニット（Targeting）から取る。取れないときは名前を付けない。
+--         出典: enemy/2064570.lua ほか ツァイバーZ の pileSet（与ダメージが最大の味方の名前で「%sを氷結：…」）。
 --   args  (任意) 数値を埋め込む。text（locale の訳も同じ）の %d / %s に、要素を動的値として解決して順に入れる（string.format）。
 --         要素に comma = true を書くと、その数値を 3 桁区切りの文字列にする（text 側は %s で受ける）。
 --         例: Say{ key = 'SETHP_MESSAGE1', text = 'レキュオン%d回撃破！1HITのダメージ上限：%s',
@@ -469,6 +577,15 @@ _M.Say = Action.define('Say', function(a, d, e)
             values[i] = n
         end
         text = string.format(text, unpack(values, 1, #a.args))
+    end
+    if a.name and a.target ~= nil then
+        local u = resolveTarget(a, d, e)
+        if type(u) == 'table' and u.getTeamUnitCondition == nil then u = u[1] end   -- 列なら先頭
+        if u ~= nil and u.getUnitName ~= nil then
+            text = u:getUnitName() .. text
+        end
+    elseif a.name and e ~= nil and e.unit ~= nil and e.unit.getUnitName ~= nil then
+        text = e.unit:getUnitName() .. text
     end
     local message = Message{
         text = text,
@@ -501,9 +618,9 @@ end
 
 ------
 -- 4. RemoveBuff — バフ除去（types[全インスタンス] / id / group）
+--   target は列（Targeting{ pick = 'all' } など）でもよい（それぞれから外す）。対象が居なければ何もしない。
 ------
-_M.RemoveBuff = Action.define('RemoveBuff', function(a, d, e)
-    local unit = resolveTarget(a, d, e)
+local function removeBuffFrom(a, unit)
     local cond = unit:getTeamUnitCondition()
     if a.types ~= nil then
         for i = 1, #a.types do
@@ -518,6 +635,34 @@ _M.RemoveBuff = Action.define('RemoveBuff', function(a, d, e)
         local c = cond:findConditionWithGroupID(a.group)
         if c ~= nil then cond:removeCondition(c) end
     end
+end
+
+_M.RemoveBuff = Action.define('RemoveBuff', function(a, d, e)
+    local target = resolveTarget(a, d, e)
+    if target == nil then return end
+    if type(target) == 'table' and target.getTeamUnitCondition == nil then
+        for i = 1, #target do
+            removeBuffFrom(a, target[i])
+        end
+        return
+    end
+    removeBuffFrom(a, target)
+end)
+
+------
+-- SetHateCount — HateTarget のターゲットの体数を変える（HPトリガーで上位2体 → 3体など）
+--   n : 体数（位置引数も可。1 以上）
+--   ⚠ 再判定は HateTarget のホストが次の update で行い、ゲストへ配信する（Action 自体は全端末で走ってよい）。
+--   出典: サマナーエコーズ 22層 醒魔槍神アルヴィナ（HP50%から累計ダメージの上位2体、HP20%から上位3体をターゲット）。
+--
+-- @example
+--     Phases{ { at = 50, actions = { SetHateCount{ 2 } } }, { at = 20, actions = { SetHateCount{ 3 } } } }
+------
+_M.SetHateCount = Action.define('SetHateCount', function(a, d, e)
+    local n = a.n or a[1]
+    assert(type(n) == 'number' and n >= 1, 'Choreo: SetHateCount の体数は 1 以上の数')
+    d._hateCount = n
+    d._hateSentIndex = nil   -- 次の update で上位を再判定・再配信させる
 end)
 
 ------
@@ -734,6 +879,10 @@ end)
 ------
 _M.CureStatus = Action.define('CureStatus', function(a, d, e)
     local unit = resolveTarget(a, d, e)
+    -- 対象不在（pick: hate/byBaseID/leader は Targeting が nil を返す）なら何もしない。
+    -- ⚠ ここを素通りすると attachOne 等で 'attempt to index local (a nil value)' で実機が落ちる。
+    --    pick: 'all' が空配列で素通りするのと揃える。
+    if unit == nil then return end
     local cond = unit:getTeamUnitCondition()
     local types = a.types or _M.BadStatus
     for i = 1, #types do
@@ -743,17 +892,39 @@ end)
 
 ------
 -- 5. Invincible — 無敵時間
+--   seconds / [1] : 秒数（既定 0＝解く）
+--   target        : 対象（既定 self）。列（{ side: player, pick: all } など）でもよい。対象が居なければ何もしない
 ------
 _M.Invincible = Action.define('Invincible', function(a, d, e)
-    local unit = resolveTarget(a, d, e)
-    unit:setInvincibleTime(a.seconds or a[1] or 0)
+    local seconds = a.seconds or a[1] or 0
+    eachTarget(resolveTarget(a, d, e), 'setInvincibleTime', function(u)
+        u:setInvincibleTime(seconds)
+    end)
 end)
 
 ------
 -- 6. SetAttackDelay — 攻撃間隔変更
+--   seconds / [1]  攻撃間隔（秒）
+--   reset          true で、この戦闘で最初に SetAttackDelay が変える前の値（マスタの攻撃間隔）へ戻す。
+--                  出典: unit/501031213.lua（ハンマー中は setAttackDelay(0)、武器が壊れたら start で控えた getAttackDelay へ戻す）
+--   ⚠ reset で戻るのはマスタの値。Start などで変えた値に戻したいときは秒数で書く。
 ------
 _M.SetAttackDelay = Action.define('SetAttackDelay', function(a, d, e)
     local unit = resolveTarget(a, d, e)
+    -- 対象不在（pick: hate/byBaseID/leader は Targeting が nil を返す）なら何もしない。
+    -- ⚠ ここを素通りすると attachOne 等で 'attempt to index local (a nil value)' で実機が落ちる。
+    --    pick: 'all' が空配列で素通りするのと揃える。
+    if unit == nil then return end
+    if d._attackDelayUnit ~= unit and unit.getAttackDelay ~= nil then
+        d._attackDelayUnit = unit                        -- 戦闘ごと（ユニットが変わったら）控え直す
+        d._attackDelayDefault = unit:getAttackDelay()
+    end
+    if a.reset then
+        if d._attackDelayDefault ~= nil then
+            unit:setAttackDelay(d._attackDelayDefault)
+        end
+        return
+    end
     unit:setAttackDelay(a.seconds or a[1] or 0)
 end)
 
@@ -783,11 +954,20 @@ end)
 --
 -- ⚠ `file` は **拡張子・パス無しの素の名前**（Utilities::getUnitAnimationFilePath が
 --    dlc/unit/animation/<name>.json へ解決する）。AttachBuff{aura.file} の dlc 相対パスとは書式が違う。
+--
+-- カメラに付くオービット（画面に貼り付く文字・カットインなど）:
+--   camera : true で addOrbitSystemCameraWithFile(file, anim, loop) を使う（file が要る）。
+--            画面に付くので位置は置き直さない（at を書いたときだけ置く）
+--   loop   : camera のときのループ（既定 false）
+--   出典: unit/500861413.lua（フォンギオン）のエンドレスの FONT_ENDLESS。
 ------
 _M.SpawnOrbit = Action.define('SpawnOrbit', function(a, d, e)
     local unit = resolveTarget(a, d, e)
     local orbit
-    if a.file ~= nil then
+    if a.camera then
+        assert(a.file ~= nil, 'Choreo: SpawnOrbit の camera には file が要る')
+        orbit = unit:addOrbitSystemCameraWithFile(a.file, a.anim, a.loop == true)
+    elseif a.file ~= nil then
         orbit = unit:addOrbitSystemWithFile(a.file, a.anim)
     else
         orbit = unit:addOrbitSystem(a.anim, a.type or 0)
@@ -819,7 +999,10 @@ _M.SpawnOrbit = Action.define('SpawnOrbit', function(a, d, e)
     if a.damageRate ~= nil then orbit:setDamageRateOffset(a.damageRate) end
     if a.breakRate ~= nil then orbit:setBreakRate(a.breakRate) end
 
-    -- 位置: "caster" | ボーン名 | {x=,y=}
+    -- 位置: "caster" | ボーン名 | {x=,y=}（camera は at を書いたときだけ）
+    if a.camera and a.at == nil then
+        return orbit
+    end
     local at = a.at or 'caster'
     if type(at) == 'table' then
         orbit:setPosition(at.x or 0, at.y or 0)
@@ -875,6 +1058,7 @@ end)
 ------
 _M.SetHP = Action.define('SetHP', function(a, d, e)
     local unit = resolveTarget(a, d, e)
+    if unit == nil then return end      -- 対象が居ない（召喚の敵がもう居ないなど）
     if a.rate ~= nil then
         unit:setHP(math.floor(unit:getCalcHPMAX() * a.rate))
     else
@@ -926,6 +1110,74 @@ _M.PlayEffect = Action.define('PlayEffect', function(a, d, e)
 end)
 
 ------
+-- 10b. PlayBGM — BGM を切り替える（BattleControl:get():playBGM）
+--   name / 位置引数  BGM のキュー名（例 'GS501_LASTBOSS_02'）
+-- 各端末で鳴らす（見た目・音だけ。全端末で同じ Phases・Timeline から呼ぶ）。
+-- 出典: unit/500221413.lua（魔神帥オージュ）の transform（変身の in2 と一緒に BGM を替える）。
+------
+_M.PlayBGM = Action.define('PlayBGM', function(a, d, e)
+    local name = a.name or a[1]
+    assert(type(name) == 'string' and name ~= '', 'Choreo: PlayBGM は BGM のキュー名（文字列）')
+    BattleControl:get():playBGM(name)
+end)
+
+------
+-- 10c. ShowFieldAnimation / HideFieldAnimation — 戦闘の場に spine を置く・消す（BattleControl:get():addAnimation）
+--   ShowFieldAnimation{ key, file, anim, loop, x, y, zOrder }
+--     file    dlc/unit/animation/<file>.json（例 'FIRE'）。ボスには付かず、戦闘の場に置く
+--     anim    アニメ名（spine に実在する名前だけ）
+--     loop    ループ（既定 true）
+--     x, y    出したときのボスの位置からのずれ（既定 0）
+--     zOrder  描画順（既定 0）
+--     key     名前（既定 'default'）。同じ key で出し直すと前のものを消してから出す
+--   HideFieldAnimation{ key }（位置引数可）  その key を消す
+-- ボスが倒れたとき（dead）に、出しているものを全部消す。各端末で出す（見た目だけ。全端末で同じ Phases・Timeline から呼ぶ）。
+-- 出典: unit/500221413.lua（魔神帥オージュ）の firestart（変身の 9 秒後に FIRE の FIRE4_00 をボスの位置 (-50, -20)・zOrder 0 に出し、dead で消す）。
+------
+local function removeFieldAnimations(d)
+    local t = d._fieldAnims
+    if t == nil then return end
+    for key, node in pairs(t) do
+        node:removeFromParent()
+        t[key] = nil
+    end
+end
+
+_M.ShowFieldAnimation = Action.define('ShowFieldAnimation', function(a, d, e)
+    local file, anim = a.file, a.anim
+    assert(type(file) == 'string' and type(anim) == 'string', 'Choreo: ShowFieldAnimation は file と anim（文字列）')
+    local key = a.key or 'default'
+    if d._fieldAnims == nil then
+        -- 初回だけ dead（全部消す）と start（次の戦闘へ持ち越さない）を足す
+        d._fieldAnims = {}
+        d:addEventListener('dead', removeFieldAnimations)
+        d:addEventListener('start', function(dd) dd._fieldAnims = {} end)
+    end
+    local old = d._fieldAnims[key]
+    if old ~= nil then
+        old:removeFromParent()
+        d._fieldAnims[key] = nil
+    end
+    local node = BattleControl:get():addAnimation(file, anim, a.loop ~= false)
+    if node == nil then return end
+    local unit = d.unit
+    if unit ~= nil and unit ~= false then
+        node:setPositionX(unit:getPositionX() + (a.x or 0))
+        node:setPositionY(unit:getPositionY() + (a.y or 0))
+    end
+    node:setZOrder(a.zOrder or 0)
+    d._fieldAnims[key] = node
+end)
+
+_M.HideFieldAnimation = Action.define('HideFieldAnimation', function(a, d, e)
+    local key = a.key or a[1] or 'default'
+    local t = d._fieldAnims
+    if t == nil or t[key] == nil then return end
+    t[key]:removeFromParent()
+    t[key] = nil
+end)
+
+------
 -- StackDebuff — チーム全員へスタックするデバフを付与（アイコンに数値・MAX上限・庇い加算）
 --   実ボス慣用: condition を find by ID → スタック数 count → addCondition(value*count) + setNumber(count)。
 --   value はスタック数ぶん増加し、condition の getNumber がアイコン数値になる。
@@ -942,12 +1194,25 @@ end)
 local function applyStacks(a, cond, addN, baseValue, time)
     local existing = cond:findConditionWithID(a.id)
     local old = (existing ~= nil and existing:getNumber()) or 0
+    -- offset を使うときは、開幕に同じ id で付けた AttachBuff（アイコンの数が -1 で始まる）を 0 回と数える
+    if a.offset ~= nil and old < 0 then
+        old = 0
+    end
     local count = old + addN
     if a.max ~= nil and count > a.max then
         count = a.max
     end
     if baseValue == nil then baseValue = a.value end
     local value = (baseValue or 0) * count
+    -- step（任意）: n 回目の上がり幅を value + step×(n−1) にする（合計 = value×n + step×n(n−1)/2）。
+    -- 例 value 10・step 5 → 10・25・45・70…（怪鳥の時間経過の与ダメージアップ。MEGA_D-9989）
+    if a.step ~= nil then
+        value = value + a.step * count * (count - 1) / 2
+    end
+    -- offset（任意）: 重ねた分に足す初めの値（例 回避率の初期値 10% を同じ id の AttachBuff で開幕に付け、StackBuff に offset 10）
+    if a.offset ~= nil then
+        value = value + a.offset
+    end
     local c
     if a.effect ~= nil then
         c = cond:addCondition(a.id, a.type, value, time or 99999, a.icon or 0, a.effect)
@@ -1020,28 +1285,34 @@ end)
 -- StackBuff — 単体（既定 self）へスタックするバフを付与（アイコンに数値・MAX上限）。
 --   StackDebuff の単体対象版。出典: 実ボス慣用（2000694 憂月: extraTimerOneRound ごとに
 --   execAddBuff で自身へ与ダメUP を ID 固定でスタック、setNumber でアイコン数値）。
---   引数: id, type, value, max, icon, time, effect, target（既定 self）, stacks
+--   引数: id, type, value, max, icon, time, effect, target（既定 self。列でもよい＝それぞれに積む）, stacks
 --   stacks: 1回で積む数（既定1）。明示の a.stacks > event.stacks > 1 の順で採用する。
 --     event.stacks は「同時撃破ぶんを1回にまとめて積む」ための経路（Minions の onKill が入れる）。
 --     ⚠ addCondition にはクールタイムがあり、同フレームに複数回叩くと1回ぶんしか乗らない。
 --       確定数を合算して**1フレーム1回**で積むこと（実績: unit/103907112 の撃破カウント方式）。
 ------
 _M.StackBuff = Action.define('StackBuff', function(a, d, e)
-    local unit = resolveTarget(a, d, e)
     local addN = a.stacks or (e ~= nil and e.stacks) or 1
-    applyStacks(a, unit:getTeamUnitCondition(), addN, resolveValue(a.value, d, e), resolveValue(a.time, d, e))
+    local value, time = resolveValue(a.value, d, e), resolveValue(a.time, d, e)
+    eachTarget(resolveTarget(a, d, e), 'getTeamUnitCondition', function(u)
+        applyStacks(a, u:getTeamUnitCondition(), addN, value, time)
+    end)
 end)
 
 ------
 -- FixedDamage — 固定ダメージ（軽減/無効化/庇い 無視）。直接 setHP で HP を削る。
 --   rate    : 最大HPの割合（getCalcHPMAX * rate を減算）
 --   amount  : 固定値（rate の代わり）。動的な value と同じく関数・{ base, perFloor } も可
---   target  : 対象（Targeting 等。既定 self ＝ボスなので通常は明示する）
+--   target  : 対象（Targeting 等。既定 self ＝ボスなので通常は明示する）。列（pick: all・held など）でもよい
 --   side    : 'player'/'enemy' でチーム全員（target より優先）
 --   canKill : false なら最低HP1で止める（既定 true ＝ 0で死亡）
 --   barrier : true なら被ダメージ無効化（固定値。condition type 98 BARRIER）で受けられる。
 --             無効化の残りから先に引き、余った分だけ HP を削る（engine の BattleLogic::damageAffect「バリア」と同じ順・同じ消し方）。
 --             既定 false ＝ 無効化も貫通（従来どおり）
+--   log     : true で、減った HP をボスの続いている技のメッセージログの行に足す
+--             （Battle::addArtsDamageToCurrentSkill。技の途中＝spine のイベントで削るとき。メソッドの無い古いアプリでは何もしない）。
+--             出典: グロイツ（enemy/2004346.lua ほか）の damage10（setHP の直後に addArtsDamageToCurrentSkill）
+--   ⚠ 技の予告（WARNING）には入らない（予告の知らせは takeSkill の中でしか受け付けない）。
 ------
 local BARRIER_TYPE = 98   -- ConditionType::BARRIER（MegastTypes.h）
 
@@ -1069,21 +1340,182 @@ _M._absorbByBarrier = absorbByBarrier
 
 _M.FixedDamage = Action.define('FixedDamage', function(a, d, e)
     local amount = resolveValue(a.amount, d, e)
+    local battle = megast.Battle:getInstance()
+    local caster = d.unit
     local function hit(u)
         if u == nil then return end
         local dmg = amount or (u:getCalcHPMAX() * (a.rate or 0))
         if a.barrier then dmg = absorbByBarrier(u, dmg) end
-        local newHP = u:getHP() - dmg
+        local before = u:getHP()
+        local newHP = before - dmg
         if a.canKill == false and newHP < 1 then newHP = 1 end
         if newHP < 0 then newHP = 0 end
         u:setHP(math.floor(newHP))
+        if a.log and megast.Battle.addArtsDamageToCurrentSkill ~= nil and caster ~= nil then
+            battle:addArtsDamageToCurrentSkill(caster, u, before - u:getHP())
+        end
     end
     if a.side ~= nil then
-        local team = megast.Battle:getInstance():getTeam(a.side ~= 'enemy')
+        local team = battle:getTeam(a.side ~= 'enemy')
         for i = 0, 7 do hit(team:getTeamUnit(i)) end
     else
-        hit(resolveTarget(a, d, e))
+        eachTarget(resolveTarget(a, d, e), 'getHP', hit)
     end
+end)
+
+------
+-- AddBurstPoint — 奥義ゲージ（BurstPoint の値）を足す・引く。味方にも使える（GainSP はボスの addSP）
+--   value / [1] : 足す量（数値。負で引く）。0 より下は 0 にする（上は C++ の setBurstPoint が最大で止める）
+--   target      : 対象（既定 self）。列（pick: held など）でもよい。対象が居なければ何もしない
+--   出典: グロイツ（enemy/2004346.lua ほか）の third（掴んだ相手の getBurstPoint() − 300 を setBurstPoint）
+------
+_M.AddBurstPoint = Action.define('AddBurstPoint', function(a, d, e)
+    local value = a.value or a[1]
+    assert(type(value) == 'number', 'Choreo.AddBurstPoint: value は数値（例 -300）')
+    eachTarget(resolveTarget(a, d, e), 'getBurstPoint', function(u)
+        local bp = u:getBurstPoint() + value
+        if bp < 0 then bp = 0 end
+        u:setBurstPoint(bp)
+    end)
+end)
+
+------
+-- WipeParty — 味方を全滅させる（強制敗北）
+--   keepRevive : true で自動蘇生（type 83）を外さない（既定: 外してから倒す＝蘇生させない）
+--   出典: enemy/600000085.lua ほか ゼ＝レムナの allDead（全員ロックで強制敗北。自動蘇生を外し、setHP(0) と deadUnit）。
+--   原典どおり全端末で行う（呼び出し元の判定が全端末で揃っている前提。PhantasmLock の全員ロックの判定は揃う）。
+------
+_M.WipeParty = Action.define('WipeParty', function(a, d, e)
+    local team = megast.Battle:getInstance():getTeam(true)
+    for i = 0, 7 do
+        local u = team:getTeamUnit(i)
+        if u ~= nil then
+            if not a.keepRevive then
+                removeAllOfType(u:getTeamUnitCondition(), 83)   -- 自動蘇生
+            end
+            u:setHP(0)
+            team:deadUnit(i)
+        end
+    end
+end)
+
+------
+-- ForceAttack / ForceSmash — 次の通常攻撃／奥義の抽選を1回だけその番号にする（奥義ゲージは足さない）
+--   index / [1] : 番号（Attack / Smash の番号）
+--   cutin       : （ForceSmash だけ・任意）この1回だけのカットイン種別
+--   出典: unit/500851513.lua（天魔帥ゼ＝レムナ）の getRage（forceAttackIndex = 6・forceSkillIndex = 2）。
+--   UseSkill と違って奥義ゲージを満たさない（次に奥義ゲージが満ちたときの奥義が変わるだけ）。
+--   全端末で走ってよい（強制の番号を使うのはホストの抽選だけ）。
+------
+_M.ForceAttack = Action.define('ForceAttack', function(a, d, e)
+    assert(d.forceAttack ~= nil, 'Choreo: ForceAttack は Attack を宣言したボスで使う')
+    d:forceAttack(a.index or a[1])
+end)
+
+_M.ForceSmash = Action.define('ForceSmash', function(a, d, e)
+    assert(d.forceSmash ~= nil, 'Choreo: ForceSmash は Smash を宣言したボスで使う')
+    d:forceSmash(a.index or a[1], a.cutin)
+end)
+
+------
+-- ShiftPosition — ユニットの今の位置をずらす（x・y を足す）
+--   x / [1], y / [2] : ずらす量（既定 0）
+--   target           : 対象（既定 self。味方全員は Targeting{ side = 'player', pick = 'all' }）
+--   出典: enemy/600000085.lua ほか ゼ＝レムナの attackDamageValue（skill1 の最初のヒットで味方全員を setPositionX(x + 1000)）。
+--   同期不要（全端末で同じ量ずらす決定的処理）。
+------
+_M.ShiftPosition = Action.define('ShiftPosition', function(a, d, e)
+    local target = resolveTarget(a, d, e)
+    local dx = a.x or a[1] or 0
+    local dy = a.y or a[2] or 0
+    local function shift(u)
+        if dx ~= 0 then u:setPositionX(u:getPositionX() + dx) end
+        if dy ~= 0 then u:setPositionY(u:getPositionY() + dy) end
+    end
+    if type(target) == 'table' and target.getTeamUnitCondition == nil then
+        for i = 1, #target do
+            shift(target[i])
+        end
+    elseif target ~= nil then
+        shift(target)
+    end
+end)
+
+------
+-- SetPosition — ユニットの今の位置を決める（setPosition。書かなかった軸は今のまま）
+--   x / [1], y / [2] : 置く位置（バトルの座標）。origin を書いたときは、そのユニットの位置からの差
+--   target           : 対象（既定 self）
+--   origin           : 'self' でボス（このボスの Lua のユニット）の今の位置を原点にする（書かなければバトルの座標そのまま）
+--   spread           : 対象ごとに x・y へ -spread〜spread の乱数を足す（見た目だけ。端末ごとの math.random で、戦闘の乱数は使わない）
+--   出典: enemy/2064595.lua ほか 天閻神マールゼクスの新しい敵 Lua の run の back（戻りの back1 の途中で setPosition(-400, -70)）。
+--         origin・spread は enemy/2064570.lua ほか ツァイバーZ の stun（味方全員をボスの 480 前・±50 へ寄せる）。
+--   同期不要（全端末で同じ位置に置く。spread の分だけは端末ごとに違う）。
+--   @example SetPosition{ -400, -70 }
+--   @example SetPosition{ target = Targeting{ side = 'player', pick = 'all' }, origin = 'self', x = 480, y = 0, spread = 50 }
+------
+_M.SetPosition = Action.define('SetPosition', function(a, d, e)
+    local target = resolveTarget(a, d, e)
+    if target == nil then return end
+    local x = a.x or a[1]
+    local y = a.y or a[2]
+    assert(x ~= nil or y ~= nil, 'Choreo: SetPosition には x か y が要る')
+    assert(a.origin == nil or a.origin == 'self', "Choreo: SetPosition の origin は 'self' だけ")
+    local ox, oy = 0, 0
+    if a.origin == 'self' then
+        local me = d.unit
+        if me == nil or me == false then return end
+        ox, oy = me:getPositionX(), me:getPositionY()
+    end
+    local spread = a.spread or 0
+    local function jitter()
+        if spread <= 0 then return 0 end
+        return math.random(-spread, spread)
+    end
+    local function place(u)
+        local nx = x ~= nil and (ox + x + jitter()) or u:getPositionX()
+        local ny = y ~= nil and (oy + y + jitter()) or u:getPositionY()
+        u:setPosition(nx, ny)
+    end
+    if type(target) == 'table' and target.getTeamUnitCondition == nil then
+        for i = 1, #target do
+            place(target[i])
+        end
+    else
+        place(target)
+    end
+end)
+
+------
+-- SetSize — ユニットの大きさの区分を変える（setSize。1 小型・3 大型など。敵マスタの size と同じ値）
+--   size / [1] : 区分（必須）
+--   target     : 対象（既定 self）
+--   出典: enemy/2064571.lua ほか 新しいグラーシーザ（設置兵器）の start（setSize(1)。大型の spine を小型として扱い、頭の上の HP バーを出す）。
+--   同期不要（全端末で同じ値にする）。
+--   @example SetSize{ 1 }
+------
+_M.SetSize = Action.define('SetSize', function(a, d, e)
+    local size = a.size or a[1]
+    assert(type(size) == 'number', 'Choreo: SetSize には size（数値）が要る')
+    local unit = resolveTarget(a, d, e)
+    if unit == nil then return end
+    unit:setSize(size)
+end)
+
+------
+-- SetTakeShake — 攻撃を受けたときに揺れるか（setIsTakeShake）
+--   [1] / shake : true 揺れる / false 揺れない（必須）
+--   target      : 対象（既定 self）
+--   出典: unit/501851250.lua ほか グラーシーザ（設置兵器）の start（setIsTakeShake(false)）。
+--   同期不要（見た目のみ）。
+--   @example SetTakeShake{ false }
+------
+_M.SetTakeShake = Action.define('SetTakeShake', function(a, d, e)
+    local shake = a.shake
+    if shake == nil then shake = a[1] end
+    assert(type(shake) == 'boolean', 'Choreo: SetTakeShake には true か false が要る')
+    local unit = resolveTarget(a, d, e)
+    if unit == nil then return end
+    unit:setIsTakeShake(shake)
 end)
 
 ------
@@ -1094,7 +1526,9 @@ end)
 -- 正準形（召喚テーブル）:
 --   spawns table  { { enemy=, counts=, weight=, max=, hp= }, ... }
 --   mode   string 'each'（既定: 全エントリを独立判定）/ 'pick'（weight で1エントリ抽選）/
---                 'cycle'（event.count で巡回＝交互召喚）
+--                 'cycle'（event.count で巡回＝交互召喚）/
+--                 'distinct'（被りのない kinds 種類を等確率で選び、各エントリを独立判定。MEGA_D-9989 10 層の冥蟲）
+--   kinds  number mode='distinct' の種類の数（既定 1）。候補より多ければ候補の全部。場にいる種類は考えない
 --   counts table  体数 => 重み。{ [0]=20, [1]=50, [2]=30 } で「なし20% / 1体50% / 2体30%」
 --
 -- 簡易記法（下の正準形へ展開される）:
@@ -1108,6 +1542,13 @@ end)
 --   max   : 対象 enemyID の**合計**上限（entry.max はその ID 単体の上限）
 --   slots : 走査するチーム枠数（既定8。クエストの敵枠数に合わせる）
 --   hp    : (任意) 召喚体の最大HP（数値 or function(召喚後の総数)。個数依存スケール）
+--   at    : (任意) 召喚体をボスのこのボーンの位置に置く（出典: unit/500031113.lua の summon。gobul_top から落とす）。
+--           ⚠ 位置を変えるのはホストだけ（ゲストの召喚体はいつもの枠の位置に出る。見た目だけの違い）
+--   offset: (任意) { x, y }。召喚体をボスの今の位置からずらした所に置き、既定の立ち位置（setDefaultPosition）もそこにする。
+--           出典: enemy/2064570.lua ほか ツァイバーZ の pileSet（グラーシーザをボスの 180 前へ）。⚠ at と同じくホストだけ
+--   hpBarOffset: (任意) 数値。召喚体の頭上の HP バーの高さ（setHPBarHeightOffset。正で上）。召喚と同時に決める。
+--           召喚体の start（Start の SetHPBarHeightOffset）は addUnit の中で走るので、こちらが後から上書きする。
+--           出典: enemy/2064571.lua（グラーシーザ）の setHPBarHeightOffset(250)。⚠ at と同じくホストだけ（ゲストは召喚体の Start の値）
 --
 -- @example 交互に1体ずつ（エクストラタイマーの onRound から。event.count は engine の周回数=1始まり）
 --     ExtraTimer.Create{ key="A", maxTime=10, loopLimit=999,
@@ -1117,6 +1558,9 @@ end)
 --         { enemy = 4000801, counts = { [0]=20, [1]=50, [2]=30 } },
 --         { enemy = 4000802, counts = { [0]=40, [1]=40, [2]=20 } },
 --     } }
+--
+-- @example 5 種類から被りのない 3 種類を 1 体ずつ（場の合計 6 体まで。あふれる分は出さない）
+--     SpawnEnemy{ enemy = { A, B, C, D, E }, mode = 'distinct', kinds = 3, max = 6 }
 --
 -- ⚠ 抽選はホストのみで走る（先頭で isHostPlayer を見て return）。実体は engine が同期するため
 --    Sync/hostDecide は不要（Chance Action と違い、ここでは配信経路を作らない）。
@@ -1196,6 +1640,17 @@ _M.SpawnEnemy = Action.define('SpawnEnemy', function(a, d, e)
     if mode == 'cycle' then
         local round = (e ~= nil and e.count) or 1        -- extraTimerOneRound の周回数（1始まり）
         order[1] = spawns[(round - 1) % #spawns + 1]
+    elseif mode == 'distinct' then
+        -- 被りのない kinds 種類（Fisher-Yates の先頭 kinds 個）。並びも抽選の順＝上限であふれるのは後ろの種類
+        local pool = {}
+        for i = 1, #spawns do pool[i] = spawns[i] end
+        local kinds = a.kinds or 1
+        if kinds > #pool then kinds = #pool end
+        for i = 1, kinds do
+            local j = i + Random.range(0, #pool - i + 1)
+            pool[i], pool[j] = pool[j], pool[i]
+            order[i] = pool[i]
+        end
     elseif mode == 'pick' then
         local weights = {}
         for i = 1, #spawns do weights[i] = spawns[i].weight or 1 end
@@ -1231,6 +1686,20 @@ _M.SpawnEnemy = Action.define('SpawnEnemy', function(a, d, e)
                     u:setBaseHP(hp)
                     u:setHP(hp)
                 end
+                if a.at ~= nil and u ~= nil then
+                    local sk = boss:getSkeleton()
+                    u:setPosition(boss:getPositionX() + sk:getBoneWorldPositionX(a.at),
+                                  boss:getPositionY() + sk:getBoneWorldPositionY(a.at))
+                end
+                if a.offset ~= nil and u ~= nil then
+                    local x = boss:getPositionX() + (a.offset.x or a.offset[1] or 0)
+                    local y = boss:getPositionY() + (a.offset.y or a.offset[2] or 0)
+                    u:setDefaultPosition(x, y)
+                    u:setPosition(x, y)
+                end
+                if a.hpBarOffset ~= nil and u ~= nil then
+                    u:setHPBarHeightOffset(a.hpBarOffset)
+                end
             end
         end
     end
@@ -1262,6 +1731,27 @@ end)
 _M.SetSkin = Action.define('SetSkin', function(a, d, e)
     local unit = resolveTarget(a, d, e)
     unit:setSkin(a.name or a[1])
+end)
+
+------
+-- SetGrayScale — ユニットの色をグレーへ寄せる（TeamUnit::takeGrayScale。spine のシェーダーの u_rate）
+--   rate  : 度合い（数値。位置引数可）。小さいほど灰色。出典の値は 0.01（灰色にする）と 0.99（戻す）
+--   target: 対象（既定 self＝ボス）。列（{ side: player, pick: all } など）でもよい。対象が居なければ何もしない
+--   出典: 妖狐「憂月」（enemy/2061135.lua ほか）の change（変身で自分と味方を takeGrayScale(0.01)、1.2 秒後に 0.99）。
+--   背景だけのグレーは SetBackgroundGrayScale（別の仕組み）。同期不要（見た目のみ・全端末で同じ契機から呼ぶ）。
+------
+_M.SetGrayScale = Action.define('SetGrayScale', function(a, d, e)
+    local rate = a.rate or a[1]
+    assert(type(rate) == 'number', 'Choreo.SetGrayScale: rate は数値（例 0.01）')
+    local target = resolveTarget(a, d, e)
+    if target == nil then return end
+    if type(target) == 'table' and target.takeGrayScale == nil then
+        for i = 1, #target do
+            target[i]:takeGrayScale(rate)
+        end
+        return
+    end
+    target:takeGrayScale(rate)
 end)
 
 ------
@@ -1299,6 +1789,39 @@ _M.SetHPBarHeightOffset = Action.define('SetHPBarHeightOffset', function(a, d, e
 end)
 
 ------
+-- SetMainPosition — ユニットの既定の MAIN 位置を変える（TeamUnit::setDefaultMainPositionX / Y）
+--   C++ は resetPosition（アニメの座標を位置へ反映する処理）でスケルトンの高さを baseData.y − MAIN 位置 y だけずらし、
+--   HP 表示・影の大きさ・行動名の位置にもこの値を使う。一度設定すれば次の設定まで持続する。
+--   x, y  : 既定の MAIN 位置（位置引数可: SetMainPosition{ -46, 313 }）。省略した軸は変えない。C++ 側で int に切り捨て。
+--   target: 対象（既定 self＝ボス）
+--   出典: 怪鳥（unit/500071113・500081213・500921313・501221213）の setDefaultMainPosition
+--     （最初の update で (-46, 263)・離陸で (-46, 313)・着地で (0, 225)）。enemy/ unit/ 11 ファイル。
+--   同期不要（見た目のみ・全端末で同じ位置にする決定的処理）。
+------
+_M.SetMainPosition = Action.define('SetMainPosition', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    local x = a.x or a[1]
+    local y = a.y or a[2]
+    if x ~= nil then unit:setDefaultMainPositionX(x) end
+    if y ~= nil then unit:setDefaultMainPositionY(y) end
+end)
+
+------
+-- SetDefaultPosition — ユニットの既定の立ち位置を変える（TeamUnit::setDefaultPosition）。positionY で今の Y 座標も変える
+--   x, y      : 既定の立ち位置（位置引数可: SetDefaultPosition{ -260, 20 }）。C++ 側で int に切り捨て。
+--   positionY : （任意）今の Y 座標（setPositionY）
+--   target    : 対象（既定 self＝ボス）
+--   出典: 怪鳥の FirstUpdateInitialize（最初の update で setDefaultPosition(-260, 20) → setPositionY(0)）。enemy/ unit/ 45 ファイル。
+--   ⚠ 原典は start ではなく最初の update で呼ぶ（Choreo では Start の After{ seconds: 0 } に置く）。
+--   同期不要（見た目のみ・全端末で同じ位置にする決定的処理）。
+------
+_M.SetDefaultPosition = Action.define('SetDefaultPosition', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    unit:setDefaultPosition(a.x or a[1] or 0, a.y or a[2] or 0)
+    if a.positionY ~= nil then unit:setPositionY(a.positionY) end
+end)
+
+------
 -- SetBackgroundGrayScale / ResetBackgroundGrayScale — 背景LWFのグレースケール化
 --   C++: Battle::setBackGroundGrayScale(rate) / resetBackGroundGrayScale()
 --   rate: **0.0 = 完全グレースケール / 1.0 = 元の色**（Lua 仕様。C++ 側で u_desaturate = 1-rate に変換）
@@ -1317,12 +1840,97 @@ _M.ResetBackgroundGrayScale = Action.define('ResetBackgroundGrayScale', function
 end)
 
 ------
+-- SetBackgroundColor — 背景の色を変える（奥義の背景の暗転を止めて色を付ける）
+--   C++: Battle::setBackGroundColor(time, r, g, b)。time 秒のあいだ Battle::checkFog（奥義中の暗転）を止め、背景に色を直接付ける。
+--   色は乗算（255 が元の色。元より明るくはならない）。切れると元の色（奥義中なら暗転）に戻る。
+--   出典: unit/501111413.lua（堕天神獣オージュ）の showRageEffect・redEnd（99999 秒・紫）と red（15 秒・赤）。
+--   引数: seconds（秒・必須）・r / g / b（0〜255・既定 255）。位置引数 { seconds, r, g, b } でも書ける。
+--   ⚠ 99999 秒にすると、そのバトルの間は奥義の暗転が出なくなる（原典の書き方。戻すなら seconds 0）。
+--   ⚠ 暗転の出入り（0.1 秒）のあいだに呼ぶと灰色のまま固まる。奥義の出ていない時に呼ぶ。
+--   同期不要（見た目のみ・各端末で同じ演出になる決定的処理）。
+--   @example SetBackgroundColor{ seconds = 15, r = 255, g = 0, b = 0 }
+------
+_M.SetBackgroundColor = Action.define('SetBackgroundColor', function(a, d, e)
+    local seconds = a.seconds or a[1]
+    assert(type(seconds) == 'number', 'Choreo: SetBackgroundColor には seconds（秒）が要る')
+    local r = a.r or a[2] or 255
+    local g = a.g or a[3] or 255
+    local b = a.b or a[4] or 255
+    megast.Battle:getInstance():setBackGroundColor(seconds, r, g, b)
+end)
+
+------
+-- CameraLock — カメラをある位置へ寄せる（unit:cameraLock）
+--   C++: TeamUnit::cameraLock(inTime, time, offsetX, offsetY)。spine のイベント cameraLock(…) と同じ口。
+--   出典: unit/500861413.lua（フォンギオン）の cameraControll（エンドレスの間、0.03 秒ごとに MAIN ボーンの 250 下へ寄せ続ける）。
+--   引数: inTime（既定 0）・seconds（既定 0.2）・x / y（バトルの座標）か bone（ボーン名。そのワールド位置）・dx / dy（ずらす量）。
+--   ⚠ 位置は int に切り捨てる（C++ の引数が int）。
+--   同期不要（カメラは各端末の見た目）。
+--   @example CameraLock{ bone = 'MAIN', dy = -250 }
+------
+_M.CameraLock = Action.define('CameraLock', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    local x, y = a.x or 0, a.y or 0
+    if a.bone ~= nil then
+        local sk = unit:getSkeleton()
+        x = sk:getBoneWorldPositionX(a.bone)
+        y = sk:getBoneWorldPositionY(a.bone)
+    end
+    unit:cameraLock(a.inTime or 0, a.seconds or 0.2, math.floor(x + (a.dx or 0)), math.floor(y + (a.dy or 0)))
+end)
+
+------
+-- SetBreakPoint — ブレイク値（ブレイクゲージの残り）を変える（unit:setBreakPoint）
+--   出典: unit/500861413.lua（フォンギオン）の reInit（巻き戻しで setBreakPoint(getBaseBreakCapacity())。新しい敵 Lua も同じ）。
+--   引数: rate（既定 1）＝基本のブレイク値（getBaseBreakCapacity）に掛ける割合。value（位置引数）で値をそのまま書くこともできる。
+--   @example SetBreakPoint{ rate = 1 }   -- 満タンに戻す
+------
+_M.SetBreakPoint = Action.define('SetBreakPoint', function(a, d, e)
+    local unit = resolveTarget(a, d, e)
+    local value = a.value or a[1]
+    if value == nil then
+        value = unit:getBaseBreakCapacity() * (a.rate or 1)
+    end
+    unit:setBreakPoint(math.floor(value))
+end)
+
+------
+-- SetElement — 属性を変える（ボスなら奥義カウンターの色も）
+--   element : 0 無 / 1 炎 / 2 水 / 3 樹 / 4 光 / 5 闇（位置引数も可。名前の 無・炎・水・樹・光・闇 でも書ける）
+--   counter : false で奥義カウンター（Battle::setBossCounterElement）を変えない（既定 true）。
+--             C++ の setBossCounterElement は、敵チームのボス（getBoss）の属性と奥義カウンターの色を変える。ボスでない敵では false にする
+--   target  : 属性を変えるユニット（既定 self）
+--   出典: unit/501191413.lua（崩天神マールゼクス）の modeChange（形態ごとに setElementType と setBossCounterElement）。
+--   同期不要（全端末で同じ Mode の onEnter・onUse から呼ぶ決定的な処理）。
+--   @example SetElement{ 3 }   -- 樹属性へ
+------
+local ELEMENT_NAMES = { ['無'] = 0, ['炎'] = 1, ['水'] = 2, ['樹'] = 3, ['光'] = 4, ['闇'] = 5 }
+
+_M.SetElement = Action.define('SetElement', function(a, d, e)
+    local element = a.element
+    if element == nil then element = a[1] end
+    if type(element) == 'string' then element = ELEMENT_NAMES[element] end
+    assert(type(element) == 'number' and element >= 0 and element <= 5,
+           'Choreo: SetElement の element は 0〜5 か 無・炎・水・樹・光・闇')
+    local unit = resolveTarget(a, d, e)
+    if unit == nil then return end
+    unit:setElementType(element)
+    if a.counter ~= false then
+        megast.Battle:getInstance():setBossCounterElement(element)
+    end
+end)
+
+------
 -- After — seconds 秒後に actions を実行（例: HPトリガーで idle 1秒待ってから奥義）
 --   After{ seconds = 1, actions = { UseSkill{ index = 4, cutin = Choreo.Cutin.TrueArts } } }
 --   同期は呼び出し元に従う（Phases の actions なら全端末で同じ時刻に積まれる）。
+--   待ちは個体ごとの _afterQueue に積む。待ちを進める After.runQueue は、Choreo.createEnemyClass /
+--   createUnitClass がクラスを組むたびに update の先頭へ1回だけ登録する。同じ ID の個体はクラスのリスナを
+--   共有し、個体が場に入るたびにリスナ表が作り直されるので、After の実行中には登録しない。
 ------
 local function runAfterQueue(d, e)
-    local queue = d._afterQueue
+    local queue = rawget(d, '_afterQueue')
+    if queue == nil then return end
     local dt = e.deltaTime or 0
     local i = 1
     while i <= #queue do
@@ -1338,12 +1946,14 @@ local function runAfterQueue(d, e)
 end
 
 _M.After = Action.define('After', function(a, d, e)
-    if d._afterQueue == nil then
-        d._afterQueue = {}
-        d:addEventListener('update', runAfterQueue)
+    local queue = rawget(d, '_afterQueue')
+    if queue == nil then
+        queue = {}
+        rawset(d, '_afterQueue', queue)
     end
-    table.insert(d._afterQueue, { left = a.seconds or a[1] or 0, actions = a.actions, event = e })
+    table.insert(queue, { left = a.seconds or a[1] or 0, actions = a.actions, event = e })
 end)
+_M.After.runQueue = runAfterQueue
 
 ------
 -- IfUseCount — onUse で、そのスキル/奥義の使用回数が count のときだけ actions を実行する
@@ -1380,6 +1990,248 @@ _M.IfUseCount = Action.define('IfUseCount', function(a, d, e)
     if hit then
         Action.runActions(d, e, a.actions)
     end
+end)
+
+------
+-- IfBreak — ボスがブレイク中なら actions、そうでなければ otherwise を実行する
+--   actions   : ブレイク中に実行する Action 列
+--   otherwise : （任意）ブレイク中でないときに実行する Action 列
+--   判定するのはボス自身（d.unit:isBreak()）。イベントのユニットではない。
+--   同期は呼び出し元に従う（ブレイクは engine が全端末で揃える）。
+--
+-- @example HP60% を切ったときブレイク中なら5秒無敵（覇罪皇ギアベール unit/500821513.lua の excuteTrigger）
+--     Phases{ { at = 60, actions = { IfBreak{ actions = { Invincible{ 5 } } } } } }
+------
+_M.IfBreak = Action.define('IfBreak', function(a, d, e)
+    local unit = d.unit
+    if unit ~= nil and unit:isBreak() then
+        Action.runActions(d, e, a.actions)
+    else
+        Action.runActions(d, e, a.otherwise)
+    end
+end)
+
+------
+-- IfMode — Mode の状態で分ける（その状態なら actions、そうでなければ otherwise）
+--   mode      : Mode の状態名（列ならいずれか）
+--   actions   : その状態のときに実行する Action 列
+--   otherwise : （任意）そうでないときに実行する Action 列
+--   Mode の無いボスでは、いつも otherwise。
+--   同期は呼び出し元に従う（Mode は全端末で同じ SetMode から変わる）。
+--
+-- @example 形態ごとに背景の色を変える（崩天神マールゼクス unit/501191413.lua の colorChange）
+--     Timeline{ colorChange = { IfMode{ mode = 'fire', actions = { SetBackgroundColor{ 99999, 255, 0, 0 } } },
+--                               IfMode{ mode = 'ice', actions = { SetBackgroundColor{ 99999, 0, 0, 255 } } } } }
+------
+_M.IfMode = Action.define('IfMode', function(a, d, e)
+    local modes = a.mode or a[1]
+    if type(modes) == 'string' then modes = { modes } end
+    assert(type(modes) == 'table', 'Choreo: IfMode には mode（状態名か、その列）が要る')
+    local hit = false
+    if d._mode ~= nil then
+        for i = 1, #modes do
+            if d._mode == modes[i] then
+                hit = true
+                break
+            end
+        end
+    end
+    if hit then
+        Action.runActions(d, e, a.actions)
+    else
+        Action.runActions(d, e, a.otherwise)
+    end
+end)
+
+------
+-- サブタンク（ダメージレースで得る、味方が倒れる直前に自動で使われる回復）の Action。
+-- 敵の Lua と Quest Lua のどちらからも使える。レースの部品（DamageRace）が無い Wave でも使える
+-- （サブタンクは Wave をまたいで持ち越すので、壊すのは次の Wave のボスになるのが普通）。
+--
+-- 出典: C++ API の megast.Battle:addDamageRaceTank / breakDamageRaceTanks / getDamageRaceTanks / getDamageRaceTankCount /
+--       setDamageRaceTankLifetime / setDamageRaceTankOrder / registerDamageRaceEnemy / stopDamageRace
+--       （デモの Quest Lua は quest/quest_1001902.lua）。
+--
+-- ⚠ ダメージレースを持たない古いアプリでは何もしない（メソッドの有無を見てから呼ぶ）。
+-- ⚠ ソロだけ。マルチ・PvP・アリーナ・レイド・クロスバトルではサブタンクを持てないので、足す・壊すは 0 個になる。
+-- 同期不要（ソロ専用の機能で、マルチでは全端末が同じく何もしない）。
+------
+local function damageRaceBattle(method)
+    local battle = megast.Battle:getInstance()
+    if battle == nil or battle[method] == nil then
+        return nil
+    end
+    return battle
+end
+
+-- C++ の引数の値（setDamageRaceTankOrder の order）
+local SUB_TANK_ORDERS = { deadline = 0, newest = 1 }
+
+------
+-- AddSubTank — サブタンクを足す
+--   count    : 足す個数（既定 1）
+--   lifetime : 寿命（秒）。0 = 無期限（既定）
+--   heal     : 回復率（最大 HP の %。0 より大きく 100 以下。既定 100）
+--   ⚠ 足せるのは Wave の開始（Quest Lua の Wave）から戦闘中だけ。それ以外の時点では足されない。
+--
+-- @example Wave 1 の開始で、無期限・50% 回復のサブタンクを 2 個持たせる
+--     quest:add(Wave{ [1] = { AddSubTank{ count = 2, heal = 50 } } })
+------
+_M.AddSubTank = Action.define('AddSubTank', function(a, d, e)
+    local battle = damageRaceBattle('addDamageRaceTank')
+    if battle == nil then
+        return
+    end
+    for i = 1, (a.count or a[1] or 1) do
+        battle:addDamageRaceTank(a.lifetime or 0, a.heal or 100)
+    end
+end)
+
+------
+-- BreakSubTank — サブタンクを壊す（回復はしない。瓶が割れる演出が出る）
+--   count   : 壊す個数（既定 1）。持っている数より多ければある分だけ壊す
+--   from    : 'front' = 次に使われるものから（既定）/ 'back' = 最後に使われるものから
+--   onBreak : 1 個以上壊れたときだけ実行する Action 列（任意。event.brokenTanks に壊した数が入る）
+--   レースの間（サブタンクが使われない間）も壊せる。
+--
+-- @example 奥義5を使うたび、使う順の後ろから 2 個壊す。壊れたときだけ INFO を出す
+--     Smash{ sets = { {5} }, onUse = { [5] = {
+--         BreakSubTank{ count = 2, from = 'back', onBreak = { Say{ text = "サブタンクが破壊された" } } },
+--     } } }
+------
+_M.BreakSubTank = Action.define('BreakSubTank', function(a, d, e)
+    local battle = damageRaceBattle('breakDamageRaceTanks')
+    if battle == nil then
+        return
+    end
+    local broken = battle:breakDamageRaceTanks(a.count or a[1] or 1, a.from == 'back' and 1 or 0)
+    if broken ~= nil and broken > 0 and a.onBreak ~= nil then
+        local event = e or {}
+        event.brokenTanks = broken
+        Action.runActions(d, event, a.onBreak)
+    end
+end)
+
+------
+-- SetSubTankLifetime — サブタンクの残りの寿命を置き換える（寿命の棒は新しい寿命で満タンから減り直す）
+--   seconds     : 新しい残りの寿命（秒）。0 = 無期限
+--   count       : 対象の個数（省略 = 全部）。使う順の前か後ろから count 個だけを対象にする
+--   from        : count の数え始め。'front' = 次に使われるものから（既定）/ 'back' = 最後に使われるものから
+--   shortenOnly : true で、対象のうち、残りが seconds より長いもの・無期限のものだけ変える（短くするだけ。既定 false）
+--   ⚠ 並び順が「寿命の短い順」のときは、変えた寿命で使う順が並び直る（「新しい順」は変わらない）。
+--   レースの間（サブタンクが使われない間）も変えられる。
+--
+-- @example 残りが 10 秒より長いサブタンクを、すべて残り 10 秒にする
+--     SetSubTankLifetime{ seconds = 10, shortenOnly = true }
+-- @example 次に使われる 1 個だけを、残り 5 秒にする
+--     SetSubTankLifetime{ seconds = 5, count = 1 }
+------
+_M.SetSubTankLifetime = Action.define('SetSubTankLifetime', function(a, d, e)
+    local battle = damageRaceBattle('setDamageRaceTankLifetime')
+    if battle == nil then
+        return
+    end
+    local seconds = a.seconds or a[1] or 0
+    if not a.shortenOnly and a.count == nil then
+        battle:setDamageRaceTankLifetime(0, seconds)   -- id 0 = 全部
+        return
+    end
+    if (a.shortenOnly and seconds <= 0) or battle.getDamageRaceTanks == nil then
+        return
+    end
+    -- 一覧は使う順（先頭 = 次に使われるもの）。寿命を変えると並び直ることがあるので、先に対象の id を集める
+    local tanks = battle:getDamageRaceTanks()
+    local total = #tanks
+    local count = a.count or total
+    if count > total then
+        count = total
+    end
+    local ids = {}
+    for i = 1, count do
+        local tank = tanks[a.from == 'back' and (total - i + 1) or i]
+        if not a.shortenOnly or tank.unlimited or tank.remain > seconds then
+            ids[#ids + 1] = tank.id
+        end
+    end
+    for i = 1, #ids do
+        battle:setDamageRaceTankLifetime(ids[i], seconds)
+    end
+end)
+
+------
+-- SetSubTankOrder — サブタンクの並び順（使う順）を変える
+--   order : 'deadline' = 寿命の短い順（アプリの既定）/ 'newest' = 新しい順（最後に得たものから使う）
+--   持っているサブタンクもその場で並び直り、以後に得る分にも続く（Wave をまたぐ）。
+--   レースのある Wave の開始で決めるなら DamageRace の order に書く。この Action は、レースの無い Wave や戦闘の途中で変える用。
+--
+-- @example Wave 1 の開始で新しい順にしてから、サブタンクを 2 個持たせる
+--     quest:add(Wave{ [1] = { SetSubTankOrder{ order = 'newest' }, AddSubTank{ count = 2 } } })
+------
+_M.SetSubTankOrder = Action.define('SetSubTankOrder', function(a, d, e)
+    local battle = damageRaceBattle('setDamageRaceTankOrder')
+    if battle == nil then
+        return
+    end
+    local order = a.order or a[1]
+    battle:setDamageRaceTankOrder(SUB_TANK_ORDERS[order] or order)
+end)
+
+------
+-- IfSubTankCount — 持っているサブタンクの個数が範囲に入っているときだけ、Action 列を実行する
+--   min     : この個数以上のとき（省略 = 下限なし）
+--   max     : この個数以下のとき（省略 = 上限なし）
+--   actions : 条件を満たしたときに実行する Action 列
+--   ダメージレースを持たない古いアプリと、サブタンクを持てないバトル（マルチなど）では、0 個として扱う。
+--
+-- @example 1 個以上持っていたら壊して INFO、1 個も無ければ別の INFO
+--     IfSubTankCount{ min = 1, actions = { BreakSubTank{}, Say{ text = "サブタンクが破壊された" } } }
+--     IfSubTankCount{ max = 0, actions = { Say{ text = "サブタンクは残っていない" } } }
+------
+_M.IfSubTankCount = Action.define('IfSubTankCount', function(a, d, e)
+    local battle = damageRaceBattle('getDamageRaceTankCount')
+    local count = 0
+    if battle ~= nil then
+        count = battle:getDamageRaceTankCount() or 0
+    end
+    if (a.min ~= nil and count < a.min) or (a.max ~= nil and count > a.max) then
+        return
+    end
+    Action.runActions(d, e, a.actions)
+end)
+
+------
+-- JoinDamageRace — この敵を、動いているダメージレースの「数える敵」に加える
+--   Wave の開始の時点で居る敵は DamageRace が登録する。要るのは途中で召喚される敵だけ（召喚される敵の Start に置く）。
+--   レースが動いていない・その敵が倒れている、のときは何もしない。重ねて呼んでも二重には数えない。
+--   ⚠ ユニットが要るので、敵の Lua でだけ使える（Quest Lua には置けない）。
+--
+-- @example 召喚される敵の Lua
+--     boss:add(Start{ JoinDamageRace{} })
+------
+_M.JoinDamageRace = Action.define('JoinDamageRace', function(a, d, e)
+    local battle = damageRaceBattle('registerDamageRaceEnemy')
+    if battle == nil then
+        return
+    end
+    local unit = (e ~= nil and e.unit) or d.unit
+    if unit == nil or unit == false then
+        return
+    end
+    battle:registerDamageRaceEnemy(unit)
+end)
+
+------
+-- StopDamageRace — ダメージレースの計測を途中で止める（得たサブタンクは残り、その時点から使われる）
+--
+-- @example
+--     StopDamageRace{}
+------
+_M.StopDamageRace = Action.define('StopDamageRace', function(a, d, e)
+    local battle = damageRaceBattle('stopDamageRace')
+    if battle == nil then
+        return
+    end
+    battle:stopDamageRace()
 end)
 
 _G.package.loaded[_NAME] = _M

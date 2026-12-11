@@ -27,6 +27,8 @@
 -- 設定:
 --   initial  string  初期状態名（onLoad で onEnter 実行）
 --   states   table   name => { onEnter = Action|list, onExit = Action|list }
+--
+-- 直前の状態名を dispatcher の _modePrev に持つ（SetMode で入れ替える。Attack/Smash の byMode の previous が読む）。
 ------
 local _NAME = 'summoner.Choreo.Components.Mode'
 local _G = _G
@@ -48,6 +50,7 @@ function makeMode(config)
 
     local function onLoad(self, event)
         self._mode = initial
+        self._modePrev = nil
         self._modeStates = states
         local s = states[initial]
         if s ~= nil and s.onEnter ~= nil then
@@ -77,6 +80,7 @@ function Mode.transition(d, e, name)
     if old ~= nil and old.onExit ~= nil then
         Action.runActions(d, e, old.onExit)
     end
+    d._modePrev = d._mode
     d._mode = name
     local new = states[name]
     if new ~= nil and new.onEnter ~= nil then

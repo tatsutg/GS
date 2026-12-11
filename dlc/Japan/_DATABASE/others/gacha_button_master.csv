@@ -1770,6 +1770,12 @@ id,consumption,present_group_id,lowest_rarity_stock,button_image
 106931,,None,0,summon/unit_summon_button_normal.png
 106932,,2,1,summon/unit_summon_button_10_normal_new.png
 106933,,1,-1,summon/summon_button_raresummon_limit11.png
+106941,,None,0,summon/unit_summon_button_normal.png
+106942,,2,1,summon/unit_summon_button_10_normal_new.png
+106943,,1,-1,summon/summon_button_raresummon_limit11.png
+106951,,None,0,summon/unit_summon_button_normal.png
+106952,,2,1,summon/unit_summon_button_10_normal_new.png
+106953,,1,-1,summon/summon_button_raresummon_limit11.png
 200611,,None,0,summon/item_summon_button_normal.png
 200612,,None,-1,summon/item_summon_button_10_normal.png
 200613,,None,0,summon/35022_summon_button_normal.png
@@ -3309,6 +3315,8 @@ id,consumption,present_group_id,lowest_rarity_stock,button_image
 208142,,None,1,summon/item_summon_button_10_normal.png
 208151,,None,0,summon/item_summon_button_normal.png
 208152,,None,1,summon/item_summon_button_10_normal.png
+208161,,None,0,summon/item_summon_button_normal.png
+208162,,None,-1,summon/item_summon_button_10_6_special.png
 300611,,None,0,summon/orb_summon_button_normal.png
 300612,,None,-1,summon/orb_summon_button_10_normal.png
 300621,,None,0,summon/10052_summon_button_10_normal.png
@@ -3573,6 +3581,9 @@ id,consumption,present_group_id,lowest_rarity_stock,button_image
 303031,,None,0,summon/10052_summon_button_10_normal.png
 303041,,None,0,summon/10052_summon_button_10_normal.png
 303051,,None,0,summon/10052_summon_button_10_normal.png
+303061,,None,0,summon/10052_summon_button_10_normal.png
+303071,,None,0,summon/10052_summon_button_10_normal.png
+303081,,None,0,summon/10052_summon_button_10_normal.png
 400011,,None,-1,summon/ticket_summon_button.png
 400012,,None,-1,summon/ticket_summon_button_num.png
 400021,,None,0,summon/button_ticket_collabo01_solo_summon.png

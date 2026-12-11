@@ -105,7 +105,7 @@ end
 ------
 -- speedRules の評価（when の複数キーは AND・status はいずれか1つで真）
 ------
-local function ruleMatches(unit, when)
+local function ruleMatches(unit, when, d)
     if when.invincible ~= nil and (((unit:getInvincibleTime() or 0) > 0) ~= when.invincible) then
         return false
     end
@@ -132,6 +132,17 @@ local function ruleMatches(unit, when)
         end
         if n < (when.enemies.min or 1) then return false end
     end
+    -- Mode の状態（例: 地上の間は 1/2）。mode = '状態名' か その列（いずれか）。Mode の無いボスでは当たらない
+    if when.mode ~= nil then
+        local modes = when.mode
+        if type(modes) ~= 'table' then modes = { modes } end
+        local cur = d ~= nil and d._mode or nil
+        local hit = false
+        for i = 1, #modes do
+            if cur == modes[i] then hit = true break end
+        end
+        if not hit then return false end
+    end
     if when.status ~= nil then
         local cond = unit:getTeamUnitCondition()
         local hit = false
@@ -151,13 +162,13 @@ end
 -- 時限オーバーライド（duration 付き SetSpeed）の**遅い方**（min）。
 -- → 遅延中でもブレイク/奥義中の停止(0)が勝ち、明けたら遅延の残りに戻る。
 ------
-local function desiredSpeed(t, unit)
+local function desiredSpeed(t, unit, d)
     local base = t.baseSpeed or 1
     if t.speedRules ~= nil and unit ~= nil then
         base = 1
         for i = 1, #t.speedRules do
             local r = t.speedRules[i]
-            if ruleMatches(unit, r.when or {}) then
+            if ruleMatches(unit, r.when or {}, d) then
                 base = r.speed or 1
                 break
             end
@@ -173,8 +184,8 @@ end
 ------
 -- engine へ反映（変化時のみ。出典 2004556「経過時間速度がセット内容と異なったら更新する」＝毎フレーム set しない）
 ------
-local function syncSpeed(t, unit)
-    local speed = desiredSpeed(t, unit)
+local function syncSpeed(t, unit, d)
+    local speed = desiredSpeed(t, unit, d)
     if t._speed ~= speed then
         t._speed = speed
         megast.Battle:getInstance():setExtraTimerSpeed(t.index, speed)
@@ -196,7 +207,7 @@ local function extraTimerSpeed(self, key, speed, duration, unit)
     else
         t.baseSpeed = speed
     end
-    syncSpeed(t, unit)
+    syncSpeed(t, unit, self)
 end
 
 ------
@@ -257,7 +268,7 @@ function makeManager(autoSpec)
             -- 速度を管理する対象＝ルール持ち / 時限中 / 一度でも速度を設定した（切れた直後の復帰を含む）タイマー。
             -- どれでもないタイマーには一切 engine を触らない（従来どおり）。
             if t.speedRules ~= nil or t.tempLeft ~= nil or t._speed ~= nil then
-                syncSpeed(t, unit)
+                syncSpeed(t, unit, self)
             end
         end
     end

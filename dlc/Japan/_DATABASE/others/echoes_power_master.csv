@@ -1,0 +1,7 @@
+id,name,target_unit_type,target_value,image,priority
+1010000,共鳴のエコーパワー,1,0,echoes_icon_echo_01_06.png,10000
+2110000,炎属性のエコーパワー,2,1,echoes_icon_echo_01_01.png,10000
+2210000,水属性のエコーパワー,2,2,echoes_icon_echo_01_02.png,10000
+2310000,樹属性のエコーパワー,2,3,echoes_icon_echo_01_03.png,10000
+2410000,光属性のエコーパワー,2,4,echoes_icon_echo_01_04.png,10000
+2510000,闇属性のエコーパワー,2,5,echoes_icon_echo_01_05.png,10000

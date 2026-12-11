@@ -1,0 +1,34 @@
+
+104446112idle.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+doll01_idle_00
+  rotate: false
+  xy: 88, 3
+  size: 86, 116
+  orig: 512, 512
+  offset: 210, 198
+  index: -1
+doll01_idle_01
+  rotate: false
+  xy: 1, 1
+  size: 86, 118
+  orig: 512, 512
+  offset: 212, 198
+  index: -1
+doll01_idle_02
+  rotate: true
+  xy: 258, 41
+  size: 78, 118
+  orig: 512, 512
+  offset: 214, 198
+  index: -1
+doll01_idle_03
+  rotate: false
+  xy: 175, 3
+  size: 82, 116
+  orig: 512, 512
+  offset: 212, 198
+  index: -1

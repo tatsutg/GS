@@ -27,6 +27,8 @@
 --   onBreak        Action|list  ブレイクするたびに実行（任意）
 --   lockWhileInvincible  bool  無敵中(=HPトリガー奥義中)はブレイク不可。legacy「全HPトリガーは
 --                              発動〜奥義終了までブレイク不可」準拠。getInvincibleTime()>0 で判定（任意）
+--   lockModes      string|table  Mode の状態名（の列）。その状態の間は被ブレイクを 0 にする（任意）。
+--                              出典: unit/501191413.lua（崩天神マールゼクス）の takeBreakeDamageValue（形態の切り替え待ちの間は 0）
 ------
 local _NAME = 'summoner.Choreo.Components.Break'
 local _G = _G
@@ -56,6 +58,8 @@ local function Break(config)
     local breakOver = config.breakOver
     local onBreak = config.onBreak
     local lockWhileInvincible = config.lockWhileInvincible   -- 無敵中(HPトリガー奥義中)はブレイク不可（legacy 仕様）
+    local lockModes = config.lockModes                       -- この Mode の間はブレイク不可
+    if type(lockModes) == 'string' then lockModes = { lockModes } end
 
     local component = { name = 'Break' }
 
@@ -85,8 +89,26 @@ local function Break(config)
         end
     end
 
-    -- 被ブレイク補正（無敵中ロック + 初回スキップ + breakByCount[breakCount] 倍）
+    -- いまの Mode が lockModes のどれかか
+    local function inLockMode(self)
+        if lockModes == nil or self._mode == nil then
+            return false
+        end
+        for i = 1, #lockModes do
+            if self._mode == lockModes[i] then
+                return true
+            end
+        end
+        return false
+    end
+
+    -- 被ブレイク補正（Mode のロック + 無敵中ロック + 初回スキップ + breakByCount[breakCount] 倍）
     local function onBreakDamage(self, event)
+        -- lockModes の Mode の間はブレイク不可。breakSkip は消費しない
+        if inLockMode(self) then
+            event.value = 0
+            return
+        end
         -- 無敵中(=HPトリガー奥義中)はブレイク不可（legacy: 全HPトリガーは発動〜奥義終了までブレイク不可）。
         -- breakSkip は消費しない（無敵が明けてからの最初の被ブレイクに残す）。
         if lockWhileInvincible and event.unit:getInvincibleTime() > 0 then

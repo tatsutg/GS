@@ -154,6 +154,27 @@ function _M:removeEventListener(eventName, listener)
 end
 
 ------
+-- 追加のスケルトン（巨人の足など）を開幕（start）に付ける
+--
+-- 出典: unit/500031113.lua・unit/501031213.lua の start（addSubSkeleton("50003_leg", -30) など）。
+-- spine の library アニメの addSubSkeletonWithLibrary は図鑑でしか流れないため、バトルでは Lua が付ける。
+-- ⚠ makeAll（_WORK/dlc/src/make_download_bundle.py）は Lua の `addSubSkeleton("<名前>"` の形を読んで
+--    素材の zip（unit/<名前>.zip）を配信に載せる。生成 Lua ではこのメソッドをこの形で呼ぶ（codegen が出す）。
+--
+-- @param string name           スケルトン名（dlc/unit/animation/<name>.json）
+-- @param number zOrderOffset   本体からの描画順のずれ（既定 0。巨人の足は -30）
+-- @example
+--     boss:addSubSkeleton("50003_leg", -30)
+------
+function _M:addSubSkeleton(name, zOrderOffset)
+    assert(type(name) == 'string', "bad argument #1 to 'addSubSkeleton' (string expected, got " .. type(name) .. ')')
+    self:addEventListener('start', function(dispatcher, event)
+        event.unit:addSubSkeleton(name, zOrderOffset or 0)
+    end)
+    return self
+end
+
+------
 -- ゲーム（C++）とのインターフェース（listeners テーブル）を生成する
 --
 -- 各イベントについて、登録済みリスナを順次呼ぶ。

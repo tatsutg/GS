@@ -1414,13 +1414,13 @@ Servants cover & take DMG for her. ",,,,0,0,0,,0,0,0,
 10377600,Glorious Claw,1,0,0,1800,200,100,1,1,None,1200,None,None,"1800% Fire DMG (Physical).
 Increases Arts gauge by 20 & 20 more when casting CRI Skill (Only 1 HIT).",,,,0,0,0,,0,0,0,
 10377700,Glorious Claw,1,0,0,2200,300,100,1,1,None,1000,None,None,"2200% Fire DMG (Physical).
-Increases Arts gauge by 30 & 30 more when casting CRI Skill (Only 1 HIT).",,,,0,0,0,,0,0,0,
+Increases Arts gauge by 30 & 40 more when casting CRI Skill (Only 1 HIT).",,,,0,0,0,,0,0,0,
 10378600,Glorious Moon,1,0,0,1500,300,100,2,2,None,1300,None,None,"1500% Water DMG (Magic).
 Increases Arts gauge by 20.
 When Mighty Magical Valerie is not in Status Ailment, 20 more.",,,,0,0,0,,0,0,0,
 10378700,Glorious Moon,1,0,0,1700,500,100,2,2,None,1100,None,None,"1700% Water DMG (Magic).
 Increases Arts gauge by 30.
-When Mighty Magical Valerie is not in Status Ailment, 20 more.",,,,0,0,0,,0,0,0,
+When Mighty Magical Valerie is not in Status Ailment, 30 more.",,,,0,0,0,,0,0,0,
 10379600,Tricky Bomb,1,1055,36,1000,600,100,5,2,None,1400,None,None,"1000% Dark DMG (Magic).
 Auto-fills Arts gauge by 6 for 6s.",,,,0,0,0,,0,0,0,
 10379700,Tricky Bomb,1,1055,42,1300,700,100,5,2,None,1300,None,None,"1300% Dark DMG (Magic).
@@ -4849,39 +4849,39 @@ Destroys her servant(s).
 Increases CRI rate by 100% & Super CRI rate by 20% x # of destroyed servants during this Super Arts (MAX 80%).",,,,0,0,0,,0,0,0,
 20377600,Sharpened Claw,2,1068,100,20000,600,100,1,1,100,None,None,None,"20000% Fire DMG (Physical).
 Increases CRI DMG by 100% for 25s.",,,,0,0,0,,0,0,0,
-20377700,Sharpened Claw,2,1068,150,23000,800,100,1,1,100,None,None,None,"23000% Fire DMG (Physical).
-Increases CRI DMG by 150% for 60s.",,,,0,0,0,,0,0,0,
+20377700,Sharpened Claw,2,1068,180,23000,800,100,1,1,100,None,None,None,"23000% Fire DMG (Physical).
+Increases CRI DMG by 180% for 60s.",,,,0,0,0,,0,0,0,
 20377800,Gluttonous Howl,2,-1,0,60000,1500,100,1,1,200,None,None,None,"60000% Fire DMG (Physical).
 100% chance of Bleeding enemy.
 100% chance of increasing Bleed Lv by 1 when enemy is Bleeding (Up to Lv3).",,,,0,0,0,,0,0,0,
-20377900,Gluttonous Howl,2,-1,0,80000,1800,100,1,1,200,None,None,None,"80000% Fire DMG (Physical).
+20377900,Gluttonous Howl,2,-1,0,90000,1800,100,1,1,200,None,None,None,"90000% Fire DMG (Physical).
 100% chance of Bleeding enemy.
 100% chance of increasing Bleed Lv by 1 when enemy is Bleeding (Up to Lv3).",,,,0,0,0,,0,0,0,
-20378000,Halloween Night Streak,2,2067,100,185000,2200,100,1,1,300,None,None,None,"185000% Fire DMG (Physical).
-Reduces enemy's Physical resistance by 100% for 20s.
-Reduces extra 70% per Bleed Lv.",,,,0,0,0,,0,0,0,
+20378000,Halloween Night Streak,2,2067,100,250000,2200,100,1,1,300,None,None,None,"250000% Fire DMG (Physical).
+Reduces enemy's Physical resistance by 100% for 25s.
+Reduces extra 100% per Bleed Lv.",,,,0,0,0,,0,0,0,
 20378600,Vortex Spinner,2,1006,100,18000,500,100,2,2,100,None,None,None,"18000% Water DMG (Magic).
 Increases ATK by 100% for 20s.",,,,0,0,0,,0,0,0,
-20378700,Vortex Spinner,2,1006,120,22000,700,100,2,2,100,None,None,None,"22000% Water DMG (Magic).
-Increases ATK by 120% for 25s.",,,,0,0,0,,0,0,0,
+20378700,Vortex Spinner,2,1006,150,22000,700,100,2,2,100,None,None,None,"22000% Water DMG (Magic).
+Increases ATK by 150% for 45s.",,,,0,0,0,,0,0,0,
 20378800,Envy Pressure,2,-1,0,50000,1200,100,2,2,200,None,None,None,"50000% Water DMG (Magic).
 Reduces enemy's Magic resistance by 60% for 35s (Stacks).",,,,0,0,0,,0,0,0,
 20378900,Envy Pressure,2,-1,0,60000,1500,100,2,2,200,None,None,None,"60000% Water DMG (Magic).
-Reduces enemy's Magic resistance by 70% for 45s (Stacks).",,,,0,0,0,,0,0,0,
-20379000,Night Fever,2,1029,250,165000,2000,100,2,2,300,None,None,None,"165000% Water DMG (Magic).
-Increases DMG by 250% & ignores enemy's DEF by 100% for 20s. Fills up own Magic Equip gauges when this Super Arts is used (MAX 2 times per quest).",,,,0,0,0,,0,0,0,
+Reduces enemy's Magic resistance by 80% for 50s (Stacks).",,,,0,0,0,,0,0,0,
+20379000,Night Fever,2,1029,250,200000,2000,100,2,2,300,None,None,None,"200000% Water DMG (Magic).
+Increases DMG by 250% & ignores enemy's DEF by 100% for 25s. Fills up own Magic Equip gauges when this Super Arts is used (MAX 2 times per quest).        ",,,,0,0,0,,0,0,0,
 20379600,Trick of Étoile,2,1006,30,14000,1000,100,5,2,100,None,None,None,"14000% Dark DMG (Magic).
 Increases all allies' ATK & Equip CT speed by 30% for 15s.",,,,0,0,0,,0,0,0,
 20379700,Trick of Étoile,2,1006,40,16000,1300,100,5,2,100,None,None,None,"16000% Dark DMG (Magic).
-Increases all allies' ATK & Equip CT speed by 40% for 25s.",,,,0,0,0,,0,0,0,
+Increases all allies' ATK & Equip CT speed by 40% for 35s.",,,,0,0,0,,0,0,0,
 20379800,Trick of Mistral,2,1034,39,35000,1800,100,5,2,200,None,None,None,"35000% Dark DMG (Magic).
 Auto-fills all allies' Arts gauges by 3 for 13s.
 Reduces enemy's Dark resistance by 80% for 13s.",,,,0,0,0,,0,0,0,
-20379900,Trick of Mistral,2,1034,125,43000,2000,100,5,2,200,None,None,None,"43000% Dark DMG (Magic).
-Auto-fills all allies' Arts gauges by 5 for 25s.
-Reduces enemy's Dark resistance by 100% for 25s.",,,,0,0,0,,0,0,0,
-20380000,Megaton-Class Pumpkin Blast,2,2038,250,120000,3500,100,5,2,300,None,None,None,"120000% Dark DMG (Magic).
-Increases Dark units' DMG & Break power by 250% for 20s.",,,,0,0,0,,0,0,0,
+20379900,Trick of Mistral,2,1034,150,43000,2000,100,5,2,200,None,None,None,"43000% Dark DMG (Magic).
+Auto-fills all allies' Arts gauges by 5 for 30s.
+Reduces enemy's Dark resistance by 100% for 30s.",,,,0,0,0,,0,0,0,
+20380000,Megaton-Class Pumpkin Blast,2,2038,250,150000,5000,100,5,2,300,None,None,None,"150000% Dark DMG (Magic).
+Increases Dark units' DMG & Break power by 250% for 20s.        ",,,,0,0,0,,0,0,0,
 20380600,Weiss Furcht Drei,2,0,0,15000,1000,100,4,1,100,None,None,None,"15000% Light DMG (Physical).
 Sword used depends on Emperor Isliid's assigned party slot (left to right: Sky Light, Terra Master, Dark Bringer, rotation).",,,,0,0,0,,0,0,0,PageHelp_SAEmperor
 20380700,Weiss Furcht Drei,2,0,0,27000,1200,100,4,1,100,None,None,None,"27000% Light DMG (Physical).
@@ -5265,11 +5265,11 @@ Last wave: Reduces enemy's Physical resistance by 100% for 20s. Other waves: Inc
 20439000,Ultima Saint Buster,2,1029,150,180000,2700,100,4,1,300,None,None,None,"180000% Light DMG (Physical).
 Increases all allies' DMG, Light units' DMG, & Demon units' DMG by 150% for 30s.",,,,0,0,0,DMG UP,0,0,0,
 20439600,Bat Scramble,2,0,0,12000,700,100,5,2,100,None,None,None,"12000% Dark DMG (Magic).
-Increases all allies' (Except ownself) Arts gauge by 30.
-Negates all allies' DMG for a total of 7000 for 35s.",,,,0,0,0,,0,0,0,
+Increases all allies' Arts gauges by 30 (Except ownself) .
+Negates all allies' DMG taken for a total of 7000 for 35s.",,,,0,0,0,,0,0,0,
 20439700,Bat Scramble,2,0,0,17000,1000,100,5,2,100,None,None,None,"17000% Dark DMG (Magic).
-Increases all allies' (Except ownself) Arts gauge by 50.
-Negates all allies' DMG for a total of 12000 for 35s.",,,,0,0,0,,0,0,0,
+Increases all allies' Arts gauges by 50 (Except ownself) .
+Negates all allies' DMG taken for a total of 12000 for 35s.",,,,0,0,0,,0,0,0,
 20439800,Deadly Dakk Execution,2,2017,50,75000,1300,100,5,2,200,None,None,None,"75000% Dark DMG (Magic).
 80% chance of Blinding enemy for 25s.
 Reduces enemy's Magic resistance by 80% for 25s.",,,,0,0,0,,0,0,0,
@@ -5278,7 +5278,7 @@ Reduces enemy's Magic resistance by 80% for 25s.",,,,0,0,0,,0,0,0,
 Reduces enemy's Magic resistance by 120% for 25s.",,,,0,0,0,,0,0,0,
 20440000,Draclair Saber,2,3207,1,150000,2700,100,5,2,300,None,None,None,"150000% Dark DMG (Magic).
 Grants all allies 1% HP Lifesteal from DMG for 10s.
-Reduces enemy's Status Alment resistance & Dark resistance by 60% for 40s.",,,,0,0,0,,0,0,0,
+Reduces enemy's Status Ailment & Dark resistance by 60% for 40s.",,,,0,0,0,,0,0,0,
 20501100,Erupting Great Flame,2,-1,0,2000,1000,100,1,2,100,0,0,None,2000% DMG (Magic). ,0,,,0,0,0,,0,0,0,
 20502100,Haat Quake,2,-1,0,2000,1000,100,1,1,100,0,0,None,2000% DMG (Physical). ,0,,,0,0,0,,0,0,0,
 20503100,Light Bloom,2,0,0,0,0,100,1,2,100,0,0,None,Heals HP. ,0,,,0,0,0,,0,0,0,
@@ -8563,9 +8563,9 @@ All allies' DMG taken 30% DOWN when own HP is below 50% (Only Once).",,ability_d
 40284300,Earth Killer Lv16,4,3008,2500,0,0,100,0,0,None,None,None,None,DMG to Earth enemy 80% UP. ,,ability_nature_killer.png,,0,0,0,,0,0,0,
 40284400,Holy Sigil Dominion,4,3700,0,0,0,100,0,0,None,None,None,None,DMG 30% UP every time her servant is destroyed by Super Arts or DMG (MAX 600%).,,ability_shiria_06.png,,0,0,0,,0,0,0,
 40284500,Painful Edges,4,3704,100,0,0,100,0,0,None,None,None,None,CRI rate 100% UP to enemy with Bleed Lv1 or higher.,,ability_rods01.png,,0,0,0,,0,0,0,
-40284600,You're Too Slow,4,3705,150,0,0,100,0,0,None,None,None,None,Accuracy 150% UP to enemy with Bleed Lv3.,,ability_dying_avoidance.png,,0,0,0,,0,0,0,
+40284600,You're Too Slow,4,3705,180,0,0,100,0,0,None,None,None,None,Accuracy 180% UP to enemy with Bleed Lv3.,,ability_dying_avoidance.png,,0,0,0,,0,0,0,
 40284700,Enchanted Guard,4,3706,30,0,0,100,0,0,None,None,None,None,"The higher the HP, the lower all allies' DMG taken (MAX 30%, Only Once).",,ability_alma01.png,,0,0,0,,0,0,0,
-40284800,Lantern of Tricks,4,3707,50,0,0,100,0,0,None,None,None,None,"All allies' DMG 50% x number of races in party UP (MAX 200%, Only Once).",,ability_jacko01.png,,0,0,0,,0,0,0,
+40284800,Lantern of Tricks,4,3707,60,0,0,100,0,0,None,None,None,None,"All allies' DMG 60% x number of races in party UP (MAX 240%, Only Once).",,ability_jacko01.png,,0,0,0,,0,0,0,
 40284900,God Arts Gauge Auto-fill Lv1,4,49973,1,0,0,100,0,0,None,None,None,None,Auto-fills God units' Arts gauges by 1 (Only Once).	,,ability_technique_recovery.png,,0,0,0,,None,None,None,
 40285000,Earth Breaker Lv5,4,49993,50,0,0,100,0,0,None,None,None,None,Break power against Earth units 50% UP.,,ability_break_up.png,,0,0,0,,None,None,None,
 40285100,Additional Attack Lv15,4,3276,150,0,0,100,0,0,None,None,None,None,DMG 150% UP during Break.,,ability_oiuti.png,,0,0,0,,0,0,0,
@@ -8926,7 +8926,7 @@ DMG 50% UP x number of God units.",,ability_miyu_godking.png,,0,0,0,,0,0,0,
 40375300,Hallowed Halloween,4,3999,100,0,0,100,0,0,None,None,None,None,CRI rate 100% & Super CRI rate 25% x number of Demon units (MAX 100%) UP when HP is 80% or more.,,ability_kaias02.png,,0,0,0,,0,0,0,
 40375500,Revitalize Lv2,4,4000,2,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 2 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
 40375600,Revitalize Lv3,4,4000,3,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 3 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
-40376400,Halloween Vampire,10,4001,50,0,0,100,0,0,None,None,None,None,Dark units' Arts gauge 50 UP when battle starts (Only Once).,,ability_nyanta02.png,,0,0,0,,0,0,0,
+40376400,Halloween Vampire,10,4001,50,0,0,100,0,0,None,None,None,None,All allies' Arts gauges 50 UP when battle starts (Only Once).,,ability_nyanta02.png,,0,0,0,,0,0,0,
 50000300,Poison Resistance Lv1,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 10% UP.,,ability_anti_poison.png,,0,0,0,,0,0,0,
 50000400,Poison Resistance Lv2,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 20% UP.,,ability_anti_poison.png,,0,0,0,,0,0,0,
 50000500,Poison Resistance Lv3,4,-1,0,None,None,100,None,None,None,None,0,None,Poison Time Reduction & Poison Evasion rate 30% UP.,0,ability_anti_poison.png,,0,0,0,,0,0,0,
@@ -10086,6 +10086,7 @@ DMG 30% UP during Break (Only Once).",,ability_tanya.png,,0,0,0,,0,0,0,
 50245500,Akashic Record,4,49695,0,0,0,100,0,0,None,None,None,None,"When equipped by Hart (Earth), all Status 10% UP & Auto-fills Arts gauge by 2 (Only Once).",,ability_haruto.png,,0,0,0,,0,0,0,
 50245600,Venomous Barb,4,49697,30,0,0,100,0,0,None,None,None,None,"When equipped by Nier, increases recovery amount & Accuracy by 30% (Only Once).",,ability_niia_04.png,,0,0,0,,0,0,0,
 50245800,Vulnerability Lv2,4,-1,0,0,0,100,0,0,None,None,None,None,DMG taken 20% UP.,,ability_vulnerable.png,,0,0,0,,0,0,0,
+50245900,Vulnerability Lv3,4,-1,0,0,0,100,0,0,None,None,None,None,DMG taken 30% UP.,,ability_vulnerable.png,,0,0,0,,0,0,0,
 50246700,Concealed Glow,4,206,0,0,0,100,0,0,0,0,0,0,"When allies are equipped with 5 Light Relics, Light units' DMG 70% UP & Break power 30% UP (Only Once).",,ability_lightattribute00.png,,0,0,0,,0,0,0,
 50246800,Concealed Void,4,208,0,0,0,100,0,0,0,0,0,0,"When allies are equipped with 5 Dark Relics, Dark units' DMG 70% UP & Break power 30% UP (Only Once).",,ability_darkattribute00.png,,0,0,0,,0,0,0,
 50246900,Dark Killer Lv1,4,-1,0,0,0,100,0,0,0,0,0,0,DMG to Dark enemy 5% UP. ,,ability_darkness_killer.png,,0,0,0,,0,0,0,
@@ -10702,7 +10703,7 @@ Makes this Equip usable.",,ability_marusekusu01.png,,0,0,0,,0,0,0,
 50333100,Doubled Judgment,4,50733,10,0,0,100,0,0,None,None,None,None,"When equipped by Templar Form Chloe, Super CRI rate 10% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_chloe_vox.png,,0,0,0,,0,0,0,
 50333200,One for One,4,50734,50,0,0,100,0,0,None,None,None,None,"When equipped by Heroic Spirit Emiya, ATK 50% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_sirou_emiya.png,,0,0,0,,0,0,0,
 50335300,Costumed Order,4,50763,3,0,0,100,0,0,None,None,None,None,"When equipped by Glorified Demolisher Juno, auto-fills Arts gauge by 3 (Only Once).",,ability_t_hwjuno.png,,0,0,0,,0,0,0,
-50335400,Curse of the Red Moon,4,50767,30,0,0,100,0,0,None,None,None,None,"When equipped by Diabolical Nocturne Vox, DMG 30% UP & Status Ailment (Except Faint) resistance 50% UP (Only Once).",,ability_t_vox.png,,0,0,0,,0,0,0,
+50335400,Curse of the Red Moon,4,50767,30,0,0,100,0,0,None,None,None,None,"When equipped by Final Nocturne Vox, DMG 30% UP & Status Ailment resistance 50% UP (Except Faint, Only Once).",,ability_t_vox.png,,0,0,0,,0,0,0,
 60000100,攻撃力100％UP,4,10011,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60000200,燃焼時攻撃力アップ,4,10012,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60000300,燃焼回避率40％　燃焼短縮-50％,4,0,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
@@ -10784,6 +10785,7 @@ Makes this Equip usable.",,ability_marusekusu01.png,,0,0,0,,0,0,0,
 60008500,ボス用：闇属性キラー600%,4,3010,6000,0,0,0,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60008600,ボス用：魔族ブレイク耐性1000%,4,96,0,0,0,0,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60008700,ボス用：光属性キラー600%,4,3009,6000,0,0,0,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
+60008800,呪い耐性1000%,4,3004,10000,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60008900,ボス用：人族キラー1000%,4,3011,5000,0,0,0,0,0,None,None,None,None,,,,,0,0,0,,None,None,None,
 60009000,ボス用：暗闇相手にダメUP,4,10024,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
 60009100,ボス用：暗闇相手にダメUP・クリ率UP,4,10024,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
@@ -13882,6 +13884,12 @@ DMG UP",0,0,0,
 88339200,Unwrap This!,1,-1,0,12000,2200,100,1,1,None,None,None,None,ミリム奥義2,,,,0,0,0,Damage UP,0,0,0,
 88340100,Light Up the Holy Tree!,1,-1,0,8000,2000,100,5,1,None,None,None,None,シオン奥義1,,,,0,0,0,,0,0,0,
 88340200,Gourikimaru the Burrower,1,-1,0,12000,2200,100,5,1,None,None,None,None,シオン奥義2,,,,0,0,0,Damage UP,0,0,0,
+88341100,Thunderous Roar,1,-1,0,7000,5000,100,4,2,None,None,None,None,,,,,0,0,0,,0,0,0,
+88341200,Schism Cannon,1,-1,0,10000,5000,100,5,2,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
+88341300,Final Apocalypse,1,-1,0,15000,7000,100,5,2,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
+88342100,Thunderous Roar,1,-1,0,10000,5000,100,4,2,None,None,None,None,,,,,0,0,0,,0,0,0,
+88342200,Schism Cannon,1,-1,0,15000,5000,100,5,2,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
+88342300,Final Apocalypse,1,-1,0,25000,7000,100,5,2,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
 88343100,Soaring Heavenly Sword,1,-1,0,1800,800,100,5,1,None,None,None,None,リムル奥義1,,,,0,0,0,,0,0,0,
 88343200,Ju-no-mai,1,-1,0,3000,1000,100,5,1,None,None,None,None,リムル奥義2,,,,0,0,0,,0,0,0,
 88344100,Hanetsuki Hell,1,-1,0,3000,1500,100,4,1,None,None,None,None,ミリム奥義1,,,,0,0,0,,0,0,0,
@@ -16700,6 +16708,24 @@ HITに関係なく、敵を猛毒状態にする（effect_value=600、script_val
 88716200,"Divine Silent Sword ""Saints""",1,0,0,8000,2000,100,2,1,None,None,None,None,8000%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
 88716300,Heavenly Aqua Slash,1,0,0,4000,2000,100,2,1,None,None,None,None,4000%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
 88716400,Heavenly Aqua Barrier,1,0,0,5000,2000,100,2,1,None,None,None,None,5000%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
+88719600,Everyone's Anger,1,-1,1,10000,2000,100,5,1,None,None,None,None,"10000%の闇属性物理ダメージ
+永続で、敵の命中率10%DOWN",,,,0,0,0,,0,0,0,
+88719700,Everyone's Anger,1,-1,1,40000,2000,100,5,1,None,None,None,None,"40000%の闇属性物理ダメージ
+永続で、敵の命中率20%DOWN",,,,0,0,0,,0,0,0,
+88719800,Sengoku Resonance,1,94,1,18000,2000,100,5,2,None,None,None,None,"18000%の闇属性魔法ダメージ
+30秒間、敵に継続ダメージ（最大HP3%）を付与する。",,,,0,0,0,,0,0,0,
+88719900,Violent Shaking,1,0,1,30000,2000,100,5,2,None,None,None,None,"30000%の闇属性魔法ダメージ
+敵の奥義ゲージ30減少させる。",,,,0,0,0,,0,0,0,
+88720000,Soul Shaking,1,95,1,50000,2000,100,5,2,None,None,None,None,"50000%の闇属性魔法ダメージ
+この奥義中、クリティカル率50%UP。30秒間、敵のクリティカルダメージ50%DOWN。",,,,0,0,0,,0,0,0,
+88720100,Sengoku Resonance,1,94,1,35000,2000,100,5,2,None,None,None,None,"35000%の闇属性魔法ダメージ
+30秒間、敵に継続ダメージ（最大HP4%）を付与する。",,,,0,0,0,,0,0,0,
+88720200,Violent Shaking,1,0,1,53000,2000,100,5,2,None,None,None,None,"53000%の闇属性魔法ダメージ
+敵の奥義ゲージ50減少させる。",,,,0,0,0,,0,0,0,
+88720300,Soul Shaking,1,95,1,40000,2000,100,5,2,None,None,None,None,"40000%の闇属性魔法ダメージ
+この奥義中、クリティカル率50%UP。30秒間、敵のクリティカルダメージ50%DOWN。",,,,0,0,0,,0,0,0,
+88720400,Soul Erase,1,96,1,50000,2000,100,5,2,None,None,None,None,"50000%の闇属性魔法ダメージ
+この奥義中、クリティカル率100%UP。",,,,0,0,0,,0,0,0,
 88726300,Because I'm a magical girl.,1,90,1,3000,2000,100,4,2,None,None,None,None,"3000%の光属性魔法ダメージ
 10秒間、被ダメージ30％軽減。",,,,0,0,0,,0,0,0,
 88726400,"Please, give me power.",1,0,1,4500,2000,100,4,2,None,None,None,None,4500%の光属性魔法ダメージ,,,,0,0,0,,0,0,0,
@@ -17020,6 +17046,24 @@ HITに関係なく、敵全体を猛炎状態（effect_value=300、script_value1
 100%の確率で20秒間、敵に継続ダメージ（秒間500）を付与　この奥義中、庇う無効",,,,0,0,0,,0,0,0,
 88813700,Inferno Vision,1,93,1,65000,2000,100,1,2,None,None,None,None,"65000%の炎属性魔法ダメージ
 100%の確率で20秒間、敵に継続ダメージ（秒間500）を付与　この奥義中、庇う無効",,,,0,0,0,,0,0,0,
+88813800,Bat Scramble,1,-1,0,3000,2000,100,5,2,None,None,None,None,3000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88813900,Deadly Dakk Execution,1,-1,0,4500,2000,100,5,2,None,None,None,None,4500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88814000,Bat Scramble,1,-1,0,7000,2000,100,5,2,None,None,None,None,7000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88814100,Deadly Dakk Execution,1,-1,0,9000,2000,100,5,2,None,None,None,None,9000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88814200,Bat Scramble,1,90,1,20000,2000,100,5,2,None,None,None,None,"20000%の闇属性魔法ダメージ
+100%の確率で、20秒間、敵の闇属性耐性20%DOWN",,,,0,0,0,,0,0,0,
+88814300,Deadly Dakk Execution,1,91,1,26000,2000,100,5,2,None,None,None,None,"26000%の闇属性魔法ダメージ
+100%の確率で、20秒間、敵の魔法耐性20%DOWN",,,,0,0,0,,0,0,0,
+88814400,Draclair Saber,1,92,1,32000,2000,100,5,2,None,None,None,None,"32000%の闇属性魔法ダメージ
+この奥義中、与えたダメージの1000%をHP吸収",,,,0,0,0,,0,0,0,
+88814500,Hell Gloria,1,92,0,25000,2000,100,5,1,None,None,None,None,"25000%の闇属性物理ダメージ
+100%の確率で、15秒間、敵の被ダメージ30%UP",,,,0,0,0,,0,0,0,
+88814600,True Nightmare,1,93,1,50000,2000,100,5,1,None,None,None,None,"50000%の闇属性物理ダメージ
+この奥義中、自身の命中率100%UP・クリティカル率50%UP　与えたダメージの5000%をHP吸収 ",,,,0,0,0,,0,0,0,
+88814700,End of Hell,1,94,1,45000,2000,100,5,2,None,None,None,None,"45000%の闇属性魔法ダメージ
+この奥義中、自身の命中率100%UP・100%の確率で、30秒間、敵の最大HP30%DOWN",,,,0,0,0,,0,0,0,
+88814800,Hell Gloria,1,-1,0,2000,2000,100,5,1,None,None,None,None,2000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+88814900,Monster Lush,1,-1,0,3000,2000,100,5,1,None,None,None,None,3000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
 90010100,3 Consecutive Strikes,5,-1,0,6000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
 90010200,Circling Spin Attack,5,-1,0,11000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
 90010300,Rough Strike,5,-1,0,6000,2000,100,5,1,None,None,0,None,. ,0,,,0,0,0,,0,0,0,
@@ -19690,6 +19734,14 @@ DEF UP",0,0,0,
 DEF UP",0,0,0,
 98340100,通常攻撃,5,-1,0,4500,1300,100,5,1,None,None,None,None,シオンスキル1,,,,0,0,0,,0,0,0,
 98340200,雪散華,5,-1,0,5000,1600,100,5,1,None,None,None,None,シオンスキル2,,,,0,0,0,,0,0,0,
+98341100,結晶化瘴気,5,-1,0,1000,2000,100,5,1,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
+98341200,両腕叩きつけ,5,92,0,1800,2000,100,5,1,None,None,None,None,,,,,0,0,0,Faint,0,0,0,
+98341300,左手叩きつけ,5,92,0,1500,2000,100,5,1,None,None,None,None,,,,,0,0,0,Faint,0,0,0,
+98341400,気体状瘴気,5,94,0,1800,2000,100,5,2,None,None,None,None,,,,,0,0,0,Arts Gauge DOWN,0,0,0,
+98342100,結晶化瘴気,5,-1,0,2000,2000,100,5,1,None,None,None,None,,,,,0,0,0,DMG taken UP,0,0,0,
+98342200,両腕叩きつけ,5,92,0,2500,2000,100,5,1,None,None,None,None,,,,,0,0,0,Faint,0,0,0,
+98342300,左手叩きつけ,5,92,0,3000,2000,100,5,1,None,None,None,None,,,,,0,0,0,Faint,0,0,0,
+98342400,気体状瘴気,5,94,0,2500,2000,100,5,2,None,None,None,None,,,,,0,0,0,Arts Gauge DOWN,0,0,0,
 98343100,通常攻撃,5,-1,0,900,300,100,5,1,None,None,None,None,リムルスキル1,,,,0,0,0,,0,0,0,
 98343200,剣舞,5,-1,0,1300,600,100,5,1,None,None,None,None,リムルスキル2,,,,0,0,0,,0,0,0,
 98344100,通常攻撃,5,-1,0,1000,500,100,4,1,None,None,None,None,ミリムスキル1,,,,0,0,0,,0,0,0,
@@ -23076,6 +23128,24 @@ HITに関係なく、敵を猛毒状態にする（effect_value=600、script_val
 98780500,カウンター構えA,5,90,0,0,0,100,2,1,None,None,None,None,このスキル中、敵の攻撃を反射する。（最小）,,,,0,0,0,,0,0,0,
 98780600,カウンター構えB,5,91,0,0,0,100,2,1,None,None,None,None,このスキル中、敵の攻撃を反射する。（最小）,,,,0,0,0,,0,0,0,
 98780700,飛び斬り,5,0,0,2500,1000,100,2,1,None,None,None,None,2500%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
+98784400,Everyone's Dissatisfaction,5,0,1,4000,1000,100,5,1,None,None,None,None,4000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98784500,Everyone's Dissatisfaction,5,0,1,20000,1000,100,5,1,None,None,None,None,20000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98784600,Scythe,5,90,1,5000,1000,100,5,1,None,None,None,None,"5000%の闇属性物理ダメージ
+10秒間、敵に攻撃力30%DOWN。",,,,0,0,0,,0,0,0,
+98784700,サイス二連斬り,5,91,1,8000,1000,100,5,1,None,None,None,None,"8000%の闇属性物理ダメージ
+15秒間、敵にブレイク力30%DOWN。",,,,0,0,0,,0,0,0,
+98784800,Grudge,5,92,1,5000,1000,100,5,2,None,None,None,None,"5000%の闇属性魔法ダメージ
+30秒間、敵に継続ダメージ（最大HP3%）を付与する。",,,,0,0,0,,0,0,0,
+98784900,Ground Attack,5,93,1,9000,1000,100,5,1,None,None,None,None,"9000%の闇属性物理ダメージ
+10%の確率で3秒間、敵を気絶状態にする。",,,,0,0,0,,0,0,0,
+98785000,Scythe,5,90,1,7000,1000,100,5,1,None,None,None,None,"7000%の闇属性物理ダメージ
+10秒間、敵に攻撃力50%DOWN。",,,,0,0,0,,0,0,0,
+98785100,サイス二連斬り,5,91,1,9500,1000,100,5,1,None,None,None,None,"9500%の闇属性物理ダメージ
+15秒間、敵にブレイク力50%DOWN。",,,,0,0,0,,0,0,0,
+98785200,Grudge,5,92,1,6000,1000,100,5,2,None,None,None,None,"6000%の闇属性魔法ダメージ
+30秒間、敵に継続ダメージ（最大HP4%）を付与する。",,,,0,0,0,,0,0,0,
+98785300,Ground Attack,5,93,1,10000,1000,100,5,1,None,None,None,None,"10000%の闇属性物理ダメージ
+30%の確率で3秒間、敵を気絶状態にする。",,,,0,0,0,,0,0,0,
 98792300,通常攻撃,5,0,1,1000,1000,100,4,2,None,None,None,None,1000%の光属性魔法ダメージ,,,,0,0,0,,0,0,0,
 98792400,Magical Girl's Bow,5,0,1,1500,1000,100,4,2,None,None,None,None,1500%の光属性魔法ダメージ,,,,0,0,0,,0,0,0,
 98792500,通常攻撃,5,0,1,1500,1000,100,4,2,None,None,None,None,1500%の光属性魔法ダメージ,,,,0,0,0,,0,0,0,
@@ -23329,6 +23399,25 @@ HITに関係なく、敵を猛毒状態にする（effect_value=600、script_val
 98903400,かみつき,5,-1,0,8000,1000,100,1,1,None,None,None,None,8000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
 98903500,衝撃波,5,91,1,5000,1000,100,1,1,None,None,None,None,"5000%の炎属性物理ダメージ
 HITに関係なく、敵全体を猛炎状態（effect_value=300、script_value1=1、script_value2=5）にする",,,,0,0,0,,0,0,0,
+98903600,通常攻撃,5,-1,0,1000,1000,100,5,2,None,None,None,None,1000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98903700,Darkest Technique,5,-1,0,1500,1000,100,5,2,None,None,None,None,1500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98903800,通常攻撃,5,-1,0,1600,1000,100,5,2,None,None,None,None,1600%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98903900,Darkest Technique,5,-1,0,3000,1000,100,5,2,None,None,None,None,3000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98904000,通常攻撃,5,-1,0,2500,1000,100,5,2,None,None,None,None,2500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98904100,Darkest Technique,5,-1,0,3500,1000,100,5,2,None,None,None,None,3500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98904200,通常攻撃,5,-1,0,3000,1000,100,5,1,None,None,None,None,3000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98904300,Power Dunk,5,90,1,4000,1000,100,5,1,None,None,None,None,"4000%の闇属性物理ダメージ
+10%の確率で、1秒間、敵を気絶状態にする",,,,0,0,0,,0,0,0,
+98904400,Roar,5,-1,0,3500,1000,100,5,1,None,None,None,None,"3500%の闇属性物理ダメージ
+敵の奥義ゲージ50DOWN",,,,0,0,0,,0,0,0,
+98904500,Magic Sword Combination,5,91,1,4500,1000,100,5,1,None,None,None,None,"4500%の闇属性物理ダメージ
+40%の確率で、10秒間、敵を暗闇状態にする",,,,0,0,0,,0,0,0,
+98904600,Magic Sword Attack,5,91,1,5000,1000,100,5,1,None,None,None,None,"5000%の闇属性物理ダメージ
+40%の確率で、10秒間、敵を暗闇状態にする",,,,0,0,0,,0,0,0,
+98904700,ナイトメア構え,5,-1,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
+98904800,通常攻撃,5,-1,0,1000,1000,100,5,1,None,None,None,None,1000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98904900,Magic Sword Combination,5,-1,0,1000,1000,100,5,1,None,None,None,None,1000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98905000,Magic Sword Attack,5,-1,0,1000,1000,100,5,1,None,None,None,None,1000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
 210101600,Lumina Slash,1,0,0,2000,800,100,4,1,None,1000,None,None,"2000% Light DMG (Physical).
 Increases Arts gauge by 30.",,,,0,0,0,,0,0,0,
 210324600,Calm Disaster,1,0,0,35000,800,100,5,2,None,1500,None,None,35000% Dark DMG (Magic).,,,,0,0,0,,0,0,0,
@@ -41229,6 +41318,61 @@ Increases ATK & Accuracy by 30% for 8s.","Earth DMG 4400%.
 ATK & Accuracy UP.",,,0,0,0,,0,0,0,
 300861000,魔獣召喚,5,92,0,8000,1000,100,3,1,None,None,None,None,ニーアスキル4,,,,0,0,0,,0,0,0,
 300862000,魔骸翼使召喚,5,-1,0,20000,1000,100,5,2,None,None,None,None,グラードスキル3,,,,0,0,0,,0,0,0,
+300863000,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"2000% Dark DMG (Magic).
+Increases Arts gauge by 3.
+Increases Dark DMG by 10% for 10s.","Dark DMG 2000%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863010,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"2200% Dark DMG (Magic).
+Increases Arts gauge by 4.
+Increases Dark DMG by 12% for 10s.","Dark DMG 2200%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863020,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"2400% Dark DMG (Magic).
+Increases Arts gauge by 4.
+Increases Dark DMG by 14% for 10s.","Dark DMG 2400%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863030,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"2600% Dark DMG (Magic).
+Increases Arts gauge by 4.
+Increases Dark DMG by 16% for 10s.","Dark DMG 2600%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863040,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"2800% Dark DMG (Magic).
+Increases Arts gauge by 5.
+Increases Dark DMG by 18% for 10s.","Dark DMG 2800%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863050,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"3000% Dark DMG (Magic).
+Increases Arts gauge by 5.
+Increases Dark DMG by 20% for 10s.","Dark DMG 3000%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863060,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"3200% Dark DMG (Magic).
+Increases Arts gauge by 5.
+Increases Dark DMG by 22% for 10s.","Dark DMG 3200%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863070,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"3400% Dark DMG (Magic).
+Increases Arts gauge by 6.
+Increases Dark DMG by 24% for 10s.","Dark DMG 3400%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863080,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"3600% Dark DMG (Magic).
+Increases Arts gauge by 6.
+Increases Dark DMG by 26% for 10s.","Dark DMG 3600%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863090,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"3800% Dark DMG (Magic).
+Increases Arts gauge by 6.
+Increases Dark DMG by 28% for 10s.","Dark DMG 3800%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
+300863100,"Heretical Lance ""Melech's Hell""",3,0,0,0,400,100,5,2,None,None,None,None,"4000% Dark DMG (Magic).
+Increases Arts gauge by 7.
+Increases Dark DMG by 30% for 10s.","Dark DMG 4000%.
+Arts gauge UP.
+Dark DMG UP.",,,0,0,0,,0,0,0,
 300864000,"Light Relic ""Miraculous Sands""",3,0,0,0,0,100,0,0,None,None,None,None,Auto-recovers Light units' HP by 1% for 20s.,Auto-recovers Light units' HP for 20s.,,,203,0,0,HP Auto-recovery,0,0,0,
 300864010,"Light Relic ""Miraculous Sands""",3,0,0,0,0,100,0,0,None,None,None,None,Auto-recovers Light units' HP by 1% for 22s.,Auto-recovers Light units' HP for 22s.,,,203,0,0,HP Auto-recovery,0,0,0,
 300864020,"Light Relic ""Miraculous Sands""",3,0,0,0,0,100,0,0,None,None,None,None,Auto-recovers Light units' HP by 1% for 24s.,Auto-recovers Light units' HP for 24s.,,,203,0,0,HP Auto-recovery,0,0,0,
@@ -57932,6 +58076,39 @@ Increases Earth DMG by 50% for 8s.
 Increases Arts gauge by 50 (First time only).","Earth DMG 6000%.
 Earth DMG UP.
 Arts gauge UP (First time only).",,,0,0,0,Earth DMG UP,0,0,0,
+301351000,Lyla's Jack-O-Jacket,3,50633,10,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 10% for 20s.
+Additional 10% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351010,Lyla's Jack-O-Jacket,3,50633,11,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 11% for 20s.
+Additional 11% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351020,Lyla's Jack-O-Jacket,3,50633,12,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 12% for 20s.
+Additional 12% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351030,Lyla's Jack-O-Jacket,3,50633,13,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 13% for 20s.
+Additional 13% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351040,Lyla's Jack-O-Jacket,3,50633,14,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 14% for 20s.
+Additional 14% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351050,Lyla's Jack-O-Jacket,3,50633,15,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 15% for 20s.
+Additional 15% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351060,Lyla's Jack-O-Jacket,3,50633,16,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 16% for 20s.
+Additional 16% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351070,Lyla's Jack-O-Jacket,3,50633,17,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 17% for 20s.
+Additional 17% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351080,Lyla's Jack-O-Jacket,3,50633,18,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 18% for 20s.
+Additional 18% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351090,Lyla's Jack-O-Jacket,3,50633,19,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 19% for 20s.
+Additional 19% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301351100,Lyla's Jack-O-Jacket,3,50633,20,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 20% for 20s.
+Additional 20% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
+Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
 301385000,Miranda's Dark Matter,3,2023,80,0,600,100,4,2,None,None,None,None,"1500% Light DMG (Magic).
 50% chance of inflicting Disease on enemy for 6s.","Light DMG 1500%.
 Inflicts Disease.",,,0,0,0,,0,0,0,
@@ -58736,92 +58913,92 @@ User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
 If the user is a Light unit, 50% more.","CRI DMG UP.
 User Light: Effect UP.",,,0,0,0,CRI DMG UP,0,0,0,
 301437000,"True ""Draclair Mantle""",3,2008,20,0,1000,100,5,2,None,None,None,None,"5000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 20% for 10s.
+Reduces enemy's Dark resistance by 20% for 10s.
 If the user is a Demon unit, additional 20%.","Dark DMG 5000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437010,"True ""Draclair Mantle""",3,2008,21,0,1000,100,5,2,None,None,None,None,"5500% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 21% for 10s.
+Reduces enemy's Dark resistance by 21% for 10s.
 If the user is a Demon unit, additional 21%.","Dark DMG 5500%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437020,"True ""Draclair Mantle""",3,2008,22,0,1000,100,5,2,None,None,None,None,"6000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 22% for 10s.
+Reduces enemy's Dark resistance by 22% for 10s.
 If the user is a Demon unit, additional 22%.","Dark DMG 6000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437030,"True ""Draclair Mantle""",3,2008,23,0,1000,100,5,2,None,None,None,None,"6500% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 23% for 10s.
+Reduces enemy's Dark resistance by 23% for 10s.
 If the user is a Demon unit, additional 23%.","Dark DMG 6500%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437040,"True ""Draclair Mantle""",3,2008,24,0,1000,100,5,2,None,None,None,None,"7000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 24% for 10s.
+Reduces enemy's Dark resistance by 24% for 10s.
 If the user is a Demon unit, additional 24%.","Dark DMG 7000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437050,"True ""Draclair Mantle""",3,2008,25,0,1000,100,5,2,None,None,None,None,"7500% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 25% for 10s.
+Reduces enemy's Dark resistance by 25% for 10s.
 If the user is a Demon unit, additional 25%.","Dark DMG 7500%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437060,"True ""Draclair Mantle""",3,2008,26,0,1000,100,5,2,None,None,None,None,"8000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 26% for 10s.
+Reduces enemy's Dark resistance by 26% for 10s.
 If the user is a Demon unit, additional 26%.","Dark DMG 8000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437070,"True ""Draclair Mantle""",3,2008,27,0,1000,100,5,2,None,None,None,None,"8500% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 27% for 10s.
+Reduces enemy's Dark resistance by 27% for 10s.
 If the user is a Demon unit, additional 27%.","Dark DMG 8500%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437080,"True ""Draclair Mantle""",3,2008,28,0,1000,100,5,2,None,None,None,None,"9000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 28% for 10s.
+Reduces enemy's Dark resistance by 28% for 10s.
 If the user is a Demon unit, additional 28%.","Dark DMG 9000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437090,"True ""Draclair Mantle""",3,2008,29,0,1000,100,5,2,None,None,None,None,"9500% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 29% for 10s.
+Reduces enemy's Dark resistance by 29% for 10s.
 If the user is a Demon unit, additional 29%.","Dark DMG 9500%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301437100,"True ""Draclair Mantle""",3,2008,30,0,1000,100,5,2,None,None,None,None,"10000% Dark DMG (Magic).
-Reducces enemy's Dark resistance by 30% for 10s.
+Reduces enemy's Dark resistance by 30% for 10s.
 If the user is a Demon unit, additional 30%.","Dark DMG 10000%.
 Dark resistance DOWN.
-Uuse Demon: Effect UP.",,,0,0,0,Dark resistance DOWN.,0,0,0,
+User Demon: Effect UP.",,,0,0,0,Dark resistance DOWN,0,0,0,
 301438000,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"2750% Dark DMG (Magic).
-Lifesteal 1% of DMG for 10s.","Dark DMG 2750%.
+Lifesteal by 1% of DMG for 10s.","Dark DMG 2750%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438010,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3025% Dark DMG (Magic).
-Lifesteal 1% of DMG for 10s.","Dark DMG 3025%.
+Lifesteal by 1% of DMG for 10s.","Dark DMG 3025%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438020,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3300% Dark DMG (Magic).
-Lifesteal 1% of DMG for 10s.","Dark DMG 3300%.
+Lifesteal by 1% of DMG for 10s.","Dark DMG 3300%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438030,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3575% Dark DMG (Magic).
-Lifesteal 1% of DMG for 10s.","Dark DMG 3575%.
+Lifesteal by 1% of DMG for 10s.","Dark DMG 3575%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438040,"Cursed Cloak ""Draclair Mantle""",3,3125,1,0,500,100,5,2,None,None,None,None,"3850% Dark DMG (Magic).
-Lifesteal 1% of DMG for 10s.","Dark DMG 3850%.
+Lifesteal by 1% of DMG for 10s.","Dark DMG 3850%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438050,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4125% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 4125%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 4125%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438060,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4400% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 4400%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 4400%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438070,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4675% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 4675%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 4675%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438080,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"4950% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 4950%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 4950%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438090,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"5225% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 5225%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 5225%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 301438100,"Cursed Cloak ""Draclair Mantle""",3,3125,2,0,500,100,5,2,None,None,None,None,"5500% Dark DMG (Magic).
-Lifesteal 2% of DMG for 10s.","Dark DMG 5500%.
+Lifesteal by 2% of DMG for 10s.","Dark DMG 5500%.
 Lifesteal.",,,0,0,0,Lifesteal,0,0,0,
 304001000,"Ultra Relic ""Petraskia""",3,49644,30,0,600,100,1,2,None,None,None,None,"4000% Fire DMG (Magic).
 Increases ATK by 30% for 15s.",Fire DMG 4000% & ATK 30% UP.,,,0,0,0,,0,0,0,

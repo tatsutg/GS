@@ -14652,26 +14652,8 @@ function id_492(unit,other,condition,value,value1,value2,value3,value4,value5)
 end
 
 function id_493(unit,other,condition,value,value1,value2,value3,value4,value5)
-    local ancestorUnit = getAncestorUnit(unit)
-    local ancestorOther = getAncestorUnit(other)
-    if value1 == 0 then
-        if ancestorUnit:getElementType() == ancestorOther:getElementType() then
-            return 0;
-        end
-    elseif value1 == 1 then
-        if ancestorUnit:getElementType() ~= ancestorOther:getElementType() then
-            return 0;
-        end
-    elseif value1 == 2 then
-        if ancestorUnit:getRaceType() == ancestorOther:getRaceType()then
-            return 0;
-        end
-    elseif value1 == 3 then
-        if ancestorUnit:getRaceType() ~= ancestorOther:getRaceType()then
-            return 0;
-        end
-    end
-
+    ---value1（使用者と付与先の属性・種族の条件）は付与時（addCondition）に判定する
+    ---ここの other は攻撃の相手で使用者ではないので、ここでは比べない
     if value2 ~= 0 then
         return moveType(unit,value,value2);
     elseif value3 ~= 0 then
@@ -14704,6 +14686,7 @@ function id_493(unit,other,condition,value,value1,value2,value3,value4,value5)
             end
         end
     end
+    return value;
 end
 
 function id_494(unit,other,condition,value,value1,value2,value3,value4,value5)

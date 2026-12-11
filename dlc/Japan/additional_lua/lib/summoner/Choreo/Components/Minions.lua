@@ -39,6 +39,14 @@
 --   onEmpty  Action|list  1体以上 → 0体 の立ち下がりで実行
 --   onKill   Action|list  撃破時に実行（event.stacks = そのフレームの撃破数）
 --   slots    number       走査するチーム枠数（既定8。クエストの敵枠数に合わせる）
+--   trackCount bool       true で場の生存数を数えて self._minionCount に置く（Defense の countMinions が読む）。
+--                         ホストが数えて配信する（生存フラグ・撃破数と同じ考え）。Sync の receive ポートをもう 1 本使う。
+--                         書かなければ今までどおり（数えない・ポートも増えない）。MEGA_D-9989 10 層 冥蟲姫ラドアクネ
+--   onCount  Action|list  生存数が変わったら実行（event.count = 新しい数）。書くと trackCount も有効になる
+--
+-- @example 場の冥蟲の数でボスの被ダメージ倍率（0 体 ×1.0・1 体 ×0.8 …）
+--     boss:add(Minions{ enemies = { 6010090, 6010091 }, trackCount = true })
+--     boss:add(Defense{ { byCount = { [0]=1.0, [1]=0.8, [2]=0.5 }, countMinions = true } })
 ------
 local _NAME = 'summoner.Choreo.Components.Minions'
 local _G = _G
@@ -49,6 +57,7 @@ local Sync = require('summoner.Choreo.Components.Sync')
 
 local ALIVE_CHANNEL = 'minionAlive'
 local KILL_CHANNEL = 'minionKill'
+local COUNT_CHANNEL = 'minionCount'
 
 local function Minions(config)
     config = config or {}
@@ -57,6 +66,15 @@ local function Minions(config)
     local ids = {}
     for i = 1, #enemies do ids[enemies[i]] = true end
     local component = { name = 'Minions' }
+    local trackCount = (config.trackCount == true) or (config.onCount ~= nil)
+
+    -- 生存数の適用（host は数えた直後に / guest は受信 handler から）。Defense の countMinions が読む
+    local function applyCount(self, count)
+        self._minionCount = count
+        if config.onCount ~= nil then
+            Action.runActions(self, { unit = self.unit, name = 'OnMinionCount', count = count }, config.onCount)
+        end
+    end
 
     -- 生存状態の適用（host は判定直後にその場で / guest は受信 handler から）
     local function applyAlive(self, alive)
@@ -81,6 +99,7 @@ local function Minions(config)
     local function onLoad(self, event)
         self._minionSlots = {}        -- slot index => { id = enemyID, dead = bool }
         self._minionsAlive = false
+        if trackCount then self._minionCount = 0 end
     end
 
     local function onUpdate(self, event)
@@ -120,6 +139,11 @@ local function Minions(config)
             self:broadcast(KILL_CHANNEL, kills)           -- guest へは配信のみ
         end
 
+        if trackCount and alive ~= self._minionCount then
+            applyCount(self, alive)                       -- host は直接適用
+            self:broadcast(COUNT_CHANNEL, alive)          -- guest へは配信のみ
+        end
+
         local isAlive = alive > 0
         if isAlive ~= self._minionsAlive then
             self._minionsAlive = isAlive
@@ -135,6 +159,10 @@ local function Minions(config)
         end
         dispatcher:openChannel(ALIVE_CHANNEL, function(self, value) applyAlive(self, value) end)
         dispatcher:openChannel(KILL_CHANNEL, function(self, value) applyKills(self, value) end)
+        if trackCount then
+            -- 数えるときだけ 3 本目のポートを開く（今ある使い方のポートの並びを変えない）
+            dispatcher:openChannel(COUNT_CHANNEL, function(self, value) applyCount(self, value) end)
+        end
         dispatcher:addEventListener(Events.OnLoad, onLoad)
         dispatcher:addEventListener(Events.OnUpdate, onUpdate)
     end

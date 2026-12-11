@@ -1,0 +1,795 @@
+
+unit_sp_detail_animation_413_1.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+BGC_BackGroundEffect_Screen
+  rotate: false
+  xy: 1, 1044
+  size: 1026, 1003
+  orig: 1026, 1003
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L02
+  rotate: true
+  xy: 1352, 10
+  size: 202, 238
+  orig: 202, 238
+  offset: 0, 0
+  index: -1
+BG_Cliff
+  rotate: true
+  xy: 1028, 1021
+  size: 1026, 795
+  orig: 1026, 795
+  offset: 0, 0
+  index: -1
+BG_DistantView
+  rotate: false
+  xy: 1, 249
+  size: 1026, 794
+  orig: 1026, 794
+  offset: 0, 0
+  index: -1
+BG_Rabbit_R01
+  rotate: true
+  xy: 1641, 842
+  size: 178, 181
+  orig: 178, 181
+  offset: 0, 0
+  index: -1
+CHC_Backhair03_L
+  rotate: true
+  xy: 443, 8
+  size: 240, 330
+  orig: 240, 330
+  offset: 0, 0
+  index: -1
+CHC_Iris_L
+  rotate: false
+  xy: 1591, 106
+  size: 44, 50
+  orig: 44, 50
+  offset: 0, 0
+  index: -1
+CHC_UpperEyelid_L
+  rotate: false
+  xy: 1, 117
+  size: 64, 60
+  orig: 64, 60
+  offset: 0, 0
+  index: -1
+CHC_WhiteEye_R
+  rotate: false
+  xy: 1, 60
+  size: 59, 56
+  orig: 59, 56
+  offset: 0, 0
+  index: -1
+CH_Eyebrows_L
+  rotate: true
+  xy: 1, 1
+  size: 30, 31
+  orig: 30, 31
+  offset: 0, 0
+  index: -1
+CH_Eyebrows_R
+  rotate: false
+  xy: 33, 7
+  size: 37, 24
+  orig: 37, 24
+  offset: 0, 0
+  index: -1
+CH_Feet02_R
+  rotate: true
+  xy: 1023, 15
+  size: 197, 328
+  orig: 197, 328
+  offset: 0, 0
+  index: -1
+CH_Hammer_handle
+  rotate: true
+  xy: 1641, 32
+  size: 796, 395
+  orig: 796, 395
+  offset: 0, 0
+  index: -1
+CH_SmileMouth
+  rotate: true
+  xy: 1591, 1
+  size: 51, 40
+  orig: 51, 40
+  offset: 0, 0
+  index: -1
+CH_Smile_L
+  rotate: true
+  xy: 1591, 53
+  size: 52, 40
+  orig: 52, 40
+  offset: 0, 0
+  index: -1
+CH_Smile_R
+  rotate: true
+  xy: 1591, 157
+  size: 55, 45
+  orig: 55, 45
+  offset: 0, 0
+  index: -1
+EF_Dust_03
+  rotate: false
+  xy: 774, 13
+  size: 248, 235
+  orig: 248, 235
+  offset: 0, 0
+  index: -1
+EF_Dust_05
+  rotate: false
+  xy: 1824, 1188
+  size: 212, 378
+  orig: 212, 378
+  offset: 0, 0
+  index: -1
+EF_Dust_11
+  rotate: false
+  xy: 1824, 1567
+  size: 219, 480
+  orig: 219, 480
+  offset: 0, 0
+  index: -1
+EF_Petal_02
+  rotate: true
+  xy: 71, 4
+  size: 244, 371
+  orig: 244, 371
+  offset: 0, 0
+  index: -1
+EF_Petal_05
+  rotate: true
+  xy: 1824, 829
+  size: 358, 212
+  orig: 358, 212
+  offset: 0, 0
+  index: -1
+sun_add
+  rotate: true
+  xy: 1028, 213
+  size: 807, 612
+  orig: 807, 612
+  offset: 0, 0
+  index: -1
+sunlight_ring_flare
+  rotate: false
+  xy: 1, 178
+  size: 68, 70
+  orig: 68, 70
+  offset: 0, 0
+  index: -1
+
+unit_sp_detail_animation_413_12.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+BGC_BackIsland
+  rotate: true
+  xy: 1, 271
+  size: 1026, 634
+  orig: 1026, 634
+  offset: 0, 0
+  index: -1
+BGC_BackOcean
+  rotate: false
+  xy: 1, 1298
+  size: 1026, 749
+  orig: 1026, 749
+  offset: 0, 0
+  index: -1
+BGC_BackSky
+  rotate: true
+  xy: 1202, 271
+  size: 1026, 455
+  orig: 1026, 455
+  offset: 0, 0
+  index: -1
+BGC_Cloud_L
+  rotate: true
+  xy: 1658, 650
+  size: 474, 379
+  orig: 474, 379
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_R03
+  rotate: false
+  xy: 353, 5
+  size: 223, 265
+  orig: 223, 265
+  offset: 0, 0
+  index: -1
+BG_Shadow
+  rotate: true
+  xy: 636, 271
+  size: 1026, 565
+  orig: 1026, 565
+  offset: 0, 0
+  index: -1
+CHC_Backhair01
+  rotate: true
+  xy: 1853, 75
+  size: 222, 194
+  orig: 222, 194
+  offset: 0, 0
+  index: -1
+CHC_Backhair02_R
+  rotate: false
+  xy: 1658, 1
+  size: 194, 296
+  orig: 194, 296
+  offset: 0, 0
+  index: -1
+CHC_Bangs01
+  rotate: false
+  xy: 1695, 1520
+  size: 126, 152
+  orig: 126, 152
+  offset: 0, 0
+  index: -1
+CHC_Bangs01_R
+  rotate: true
+  xy: 1505, 4
+  size: 101, 151
+  orig: 101, 151
+  offset: 0, 0
+  index: -1
+CHC_CH_ForeArm_L02
+  rotate: true
+  xy: 1505, 106
+  size: 164, 151
+  orig: 164, 151
+  offset: 0, 0
+  index: -1
+CHC_Iris_R
+  rotate: true
+  xy: 1822, 1524
+  size: 57, 52
+  orig: 57, 52
+  offset: 0, 0
+  index: -1
+CHC_Skirt
+  rotate: false
+  xy: 1, 4
+  size: 351, 266
+  orig: 351, 266
+  offset: 0, 0
+  index: -1
+CHC_WhiteEye_L
+  rotate: false
+  xy: 1937, 24
+  size: 50, 50
+  orig: 50, 50
+  offset: 0, 0
+  index: -1
+CH_Ear_R
+  rotate: true
+  xy: 1456, 1520
+  size: 152, 238
+  orig: 152, 238
+  offset: 0, 0
+  index: -1
+CH_Feet02_L
+  rotate: false
+  xy: 849, 15
+  size: 184, 255
+  orig: 184, 255
+  offset: 0, 0
+  index: -1
+CH_ForeArm_R01
+  rotate: false
+  xy: 1325, 19
+  size: 179, 251
+  orig: 179, 251
+  offset: 0, 0
+  index: -1
+CH_HairRibbon
+  rotate: true
+  xy: 1853, 3
+  size: 71, 83
+  orig: 71, 83
+  offset: 0, 0
+  index: -1
+CH_Hammer02
+  rotate: false
+  xy: 1664, 1125
+  size: 383, 393
+  orig: 383, 393
+  offset: 0, 0
+  index: -1
+CH_Mouth
+  rotate: false
+  xy: 1988, 40
+  size: 48, 34
+  orig: 48, 34
+  offset: 0, 0
+  index: -1
+CH_UpperEyelid_R
+  rotate: true
+  xy: 1822, 1582
+  size: 90, 78
+  orig: 90, 78
+  offset: 0, 0
+  index: -1
+EF_Bubble_04
+  rotate: true
+  xy: 1905, 1519
+  size: 381, 141
+  orig: 381, 141
+  offset: 0, 0
+  index: -1
+EF_Bubble_06
+  rotate: false
+  xy: 1325, 1673
+  size: 579, 374
+  orig: 579, 374
+  offset: 0, 0
+  index: -1
+EF_Bubble_08
+  rotate: false
+  xy: 1028, 1646
+  size: 296, 401
+  orig: 296, 401
+  offset: 0, 0
+  index: -1
+EF_Dust_10
+  rotate: false
+  xy: 1028, 1298
+  size: 427, 347
+  orig: 427, 347
+  offset: 0, 0
+  index: -1
+EF_Petal_01
+  rotate: false
+  xy: 1456, 1300
+  size: 207, 218
+  orig: 207, 218
+  offset: 0, 0
+  index: -1
+EF_Petal_03
+  rotate: false
+  xy: 577, 7
+  size: 271, 263
+  orig: 271, 263
+  offset: 0, 0
+  index: -1
+EF_Petal_06
+  rotate: true
+  xy: 1034, 16
+  size: 254, 290
+  orig: 254, 290
+  offset: 0, 0
+  index: -1
+EF_Petal_09
+  rotate: true
+  xy: 1658, 298
+  size: 351, 376
+  orig: 351, 376
+  offset: 0, 0
+  index: -1
+sunlight
+  rotate: true
+  xy: 1905, 1901
+  size: 146, 142
+  orig: 146, 142
+  offset: 0, 0
+  index: -1
+
+unit_sp_detail_animation_413_13.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+BGC_BackCloud01
+  rotate: false
+  xy: 1, 1649
+  size: 1026, 398
+  orig: 1026, 398
+  offset: 0, 0
+  index: -1
+BGC_BackCloud02
+  rotate: false
+  xy: 1, 1317
+  size: 1026, 331
+  orig: 1026, 331
+  offset: 0, 0
+  index: -1
+BGC_Cloud_R
+  rotate: false
+  xy: 1, 890
+  size: 429, 426
+  orig: 429, 426
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L03
+  rotate: false
+  xy: 351, 589
+  size: 248, 250
+  orig: 248, 250
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L05
+  rotate: false
+  xy: 1673, 1193
+  size: 167, 222
+  orig: 167, 222
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L06
+  rotate: false
+  xy: 1841, 1210
+  size: 163, 234
+  orig: 163, 234
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L07
+  rotate: true
+  xy: 757, 49
+  size: 164, 154
+  orig: 164, 154
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_L08
+  rotate: false
+  xy: 1226, 811
+  size: 150, 175
+  orig: 150, 175
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_R07
+  rotate: true
+  xy: 311, 1
+  size: 176, 228
+  orig: 176, 228
+  offset: 0, 0
+  index: -1
+BGC_Rabbit_R08
+  rotate: true
+  xy: 1605, 650
+  size: 146, 199
+  orig: 146, 199
+  offset: 0, 0
+  index: -1
+BG_FrontFlower_L
+  rotate: false
+  xy: 1028, 987
+  size: 355, 306
+  orig: 355, 306
+  offset: 0, 0
+  index: -1
+BG_FrontFlower_R
+  rotate: false
+  xy: 431, 1017
+  size: 414, 299
+  orig: 414, 299
+  offset: 0, 0
+  index: -1
+BG_Rabbit_L01
+  rotate: false
+  xy: 592, 382
+  size: 190, 205
+  orig: 190, 205
+  offset: 0, 0
+  index: -1
+BG_Rabbit_L04
+  rotate: false
+  xy: 783, 383
+  size: 176, 221
+  orig: 176, 221
+  offset: 0, 0
+  index: -1
+BG_Rabbit_R02
+  rotate: true
+  xy: 1219, 615
+  size: 195, 193
+  orig: 195, 193
+  offset: 0, 0
+  index: -1
+BG_Rabbit_R04
+  rotate: false
+  xy: 1028, 812
+  size: 197, 174
+  orig: 197, 174
+  offset: 0, 0
+  index: -1
+BG_Rabbit_R05
+  rotate: false
+  xy: 1337, 411
+  size: 170, 150
+  orig: 170, 150
+  offset: 0, 0
+  index: -1
+BG_Rabbit_R06
+  rotate: true
+  xy: 1595, 491
+  size: 158, 179
+  orig: 158, 179
+  offset: 0, 0
+  index: -1
+CHC_Backhair02
+  rotate: false
+  xy: 975, 596
+  size: 130, 215
+  orig: 130, 215
+  offset: 0, 0
+  index: -1
+CHC_Backhair02_L
+  rotate: false
+  xy: 1874, 1807
+  size: 173, 240
+  orig: 173, 240
+  offset: 0, 0
+  index: -1
+CHC_Backhair03_R
+  rotate: false
+  xy: 1, 485
+  size: 349, 404
+  orig: 349, 404
+  offset: 0, 0
+  index: -1
+CHC_Bangs02_L
+  rotate: false
+  xy: 1031, 95
+  size: 113, 149
+  orig: 113, 149
+  offset: 0, 0
+  index: -1
+CHC_Bangs02_R
+  rotate: false
+  xy: 1106, 616
+  size: 112, 195
+  orig: 112, 195
+  offset: 0, 0
+  index: -1
+CHC_Bangs03_L
+  rotate: false
+  xy: 756, 214
+  size: 116, 167
+  orig: 116, 167
+  offset: 0, 0
+  index: -1
+CHC_Bangs03_R
+  rotate: false
+  xy: 1944, 1557
+  size: 94, 141
+  orig: 94, 141
+  offset: 0, 0
+  index: -1
+CHC_Body
+  rotate: false
+  xy: 1, 82
+  size: 309, 402
+  orig: 309, 402
+  offset: 0, 0
+  index: -1
+CHC_CH_ForeArm_L01
+  rotate: true
+  xy: 1868, 549
+  size: 117, 115
+  orig: 117, 115
+  offset: 0, 0
+  index: -1
+CHC_Face
+  rotate: true
+  xy: 960, 395
+  size: 200, 194
+  orig: 200, 194
+  offset: 0, 0
+  index: -1
+CHC_Skirt_L
+  rotate: false
+  xy: 351, 402
+  size: 240, 186
+  orig: 240, 186
+  offset: 0, 0
+  index: -1
+CHC_Skirt_R
+  rotate: false
+  xy: 528, 198
+  size: 227, 183
+  orig: 227, 183
+  offset: 0, 0
+  index: -1
+CHC_UpperArm_L
+  rotate: false
+  xy: 1006, 245
+  size: 127, 149
+  orig: 127, 149
+  offset: 0, 0
+  index: -1
+CH_Bag
+  rotate: false
+  xy: 912, 66
+  size: 118, 156
+  orig: 118, 156
+  offset: 0, 0
+  index: -1
+CH_BagStrap01
+  rotate: true
+  xy: 1611, 797
+  size: 180, 217
+  orig: 180, 217
+  offset: 0, 0
+  index: -1
+CH_BagStrap02
+  rotate: false
+  xy: 1775, 519
+  size: 92, 130
+  orig: 92, 130
+  offset: 0, 0
+  index: -1
+CH_Ear_L
+  rotate: false
+  xy: 1828, 1445
+  size: 115, 249
+  orig: 115, 249
+  offset: 0, 0
+  index: -1
+CH_Feet01_L
+  rotate: false
+  xy: 1841, 991
+  size: 171, 218
+  orig: 171, 218
+  offset: 0, 0
+  index: -1
+CH_Feet01_R
+  rotate: true
+  xy: 782, 812
+  size: 155, 238
+  orig: 155, 238
+  offset: 0, 0
+  index: -1
+CH_ForeArm_R02
+  rotate: false
+  xy: 600, 588
+  size: 179, 251
+  orig: 179, 251
+  offset: 0, 0
+  index: -1
+CH_Hammer01
+  rotate: false
+  xy: 1028, 1567
+  size: 406, 480
+  orig: 406, 480
+  offset: 0, 0
+  index: -1
+CH_Hand_R
+  rotate: true
+  xy: 1413, 691
+  size: 198, 191
+  orig: 198, 191
+  offset: 0, 0
+  index: -1
+CH_UpperArm_R
+  rotate: false
+  xy: 311, 178
+  size: 216, 223
+  orig: 216, 223
+  offset: 0, 0
+  index: -1
+EF_Bubble_01
+  rotate: true
+  xy: 1805, 667
+  size: 129, 112
+  orig: 129, 112
+  offset: 0, 0
+  index: -1
+EF_Bubble_02
+  rotate: false
+  xy: 1155, 416
+  size: 181, 198
+  orig: 181, 198
+  offset: 0, 0
+  index: -1
+EF_Bubble_03
+  rotate: true
+  xy: 1617, 978
+  size: 214, 223
+  orig: 214, 223
+  offset: 0, 0
+  index: -1
+EF_Bubble_05
+  rotate: true
+  xy: 1435, 1416
+  size: 278, 392
+  orig: 278, 392
+  offset: 0, 0
+  index: -1
+EF_Bubble_07
+  rotate: true
+  xy: 1028, 1294
+  size: 272, 394
+  orig: 272, 394
+  offset: 0, 0
+  index: -1
+EF_Dust_01
+  rotate: false
+  xy: 1874, 1699
+  size: 168, 107
+  orig: 168, 107
+  offset: 0, 0
+  index: -1
+EF_Dust_02
+  rotate: false
+  xy: 1413, 562
+  size: 181, 128
+  orig: 181, 128
+  offset: 0, 0
+  index: -1
+EF_Dust_04
+  rotate: true
+  xy: 873, 223
+  size: 159, 132
+  orig: 159, 132
+  offset: 0, 0
+  index: -1
+EF_Dust_06
+  rotate: true
+  xy: 1384, 890
+  size: 137, 226
+  orig: 137, 226
+  offset: 0, 0
+  index: -1
+EF_Dust_07
+  rotate: false
+  xy: 1435, 1695
+  size: 438, 352
+  orig: 438, 352
+  offset: 0, 0
+  index: -1
+EF_Dust_08
+  rotate: true
+  xy: 1423, 1260
+  size: 155, 249
+  orig: 155, 249
+  offset: 0, 0
+  index: -1
+EF_Dust_12
+  rotate: true
+  xy: 431, 840
+  size: 176, 350
+  orig: 176, 350
+  offset: 0, 0
+  index: -1
+EF_Petal_04
+  rotate: false
+  xy: 780, 605
+  size: 194, 206
+  orig: 194, 206
+  offset: 0, 0
+  index: -1
+EF_Petal_07
+  rotate: false
+  xy: 540, 3
+  size: 216, 194
+  orig: 216, 194
+  offset: 0, 0
+  index: -1
+EF_Petal_08
+  rotate: false
+  xy: 846, 968
+  size: 181, 348
+  orig: 181, 348
+  offset: 0, 0
+  index: -1
+eff_sun
+  rotate: false
+  xy: 1384, 1028
+  size: 232, 231
+  orig: 232, 231
+  offset: 0, 0
+  index: -1
+sunlight_circle_flare
+  rotate: false
+  xy: 1, 4
+  size: 77, 77
+  orig: 77, 77
+  offset: 0, 0
+  index: -1

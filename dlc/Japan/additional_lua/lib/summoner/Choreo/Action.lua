@@ -134,8 +134,10 @@ function _M.preregisterChances(dispatcher, actions)
                 end)
                 _M.preregisterChances(dispatcher, item.actions)   -- ネストした Chance も
             end
-        elseif _M.isAction(item) and item.actionName == 'IfUseCount' then
-            _M.preregisterChances(dispatcher, item.actions)       -- 回数条件の中の Chance も
+        elseif _M.isAction(item) and (item.actionName == 'IfUseCount' or item.actionName == 'IfSubTankCount') then
+            _M.preregisterChances(dispatcher, item.actions)       -- 回数・個数の条件の中の Chance も
+        elseif _M.isAction(item) and item.actionName == 'BreakSubTank' then
+            _M.preregisterChances(dispatcher, item.onBreak)       -- 壊れたときの Action 列の中の Chance も
         end
     end
 end

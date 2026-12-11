@@ -30,7 +30,7 @@
 --    funnelLaser 24f / funnelAttack 54f に runScript-funnelStateEnd、funnelDead 0f に runScript-onDestroyfunnel。
 --    これらの event.unit はファンネル自身（親の uniqueID を継承するのでボスの Lua に届く）。
 -- ⚠ 当たり判定: レーザーは着弾オービット hitAnim（laserHit 1f〜 に DAMAGEAREA）が laserSkill で当たる
---    （1斉射につき1発。damageRateOffset はその時点のファンネル数）。サーベルはファンネル自身の
+--    （1斉射につき1発。damageRateOffset は laserRate、省略時はその時点のファンネル数）。サーベルはファンネル自身の
 --    funnelAttack（28〜52f に DAMAGEAREA）が saberSkill で当たる。funnelIdle / funnelLaser には当たり判定が無い。
 -- ⚠ laserSkill / saberSkill は弾に直接設定する効果スロット番号。YAML の skills にその番号（既定 2 / 7）の
 --    効果を定義すること（未定義の番号では弾の ActiveSkill が空になり、スキルの倍率・属性が乗らない）。
@@ -69,6 +69,7 @@
 --   laserAnim   string        レーザー攻撃アニメ（既定 "funnelLaser"）
 --   hitAnim     string        レーザー着弾オービットのアニメ（既定 "laserHit"）
 --   laserSkill  number|false  着弾オービットの ActiveSkill（既定 2。false で設定しない＝ボスの値を引き継ぐ）
+--   laserRate   number        着弾オービットの damageRateOffset（既定 nil＝その時点のファンネル数。数値ならその値で固定）
 --   saberAnim   string        サーベル攻撃アニメ（既定 "funnelAttack"）
 --   saberSkill  number|false  サーベル時にファンネルへ設定する ActiveSkill
 --                             （既定 7。false で設定しない＝召喚時のボスの値のまま）
@@ -87,11 +88,15 @@
 --   XtfFunnelSummon{}            召喚（start 前・XtfFunnel 未搭載・max 到達時・ボス退場後は何もしない）
 --   XtfFunnelAttack{ "saber" }   一斉攻撃（"laser" / "saber"。kind = でも可。省略時は saberMode で決める）。
 --                                それ以外の文字列はボス定義の読み込み時（Action の構築時）に assert で止まる
+--   XtfFunnelRetreat{}           全機撤退（一覧の全機を寿命切れと同じ形で deadAnim にして消す。
+--                                0機・start 前・XtfFunnel 未搭載なら何もしない）。Summon / Attack と同じく全端末で走る文脈から呼ぶ
 --
 -- @example
 --     boss:add(XtfFunnel{})
 --     boss:add(XtfFunnel{ saberMode = "attack", summonMode = "shield", auto = { summon = 49 } })
 --     boss:add(Smash{ sets = { { 1 } }, onUse = { [1] = { XtfFunnelAttack{ "saber" } } } })
+--     boss:add(XtfFunnel{ laserRate = 1 })                             -- 着弾は機数にかかわらず1倍
+--     boss:add(Mode{ initial = "shield", states = { attack = { onEnter = { XtfFunnelRetreat{} } } } })  -- 攻撃モードで全機撤退
 ------
 local _NAME = 'summoner.Choreo.Components.XtfFunnel'
 local _G = _G
@@ -297,6 +302,7 @@ function makeXtfFunnel(config)
     local laserAnim = setting('laserAnim', config.laserAnim, 'funnelLaser', 'string')
     local hitAnim = setting('hitAnim', config.hitAnim, 'laserHit', 'string')
     local laserSkill = optional('laserSkill', config.laserSkill, 2, 'number')
+    local laserRate = setting('laserRate', config.laserRate, nil, 'number')
     local saberAnim = setting('saberAnim', config.saberAnim, 'funnelAttack', 'string')
     local saberSkill = optional('saberSkill', config.saberSkill, 7, 'number')
     local saberSpread = optional('saberSpread', config.saberSpread, 200, 'number')
@@ -423,6 +429,25 @@ function makeXtfFunnel(config)
         end
     end
 
+    -- 全機撤退: 一覧の全機を寿命切れと同じ形（finish）で消す。C++ 側で消滅処理に入った機は外すだけで触らない
+    local function retreat(self)
+        local funnels = self._xtfFunnels
+        if funnels == nil then
+            return
+        end
+        local list = snapshot(funnels)
+        for i = 1, #list do
+            local e = list[i]
+            if not e.done then
+                if endedByEngine(e) then
+                    drop(funnels, e)
+                else
+                    finish(self, e)
+                end
+            end
+        end
+    end
+
     -- レーザーの着弾: 1斉射につき1発だけ、1フレーム目に決めた相手の照準点に着弾オービットを置く
     local function laserHit(self, orbit)
         local funnels = self._xtfFunnels
@@ -445,7 +470,7 @@ function makeXtfFunnel(config)
             return
         end
         hit:setPosition(aimPoint(t))
-        hit:setDamageRateOffset(#funnels)
+        hit:setDamageRateOffset(laserRate or #funnels)
         if laserSkill ~= false then
             hit:setActiveSkill(laserSkill)       -- false なら生成時（この時点）のボスの値を引き継ぐ
         end
@@ -632,12 +657,15 @@ function makeXtfFunnel(config)
         self:broadcast(CHANNEL, code)
     end
 
-    -- Action（XtfFunnelSummon / XtfFunnelAttack）の呼び出し口
+    -- Action（XtfFunnelSummon / XtfFunnelAttack / XtfFunnelRetreat）の呼び出し口
     component.xtfFunnelSummon = function(self)
         summon(self)
     end
     component.xtfFunnelAttack = function(self, kind)
         attack(self, kind)
+    end
+    component.xtfFunnelRetreat = function(self)
+        retreat(self)
     end
 
     function component.initialize(dispatcher)
@@ -675,6 +703,17 @@ XtfFunnel.Summon = Action.define('XtfFunnelSummon', function(a, d, e)
         return
     end
     d:xtfFunnelSummon()
+end)
+
+------
+-- XtfFunnelRetreat Action: 全ファンネルを撤退させる（一覧の全機を deadAnim で消す）
+-- XtfFunnel 未搭載・start 前は何もしない。決定的な処理なので同期しない（全端末で走る文脈から呼ぶ）。
+------
+XtfFunnel.Retreat = Action.define('XtfFunnelRetreat', function(a, d, e)
+    if d._xtfFunnels == nil then
+        return
+    end
+    d:xtfFunnelRetreat()
 end)
 
 ------

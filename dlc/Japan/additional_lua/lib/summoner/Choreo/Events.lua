@@ -30,6 +30,14 @@ _M.OnDrop = 'dead'
 _M.OnEnterTimeline = 'run'
 _M.OnTimeline = 'run'
 
+-- Quest Lua 用（QuestEventDispatcher）。アプリが名前で呼ぶ Quest Lua の関数に対応する。
+_M.OnQuestInit = 'quest_init'       -- Quest Lua の読み込み直後（バトルごとに 1 回）
+_M.OnQuestWaveRun = 'waveRun'       -- waveRun の呼び出しごと（開始を保留している間は毎フレーム来る）
+_M.OnQuestWave = 'waveRun@first'    -- Wave の開始（その Wave で最初に先へ進む waveRun の 1 回だけ）
+_M.OnQuestUpdate = 'quest_update'
+_M.OnQuestDead = 'deadUnit'
+_M.OnQuestWaveEnd = 'waveEnd'
+
 -- コミット系: prevent されずに完走した発火のみ（UnitEventDispatcher.COMMIT_SUFFIX と同期）。
 -- Attack/Smash(Selector) の二段発火では pass1(抽選) を除外し、行動が成立する発火だけ受ける。
 _M.OnAttackCommit = 'takeAttack@commit'

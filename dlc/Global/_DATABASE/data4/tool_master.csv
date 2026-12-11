@@ -30,6 +30,7 @@ id,name,description,type,effect1,effect1_type,effect2,effect2_type,start_at,end_
 110030037,Pumpkin Cookies,Restore 30% of maximum Energy. Good Until: 11/30 23:59(PST),1,30,1,0,0,2023-10-19 18:00:00-08:00,2023-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110030038,Pumpkin Cookies,Restore 30% of maximum Energy. Good Until: 11/30 23:59(PST),1,30,1,0,0,2024-10-01 04:00:00-08:00,2024-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110030039,Pumpkin Cookies,Restore 30% of maximum Energy. Good Until: 11/30 23:59(PST),1,30,1,0,0,2025-10-29 04:00:00-08:00,2025-11-30 23:59:59-08:00,0,2,9999,70050,0,0,0,0
+110030040,Pumpkin Cookies,Restore 30% of maximum Energy.,1,30,1,0,0,2026-12-10 04:00:00-08:00,2027-01-31 23:59:59-08:00,0,2,9999,70050,0,0,0,0
 110030041,Limited: S Potion,Restore 30% of maximum Energy. Good Until: 1/31 23:59(PST),1,30,1,0,0,2019-11-04 19:00:00-08:00,2020-01-31 22:59:59-08:00,0,2,9999,70010,0,0,0,0
 110030042,Limited: S Potion,Restore 30% of maximum Energy. Good Until: 12/31 23:59(PST),1,30,1,0,0,2019-11-04 19:00:00-08:00,2019-12-31 22:59:59-08:00,0,2,9999,70010,0,0,0,0
 110030043,Limited: S Potion,Restore 30% of maximum Energy. Good Until: 2/29 23:59(PST),1,30,1,0,0,2020-01-23 18:00:00-08:00,2020-02-29 23:59:59-08:00,0,2,9999,70010,0,0,0,0
@@ -389,3 +390,4 @@ Equip Summon",5,1,1,0,0,2024-01-27 04:00:00-08:00,2024-03-27 17:59:59-08:00,1,5,
 510001213,★4+ Equip Summon Ticket,A ticket for a ★4+ Equip Ticket Summon,5,1,1,0,0,2026-11-11 00:00:00-08:00,2026-11-27 23:59:59-08:00,1,5,9999,10200,0,0,0,0
 510001214,Crossover Summon Ticket #2,A ticket for Re:ZERO Crossover Summon,5,1,1,0,0,2026-11-17 04:00:00-08:00,2026-12-31 17:59:59-08:00,1,5,9999,10281,0,0,0,0
 510001215,Crossover Equip Summon Ticket #2,A ticket for Re:ZERO Crossover Equip Summon,5,1,1,0,0,2026-11-17 04:00:00-08:00,2026-12-31 17:59:59-08:00,1,5,9999,10280,0,0,0,0
+510001218,★4+ Equip Summon Ticket,A ticket for a ★4+ Equip Ticket Summon,5,1,1,0,0,2026-12-11 00:00:00-08:00,2026-12-27 23:59:59-08:00,1,5,9999,10200,0,0,0,0

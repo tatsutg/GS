@@ -7,12 +7,26 @@
 -- @example
 --     AttachBuff{ ..., target = Targeting{ side="player", pick="lowestHP" } }
 --     GainSP{ value = 300, target = Targeting{ side="player", pick="leader" } }
+--     SetHP{ target = Targeting{ side="enemy", pick="byEnemyID", enemyID = 2064571 }, value = 0 }   -- 召喚した設置兵器を壊す
 --     FixedDamage{ rate = 1, target = Targeting{ side="player", pick="leftmost" } }   -- 一番左のユニットを倒す
 --     AttachBuff{ ..., target = Targeting{ pick="hit" }, weight = 100 }                -- OnHit の中で、当たった相手に付ける
+--
+-- pick="byEnemyID": その side のチームで、敵 ID（getEnemyID）が enemyID の最初のユニット（SpawnEnemy・Minions と同じ ID）。
+--   出典: enemy/2064570.lua ほか ツァイバーZ の pileCheck（HP のトリガーでグラーシーザを setHP(0)）。
+-- pick="held" / "notHeld": Hold（掴み）で掴んでいる相手の列／その side の生きている相手のうち掴んでいない相手の列（枠の順）。
+--   掴んでいないときは held が空・notHeld が全員。出典: グロイツ（enemy/2004346.lua ほか）の targetList（holdStart で掴む相手）。
+-- pick="random": その side の生きている相手からランダムに 1 体（summoner.Random.sample）。
+--   乱数なので、ホストが決めて配る部品（HoldStart・Grab の target）で使う。各端末で解決する Action に書くと端末ごとに違う相手になる。
+--   出典: unit/500841013.lua（巨大シーリア）の tryGlab（味方からランダムに 1 体を掴む）。
+-- highestSP / highestHP / lowestHP のオプション:
+--   absolute = true : HP を割合（getHP / getCalcHPMAX）でなく値（getHP）で比べる（出典: enemy/2004346.lua の checkTarget＝今の HP が一番高い味方）
+--   ties = true     : 同じ値の相手を全員、列で返す（既定は枠の小さい 1 体。出典: unit/501771313.lua の checkTarget＝奥義ゲージ最大の全員）
 ------
 local _NAME = 'summoner.Choreo.Targeting'
 local _M = {}
 local _G = _G
+
+local Random = require('summoner.Random')
 
 _M.MAX_INDEX = 7   -- チーム枠 0..7
 
@@ -61,6 +75,12 @@ function meta:resolve(dispatcher, event)
         --    死亡前の実体へのメソッド呼び出しが安全とは限らないので getIndex は pcall で包む。
         local t = dispatcher.unit:getHateTarget()
         if t == nil or t == false then
+            -- engine のマークが外れている間（ボスの攻撃で相手の HP が 0 以下になった直後など。HateTarget が付け直すまで）は、
+            -- HateTarget が決めた1位の枠で代用する
+            local top = dispatcher._hateTargetIndex
+            if top ~= nil and top >= 0 then
+                return megast.Battle:getInstance():getTeam(true):getTeamUnit(top)
+            end
             return nil
         end
         local ok, idx = pcall(t.getIndex, t)
@@ -70,15 +90,53 @@ function meta:resolve(dispatcher, event)
         return megast.Battle:getInstance():getTeam(true):getTeamUnit(idx)
     end
 
+    if pick == 'hateTargets' then
+        -- HateTarget のターゲット全員（count で上位 N 体にしたとき）。1位を先頭に、残りは枠の順。戦闘不能の枠は除く。
+        -- HateTarget を宣言していない・まだ決まっていないときは空の列。
+        local set = dispatcher._hateTargetSet
+        local list = {}
+        if set == nil then return list end
+        local team = megast.Battle:getInstance():getTeam(true)
+        local top = dispatcher._hateTargetIndex
+        if top ~= nil and top >= 0 and set[top] then
+            local u = team:getTeamUnit(top)
+            if u ~= nil then list[#list + 1] = u end
+        end
+        for i = 0, _M.MAX_INDEX do
+            if set[i] and i ~= top then
+                local u = team:getTeamUnit(i)
+                if u ~= nil then list[#list + 1] = u end
+            end
+        end
+        return list
+    end
+
     local team = teamOf(self.side or 'player')
 
-    if pick == 'all' then
+    -- Hold で掴んでいる相手（held）・掴んでいない生きている相手（notHeld）。dispatcher._holdTargets は 枠番号 => true
+    if pick == 'held' or pick == 'notHeld' then
+        local held = dispatcher._holdTargets or {}
+        local want = (pick == 'held')
+        local list = {}
+        for i = 0, _M.MAX_INDEX do
+            local u = team:getTeamUnit(i)
+            if u ~= nil and (held[i] == true) == want then
+                list[#list + 1] = u
+            end
+        end
+        return list
+    end
+
+    if pick == 'all' or pick == 'random' then
         local list = {}
         for i = 0, _M.MAX_INDEX do
             local u = team:getTeamUnit(i)
             if u ~= nil then
                 table.insert(list, u)
             end
+        end
+        if pick == 'random' then
+            return Random.sample(list)
         end
         return list
     end
@@ -87,6 +145,16 @@ function meta:resolve(dispatcher, event)
         for i = 0, _M.MAX_INDEX do
             local u = team:getTeamUnit(i)
             if u ~= nil and u:getBaseID3() == self.baseID then
+                return u
+            end
+        end
+        return nil
+    end
+
+    if pick == 'byEnemyID' then
+        for i = 0, _M.MAX_INDEX do
+            local u = team:getTeamUnit(i)
+            if u ~= nil and u.getEnemyID ~= nil and u:getEnemyID() == self.enemyID then
                 return u
             end
         end
@@ -134,18 +202,33 @@ function meta:resolve(dispatcher, event)
         return first
     end
 
-    -- lowestHP / highestHP
-    local best, bestRate = nil, nil
+    -- 奥義ゲージ（getBurstPoint）が最大の生存ユニット。同じ値なら index の小さい方。
+    -- 出典: enemy/2004342.lua（大炎被験体γ－２）ほかの checkTarget（掴む相手＝奥義ゲージが高い者）
+    -- highestSP（奥義ゲージ）・lowestHP / highestHP（HP の割合。absolute なら値）。
+    -- 同じ値なら index の小さい方。ties なら同じ値の全員を列で返す。
+    local lower = (pick == 'lowestHP')
+    local higher = (pick == 'highestHP' or pick == 'highestSP')
+    local best, bestScore, all = nil, nil, {}
     for i = 0, _M.MAX_INDEX do
         local u = team:getTeamUnit(i)
         if u ~= nil then
-            local rate = u:getHP() / u:getCalcHPMAX()
-            if bestRate == nil
-                or (pick == 'lowestHP' and rate < bestRate)
-                or (pick == 'highestHP' and rate > bestRate) then
-                best, bestRate = u, rate
+            local s
+            if pick == 'highestSP' then
+                s = u:getBurstPoint()
+            elseif self.absolute then
+                s = u:getHP()
+            else
+                s = u:getHP() / u:getCalcHPMAX()
+            end
+            if bestScore == nil or (lower and s < bestScore) or (higher and s > bestScore) then
+                best, bestScore, all = u, s, { u }
+            elseif s == bestScore then
+                all[#all + 1] = u
             end
         end
+    end
+    if self.ties then
+        return all
     end
     return best
 end

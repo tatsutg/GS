@@ -41,6 +41,10 @@ function class:start(event)
     self.skill2FLG = false
     self:setBuffBoxList()
     self.maxBP = 300
+    ---蘇生時もstartが走るため属性を水に戻す（アイコンと通常攻撃はHPバー・スキル生成後のupdateで更新）
+    event.unit:setElementType(self.num)
+    self.elementIconRefresh = true
+    event.unit:setSuperArtsCutInBorder(self.num,self.num);
     self:execAddBuff(event.unit,self.BUFF_BOX_LIST[self.num])
     megast.Battle:getInstance():updateConditionView();
     return 1
@@ -58,6 +62,13 @@ end
 -- update
 ---------------------------------------------------------------------------------
 function class:update(event)
+    if self.elementIconRefresh then
+        self.elementIconRefresh = false
+        event.unit:updateElementIcon(self.num)
+        if event.unit:getNormalSkill() ~= nil then
+            event.unit:getNormalSkill():setElementType(self.num);
+        end
+    end
     if self.skill2FLG then
         self.skill2FLG = false
         ---奥義の時に服変更

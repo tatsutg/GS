@@ -4034,6 +4034,15 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         ---瀕死時回復（効果タイプ181・182）の発動HP・回数は付与成功時（isSuccessfulCondition）に設定する
         return value;
     end
+    if script_id == 549 then
+        ---value1: 何回目の発動から付与するか / value4: 発動判定用（0:判定無し 1:物理 2:魔法 3:クリティカル）
+        ---回数はスキルの使用回数で見るので、当たる前に行動不能で中断された発動も数える（使用回数は発動の1秒後に加算される）
+        local skill = getAncestorUnit(caster):getActiveBattleSkill();
+        if skill ~= nil and skill:getUseCount() >= value1 then
+            return value;
+        end
+        return 0;
+    end
 
     if script_id == 545 then
         ---全ステータスアップ専用（392の複製）。392との違いは以下の2点のみ
@@ -6725,6 +6734,25 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         end
         return value;
     end
+    if script_id == 550 then
+        ---付与する相手が主人公状態のときだけ付ける（主人公状態は1チームに1体）。付いた後に主人公状態でなくなっても外さない（id_550 は素通し）
+        ---即時の効果（奥義ゲージUP など）にも使える。主人公状態の相手がいなければ何も起きない
+        ---value1: 使用者の属性（0:判定なし 1〜5:その属性。副属性でも当てはまる 6:無属性）
+        if target == nil or target.getIsProtagonistMode == nil or not target:getIsProtagonistMode() then
+            return 0;
+        end
+        if value1 ~= 0 then
+            if caster == nil then
+                return 0;
+            end
+            local isMatch
+            if value1 == 6 then isMatch = caster:getElementType() == 0 else isMatch = caster:hasElement(value1) end
+            if not isMatch then
+                return 0;
+            end
+        end
+        return value;
+    end
     if script_id == 601 then
 		-- 上位状態異常、毒
         local cond = target:getTeamUnitCondition():findConditionWithType(condition:getConditionTypeAsInt());
@@ -6877,6 +6905,34 @@ end
 ---  value1..5 : 無効化アビリティ側の script_value_1..5
 ---  dataTarget: バフ自身が持っている skill_effect の target（C++ が渡す。古いアプリでは nil）
 ---              クラフト装備の効果はユーザーデータから来るので SkillDBID が 0 やマスタに無い値のことがあり、マスタからは引けない
+---【仮】装備ロック(180)。findConditionValueWithSkill 経由で装備(skill)ごとに呼ばれ、非0ならその装備をロックする
+---  value1: 0=全装備 / 1=装備枠(value2=枠番号・1始まり) / 2=装備タイプ(value2=1攻撃 2魔法 3防御 4回復 5補助) / 3=装備ID(value2=基礎ID)
+function id_546(unit,other,condition,value,value1,value2,value3,value4,value5,skill)
+    if skill == nil or skill:getBattleItem() == nil then
+        return 0;
+    end
+    if value1 == 0 then
+        return 1;
+    end
+    if value1 == 1 and skill:getIndex() + 1 == value2 then
+        return 1;
+    end
+    if value1 == 2 and skill:getBattleItem():getItemTypeAsInt() == value2 then
+        return 1;
+    end
+    if value1 == 3 then
+        local item = skill:getBattleItem()
+        -- クラフト装備は基礎IDを持たない（値が入らない）ので装備ID指定の対象外。getIsCraft の無い古いアプリでは従来どおり
+        if item.getIsCraft ~= nil and item:getIsCraft() then
+            return 0;
+        end
+        if item:getBaseItemNo() == value2 then
+            return 1;
+        end
+    end
+    return 0;
+end
+
 function isConditionBlock(script_id,holder,target,condition,value1,value2,value3,value4,value5,dataTarget)
     if condition == nil or target == nil then
         return 0;
@@ -14682,26 +14738,8 @@ function id_492(unit,other,condition,value,value1,value2,value3,value4,value5)
 end
 
 function id_493(unit,other,condition,value,value1,value2,value3,value4,value5)
-    local ancestorUnit = getAncestorUnit(unit)
-    local ancestorOther = getAncestorUnit(other)
-    if value1 == 0 then
-        if sharesElement(ancestorUnit, ancestorOther) then
-            return 0;
-        end
-    elseif value1 == 1 then
-        if not sharesElement(ancestorUnit, ancestorOther) then
-            return 0;
-        end
-    elseif value1 == 2 then
-        if ancestorUnit:getRaceType() == ancestorOther:getRaceType()then
-            return 0;
-        end
-    elseif value1 == 3 then
-        if ancestorUnit:getRaceType() ~= ancestorOther:getRaceType()then
-            return 0;
-        end
-    end
-
+    ---value1（使用者と付与先の属性・種族の条件）は付与時（addCondition）に判定する
+    ---ここの other は攻撃の相手で使用者ではないので、ここでは比べない
     if value2 ~= 0 then
         return moveType(unit,value,value2);
     elseif value3 ~= 0 then
@@ -14734,6 +14772,7 @@ function id_493(unit,other,condition,value,value1,value2,value3,value4,value5)
             end
         end
     end
+    return value;
 end
 
 function id_494(unit,other,condition,value,value1,value2,value3,value4,value5)
@@ -15519,6 +15558,11 @@ function id_548(unit,other,condition,value,value1,value2,value3,value4,value5)
     return value;
 end
 
+--value1 回目の発動から付与する（回数は付与判定側で確定済み）。value4で攻撃タイプ判定（0:判定無し/1:物理/2:魔法/3:クリティカル）
+function id_549(unit,other,condition,value,value1,value2,value3,value4,value5)
+    return moveType(unit,value,value4);
+end
+
 -- 毒
 function id_601(unit,other,condition,value,value1,value2,value3)
     if value1 > 0 and value2 > 0 then
@@ -15573,6 +15617,20 @@ function id_273(unit,other,condition,value,value1,value2,value3)
     end
 
     return 0;
+end
+
+--付与時に主人公状態の相手だけに絞る（判定は付与側）。付いた後は主人公状態でなくなっても効く
+function id_550(unit,other,condition,value,value1,value2,value3)
+    return value;
+end
+
+--自分に value1 の状態（効果タイプ）が付いている間だけ効く（効果時間中に付き直したらまた効く）。value2 で攻撃タイプ判定（0:判定無し/1:物理/2:魔法/3:クリティカル）
+--同じスキルに効果タイプ238の行（script 551・value1 と効果時間は同じ）を足すと、value1 の状態が無い間はこのバフのアイコンを隠す（updateCondition。value5 はアイコンを預けるのに使う）
+function id_551(unit,other,condition,value,value1,value2,value3)
+    if unit:getTeamUnitCondition():findConditionWithType(value1) == nil then
+        return 0;
+    end
+    return moveType(unit,value,value2);
 end
 
 ---特定の効果タイプ(238)の時に毎フレーム呼ばれます。
@@ -15951,6 +16009,32 @@ function updateCondition(unit, condition, type, dt, value, value1, value2, value
                     local cond = myTeamUnit:getTeamUnitCondition():findConditionWithID(condition:getValue1());
                     if cond ~= nil then
                         myTeamUnit:getTeamUnitCondition():removeCondition(cond);
+                    end
+                end
+            end
+            megast.Battle:getInstance():updateConditionView();
+        end
+    end
+
+    if condition:getScriptID() == 551 then
+        ---value1 の状態（効果タイプ）が無い間は、同じスキルで付いた script 551 のバフのアイコンを隠し、付き直したら戻す（効果は id_551 が同じ条件で絞る）
+        ---隠すときはバフの元のアイコンをバフの value5 に預ける。この行の value5 は今の表示（0:出す 1:隠す）
+        local unitCondition = unit:getTeamUnitCondition();
+        local hide = 0;
+        if unitCondition:findConditionWithType(value1) == nil then
+            hide = 1;
+        end
+        if hide ~= value5 then
+            condition:setValue5(hide);
+            local conditionSize = unitCondition:getAllConditionsSize();
+            for i = 0,(conditionSize - 1) do
+                local cond = unitCondition:getAllConditionsAt(i);
+                if cond ~= nil and cond:getConditionTypeAsInt() ~= 238 and cond:getScriptID() == 551 and cond:getID() == condition:getID() then
+                    if hide == 1 and cond:getThumbnailID() ~= 0 then
+                        cond:setValue5(cond:getThumbnailID());
+                        cond:setThumbnailID(0);
+                    elseif hide == 0 and cond:getThumbnailID() == 0 and cond:getValue5() ~= 0 then
+                        cond:setThumbnailID(cond:getValue5());
                     end
                 end
             end

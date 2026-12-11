@@ -5047,6 +5047,26 @@ _M.ENEMIES = {
         telop2 = "When your unit falls, replace them and fight!.",
         telop3 = "The reward changes depending on the rankings results."
     },
+    [600000070] = {
+        SKILL3_MESSAGE1 = "Boss' DMG taken UP",
+        START_MESSAGE1 = "Reflection, Arts gauge DOWN, & Lifesteal RES.",
+        START_MESSAGE2 = "Shield Killer, DMG taken DOWN",
+        START_MESSAGE3 = "Boss' DMG taken UP every time its Arts Final Apocalypse is activated",
+        mess1 = "Targeted by Boss!",
+        telop1 = "DMG from enemy increases when targeted.",
+        telop2 = "When your unit falls, replace them and fight!",
+        telop3 = "The reward changes with ranking results."
+    },
+    [600000071] = {
+        SKILL3_MESSAGE1 = "Boss' DMG taken UP",
+        START_MESSAGE1 = "Reflection, Arts gauge DOWN, & Lifesteal RES.",
+        START_MESSAGE2 = "Shield Killer, DMG taken DOWN",
+        START_MESSAGE3 = "Boss' DMG taken UP every time its Arts Final Apocalypse is activated",
+        mess1 = "Targeted by Boss!",
+        telop1 = "DMG from enemy increases when targeted.",
+        telop2 = "When your unit falls, replace them and fight!",
+        telop3 = "The reward changes with ranking results."
+    },
     [600000074] = {
         START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
         START_MESSAGE2 = "DMG to the highest MAX HP UP",
@@ -8662,6 +8682,61 @@ _M.ENEMIES = {
         START_MESSAGE1 = "Reflection & Arts gauge DOWN resistance",
         START_MESSAGE2 = "DMG taken DOWN except Water DMG"
     },
+    [2063970] = {
+        HP40_MESSAGE1 = "Arts gauge filling speed & Magic resistance UP",
+        HP40_MESSAGE2 = "Burn, Poison, & Blind resistance UP",
+        HP40_MESSAGE3 = "Physical resistance canceled",
+        HP70_MESSAGE1 = "Action speed & Physical resistance UP",
+        HP70_MESSAGE2 = "Burn, Poison, & Blind resistance UP",
+        START_MESSAGE1 = "The darkness will take your souls.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES."
+    },
+    [2063971] = {
+        BREAK0_MESSAGE1 = "Dark Coroc: I doubt you can do it.",
+        BREAK1_MESSAGE1 = "Dark Coroc: Defeat the bad ones.",
+        BREAK1_MESSAGE2 = "Party DEF UP",
+        BREAK2_MESSAGE1 = "Dark Coroc: Please defeat them.",
+        BREAK2_MESSAGE2 = "Party DEF UP significantly",
+        BREAK3_MESSAGE1 = "Dark Coroc: Help me, my friends.",
+        BREAK3_MESSAGE2 = "Party DEF UP significantly & CRI DMG UP",
+        BREAK4_MESSAGE1 = "Dark Coroc: Lend me strength! Unleash your potential!",
+        BREAK4_MESSAGE2 = "Party DEF & CRI DMG UP significantly ",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Arts gauge DOWN during Break",
+        START_MESSAGE3 = "Status UP for each Dark Coroc Breaks within 60s"
+    },
+    [2063975] = {
+        DBUFF_MESSAGE1 = "Poison resistance UP until afflicted with Burn, Poison, or Blind",
+        DBUFF_MESSAGE2 = "Burn resistance UP until afflicted with Burn, Poison, or Blind",
+        DBUFF_MESSAGE3 = "Blind resistance UP until afflicted with Burn, Poison, or Blind",
+        HP0_MESSAGE1 = "All shall perish!",
+        HP0_MESSAGE2 = "DMG reduces by % of DEF UP",
+        HP40_MESSAGE1 = "Arts gauge filling speed & Magic resistance UP",
+        HP40_MESSAGE2 = "Burn, Poison, & Blind resistance UP",
+        HP40_MESSAGE3 = "Physical resistance canceled",
+        HP40_MESSAGE4 = "DMG reduces by % of DEF UP",
+        HP70_MESSAGE1 = "Action speed & Physical resistance UP",
+        HP70_MESSAGE2 = "Burn, Poison, & Blind resistance UP",
+        HP70_MESSAGE3 = "DMG reduces by % of DEF UP",
+        START_MESSAGE1 = "The darkness will take your souls.",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "Periodically adds % DMG to Arts. Delayed by Burn, Poison, or Blind",
+        START_MESSAGE4 = "DMG reduces by % of DEF UP"
+    },
+    [2063976] = {
+        BREAK0_MESSAGE1 = "Dark Coroc: I doubt you can do it.",
+        BREAK1_MESSAGE1 = "Dark Coroc: Defeat the bad ones.",
+        BREAK1_MESSAGE2 = "Party DEF UP",
+        BREAK2_MESSAGE1 = "Dark Coroc: Please defeat them.",
+        BREAK2_MESSAGE2 = "Party DEF UP Significantly",
+        BREAK3_MESSAGE1 = "Dark Coroc: Help me, my friends.",
+        BREAK3_MESSAGE2 = "Party DEF UP Significantly & CRI DMG UP",
+        BREAK4_MESSAGE1 = "Dark Coroc: Lend me strength! Unleash your potential!",
+        BREAK4_MESSAGE2 = "Party DEF & CRI DMG UP Significantly ",
+        START_MESSAGE1 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE2 = "Arts gauge DOWN during Break",
+        START_MESSAGE3 = "Status UP for each Dark Coroc Breaks within 60s"
+    },
 
     [2061060] = {
         DEAD_MESSAGE1 = "That worked up quite a sweat.",
@@ -10483,7 +10558,7 @@ _M.ENEMIES = {
         CURSE_MESSAGE2 = "Targets the unit inflicts highest DMG when charging True Nightmare",
         HP20_MESSAGE1 = "The Titan activates Abyssal Blessing",
         HP20_MESSAGE2 = "DMG, action speed, Arts gauge filling speed, & CRI RES. UP",
-        HP20_MESSAGE3 = "Dark resistance UP",
+        HP20_MESSAGE3 = "Blind resistance UP",
         HP50_MESSAGE1 = "Evasion rate & Blind resistance UP",
         HP80_MESSAGE1 = "Physical & Blind resistance UP",
         LOSE_MESSAGE1 = "True Nightmare: Accuracy & CRI rate UP",

@@ -71,6 +71,7 @@ _M.Mode = require('summoner.Choreo.Components.Mode')          -- 名前付きサ
 _M.SetMode = _M.Mode.Set
 _M.OnStatus = require('summoner.Choreo.Components.OnStatus')  -- 状態異常になったら発火(エッジ)
 _M.PlayerStatus = require('summoner.Choreo.Components.PlayerStatus')  -- 相手側各ユニットの状態異常を監視(エッジ)
+_M.OnProtagonist = require('summoner.Choreo.Components.OnProtagonist')  -- 【MEGA_D-9982】相手側の主人公化中のユニットの有無を監視(エッジ)
 _M.OnTakeCritical = require('summoner.Choreo.Components.OnTakeCritical')  -- 被クリティカルで発火(takeDamageValue)
 _M.OnHit = require('summoner.Choreo.Components.OnHit')  -- 行動が相手に当たった時に発火(attackDamageValue。回避・無敵では発火しない)
 _M.Timeline = require('summoner.Choreo.Components.Timeline')  -- spine イベント連動
@@ -89,6 +90,8 @@ _M.Counter = require('summoner.Choreo.Components.Counter')    -- 共有カウン
 _M.Grow = require('summoner.Choreo.Components.Grow')          -- 時間・被弾で大きくなり状態異常で縮む（サイズ比例のバフ・最大で攻撃を差し替え。レキュオン）
 _M.Wave = require('summoner.Choreo.Components.Wave')          -- Wave 進行
 _M.Minions = require('summoner.Choreo.Components.Minions')    -- 雑魚の生存/撃破監視（バフ着脱・撃破カウント）
+_M.MinionIcons = require('summoner.Choreo.Components.MinionIcons')  -- 【MEGA_D-9989】場の雑魚の数を種類ごとにボスのアイコンで見せる（見た目だけ）
+_M.DauntBlock = require('summoner.Choreo.Components.DauntBlock')    -- 【MEGA_D-9989】プレイヤーのアビリティ「威圧」をこのボスのウェーブで効かせない（20 層 威圧返し）
 _M.Tests = require('summoner.Choreo.Components.Tests')        -- テスト/デバッグ出力
 _M.ExtraTimer = require('summoner.Choreo.Components.ExtraTimer')  -- engine タイマー（マネージャ + Action）
 _M.SkillFinishWatch = require('summoner.Choreo.Components.SkillFinishWatch')  -- スキル撃ち終わり(getUnitState)監視→onFinish
@@ -105,6 +108,7 @@ _M.SetSpineSPGain = _M.SpineSPGain.Set                             -- spine addS
 _M.SurviveClear = require('summoner.Choreo.Components.SurviveClear') -- 耐久クリア: 制限時間まで生存→クエストクリア
 _M.SuperRegen = require('summoner.Choreo.Components.SuperRegen')   -- 超回復: HPを常に基準値へ戻す（死なない）
 _M.ReviveFull = require('summoner.Choreo.Components.ReviveFull')   -- 不死＋全快: HP0で死なず最大HPへ戻す（バーは削れる）
+_M.NoAction = require('summoner.Choreo.Components.NoAction')       -- 自分からは行動しない（サンドバッグ）
 _M.OrdeusSkull = require('summoner.Choreo.Components.OrdeusSkull')  -- オルデウス種: 壊魂振動（ホーミング弾）
 _M.OrdeusDeathScene = require('summoner.Choreo.Components.OrdeusDeathScene')  -- オルデウス種: 滅魂宿世（全停止→掴み→Hit効果）
 _M.KindOrdeus = require('summoner.Choreo.Components.KindOrdeus')    -- オルデウス種プリセット（種の共有ギミック束ね）
@@ -126,6 +130,7 @@ _M.XtfLastAttack = require('summoner.Choreo.Components.XtfLastAttack')      -- C
 _M.KindEraser = require('summoner.Choreo.Components.KindEraser')            -- CODE XTF:ERASER 種プリセット（KindSeeker＋ERASER の値と最後の攻撃）
 _M.XtfFunnelSummon = _M.XtfFunnel.Summon                                    -- ファンネル召喚 Action
 _M.XtfFunnelAttack = _M.XtfFunnel.Attack                                    -- ファンネル一斉攻撃 Action
+_M.XtfFunnelRetreat = _M.XtfFunnel.Retreat                                  -- ファンネル全機撤退 Action
 _M.SetXtfColor = _M.XtfForm.SetColor                                      -- 属性色の切替 Action
 _M.XtfTransform = _M.XtfForm.Transform                                    -- 形態を変え、変形を終えてから actions（変形→奥義）
 _M.VirakazCharge = require('summoner.Choreo.Components.VirakazCharge')      -- ヴィラカーズ種: 力溜め（状態異常/ブレイクで解除）
@@ -134,30 +139,75 @@ _M.KindVirakaz = require('summoner.Choreo.Components.KindVirakaz')          -- �
 _M.Orbs = require('summoner.Choreo.Components.Orbs')                        -- 玉精種: 3つの玉（点灯数で効果を切替・skill2 で退場/復帰）
 _M.LightOrbs = _M.Orbs.Light                                                -- 玉を点灯
 _M.UnlightOrbs = _M.Orbs.Unlight                                            -- 玉を消灯
+_M.Grab = require('summoner.Choreo.Components.Grab')                        -- 掴み投げ（相手をボーンに合わせて持ち上げ、着弾のオービットで投げる）
+_M.Items = require('summoner.Choreo.Components.Items')                      -- 装備（開幕にセット・使うモーションの差し替え）
+_M.UseItem = _M.Items.Use                                                   -- 装備を使う
+_M.Absorb = require('summoner.Choreo.Components.Absorb')                    -- 吸収の技（1ヒットを固定値にして、その分回復）
+_M.Interval = require('summoner.Choreo.Components.Interval')                -- 画面に出ないタイマー（N 秒ごとに Action）
+_M.Lob = require('summoner.Choreo.Components.Lob')                          -- 投げ物（ボーンから放物線で弾を投げる。巨人の背中のゴブリン）
+_M.ThrowLob = _M.Lob.Throw                                                  -- 投げるモーションを流す（ホストが決めて配る）
+_M.OnAction = require('summoner.Choreo.Components.OnAction')                -- 行動のたびに（N 行動ごと）Action を実行（ホストだけ）
+_M.PhantasmLock = require('summoner.Choreo.Components.PhantasmLock')        -- 天魔帥ゼ＝レムナ: ファンタズム・ロック（味方を1体ずつロック・全員ロックで全滅）
+_M.LockTarget = _M.PhantasmLock.Lock                                        -- ロックする（ホストが相手を決めて配る）
+_M.ReleaseLocks = _M.PhantasmLock.Release                                   -- 全員のロックを解く
+_M.Down = require('summoner.Choreo.Components.Down')                        -- ダウン（状態異常でダウン時間を足し、伏せたアニメで過ごす）
+_M.AddDownTime = _M.Down.Add                                                -- ダウン時間を足す（ホストが足して配る）
+_M.TriggerWindow = require('summoner.Choreo.Components.TriggerWindow')      -- HPトリガーの奥義の窓（撃ち終わるまで被ダメージ・被ブレイク値 0）
+_M.OpenTriggerWindow = _M.TriggerWindow.Open                                -- 窓を開く（ブレイク中ならブレイク値を戻す）
+_M.TimeClock = require('summoner.Choreo.Components.TimeClock')              -- フォンギオン: 背後の時計（開幕に出し、tickEnd で針を進める・戻す）
+_M.PlayClock = _M.TimeClock.Play                                            -- 時計のアニメを流す（clockActionEnd で base に戻る）
+_M.SetClockDirection = _M.TimeClock.SetDirection                            -- 針の向き（1 進む・-1 戻る）
+_M.TimeStop = require('summoner.Choreo.Components.TimeStop')                -- フォンギオン: 時間停止（オービット・相手を止める・ひるみで取り消す）
+_M.ElementGuard = require('summoner.Choreo.Components.ElementGuard')        -- 有利な属性と無属性の技だけを通す（崩天神マールゼクス）
+_M.Vanish = require('summoner.Choreo.Components.Vanish')                    -- HP 0 で死亡の流れを止めてその場で退場（グラーシーザ）
+_M.Hold = require('summoner.Choreo.Components.Hold')                        -- 掴み（グロイツの刺す奥義・巨大シーリアの掴み。HoldStart で掴み、HoldEnd で放す）
+_M.HoldStart = _M.Hold.Start                                                -- 掴む相手を決めて掴む（ホストが決めて配る）
+_M.HoldEnd = _M.Hold.End                                                    -- 放す
+_M.OnInterrupt = require('summoner.Choreo.Components.OnInterrupt')          -- 行動が途中で止まったとき（怯み・行動不能・ブレイク・倒れた）に Action
+_M.RaceAttack = require('summoner.Choreo.Components.RaceAttack')            -- 一定時間ごとに、いちばんダメージを与えた種族の通常攻撃（巨大シーリア）
+_M.Lives = require('summoner.Choreo.Components.Lives')                      -- HP を何本かに分け、0 になったら次の本へ進む（魔導生壁イードの防衛 Lv）
+_M.LockOnMissile = require('summoner.Choreo.Components.LockOnMissile')      -- 照準のレーザー → 照準 → ホーミングのミサイル（魔導生壁イード）
+_M.ClearLockOns = _M.LockOnMissile.Clear                                    -- 照準とミサイルをすべて閉じる
+_M.ChaseFunnel = require('summoner.Choreo.Components.ChaseFunnel')          -- 被ダメージで、攻撃してきた相手を追うファンネル（魔導生壁イード）
 -- ExtraTimer の Action を直下にも展開
 _M.CreateExtraTimer = _M.ExtraTimer.Create
 _M.RemoveExtraTimer = _M.ExtraTimer.Remove
 _M.SetExtraTimerSpeed = _M.ExtraTimer.SetSpeed
+-- Quest Lua 用
+_M.QuestEventDispatcher = require('summoner.Choreo.QuestEventDispatcher')   -- Quest Lua の土台（アプリが呼ぶ関数を定義してリスナへ配る）
+_M.DamageRace = require('summoner.Choreo.Components.DamageRace')            -- ダメージレースの開始（Quest Lua 専用）
 
 -- Bootstrap の createUnitClass 等をそのまま引き継ぐ
 setmetatable(_M, {__index=Bootstrap})
 
 ------
 -- Unit クラスを生成し、Choreo の UnitEventDispatcher へ昇格させる
+-- initialize がクラスのリスナ表を作り直すので、After の待ちを進める処理（個体ごとの待ちだけを進める）を
+-- ここで update の先頭に1回だけ登録する
 ------
 function _M.createUnitClass(...)
     local dispatcher = Bootstrap.createUnitClass(...)
     _M.UnitEventDispatcher.initialize(dispatcher)
+    dispatcher:addEventListener(_M.Events.OnUpdate, _M.Actions.After.runQueue)
     return dispatcher
 end
 
 ------
 -- Enemy クラスを生成し、Choreo の UnitEventDispatcher へ昇格させる
+-- After の待ちを進める処理の登録は createUnitClass と同じ
 ------
 function _M.createEnemyClass(...)
     local dispatcher = Bootstrap.createEnemyClass(...)
     _M.UnitEventDispatcher.initialize(dispatcher)
+    dispatcher:addEventListener(_M.Events.OnUpdate, _M.Actions.After.runQueue)
     return dispatcher
+end
+
+------
+-- Quest Lua 用の dispatcher を生成する（quest:add(...) で組み立て、quest:publish() で公開する）
+------
+function _M.createQuestClass(param)
+    return _M.QuestEventDispatcher.create(param)
 end
 
 _G.package.loaded[_NAME] = _M

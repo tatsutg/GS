@@ -1350,6 +1350,8 @@ SCRIPT_ID[528] = buff()
     :switch(V2, { [0] = buff():addNever("v2=0は常に0") }, buff():addAttackMoveType(V2))
     :whenPositive(V1, buff():addAttackSkillSwitch(V1))
     :switch(V3, { [2] = buff():addEffectRemoveOnReset(), [3] = buff():addEffectRemoveOnReset() })
+-- v1回目の発動から付与（付与時にLuaで判定）。発動時は moveType(v4) のみ
+SCRIPT_ID[549] = SCRIPT_ID[322]
 -- 猛毒/猛炎: 生値＋v1×(経過t/v2)^2（v1,v2>0時のみ。それ以外は生値）
 SCRIPT_ID[601] = buff():whenPositive(V1, buff():whenPositive(V2, buff():addScale(VS.TIME_GROWTH, V1, V2)))
 SCRIPT_ID[602] = SCRIPT_ID[601]

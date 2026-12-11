@@ -1,7 +1,7 @@
 ------
 -- summoner.Choreo.Components.HateTarget
 --
--- ターゲットを1体選び、その相手に**バフ／フォーカス表示を常時維持**するギミック。
+-- ターゲット（既定1体。count で累計の上位 N 体）を選び、その相手に**バフ／フォーカス表示を常時維持**するギミック。
 -- 選出ルールは `rule` で切り替える:
 --   `rule = 'hate'`   … 既定。takeDamageValue のたびに **攻撃してきたユニットごとにダメージ量を
 --                        Lua 側で加算**し、累計が最大の相手をターゲットとする
@@ -67,10 +67,24 @@
 --                       （バフ指定が無くても icon だけで稼働する。rule='hate' も 'leader' も同じ）
 --   focus       bool    フォーカス表示の明示指定（icon 省略時に既定14で出したいなら true、
 --                       icon を指定しつつ表示を切りたいなら false）
+--   silent      bool    true で、アイコン・バフ・engine のヘイト（攻撃の相手）に触らずに、1 位を決めて配る（ゲストへも）。
+--                       `Targeting{ pick='hate' }` で「与ダメージ最大の味方」を引くだけのボス用（既定 false。icon もバフも無い
+--                       hate は累計を持つだけで 1 位を決めない）。出典: enemy/2064570.lua（ツァイバーZ NORMAL）の checkTargetUnit
+--                       （ヘイトの表示は出さず、グラーシーザの氷結を残す相手だけに使う）。
 --   mode        string|table  稼働させる `Mode` の状態名、またはその配列（`Defense` の `rule.mode` と同じ書式）。
 --                       省略時は常時稼働（従来どおり）。指定時はその状態の間だけバフ／フォーカスを出し、
 --                       外れたら全枠のバフを剥がしてフォーカスも外す（休止）。戻れば再び貼る。
 --                       ⚠ `Mode` を宣言していないボスで指定すると一度も稼働しない（`Defense` と同じ）。
+--   count       number  ターゲットにする体数（既定 1）。※`rule='hate'` 専用。累計の上位 count 体（生存・累計 > 0）をターゲットにし、
+--                       targetBuff はその全員に、othersBuff はそれ以外に付ける。engine のフォーカス（マーク）は1位にだけ出る
+--                       （engine のマークは1体しか持てない）。実行時は Action `SetHateCount{ n }` で変える（HPトリガーで2体→3体など）。
+--                       ターゲットの集合は dispatcher._hateTargetSet（枠番号 → true）。`Targeting{ pick='hateTargets' }`・
+--                       `Defense` の `attackerTarget` が読む。
+--
+-- ⚠ engine は、ボスの攻撃でヘイト対象の HP が 0 以下になるとヘイト対象を外す（BattleLogic.cpp の caster->setHateTarget(NULL)）。
+--    自動蘇生・サブタンク・デバッグの無敵で同じユニットが首位のまま残ると、首位が変わらないので付け直されず、
+--    マークもボスの攻撃先も外れたままになる。そこで 0.5 秒ごとに engine のヘイト対象を見て、外れていたら首位へ付け直す
+--    （`rule='hate'` はホストだけ、`rule='leader'` は各端末。getHateTarget が取れないとき・取れた相手の枠が読めないときは触らない）。
 --
 -- ⚠ focus=true にする場合、engine のヘイト機構は **一式そろえて呼ぶ**こと（実績実装
 --    enemy/2072890.lua に準拠）。load 時に setEnableHate(true)/visibleHateTarget(true) を行い、
@@ -120,6 +134,41 @@ local MAX_INDEX = 7          -- チーム枠 0..7
 local NO_TARGET = -1         -- ターゲット無し（Sync は数値のみ運ぶため -1 で表現）
 local OFF = -2               -- mode 外で休止中（全枠バフ無し・フォーカス無し）。NO_TARGET（稼働中だが相手不在）とは別
 local CHANNEL = 'hateBuff'   -- ターゲット team index を配信するチャンネル
+local MASK_BASE = 256        -- count が 2 以上のときの配信値 = (1位の枠 + 1) * 256 + 集合のビット（count 1 は枠番号のまま）
+local REASSERT_SPAN = 0.5    -- engine のヘイト対象が外れていないかを見る間隔（秒）
+
+-- 枠番号 1 つだけの集合
+local function single(i)
+    local s = {}
+    if i ~= nil and i >= 0 then s[i] = true end
+    return s
+end
+
+-- 配信値にする（count 1 は枠番号のまま。NO_TARGET・OFF もそのまま）
+local function encode(top, set, n)
+    if top == nil or top < 0 or n <= 1 then
+        return top
+    end
+    local mask = 0
+    for i = 0, MAX_INDEX do
+        if set[i] then mask = mask + 2 ^ i end
+    end
+    return (top + 1) * MASK_BASE + mask
+end
+
+-- 配信値から 1位の枠と集合に戻す
+local function decode(value)
+    if value == nil or value < MASK_BASE then
+        return value, single(value)
+    end
+    local top = math.floor(value / MASK_BASE) - 1
+    local mask = value % MASK_BASE
+    local set = {}
+    for i = 0, MAX_INDEX do
+        if math.floor(mask / 2 ^ i) % 2 == 1 then set[i] = true end
+    end
+    return top, set
+end
 
 -- 攻撃してきたユニットの team index を得る（オービット等の子は親を見る）
 local function attackerIndex(attacker)
@@ -169,6 +218,9 @@ local function HateTarget(config)
     -- 死亡した味方の累計をクリアするか（既定 false＝保持）。
     -- true にすると蘇生してもその枠は 0 から数え直しになる。
     local resetOnDeath = config.resetOnDeath == true
+    local count = config.count or 1
+    assert(type(count) == 'number' and count >= 1, 'Choreo.HateTarget: count は 1 以上の数')
+    assert(count == 1 or not isLeaderRule, 'Choreo.HateTarget: count は rule="hate" 専用')
     -- 稼働させる Mode の状態（`Defense` の `rule.mode` と同じ書式＝状態名か、その配列）。
     -- nil（既定）は常時稼働＝従来どおり。
     local modes = config.mode
@@ -185,7 +237,8 @@ local function HateTarget(config)
     -- フォーカスだけ（バフ無し）も正当な使い方: leader は決闘法廷のマーカー、hate は
     -- 「累計ダメージ最大のユニットをターゲットにする」だけのボス（engine のヘイトターゲット＝攻撃対象と
     -- Targeting{ pick='hate' } の相手がこれで決まる）。
-    local active = useBuffs or focus
+    local silent = config.silent == true
+    local active = useBuffs or focus or silent
 
     if targetBuff ~= nil then
         assert(type(targetBuff.id) == 'number' and type(targetBuff.type) == 'number',
@@ -238,13 +291,14 @@ local function HateTarget(config)
 
     -- 全枠のバフを「あるべき状態」へ寄せる。**冪等**（差分のある枠だけ addCondition する）ので
     -- 毎 update 呼んでもよい。蘇生した枠（applied を忘れた枠）はここで貼り直る。
-    local function refreshBuffs(targetIndex)
+    -- targets: ターゲットの集合（枠番号 → true）
+    local function refreshBuffs(targets)
         local team = megast.Battle:getInstance():getTeam(true)
         for i = 0, MAX_INDEX do
             local u = team:getTeamUnit(i)   -- 死亡ユニットは nil（engine 仕様）
             if u == nil then
                 applied[i] = nil            -- 枠が空いた → 状態を忘れる（蘇生時に貼り直す）
-            elseif i == targetIndex then
+            elseif targets[i] then
                 applyTo(u, i, 'target')
             else
                 applyTo(u, i, 'others')
@@ -286,14 +340,35 @@ local function HateTarget(config)
         end
     end
 
-    -- ターゲット index を受けて全枠を貼り替える（ホストは判定時 / ゲストは受信時）。OFF は休止。
-    local function applyByTargetIndex(self, targetIndex)
-        if targetIndex == OFF then
+    -- 1位の枠とターゲットの集合を受けて全枠を貼り替える（ホストは判定時 / ゲストは受信時）。OFF は休止。
+    local function applyTargets(self, top, targets)
+        if top == OFF then
+            self._hateTargetSet = {}
             suspend(self)
             return
         end
-        refreshBuffs(targetIndex)
-        applyFocus(self, targetIndex)
+        targets = targets or single(top)
+        self._hateTargetSet = targets
+        refreshBuffs(targets)
+        applyFocus(self, top)
+    end
+
+    -- engine のヘイト対象が外れていたら 1位へ付け直す（REASSERT_SPAN ごと。ヘッダの ⚠ 参照）。
+    local function reassertFocus(self, event)
+        if not focus or self.unit == nil or self.unit.getHateTarget == nil then return end
+        local top = self._hateTargetIndex
+        if top == nil or top < 0 then return end
+        self._hateFocusTimer = (self._hateFocusTimer or 0) + ((event ~= nil and event.deltaTime) or 0)
+        if self._hateFocusTimer < REASSERT_SPAN then return end
+        self._hateFocusTimer = 0
+        local cur = self.unit:getHateTarget()
+        if cur ~= nil and cur ~= false then
+            local ok, idx = pcall(cur.getIndex, cur)
+            if not ok or idx == nil or idx == top then return end
+        end
+        if megast.Battle:getInstance():getTeam(true):getTeamUnit(top) ~= nil then
+            applyFocus(self, top)
+        end
     end
 
     -- リーダーの枠を返す。リーダーが戦闘不能（枠が nil）なら「生存している中で一番左」＝最小 index。
@@ -312,29 +387,62 @@ local function HateTarget(config)
         return first
     end
 
-    -- 累計最大の枠を返す（生存ユニットのみ。同値は index の小さい方＝両端末で同じ結果）
+    -- 累計の上位 n 体を返す（生存ユニットのみ・累計 > 0。同値は index の小さい方＝両端末で同じ結果）。
+    -- 戻り値: 1位の枠（いなければ NO_TARGET）・上位 n 体の集合（枠番号 → true）
     -- ⚠ engine の getTeamUnit は死亡ユニットに nil を返すので、
     --    「累計を持っている枠が nil」＝その枠が死亡（または離脱）したと判定できる。
     --    resetOnDeath 有効時はこのタイミングで累計を捨てる（同じループで処理してコストを増やさない）。
-    local function topIndex(self)
+    local function topList(self, n)
         local team = megast.Battle:getInstance():getTeam(true)
-        local best, bestVal = NO_TARGET, 0
+        local list = {}
         for i = 0, MAX_INDEX do
             local v = self._hateTotals[i]
             if v ~= nil then
                 if team:getTeamUnit(i) == nil then
                     -- 死亡枠。首位候補から外す（resetOnDeath なら累計自体を破棄）
                     if resetOnDeath then self._hateTotals[i] = nil end
-                elseif v > bestVal then
-                    best, bestVal = i, v
+                elseif v > 0 then
+                    list[#list + 1] = { i = i, v = v }
                 end
             end
         end
-        return best
+        table.sort(list, function(a, b)
+            if a.v == b.v then return a.i < b.i end
+            return a.v > b.v
+        end)
+        local set = {}
+        for k = 1, math.min(n, #list) do
+            set[list[k].i] = true
+        end
+        if #list == 0 then
+            return NO_TARGET, set
+        end
+        return list[1].i, set
+    end
+
+    -- 今の体数（SetHateCount で変わる。未設定なら宣言の count）
+    local function countOf(self)
+        return self._hateCount or count
+    end
+
+    -- ホスト: 上位を判定し、変わっていれば自分に貼ってゲストへ配る
+    local function decideAndSend(self)
+        local n = countOf(self)
+        local top, set = topList(self, n)
+        local value = encode(top, set, n)
+        if value ~= self._hateSentIndex then
+            self._hateSentIndex = value
+            self._hateTargetIndex = top
+            applyTargets(self, top, set)      -- ホストはその場で適用
+            self:broadcast(CHANNEL, value)    -- ゲストへは配信値のみ（ソロでは no-op）
+        end
     end
 
     local function onLoad(self, event)
         self._hateTotals = {}
+        self._hateCount = count
+        self._hateTargetSet = {}
+        self._hateFocusTimer = 0
         if modes ~= nil then
             -- mode 指定時は「休止中」から始める（開幕が mode 外なら何も貼らず、何も剥がさない）
             self._hateTargetIndex = OFF
@@ -370,16 +478,13 @@ local function HateTarget(config)
         -- ⚠ hostDecide（handler 経由）ではなく **直接適用 + broadcast** にする。
         --    実機で動作実績のある手順（被弾中にその場で addCondition する）と同一の呼び出し形にするため。
         if self.isHostPlayer then
-            local top = topIndex(self)
             -- mode 外は休止中＝判定結果を使わない（休止の配信は onUpdate が行う）。
-            -- topIndex は resetOnDeath の死亡観測を兼ねるので、mode 外でも先に呼んでおく。
-            if not inMode(self) then return end
-            if top ~= self._hateSentIndex then
-                self._hateSentIndex = top
-                self._hateTargetIndex = top
-                applyByTargetIndex(self, top)     -- ホストはその場で適用
-                self:broadcast(CHANNEL, top)      -- ゲストへは index のみ配信（ソロでは no-op）
+            -- topList は resetOnDeath の死亡観測を兼ねるので、mode 外でも先に呼んでおく。
+            if not inMode(self) then
+                topList(self, countOf(self))
+                return
             end
+            decideAndSend(self)
         end
     end
 
@@ -393,7 +498,7 @@ local function HateTarget(config)
             if self.isHostPlayer and self._hateSentIndex ~= OFF then
                 self._hateSentIndex = OFF
                 self._hateTargetIndex = OFF
-                applyByTargetIndex(self, OFF)
+                applyTargets(self, OFF)
                 self:broadcast(CHANNEL, OFF)
             end
             return
@@ -401,13 +506,8 @@ local function HateTarget(config)
         -- 初回の判定（被弾）までは何もしない。mode に入り直した直後も同じく次の被弾で判定する
         if self._hateTargetIndex == nil or self._hateTargetIndex == OFF then return end
         if not self.isHostPlayer then return end
-        local top = topIndex(self)
-        if top ~= self._hateSentIndex then
-            self._hateSentIndex = top
-            self._hateTargetIndex = top
-            applyByTargetIndex(self, top)
-            self:broadcast(CHANNEL, top)
-        end
+        decideAndSend(self)
+        reassertFocus(self, event)
     end
 
     -- rule='leader': 毎 update でリーダーを引き直す。
@@ -426,15 +526,19 @@ local function HateTarget(config)
             return
         end
         local idx = leaderIndex()
-        refreshBuffs(idx)
+        local targets = single(idx)
+        self._hateTargetSet = targets
+        refreshBuffs(targets)
         if idx ~= self._hateTargetIndex then
             self._hateTargetIndex = idx
             applyFocus(self, idx)
         end
+        reassertFocus(self, event)
     end
 
     function component.initialize(dispatcher)
         dispatcher._hateTotals = {}
+        dispatcher._hateTargetSet = {}
         if isLeaderRule then
             -- Sync チャンネルも takeDamageValue も要らない（決定的・update 契機）
             dispatcher:addEventListener(Events.OnLoad, onLoad)
@@ -447,8 +551,9 @@ local function HateTarget(config)
             end
             dispatcher:openChannel(CHANNEL, function(self, value)
                 -- ホストは hostDecide 時、ゲストは受信時にここへ来る（同じ値＝同じ相手）
-                self._hateTargetIndex = value
-                applyByTargetIndex(self, value)
+                local top, targets = decode(value)
+                self._hateTargetIndex = top
+                applyTargets(self, top, targets)
             end)
         end
         dispatcher:addEventListener(Events.OnLoad, onLoad)
