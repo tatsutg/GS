@@ -42,7 +42,9 @@
   "本島恭介": "Kyosuke Motoshima",
   "川田祐": "Yu Kawada",
   "水上歩夢": "Ayumu Mizukami",
-  "藤原夏海": "Natsumi Fujiwara"
+  "藤原夏海": "Natsumi Fujiwara",
+  "濱野大輝": "Taiki Hamano",
+  "濱野大輝\r\n芹澤優": "Taiki Hamano / Yu Serizawa"
  },
  "無し": "None",
  "アルビオン・ブレイズ": "Albion Blaze",
@@ -487,7 +489,9 @@
   "掃除屋チーム『アクタ』のメンバーであり、新人のルドの教育係。カムアタリ街の名門ニジク家の子であり、斑獣退治の訓練校出身のエリートでもある。人器は、ただの棒である『愛棒』。ザンカはこれを自由自在に使いこなす。": "A member of the Cleaner team Akuta and the mentor of newcomer Rudo. A son of the prestigious Nijiku family of Kamuatari, and an elite graduate of a Trash Beast hunter training school. His Vital Instrument, the Lovely Assistaff, is just a stick - one Zanka wields with total freedom.",
   "エリートであるザンカだが、自分が天才でなく凡人である事に、常にコンプレックスを抱いていた。だがエンジンとの出会いによって精神的に成長し、今では『超凡人』として、天才を超える力を得ようとしている……。": "Elite though he is, Zanka always felt inferior for being ordinary rather than a genius. Meeting Enjin helped him grow, and now, as a \"Super Ordinary\", he strives for power that surpasses genius...",
   "掃除屋チーム『アクタ』のメンバー。新人のルドにとっては『面倒見の良いお姉さん』といった役割であるが、どこか理解の及ばぬ一面も持つ。人器はハサミの『ザ・リッパー』。ゴキブリが苦手。": "A member of the Cleaner team Akuta. To newcomer Rudo she plays the caring big sister, yet she has a side no one can quite grasp. Her Vital Instrument is a pair of scissors, The Ripper. She can't stand cockroaches.",
-  "掃除屋でハサミ使いのリヨウ。――彼女は、かつて殺し屋であった。今はエンジンに人殺しを禁じられているが、仲間を救うためであれば、再び以前のように銃を握る。": "Riyo, the Cleaner who wields scissors. She was once an assassin. Enjin has forbidden her from killing, but to save her comrades she will take up a gun again, just like before."
+  "掃除屋でハサミ使いのリヨウ。――彼女は、かつて殺し屋であった。今はエンジンに人殺しを禁じられているが、仲間を救うためであれば、再び以前のように銃を握る。": "Riyo, the Cleaner who wields scissors. She was once an assassin. Enjin has forbidden her from killing, but to save her comrades she will take up a gun again, just like before.",
+  "GFRの秩序執行官＜シークレット＞。コードネームは『プロフェッサー』。魔眼研究の第一人者にして、自律型機械人形ガーネットを従える男。仮面のような色眼鏡で素顔を隠し、ステッキ片手に戦場へ赴くが、主に拳を振るうのは傍らの人形だ。古風で尊大な物言いを好み、善人ぶることを「後退」と切り捨てる。口癖は「前進あるのみだ」。その目が見据えるのは唯ひとつ、『ハンドレッド』の成就のみである。": "A Secret-ranked Enforcer of Order of the GFR, code-named \"Professor\". The leading authority on Evil Eye research, he commands Garnet, an autonomous mechanical doll. He hides his face behind mask-like tinted glasses and walks onto the battlefield cane in hand, but it is mostly the doll at his side that throws the punches. He likes an old-fashioned, haughty way of speaking and dismisses playing the good man as \"regression\". His favorite words: \"Only forward.\" His eyes are fixed on one thing alone - the fulfillment of \"Hundred\".",
+  "かつては人の力を信じ、街の発展に尽くした技術者。新聞記者セレスタの父でもある。だが魔眼の研究に足を踏み入れ、「世界の在り方」を知った彼は、「私は、進むことにしたよ」と娘に告げて家を去った。以来、善も悪も不要と断じ、ただ前へと進み続けている。機械人形に娘と同じ拳――永夜拳を覚えさせた理由を、彼は語らない。その仮面の下に、セレスタの知る父の顔は残っているのだろうか。": "An engineer who once believed in the strength of people and devoted himself to the city's growth. He is also the father of the reporter Celesta. But after setting foot in Evil Eye research and learning \"how the world truly is\", he told his daughter, \"I've decided to move forward,\" and left home. Since then he has declared both good and evil unnecessary, and simply keeps moving forward. Why he taught his mechanical doll the same fist as his daughter - the Eternal Night Fist - he will not say. Behind that mask, does the face of the father Celesta knew still remain?"
  },
  "聖女イリス": "Saint Iris",
  "ブライト・シグニチャー": "Bright Signature",
@@ -501,5 +505,17 @@
  "最終Waveでの初回発動時、味方全体の装備を使用可能にする": "On first use in the final wave, resets all allies' Equip CT",
  "この効果は味方全体で#度のみ": "This effect triggers only # time across all allies",
  "スーパークリティカル率Lv3": "Super CRI Rate Lv3",
- "同時発射弾数をリセットする": "Resets loaded Phantom Bullets to 1"
+ "同時発射弾数をリセットする": "Resets loaded Phantom Bullets to 1",
+ "プロフェッサー・クロム": "Professor Chrome",
+ "クロム": "Chrome",
+ "ガーネット": "Garnet",
+ "アップデートシーケンス": "Update Sequence",
+ "スキルを発動する度に、自身の攻撃力・防御力#%UP": "Increases own ATK & DEF by #1% every time Skill is used",
+ "永夜拳プロトコル『穿鋼破』": "Eternal Night Fist Protocol \"Steel-Piercing Break\"",
+ "永夜拳秘擬『双覇玉震』": "Eternal Night Fist Secret Mimicry \"Twin Supremacy Orb Quake\"",
+ "ハイパー纏絲勁": "Hyper Silk-Reeling Force",
+ "#秒間、自身の最大HP#%ダメージ": "Deals DMG to self equal to #2% of own MAX HP for #1s",
+ "#回目以降、#秒間、敵の物理耐性#%DOWN": "From the #1nd use on, reduces enemy's Physical resistance by #3% for #2s",
+ "世界を識る者": "One Who Knows the World",
+ "クエスト開始から#秒間、自身のスキルCT速度#%UP・奥義ゲージ#自然上昇": "For the first #1s of quest, increases own Skill CT Speed by #2% & auto-fills Arts gauge by #3"
 }

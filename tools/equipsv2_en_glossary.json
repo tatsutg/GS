@@ -54,7 +54,10 @@
   "真『エンド・プロトコル』",
   "星界の杖『エンド・プロトコル』",
   "神秘装『ブラインド・コード』",
-  "星の中心"
+  "星の中心",
+  "サンター・バイト・ウィル",
+  "GF-Funny type-17改",
+  "聖夜の不法侵入取締手錠"
  ],
  "Rジョッキー": "R Jockey",
  "アルゴノウト・レプリカ": "Argonaut Replica",
@@ -712,5 +715,19 @@
  "神秘装『ブラインド・コード』": "Mystic Garb 'Blind Code'",
  "星の中心": "Heart of the Stars",
  "聖女イリス装備時、最大HP#%UP・怯まなくなる(重複なし)": "When equipped by Saint Iris, MAX HP #% UP & will not Flinch (Only once)",
- "自身の状態異常(気絶以外)#つ回復": "Heals # Status Ailment (Except Faint)"
+ "自身の状態異常(気絶以外)#つ回復": "Heals # Status Ailment (Except Faint)",
+ "真『デッドメーター』": "True 'Dead Meter'",
+ "羅針杖『デッドメーター』": "Compass Staff 'Dead Meter'",
+ "羅針盤の杖": "Staff of the Compass",
+ "プロフェッサー・クロム装備時、攻撃力#%UP・クエスト開始時、奥義ゲージ#UP(重複なし)": "When equipped by Professor Chrome, ATK #1% UP & Arts gauge #2 UP when quest starts (Only once)",
+ "サンター・バイト・ウィル": "Santa Bite Will",
+ "GF-Funny type-17改": "GF-Funny type-17 Kai",
+ "ホーリー・キューティー・フラワー": "Holy Cutie Flower",
+ "百刃・天暁星流れ": "Hundred Blades: Heavenly Dawn Starfall",
+ "聖夜の不法侵入取締手錠": "Holy Night Anti-Trespass Handcuffs",
+ "オーダードール・ガーネット": "Order Doll Garnet",
+ "味方の主人公状態ユニットの奥義ゲージ#UP": "Increases Arts gauge of allies in Protagonist state by #",
+ "使用者が闇属性の場合、#秒間、味方の主人公状態ユニットのダメージ#%UP": "If the user is a Dark unit, increases DMG of allies in Protagonist state by #2% for #1s",
+ "自身が次に使用する真奥義・超奥義のダメージ#%UP": "Increases DMG of own next True Arts or Super Arts by #%",
+ "さらに、ダメージ無効化が付与されている味方ユニットは物理ダメージ#%UP": "Also, allies with DMG Nullification get Physical DMG #% UP"
 }
