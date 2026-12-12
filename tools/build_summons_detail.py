@@ -184,8 +184,34 @@ def main():
     used_u = u5 | set(u5_std) | {b for x in banners if x['t'] == 'unit' for b in x['feat']}
     keep_u = used_u | set(u4) | set(u3)
     used_e = e5 | {b for x in banners if x['t'] == 'equip' for b in x['feat']}
+    # equips with a hand-kept release time (release_dates.json): true / exchange equips that no banner features,
+    # so the site's "New equips" shelf can date them too. Picture id 1<base>0|1 -> base.
+    import sys
+    sys.path.insert(0, HERE)
+    from build_equipsv2_detail import release_map
+    erel = {}
+    names = {}   # any rarity (6★ event equips too), only for dated equips missing from the 5★ map above
+    for it in load('item_master'):
+        names.setdefault(it['base_item_id'], it)
+    for img, d in release_map().items():
+        b = int(str(img)[1:-1])
+        it = names.get(b)
+        if b not in equips and it and it.get('name'):
+            equips[b] = [it['name'], f'item/thumbnail/item_thumbnail_{img}.png', it.get('type') or 0]
+        if b in equips and (b not in erel or d < erel[b]):
+            erel[b] = d
+    used_e |= set(erel)
+    # JP names Global never had: the hand English (tools/equipsv2_en_glossary.json) as a 4th element
+    if REGION == 'Japan':
+        with open(os.path.join(HERE, 'equipsv2_en_glossary.json'), encoding='utf-8') as f:
+            gloss = json.load(f)
+        for b in used_e:
+            en = gloss.get(equips[b][0])
+            if isinstance(en, str):
+                equips[b] = equips[b][:3] + [en]
     data = {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'banners': banners,
             'units': {str(b): units[b] for b in sorted(keep_u)}, 'equips': {str(b): equips[b] for b in sorted(used_e)},
+            'erel': {str(b): erel[b] for b in sorted(erel)},
             'pool': {'u5': u5_std, 'u4': u4, 'u3': u3, 'e5': sorted(e5)}}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
