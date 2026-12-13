@@ -1,6 +1,6 @@
 r"""GS Data Check: what the website is still missing for each unit and equip. Read-only, changes no file.
 
-  "tools\data_check\Data check.bat"     the window (Units / Equips, Global / Japan, one row per unit with its icon)
+  "tools\data_check\GS Data Check.exe"  the window (Units / Equips, Global / Japan, one row per unit with its icon)
   python -I tools\data_check\data_check.pyw --cli  the same counts as text (also a quick self-check of the data paths)
 
 Units (one row per unit family, the top form's id):
@@ -669,10 +669,14 @@ if __name__ == '__main__':
     try:
         import ctypes
         ctypes.windll.shcore.SetProcessDpiAwareness(2)
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('GS.DataCheck')   # own taskbar button + icon, not Python's
     except (AttributeError, OSError):
         pass
     root = tk.Tk()
     root.title('GS Data Check')
+    ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.ico')
+    if os.path.exists(ico):
+        root.iconbitmap(default=ico)   # window + taskbar + Edit… windows
     root.geometry('1280x860')
     root.minsize(900, 560)
     App(root)
