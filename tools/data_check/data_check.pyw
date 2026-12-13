@@ -8,7 +8,7 @@ Units (one row per unit family, the top form's id):
   SP Art       units with SP arts in the game DB (unit_sp_image_master): detail + icon files, sp_manifest.json entry,
                and the Live animation when the game has one. Units without SP art are skipped.
   Sprite       every form in dlc/Japan/unit/animation/sprite_manifest.json
-  Voice        the base in ../GS-voice/voices.json units
+  Voice        the base in ../GS-voice/voices.json or a hand-made entry in ../WEB-DEV/js/voices.js (as the site merges them)
   Subs         voice lines with Japanese text but no English (voices.json subs)
   English      JP-only units: every Japanese text field has an English line in unitsv2_en.json
   Lore         lore empty or still the "coming soon" placeholder
@@ -33,6 +33,7 @@ GH = os.path.dirname(REPO)
 DLC = os.path.join(REPO, 'dlc')
 VOICES = os.path.join(GH, 'GS-voice', 'voices.json')
 MODAL = os.path.join(GH, 'WEB-DEV', 'js', 'modal.js')
+VOICES_JS = os.path.join(GH, 'WEB-DEV', 'js', 'voices.js')   # hand-made voice units: win over voices.json on the site
 SITE = 'https://web-dev.nooramin496.workers.dev/'
 JA = re.compile(r'[぀-ヿ一-鿿]')
 SOON = ('後日公開', 'Coming soon')
@@ -69,6 +70,28 @@ def others(region, name):
     return load(DLC, region, '_DATABASE', 'others', name)
 
 
+def site_voices():
+    """{units, subs} as the site sees them: voices.json, with the hand-made entries in WEB-DEV/js/voices.js on top"""
+    vo = load(VOICES) if os.path.exists(VOICES) else {'units': {}, 'subs': {}}
+    if os.path.exists(VOICES_JS):
+        js = ("global.window={};global.location={host:''};require(process.argv[1]);"
+              "process.stdout.write(JSON.stringify({units:window.gsVoices.units,subs:window.gsVoices.subs}))")
+        try:
+            out = subprocess.run(['node', '-e', js, VOICES_JS], capture_output=True, timeout=30,
+                                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            hand = json.loads(out.stdout.decode('utf-8'))
+        except (OSError, ValueError, subprocess.SubprocessError):
+            # shortcut: no node -> only the hand-made base ids (no buttons / subs); install node for the full read
+            with open(VOICES_JS, encoding='utf-8') as f:
+                m = re.search(r'\n        units: \{(.*)', f.read(), re.S)
+            hand = {'units': {b: [1] for b in re.findall(r'^            (\d+): \[', m.group(1) if m else '', re.M)}, 'subs': {}}
+        for b, v in hand['units'].items():
+            vo['units'][b] = v
+            if b in hand['subs']:
+                vo['subs'][b] = hand['subs'][b]
+    return vo
+
+
 def check(region):
     """(unit rows, equip rows). A row: id, name, icon path, cells {col: (status, short)}, lines [(status, col, text)], fixes."""
     jp = region == 'Japan'
@@ -81,7 +104,7 @@ def check(region):
     rel = load(REPO, 'release_dates.json')
     um = {str(r['id']): r for r in others(region, 'unit_master.json')}
     pt = {k: r.get('protagonist_type') or 0 for k, r in um.items()}
-    vo = load(VOICES) if os.path.exists(VOICES) else {'units': {}, 'subs': {}}
+    vo = site_voices()
     hero = {}
     if os.path.exists(MODAL):
         with open(MODAL, encoding='utf-8') as f:
