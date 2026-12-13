@@ -44,7 +44,7 @@ VGM = os.environ.get('VGMSTREAM', r'C:\Users\noora\Downloads\Compressed\vgmstrea
 META_CACHE = os.path.join(tempfile.gettempdir(), 'gs_voice_meta.json')
 
 # cue name typos in the game data -> the spelling the album regexes expect
-TYPOS = [('DAMADE', 'DAMAGE'), ('DANAGE', 'DAMAGE'), ('RANODM', 'RANDOM'), ('RANNDOM', 'RANDOM'), ('SKILL_AL$', 'SKILL_ALL'), ('_B0(\d)$', '_B_0\1')]
+TYPOS = [('DAMADE', 'DAMAGE'), ('DANAGE', 'DAMAGE'), ('RANODM', 'RANDOM'), ('RANNDOM', 'RANDOM'), ('SKILL_AL$', 'SKILL_ALL'), (r'_B0(\d)$', r'_B_0\1')]
 # variant tails stripped to find the plain cue's label (order: longest first)
 VARIANT = re.compile(r'_(VER\d+|XP|RIN|0?\d+|[A-F])$')
 # variant tails that mean a different mode, shown as a tag instead of a number

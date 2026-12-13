@@ -102,7 +102,7 @@ def kata_name(kata):
 
 
 # words the dictionary reads wrong or not at all (?? in the romaji): their reading, as the series / official name spells it
-READ = {'霊丸': 'Rei Gan', '闘舞': 'tōbu', '刀舞': 'tōbu', '爆根': 'bakkon', '天上天下': 'tenjō tenge', '邪王炎殺': 'jaō ensatsu', '炎殺': 'ensatsu', '鮮血更衣': 'senketsu kisaragi', '龍槌閃': 'ryūtsuisen', '龍巻閃': 'ryūkansen', 'ツヴァイ': 'tsuvai', 'フィーア': 'fīa', 'フュンフ': 'fyunfu', '飛天御剣流': 'hiten mitsurugi-ryū', '結跏趺斬': 'kekkafuzan', '捩摺': 'mojizuri', '玉響': 'tamayura', '炎斬剣': 'enzanken', '断砕牙': 'dansaiga', '蒼獅子': 'sōjishi', '水牙斬': 'suigazan', '流爪刃': 'ryūsōjin', '蒼流斬': 'sōryūzan', '炎断剣': 'endanken', '碧命剣': 'hekimeiken', '森精招来': 'shinsei shōrai', '神静剣': 'shinseiken', '氷竜爪': 'hyōryūsō', '彩刃斬': 'saijinzan', '双襲刃': 'sōshūjin', '疾風迅撃': 'shippū jingeki', '鳳翔烈破': 'hōshō reppa', '獣皇掌': 'jūkōshō', '炎突槍': 'entotsusō', '羅生天牙': 'rashō tenga', '襲牙': 'shūga', '牙狼': 'garō', '華厳裂斬肢': 'kegon retsuzanshi', '雪散華': 'sessanka', '場地さん': 'Baji-san', '干将・莫耶': 'Kanshō Bakuya', '風縫い': 'kazenui', '火法師': 'hibōshi', '遠坂凛': 'Tōsaka Rin', '三ツ星極制服': 'mitsuboshi gokuseifuku', '縛の装': 'shibari no sō', '我心開放': 'gashin kaihō', '闘殺法': 'tōsappō', 'ボルザンベル': 'boruzanberu', 'レイルザイデン': 'reiruzaiden', '半世紀': 'hanseiki', 'お何発': 'o-nanpatsu', '鳳蝶紋': 'agehamon', '死槍': 'shisō', '帝剣': 'teiken', '氷連波': 'hyōrenha', '忍法線斬行': 'ninpō senzangyō', '聖魔断業斬': 'seima dangōzan', '乱炎撃': 'ranengeki', '滅炎刹刃衝': 'metsuen setsujinshō', '天暁': 'tengyō', '虚蝉': 'utsusemi', '明星一閃': 'myōjō issen', '逆流れ': 'sakanagare', '真域': "shin'iki", '百刃': 'hyakujin', '曼荼羅': 'mandara', '不知火': 'shiranui', '陰の剣': 'in no ken'}
+READ = {'霊丸': 'Rei Gan', '闘舞': 'tōbu', '刀舞': 'tōbu', '爆根': 'bakkon', '天上天下': 'tenjō tenge', '邪王炎殺': 'jaō ensatsu', '炎殺': 'ensatsu', '鮮血更衣': 'senketsu kisaragi', '龍槌閃': 'ryūtsuisen', '龍巻閃': 'ryūkansen', 'ツヴァイ': 'tsuvai', 'フィーア': 'fīa', 'フュンフ': 'fyunfu', '飛天御剣流': 'hiten mitsurugi-ryū', '結跏趺斬': 'kekkafuzan', '捩摺': 'mojizuri', '玉響': 'tamayura', '炎斬剣': 'enzanken', '断砕牙': 'dansaiga', '蒼獅子': 'sōjishi', '水牙斬': 'suigazan', '流爪刃': 'ryūsōjin', '蒼流斬': 'sōryūzan', '炎断剣': 'endanken', '碧命剣': 'hekimeiken', '森精招来': 'shinsei shōrai', '神静剣': 'shinseiken', '氷竜爪': 'hyōryūsō', '彩刃斬': 'saijinzan', '双襲刃': 'sōshūjin', '疾風迅撃': 'shippū jingeki', '鳳翔烈破': 'hōshō reppa', '獣皇掌': 'jūkōshō', '炎突槍': 'entotsusō', '羅生天牙': 'rashō tenga', '襲牙': 'shūga', '牙狼': 'garō', '華厳裂斬肢': 'kegon retsuzanshi', '雪散華': 'sessanka', '場地さん': 'Baji-san', '干将・莫耶': 'Kanshō Bakuya', '風縫い': 'kazenui', '火法師': 'hibōshi', '遠坂凛': 'Tōsaka Rin', '三ツ星極制服': 'mitsuboshi gokuseifuku', '縛の装': 'shibari no sō', '我心開放': 'gashin kaihō', '闘殺法': 'tōsappō', 'ボルザンベル': 'boruzanberu', 'レイルザイデン': 'reiruzaiden', '半世紀': 'hanseiki', 'お何発': 'o-nanpatsu', '鳳蝶紋': 'agehamon', '死槍': 'shisō', '帝剣': 'teiken', '氷連波': 'hyōrenha', '忍法線斬行': 'ninpō senzangyō', '聖魔断業斬': 'seima dangōzan', '乱炎撃': 'ranengeki', '滅炎刹刃衝': 'metsuen setsujinshō', '天暁': 'tengyō', '虚蝉': 'utsusemi', '明星一閃': 'myōjō issen', '逆流れ': 'sakanagare', '真域': "shin'iki", '百刃': 'hyakujin', '曼荼羅': 'mandara', '不知火': 'shiranui', '陰の剣': 'in no ken', '永夜拳': 'eiyaken', '穿鋼破': 'senkōha', '秘擬': 'higi', '双覇玉震': 'sōha gyokushin', '纏絲勁': 'tenshikei', '杵柄': 'kinezuka', '光弾': 'kōdan', '世界樹': 'sekaiju', '穿て': 'ugate', '天元昇華': 'tengen shōka', '影突き': 'kagezuki', 'おみしゅりおき': 'omishuriooki', 'きしょうしぇい': 'kishōshei', '召炎型': 'shōengata', '星界': 'seikai', '八つの': 'yattsu no', '八つ葉': 'yatsuba', '瞬け': 'matatake', '鬼札': 'onifuda', '四つ葉': 'yotsuba', '五つ葉': 'itsutsuba', '白詰草': 'shirotsumekusa', 'あちょー': 'achō', '言うと': 'iu to'}
 
 
 def romaji(text):
@@ -113,9 +113,10 @@ def romaji(text):
     tag = {k: 'zq' + chr(97 + i) for i, k in enumerate(keys)}
     for k in keys:
         text = text.replace(k, tag[k])
+    text = re.sub(r'(zq[a-z])(?=zq)', r'\1 ', text)   # two READ words side by side stay two words
     r = romaji_line(text)
-    for k in keys:
-        r = re.sub(tag[k], lambda m: READ[k][:1].upper() + READ[k][1:] if m.group()[0] == 'Z' else READ[k], r, flags=re.I)
+    for k in keys:   # capital only where the line starts (the tagger capitalizes any Latin stand-in)
+        r = re.sub(tag[k], lambda m: READ[k][:1].upper() + READ[k][1:] if m.start() == 0 else READ[k], r, flags=re.I)
     return r
 
 
