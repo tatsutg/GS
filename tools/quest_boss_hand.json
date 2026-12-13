@@ -22,6 +22,6 @@
   "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903"
  },
  "pending": {
-  "2000810": "Altema 【夢幻級】: HP 45,000,000, 0/100/100/80/0/80/80/0: no such row in the JP or GL export (200080904 is 25M, other resists)"
+  "2000810": "Altema 【夢幻級】伝説の鍛冶師: HP 45,000,000, 0/100/100/80/0/80/80/0. Likely game row 200080904 ギリアム (script updated 2026-12-09, HP 80/60/40/20 gimmicks) but it holds HP 25,000,000, 0/100/0/70/0/70/70/0: stats differ, so the server probably sends newer numbers at battle start. Not placed."
  }
 }
