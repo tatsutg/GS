@@ -163,6 +163,15 @@ MECH_ADD = {
     600000001: [["Super Recovery: heals continuously and never dies — this is a damage test. Deal as much as you can before the timer ends.",
                  0, [], "超回復（タイマーが切れるまでのダメージテスト）"]],
 }
+# Hand edits from the Data Check app (tools/data_check): {"boss_fix": {quest id: [enemy id, ...]},
+# "mech_add": {enemy id: [[en, 0, [], jp], ...]}}. They win over / add to the two tables above.
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quest_boss_hand.json')
+if os.path.exists(HAND):
+    with open(HAND, encoding='utf-8') as _f:
+        _h = json.load(_f)
+    BOSS_FIX.update({int(k): [int(i) for i in v] for k, v in _h.get('boss_fix', {}).items()})
+    for _k, _v in _h.get('mech_add', {}).items():
+        MECH_ADD[int(_k)] = MECH_ADD.get(int(_k), []) + _v
 
 
 def load(name):
@@ -356,7 +365,7 @@ def main():
         # training/practice pool (600000xxx) names carry an internal "Lv3/Lv10" the game never shows; drop it
         if 600000000 <= num(e.get('id')) <= 600000099:
             name = re.sub(r'\s*Lv\d+$', '', name)
-        row = {'n': name, 'u': e['unit_id'], 'img': unit_thumb(e['unit_id']),
+        row = {'n': name, 'u': e['unit_id'], 'e': num(e.get('id')), 'img': unit_thumb(e['unit_id']),
                'el': num(u.get('element')), 'lv': num(e.get('level')), 'hp': num(e.get('hp')), 'atk': num(e.get('attack')),
                'def': num(e.get('deffence')), 'brk': num(e.get('break_capacity'))}
         mech = TEXTS.mechanics([num(e.get('id')), num(e['unit_id'])], name) or []

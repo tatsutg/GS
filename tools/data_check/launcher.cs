@@ -20,7 +20,7 @@ static class Launcher {
             p.UseShellExecute = false;
             Process.Start(p);
         } catch (Exception e) {
-            MessageBox.Show("Could not start pythonw.exe (Python 3 with tkinter + Pillow, on PATH).\n\n" + e.Message,
+            MessageBox.Show("Could not start pythonw.exe (Python 3 on PATH; the window uses Microsoft Edge).\n\n" + e.Message,
                             "GS Data Check", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

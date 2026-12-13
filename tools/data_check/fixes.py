@@ -1,5 +1,5 @@
 """Data Check fixes: turn a row's problems into script runs, and write the hand-kept files the Edit window changes.
-No tkinter here (data_check.pyw runs these in a thread and shows the output).
+No UI here (server.py runs these in a thread; the app window shows the output).
 
 A step is a tuple the checker puts on a row:
   ('sync',)               copy the game files (art, SP art) from the game data folder        sync_dlc.py JP
@@ -20,6 +20,8 @@ GH = os.path.dirname(REPO)
 MODAL = os.path.join(GH, 'WEB-DEV', 'js', 'modal.js')
 INDEX = os.path.join(GH, 'WEB-DEV', 'index.html')
 VOICE_REPO = os.path.join(GH, 'GS-voice')
+BOSS_HAND = os.path.join(TOOLS, 'quest_boss_hand.json')    # boss placement + extra gimmicks (build_quests_detail.py)
+BOSS_TEXT = os.path.join(TOOLS, 'boss_text_ja2en.json')    # boss gimmick JP -> EN
 PY = os.path.join(os.path.dirname(sys.executable), 'python.exe')   # pythonw has no console output to read
 if not os.path.exists(PY):
     PY = sys.executable
@@ -127,6 +129,26 @@ def set_subs(menu=(), battle=()):
         for heard, fixed, en in battle:
             d[heard] = [fixed, en] if fixed and fixed != heard else en
         save_json(p, d)
+
+
+def set_boss(texts=(), mech_add=None, boss_fix=None):
+    """texts [(JP gimmick line, English)] -> boss_text_ja2en.json; mech_add {enemy id: [[en, jp], ...]} and
+    boss_fix {quest id: [enemy id, ...]} -> quest_boss_hand.json (build_quests_detail.py reads both)"""
+    if texts:
+        d = load_json(BOSS_TEXT)
+        for jp, en in texts:
+            d[jp] = en
+        save_json(BOSS_TEXT, d)
+    if mech_add or boss_fix:
+        d = load_json(BOSS_HAND)
+        for eid, rows in (mech_add or {}).items():
+            if not str(eid).isdigit():
+                raise ValueError('enemy id must be a number: %r' % eid)
+            d.setdefault('mech_add', {}).setdefault(str(eid), []).extend([[en, 0, [], jp] for en, jp in rows if en.strip()])
+        for qid, ids in (boss_fix or {}).items():
+            ids = [int(i) for i in ids]   # ValueError on a typo
+            d.setdefault('boss_fix', {})[str(int(qid))] = ids
+        save_json(BOSS_HAND, d)
 
 
 def add_hero(adds):

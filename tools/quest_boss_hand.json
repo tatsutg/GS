@@ -1,0 +1,5 @@
+{
+ "_about": "Hand edits made in the Data Check app, read by tools/build_quests_detail.py. boss_fix: quest id -> [enemy id, ...] (which enemy_master rows are that quest's bosses, in wave order). mech_add: enemy id -> [[English, 0, [], Japanese], ...] (gimmicks the game files do not carry). Boss gimmick translations live in tools/boss_text_ja2en.json.",
+ "boss_fix": {},
+ "mech_add": {}
+}

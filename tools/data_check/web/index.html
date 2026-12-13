@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GS Data Check</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><img src="/favicon.ico" alt=""><div><b>GS Data Check</b><small>site data health</small></div></div>
+  <div><div class="lbl">Server</div><div class="seg" id="region"><button data-v="Global">Global</button><button data-v="Japan" class="on">Japan</button></div></div>
+  <nav class="nav" id="nav">
+    <div class="lbl">Library</div>
+    <a data-v="overview"><i>◎</i>Overview</a>
+    <a data-v="units"><i>◆</i>Units<span id="n-units"></span></a>
+    <a data-v="equips"><i>⬡</i>Equips<span id="n-equips"></span></a>
+    <a data-v="quests"><i>⚑</i>Quests<span id="n-quests"></span></a>
+    <div class="lbl">Tools</div>
+    <a data-v="compare"><i>⇄</i>Compare servers</a>
+    <a data-v="update"><i>✦</i>New game data<span id="n-update"></span></a>
+  </nav>
+  <div id="filters"></div>
+  <div class="foot" id="foot">Loading…</div>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div class="ttl"><h1 id="title">Overview</h1><div class="sub" id="sub"></div></div>
+    <button class="search" id="searchBtn" title="Search (Ctrl K)">⌕ <span>Jump to any unit, equip or quest</span><kbd>Ctrl K</kbd></button>
+    <div id="actions" class="acts"></div>
+  </header>
+  <div class="body">
+    <section class="scroll" id="view"></section>
+    <aside class="panel" id="panel" hidden></aside>
+  </div>
+</main>
+
+<div class="dock" id="dock" hidden>
+  <div class="dhead"><span id="dockText"></span><div class="prog"><i id="dockBar"></i></div><button class="lnk" id="dockToggle">Log</button><button class="x" id="dockClose" title="Hide">✕</button></div>
+  <pre id="dockLog" hidden></pre>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div class="pal" id="pal" hidden><div class="pbox"><div class="pin">⌕ <input id="palIn" placeholder="Unit, equip, quest, ID or action…" autocomplete="off"><kbd>Esc</kbd></div><div class="plist" id="palList"></div>
+  <div class="pft"><span>↑↓ move</span><span>↵ open</span><span>⇧↵ run fix</span><span>Ctrl ↵ open on site</span></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<audio id="audio"></audio>
+<script src="/web/app.js"></script>
+</body>
+</html>
