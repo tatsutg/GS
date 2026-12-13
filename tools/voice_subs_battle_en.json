@@ -2402,13 +2402,16 @@
 "Behold, Amaterasu!"
 ],
 "神髄を見せてやろう": "I'll show you the true essence.",
-"天暁剣!": "Heavenly Dawn Sword!",
+"天暁剣!": "Heavenly Dawn Blade!",
 "陰の剣": "The shadow sword.",
 "アーク解放!": "Arc release!",
-"明星一閃!": "Morning-star flash!",
-"天暁逆流れ!": "-",
-"白人知らない!": "-",
-"真域・百刃曼荼羅!": "True Realm: Hundred Blade Mandala!",
+"明星一閃!": "Morning Star Flash!",
+"天暁逆流れ!": "Heavenly Dawn Backflow!",
+"白人知らない!": [
+"百刃・不知火!",
+"Hundred Blades: Shiranui!"
+],
+"真域・百刃曼荼羅!": "True Domain: Hundred-Blade Mandala!",
 "生命の源泉": "Lifesource!",
 "原始に至る冥水": [
 "原始に至る命水!",
@@ -4708,7 +4711,7 @@
 "拘束します": "Restraining you.",
 "観念しなさい": "Give yourself up.",
 "うつせみ!": [
-"空蝉!",
+"虚蝉!",
 "Utsusemi!"
 ],
 "癒しの泉": "Spring of healing.",
@@ -5220,5 +5223,13 @@
 "戦維喪失": [
 "鮮血更衣!",
 "Senketsu Kisaragi!"
+],
+"天暁剣": [
+"天暁剣!",
+"Heavenly Dawn Blade!"
+],
+"真域・百刃曼荼羅": [
+"真域・百刃曼荼羅!",
+"True Domain: Hundred-Blade Mandala!"
 ]
 }
