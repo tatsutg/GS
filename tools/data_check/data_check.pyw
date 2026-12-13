@@ -44,6 +44,8 @@ ECOLS = ['Icon', 'English', 'Lore']
 QCOLS = ['Banner', 'Chapter', 'Enemies', 'Quests', 'Items']
 COLS = {'units': UCOLS, 'equips': ECOLS, 'quests': QCOLS}
 KINDS = ['units', 'equips', 'quests']
+ALL = 'All'
+RAR_ORDER = ['Ascension', 'Awoken', '6★', '5★', '4★', '3★', '2★', '1★']   # filter / sort order (units + equips)
 FIX = {
     'Icon': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
     'Art': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
@@ -189,7 +191,7 @@ def check(region):
             put('Hero', BAD if bad else OK, 'missing' if bad else 'type %s' % want[top] if top in want else 'ok', 'HERO_UNITS missing or wrong: ' + ', '.join('%s: %s' % (f, want[f]) for f in bad) if bad else 'protagonist card set', FIX['Hero'].format(id=top, pt=want.get(top, '?')), ('hero', tuple(sorted(hero_add.items()))))
         d = rel['units'].get(top, {}).get(rk)
         put('Released', OK if d else NA, d or '', 'release date %s' % d if d else 'no %s date in release_dates.json (hand-kept list, not counted)' % rk)
-        urows.append(dict(id=top, base=base, name=name, jpname=x.get('Name', ''), date=d or '',
+        urows.append(dict(id=top, base=base, name=name, jpname=x.get('Name', ''), date=d or '', rar=x.get('Rarity') or '?',
                           icon=os.path.join(art, 'thumbnail', 'unit_thumbnail_%s.png' % top),
                           art=os.path.join(art, 'detail', 'unit_detail_%s.png' % top),
                           cells=cells, lines=lines, fixes=list(dict.fromkeys(fixes)), steps=steps,
@@ -226,7 +228,7 @@ def check(region):
         d = rel['equips'].get(img, {}).get(rk)
         put('Released', OK if d else NA, d or '', 'release date %s' % d if d else 'no %s date in release_dates.json (hand-kept list, not counted)' % rk)
         name = e.get('n') or r.get('n', '')
-        erows.append(dict(id=img, base=b, name=name, jpname=r.get('n', ''), date=d or '', icon=icon, art=None,
+        erows.append(dict(id=img, base=b, name=name, jpname=r.get('n', ''), date=d or '', icon=icon, art=None, rar='%s★' % r.get('r', '?'),
                           cells=cells, lines=lines, fixes=list(dict.fromkeys(fixes)), steps=steps,
                           kind='equips', region=region, rk=rk, sub_miss=[], lore={'lore': lore} if lore else {},
                           en_miss=[] if cells['English'][0] != BAD else [('n', r.get('n', ''))],
@@ -276,7 +278,7 @@ def check(region):
             put('Items', WARN if miss else OK, '%d no icon' % len(miss) if miss else str(len(items)), 'drops / rewards without icon: ' + ', '.join(miss[:12]) + (' …' if len(miss) > 12 else '') if miss else '%d drops / rewards, all with icons' % len(items), FIX['Quest art'], ('sync',), ('qdetail', region))
         d = (x.get('first') or '')[:10]
         put('Released', OK if d else NA, d, 'first open %s · last %s' % (d, (x.get('last') or '')[:10]) if d else 'no schedule')
-        qrows.append(dict(id=str(x['id']), base=x.get('cat', ''), name=x.get('n', ''), jpname=x.get('cat', ''), date=d,
+        qrows.append(dict(id=str(x['id']), base=x.get('cat', ''), name=x.get('n', ''), jpname=x.get('cat', ''), date=d, rar=x.get('cat') or '?',
                           icon=os.path.join(DLC, x['img']) if x.get('img') else '', art=os.path.join(DLC, x['top'] if has(x.get('top')) else x.get('img') or ''),
                           cells=cells, lines=lines, fixes=list(dict.fromkeys(fixes)), steps=steps,
                           kind='quests', region=region, rk=rk, sub_miss=[], lore={}, en_miss=[],
@@ -319,8 +321,14 @@ class App:
         st.configure('TNotebook', background=self.p['bg'], bordercolor=self.p['line'])
         st.configure('TNotebook.Tab', background=self.p['btn'], foreground=self.p['mut'], bordercolor=self.p['line'], padding=(12, 3))
         st.map('TNotebook.Tab', background=[('selected', self.p['sel'])], foreground=[('selected', self.p['fg'])])
+        st.configure('TCombobox', arrowcolor=self.p['fg'], background=self.p['btn'])
+        st.map('TCombobox', fieldbackground=[('readonly', self.p['field'])], foreground=[('readonly', self.p['fg'])],
+               selectbackground=[('readonly', self.p['field'])], selectforeground=[('readonly', self.p['fg'])])
+        for k, v in (('background', self.p['field']), ('foreground', self.p['fg']), ('selectBackground', self.p['sel']), ('selectForeground', self.p['fg'])):
+            root.option_add('*TCombobox*Listbox.' + k, v)   # the drop-down list
         self.kind, self.region = tk.StringVar(value='units'), tk.StringVar(value='Japan')
         self.q, self.only = tk.StringVar(), tk.BooleanVar(value=True)
+        self.rar = tk.StringVar(value=ALL)
         self.build()
         root.after(50, self.run)
 
@@ -345,6 +353,9 @@ class App:
         e.pack(side='left', padx=(0, 8))
         e.insert(0, '')
         self.q.trace_add('write', lambda *a: self.fill())
+        self.rarbox = ttk.Combobox(bar, textvariable=self.rar, state='readonly', width=16)
+        self.rarbox.pack(side='left', padx=(0, 8))
+        self.rarbox.bind('<<ComboboxSelected>>', lambda e: self.fill())
         ttk.Checkbutton(bar, text='Only with problems', variable=self.only, command=self.fill).pack(side='left')
         self.b_run = ttk.Button(bar, text='Run check', style='Accent.TButton', command=self.run)
         self.b_run.pack(side='right')
@@ -382,12 +393,22 @@ class App:
         self.title.pack(side='left', fill='x', expand=True)
         self.nb = ttk.Notebook(right)
         self.nb.pack(fill='both', expand=True, pady=(6, 0))
-        self.log = tk.Text(self.nb, height=13, font=('Consolas', 9), relief='flat', bd=0, bg=p['field'], fg=p['fg'],
+        tabs = []
+        for _ in range(2):
+            fr = ttk.Frame(self.nb)
+            sbt = ttk.Scrollbar(fr, orient='vertical')
+            sbt.pack(side='right', fill='y')
+            tabs.append((fr, sbt))
+        self.log = tk.Text(tabs[0][0], height=13, font=('Consolas', 9), relief='flat', bd=0, bg=p['field'], fg=p['fg'],
                            padx=10, pady=8, wrap='none', highlightthickness=1, highlightbackground=p['line'], tabs=(24, 110))
-        self.out = tk.Text(self.nb, height=13, font=('Consolas', 9), relief='flat', bd=0, bg=p['field'], fg=p['fg'],
+        self.out = tk.Text(tabs[1][0], height=13, font=('Consolas', 9), relief='flat', bd=0, bg=p['field'], fg=p['fg'],
                            padx=10, pady=8, wrap='none', highlightthickness=1, highlightbackground=p['line'])
-        self.nb.add(self.log, text='Checklist')
-        self.nb.add(self.out, text='Run log')
+        for t, (fr, sbt) in zip((self.log, self.out), tabs):
+            t.pack(side='left', fill='both', expand=True)
+            t.configure(yscrollcommand=sbt.set)
+            sbt.configure(command=t.yview)
+        self.nb.add(tabs[0][0], text='Checklist')
+        self.nb.add(tabs[1][0], text='Run log')
         for t in (self.log, self.out):
             t.bind('<Key>', lambda e: 'break' if e.keysym not in ('c', 'C', 'Control_L', 'Control_R') else None)
         for k, c in ((OK, '#0f7b0f' if self.mode == 'light' else '#6ccb5f'), (BAD, p['bad']),
@@ -459,6 +480,9 @@ class App:
         if not res:
             return [], []
         rows, cols = res[KINDS.index(self.kind.get())], COLS[self.kind.get()]
+        self.rar_options(rows)
+        if self.rar.get() != ALL:
+            rows = [r for r in rows if r['rar'] == self.rar.get()]
         q = self.q.get().strip().lower()
         if q:
             rows = [r for r in rows if q in r['id'] or q in r['base'] or q in r['name'].lower() or q in r['jpname'].lower()]
@@ -466,25 +490,34 @@ class App:
             rows = [r for r in rows if problems(r)]
         k, rev = self.sort
         key = {'prob': lambda r: (problems(r), r['date'], r['id']), 'id': lambda r: r['id'], 'name': lambda r: r['name'].lower(),
-               'date': lambda r: r['date']}.get(k) or (lambda r: (r['cells'][k][0] == OK, r['id']))
+               'date': lambda r: r['date'], 'rar': lambda r: (RAR_ORDER.index(r['rar']) if r['rar'] in RAR_ORDER else 99, r['rar'])}.get(k) or (lambda r: (r['cells'][k][0] == OK, r['id']))
         return sorted(rows, key=key, reverse=rev), cols
+
+    def rar_options(self, rows):
+        """the filter's list: rarities of this tab (units / equips) or categories (quests); reset when the pick is gone"""
+        have = {r['rar'] for r in rows}
+        opts = [ALL] + sorted(have, key=lambda v: (RAR_ORDER.index(v) if v in RAR_ORDER else 99, v))
+        if list(self.rarbox['values']) != opts:
+            self.rarbox['values'] = opts
+        if self.rar.get() not in opts:
+            self.rar.set(ALL)
 
     def fill(self):
         rows, cols = self.rows()
         tv = self.tv
         tv.delete(*tv.get_children())
-        allc = ['id', 'name', 'date'] + cols + ['prob']
+        allc = ['id', 'name', 'rar', 'date'] + cols + ['prob']
         tv.configure(columns=allc)
         tv.heading('#0', text='')
         tv.column('#0', width=160 if self.kind.get() == 'quests' else 56, stretch=False)   # quest banners are wide
-        for c, t, w in (('id', 'ID', 90), ('name', 'Name', 210), ('date', 'Released', 115), ('prob', 'Problems', 70)):
+        for c, t, w in (('id', 'ID', 90), ('name', 'Name', 210), ('rar', 'Category' if self.kind.get() == 'quests' else 'Rarity', 110 if self.kind.get() == 'quests' else 72), ('date', 'Released', 110), ('prob', 'Problems', 70)):
             tv.heading(c, text=t, command=lambda c=c: self.resort(c))
-            tv.column(c, width=w, stretch=c == 'name', anchor='center' if c == 'prob' else 'w')
+            tv.column(c, width=w, minwidth=150 if c == 'name' else 20, stretch=c == 'name', anchor='center' if c == 'prob' else 'w')
         for c in cols:
             tv.heading(c, text=c, command=lambda c=c: self.resort(c))
-            tv.column(c, width=78, stretch=False, anchor='w')
+            tv.column(c, width=70, stretch=False, anchor='w')
         for r in rows[:1500]:    # shortcut: shows the first 1500 rows; search narrows it if a list ever gets longer
-            vals = [r['id'], r['name'], r['date']] + ['%s %s' % (MARK[s], t) if t else MARK[s] for s, t in (r['cells'][c] for c in cols)] + [problems(r)]
+            vals = [r['id'], r['name'], r['rar'], r['date']] + ['%s %s' % (MARK[s], t) if t else MARK[s] for s, t in (r['cells'][c] for c in cols)] + [problems(r)]
             sts = {s for s, _ in r['cells'].values()}
             tag = BAD if BAD in sts else WARN if WARN in sts else ''
             tv.insert('', 'end', iid=r['id'], image=self.icon(r['icon'], 36) or '', values=vals, tags=(tag,))
@@ -574,7 +607,7 @@ class App:
                                    + '\n\nThis writes the repo files (GS, GS-voice, WEB-DEV). Commit afterwards.', parent=self.root):
             return
         self.lock(True)
-        self.nb.select(self.out)
+        self.nb.select(1)
         self.out.delete('1.0', 'end')
         if done_note:
             self.outq.put((OK, done_note + '\n'))
