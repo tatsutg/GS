@@ -13,7 +13,7 @@ const S = {
   region: localStorage.getItem('dc.region') || 'Japan', view: localStorage.getItem('dc.view') || 'overview',
   data: null, sel: null, q: '', loading: false, f: {}, cmpTab: 'diff', covKind: 'units', job: null,
 };
-for (const k of ['units', 'equips', 'quests']) S.f[k] = { rar: new Set(), prob: new Set(), only: k !== 'equips' || true, sort: 'prob' };
+for (const k of ['units', 'equips', 'quests']) S.f[k] = { rar: new Set(), chk: {}, only: k !== 'equips' || true, sort: 'prob' };
 
 async function api(path, body) {
   const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -55,7 +55,7 @@ function chrome() {
 }
 function go(view, opts = {}) {
   S.view = view; localStorage.setItem('dc.view', view);
-  if (opts.prob && S.f[view]) { S.f[view].prob = new Set([opts.prob]); S.f[view].only = true; }
+  if (opts.prob && S.f[view]) { S.f[view].chk = { [opts.prob]: 'miss' }; S.f[view].only = true; }
   if (!opts.keepSel && S.sel && S.sel.kind !== view) closePanel();
   chrome(); render(); $('#view').scrollTop = 0;
 }
@@ -70,15 +70,17 @@ function filtersHtml(kind) {
   return `<div><div class="lbl">${kind === 'quests' ? 'Category' : 'Rarity'}</div><div class="chips">
       <button class="chip ${f.rar.size ? '' : 'on'}" data-f="rar" data-v="">All</button>
       ${order.map(v => `<button class="chip ${f.rar.has(v) ? 'on' : ''}" data-f="rar" data-v="${esc(v)}">${esc(v)}<small>${rar[v]}</small></button>`).join('')}</div></div>
-    <div><div class="lbl">Problem</div><div class="chips">
-      <button class="chip ${f.prob.size ? '' : 'on'}" data-f="prob" data-v="">Any</button>
-      ${cols.filter(c => probCount(c)).map(c => `<button class="chip ${f.prob.has(c) ? 'on' : ''}" data-f="prob" data-v="${c}">${c}<small>${probCount(c)}</small></button>`).join('')}</div></div>
-    <div class="tog ${f.only ? 'on' : ''}" data-f="only"><i></i>Only with problems</div>`;
+    <div><div class="lbl">Has it or not ${Object.keys(f.chk).length ? '<button class="lnk" data-f="chk" data-v="">clear</button>' : ''}</div>
+      ${cols.filter(c => tc[c].ok && probCount(c) || f.chk[c]).map(c => `<div class="hf"><span>${c}</span><div class="seg3">
+        ${[['', 'Any', ''], ['has', 'Has', tc[c].ok || 0], ['miss', 'Missing', probCount(c)]].map(([v, t, n]) =>
+          `<button class="${(f.chk[c] || '') === v ? 'on' : ''} ${v}" data-f="chk" data-c="${c}" data-v="${v}" title="${c}: ${t.toLowerCase()}${v ? ' (' + n + ')' : ''}">${v ? t + ' <small>' + n + '</small>' : t}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="tog ${f.only ? 'on' : ''} ${Object.keys(f.chk).length ? 'off' : ''}" data-f="only" title="Ignored while a Has / Missing filter is set"><i></i>Only with problems</div>`;
 }
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('[data-f]'); if (!b) return;
   const f = S.f[S.view], k = b.dataset.f, v = b.dataset.v;
   if (k === 'only') f.only = !f.only;
+  else if (k === 'chk') { if (!b.dataset.c) f.chk = {}; else if (v) f.chk[b.dataset.c] = v; else delete f.chk[b.dataset.c]; }
   else if (!v) f[k].clear();
   else f[k].has(v) ? f[k].delete(v) : f[k].add(v);
   render();
@@ -87,7 +89,7 @@ function filtered(kind) {
   const f = S.f[kind], q = S.q.trim().toLowerCase();
   let out = rows(kind).filter(r =>
     (!f.rar.size || f.rar.has(r.rar)) &&
-    (!f.prob.size ? (!f.only || r.prob) : [...f.prob].some(c => ['bad', 'warn'].includes(r.cells[c][0]))) &&
+    (!Object.keys(f.chk).length ? (!f.only || r.prob) : Object.entries(f.chk).every(([c, v]) => v === 'has' ? r.cells[c][0] === 'ok' : ['bad', 'warn'].includes(r.cells[c][0]))) &&
     (!q || (r.name + ' ' + r.jpname + ' ' + r.id + ' ' + r.base).toLowerCase().includes(q)));
   const by = {
     prob: (a, b) => b.prob - a.prob || (lvl(a) === 'bad' ? -1 : 0) - (lvl(b) === 'bad' ? -1 : 0) || (+b.base || 0) - (+a.base || 0),
@@ -123,7 +125,7 @@ function bindList(kind, list) {
 }
 const CAP = 600;   // cards drawn at once; search / filters narrow the rest
 function more(n) { return n > CAP ? `<div class="empty">${(n - CAP).toLocaleString()} more — search or filter to narrow</div>` : ''; }
-function noneHtml() { return '<div class="empty"><b>Nothing here</b>No rows match these filters. Turn off “Only with problems” to see everything.</div>'; }
+function noneHtml() { return '<div class="empty"><b>Nothing here</b>No rows match these filters. Clear the Has / Missing filters or turn off “Only with problems” to see more.</div>'; }
 
 function unitCard(r) {
   const bad = S.data.cols.units.filter(c => r.cells[c][0] === 'bad'), w = S.data.cols.units.filter(c => r.cells[c][0] === 'warn');
@@ -522,6 +524,7 @@ $('#nav').onclick = e => { const a = e.target.closest('a[data-v]'); if (a) go(a.
   if (P.get('region')) S.region = P.get('region');
   if (P.get('view')) S.view = P.get('view');
   if (P.get('q')) S.q = P.get('q');
+  if (P.get('chk') && S.f[S.view]) P.get('chk').split(',').forEach(x => { const [c, v] = x.split(':'); S.f[S.view].chk[c] = v; });   // e.g. chk=Boss:has
   await load(false);
   if (P.get('sel')) { const k = ['units', 'equips', 'quests'].includes(S.view) ? S.view : 'units', r = findRow(k, P.get('sel')); if (r) { S.sel = r; render(); openPanel(r); } }
   if (P.get('pal')) { openPal(); $('#palIn').value = P.get('pal'); palFill(P.get('pal')); }

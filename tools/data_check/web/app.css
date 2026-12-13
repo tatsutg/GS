@@ -247,3 +247,11 @@ img{display:block}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #2c3443;border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:1280px){.panel{width:360px}.tl{grid-template-columns:1fr 1fr}.cols,.two,.cmp{grid-template-columns:1fr}}
+
+.hf{padding:3px 2px 5px 8px;font-size:12px;color:var(--mut)}.hf>span{display:block;margin-bottom:3px}
+.seg3{display:flex;background:#0b0d12;border:1px solid var(--line);border-radius:8px;padding:2px}
+.seg3 button{flex:1;padding:4px 0;border-radius:6px;font-size:11px;color:var(--dim);white-space:nowrap}
+.seg3 button small{opacity:.75}.seg3 button:hover{color:var(--fg)}
+.seg3 button.on{background:#222a38;color:var(--fg)}.seg3 button.on.has{background:rgba(61,220,132,.16);color:var(--ok)}.seg3 button.on.miss{background:rgba(255,95,109,.16);color:#ff9aa3}
+.lbl .lnk{float:right;text-transform:none;letter-spacing:0;font-weight:500}
+.tog.off{opacity:.4}
