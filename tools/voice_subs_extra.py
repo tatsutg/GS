@@ -410,6 +410,8 @@ def main():
     p = os.path.join(gv, 'voices.json')
     d = json.load(open(p, encoding='utf-8'))
     subs = d.get('subs', {})
+    hp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voices_hand.json')   # hand-made units: left as they are
+    kept = {k: subs.pop(k) for k in (json.load(open(hp, encoding='utf-8'))['subs'] if os.path.exists(hp) else {}) if k in subs}
     battle = snap_battle() if os.path.exists(BATTLE) else {}   # weak lines out, game spelling for names, translation map in
     print(f'battle lines merged: {merge_battle(subs, battle)}')
     report = []
@@ -419,6 +421,7 @@ def main():
         for t in m.values():
             if t.get('jp') and (redo or not t.get('ro')):
                 t['ro'] = [romaji(x) for x in t['jp']]; ro += 1
+    subs.update(kept)
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     rp = os.path.join(gv, '_skillname_report.txt')
     if report:

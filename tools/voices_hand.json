@@ -1,0 +1,9219 @@
+{
+ "_about": "Hand-made voice units (labels, button order, subtitles), moved here from WEB-DEV/js/voices.js. tools/build_all_voices.py copies them into GS-voice/voices.json as they are (they win over the built entries) and voice_subs_extra.py leaves them alone. units: base -> [[label, slug or [slugs]]]; subs: base -> slug -> {jp, ro, en, tl}.",
+ "units": {
+  "248": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "249": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "250": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "251": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ]
+  ],
+  "252": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "266": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "267": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6_02"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "268": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "Oath 2",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Name of Arts 1",
+    "fullarts_rank5_a"
+   ],
+   [
+    "Name of Arts 2",
+    "fullarts_rank5_b"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Oath 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ]
+  ],
+  "322": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Oath 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Oath 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_e"
+   ],
+   [
+    "Free Voice 2",
+    "free_f"
+   ]
+  ],
+  "337": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Title Call",
+    [
+     "tittle",
+     "tittle_2"
+    ]
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "338": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Title Call",
+    [
+     "tittle",
+     "tittle_2"
+    ]
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "342": [
+   [
+    "Start Battle",
+    "battle_start"
+   ],
+   [
+    "Attack 1",
+    [
+     "attack_1",
+     "attack_1_2",
+     "attack_1_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_2",
+     "attack_2_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_3",
+     "attack_3_2"
+    ]
+   ],
+   [
+    "Skill 1",
+    "skill_1"
+   ],
+   [
+    "Skill 2",
+    "skill_2"
+   ],
+   [
+    "Skill 3",
+    "skill_3"
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_1",
+     "damage_1_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_2"
+   ],
+   [
+    "Damage 3",
+    "damage_3"
+   ],
+   [
+    "Defeated",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Victory",
+    "win_1"
+   ],
+   [
+    "Touch Victory",
+    "win_2"
+   ],
+   [
+    "Waiting for continue",
+    "continue_prompt"
+   ],
+   [
+    "Continue Battle",
+    "continue_yes"
+   ],
+   [
+    "Arts cut in",
+    "true_arts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "true_arts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "true_arts"
+   ],
+   [
+    "Name of Arts",
+    "true_arts_r5"
+   ],
+   [
+    "Sky Light #1",
+    "true_arts_b1"
+   ],
+   [
+    "Sky Light #2",
+    "true_arts_r6_1"
+   ],
+   [
+    "Terra Master #1",
+    "true_arts_b2"
+   ],
+   [
+    "Terra Master #2",
+    "true_arts_r6_2"
+   ],
+   [
+    "Dark Bringer #1",
+    "true_arts_b3"
+   ],
+   [
+    "Dark Bringer #2",
+    "true_arts_r6_3"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "344": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_magia"
+   ],
+   [
+    "Pledge 3",
+    "fullarts_magia2_1"
+   ],
+   [
+    "Magia Unlimited",
+    "fullarts_magia2_2"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "357": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_magia"
+   ],
+   [
+    "Pledge 3",
+    "fullarts_magia2_1"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Magia Unlimited",
+    "fullarts_magia2_2"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "358": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_magia"
+   ],
+   [
+    "Pledge 3",
+    "fullarts_magia2_1"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Magia Unlimited",
+    "fullarts_magia2_2"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (5★)",
+    "strength_05"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Awaken",
+    "evolution_06"
+   ],
+   [
+    "Summon (5★)",
+    "drop_05"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ]
+  ],
+  "363": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    "fullarts_rank7"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_rank6_magia"
+   ],
+   [
+    "Pledge 3",
+    "fullarts_rank6_magia2_1"
+   ],
+   [
+    "Magia Unlimited",
+    "fullarts_rank6_magia2_2"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ],
+   [
+    "Stamp 3",
+    "stamp_c"
+   ],
+   [
+    "Stamp 4",
+    "stamp_d"
+   ],
+   [
+    "Stamp 5",
+    "stamp_e"
+   ],
+   [
+    "Stamp 6",
+    "stamp_f"
+   ]
+  ],
+  "369": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    "fullarts_rank7"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ],
+   [
+    "Stamp 3",
+    "stamp_c"
+   ],
+   [
+    "Stamp 4",
+    "stamp_d"
+   ],
+   [
+    "Stamp 5",
+    "stamp_e"
+   ]
+  ],
+  "374": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Name of Super Arts",
+    [
+     "fullarts_rank7",
+     "fullarts_rank7_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "375": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    [
+     "fullarts_rank7",
+     "fullarts_rank7_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "380": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "Coruscating Sky Light #1",
+    "fullarts_now_01"
+   ],
+   [
+    "Controlling Terra Master #1",
+    "fullarts_now_02"
+   ],
+   [
+    "Conquering Dark Bringer #1",
+    "fullarts_now_03"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Coruscating Sky Light #2",
+    "fullarts_rank5_01"
+   ],
+   [
+    "Controlling Terra Master #2",
+    "fullarts_rank5_02"
+   ],
+   [
+    "Conquering Dark Bringer #2",
+    "fullarts_rank5_03"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    [
+     "fullarts_rank7",
+     "fullarts_rank7_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "408": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    "fullarts_rank7"
+   ],
+   [
+    "Super Arts 2",
+    "fullarts_rank7b"
+   ],
+   [
+    "Pledge 1",
+    "fullarts_cutin_b_01"
+   ],
+   [
+    "Pledge 2",
+    "fullarts_now_b_01"
+   ],
+   [
+    "Magia Drive",
+    "fullarts_b_01"
+   ],
+   [
+    "Pledge 3",
+    "fullarts_cutin_b_02"
+   ],
+   [
+    "Pledge 4",
+    "fullarts_now_b_02"
+   ],
+   [
+    "Magia Unlimited",
+    "fullarts_b_02"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "411": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    [
+     "fullarts_cutin_c",
+     "fullarts_cutin_c_2"
+    ]
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Name of Super Arts",
+    [
+     "fullarts_rank7",
+     "fullarts_rank7_2"
+    ]
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "417": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    [
+     "attack_b",
+     "attack_b_2"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    [
+     "fullarts_rank5",
+     "fullarts_rank5_2"
+    ]
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts 1",
+    "fullarts_rank7"
+   ],
+   [
+    "Name of Super Arts 2",
+    "fullarts_rank7_b"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ],
+   [
+    "Stamp 3",
+    "stamp_c"
+   ]
+  ],
+  "434": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 2",
+    "attack_b"
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    [
+     "fullarts_now_c",
+     "fullarts_now_c_2"
+    ]
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts 1",
+    "fullarts_rank7"
+   ],
+   [
+    "Name of Super Arts 2",
+    [
+     "fullarts_rank7_b",
+     "fullarts_rank7_b_2"
+    ]
+   ],
+   [
+    "Demon Blood Awakening cut in",
+    [
+     "fullarts_cutin_b_01",
+     "fullarts_cutin_b_01_2"
+    ]
+   ],
+   [
+    "Demon Blood Awakening",
+    "fullarts_b_01"
+   ],
+   [
+    "Hero cut in",
+    "fullarts_cutin_hero"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_e"
+   ],
+   [
+    "Free Voice 6",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "438": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Skill 3",
+    "skill_c"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    [
+     "fullarts_rank6",
+     "fullarts_rank6_2"
+    ]
+   ],
+   [
+    "Name of Super Arts",
+    "fullarts_rank7"
+   ],
+   [
+    "Hero cut in",
+    "fullarts_cutin_hero"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ],
+  "439": [
+   [
+    "Attack 1",
+    [
+     "attack_a",
+     "attack_a_2",
+     "attack_a_3"
+    ]
+   ],
+   [
+    "Attack 3",
+    [
+     "attack_c",
+     "attack_c_2"
+    ]
+   ],
+   [
+    "When Item",
+    [
+     "item",
+     "item_2"
+    ]
+   ],
+   [
+    "Damage 1",
+    [
+     "damage_a",
+     "damage_a_2"
+    ]
+   ],
+   [
+    "Damage 2",
+    "damage_b"
+   ],
+   [
+    "Damage 3",
+    "damage_c"
+   ],
+   [
+    "Skill 1",
+    "skill_a"
+   ],
+   [
+    "Skill 2",
+    "skill_b"
+   ],
+   [
+    "Arts cut in",
+    "fullarts_cutin"
+   ],
+   [
+    "True Arts cut in",
+    "fullarts_cutin_b"
+   ],
+   [
+    "Super Arts cut in",
+    "fullarts_cutin_c"
+   ],
+   [
+    "During Arts",
+    "fullarts_now"
+   ],
+   [
+    "During True Arts",
+    "fullarts_now_b"
+   ],
+   [
+    "During Super Arts",
+    "fullarts_now_c"
+   ],
+   [
+    "Name of Arts",
+    "fullarts_rank5"
+   ],
+   [
+    "Name of True Arts",
+    "fullarts_rank6"
+   ],
+   [
+    "Name of Super Arts",
+    "fullarts_rank7"
+   ],
+   [
+    "Hero cut in",
+    "fullarts_cutin_hero"
+   ],
+   [
+    "Start Battle",
+    "battlestart"
+   ],
+   [
+    "Victory",
+    "battlewin_a"
+   ],
+   [
+    "Tough Victory",
+    "battlewin_b"
+   ],
+   [
+    "Fallen",
+    [
+     "down",
+     "down_2"
+    ]
+   ],
+   [
+    "Waiting for continue",
+    "continue_reception"
+   ],
+   [
+    "Continue battle",
+    "continue_decision"
+   ],
+   [
+    "Enhance (6★)",
+    "strength_06"
+   ],
+   [
+    "Enhance (7★)",
+    "strength_07"
+   ],
+   [
+    "Ascend",
+    "evolution_07"
+   ],
+   [
+    "Summon (6★)",
+    "drop_06"
+   ],
+   [
+    "Summon (7★)",
+    "drop_07"
+   ],
+   [
+    "LUCK MAX",
+    "luckmax"
+   ],
+   [
+    "Max Limit Break",
+    "limitbreak"
+   ],
+   [
+    "When chosen to party",
+    "party"
+   ],
+   [
+    "Free Voice 1",
+    "free_a"
+   ],
+   [
+    "Free Voice 2",
+    "free_b"
+   ],
+   [
+    "Free Voice 3",
+    "free_c"
+   ],
+   [
+    "Free Voice 4",
+    "free_d"
+   ],
+   [
+    "Free Voice 5",
+    "free_f"
+   ],
+   [
+    "Stamp 1",
+    "stamp_a"
+   ],
+   [
+    "Stamp 2",
+    "stamp_b"
+   ]
+  ]
+ },
+ "subs": {
+  "248": {
+   "fullarts_cutin": {
+    "jp": [
+     "ちょっと本気を出そうかな。"
+    ],
+    "ro": [
+     "Chotto honki wo dasou ka na."
+    ],
+    "en": [
+     "Guess I'll get a little serious."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "いい加減、目障りなんだよね～。"
+    ],
+    "ro": [
+     "Iikagen, mezawari nanda yo ne~."
+    ],
+    "en": [
+     "You're really getting on my nerves~."
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "その身に刻め！"
+    ],
+    "ro": [
+     "Sono mi ni kizame!"
+    ],
+    "en": [
+     "Carve it into your body!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "これぞ烈火の真髄！"
+    ],
+    "ro": [
+     "Kore zo rekka no shinzui!"
+    ],
+    "en": [
+     "This is the essence of raging fire!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "フレイムノヴァ！"
+    ],
+    "ro": [
+     "Fureimu Nova!"
+    ],
+    "en": [
+     "Flame Nova!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "燃え尽きろ！"
+    ],
+    "ro": [
+     "Moetsukiro!"
+    ],
+    "en": [
+     "Burn to ashes!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "エクスプロキオン！"
+    ],
+    "ro": [
+     "Ekusupurokion!"
+    ],
+    "en": [
+     "EX Procyon Blast!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "おめでとう、当たりだよ。",
+     "キミは今、千の軍勢に勝る力を手にしたんだ。"
+    ],
+    "en": [
+     "Congratulations, you won.",
+     "You've just gained the power to take on a thousand lesser soldiers."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "ボクの炎は、騎士団に仇なす",
+     "すべてを焼き尽くす。",
+     "それはキミも例外じゃない…気をつけたまえ。"
+    ],
+    "en": [
+     "My flames burn all who oppose the Templars to ash.",
+     "That includes you, as well. Take care."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "すごい…全身に力がみなぎる。",
+     "そうだ、ようやく思い出したよ…",
+     "これが本来のボクだ！"
+    ],
+    "en": [
+     "My body courses with power...",
+     "Yes, yes... I understand now...",
+     "This is who I truly am!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "誇っていいよ。",
+     "キミがいたから辿り着けたんだ。"
+    ],
+    "en": [
+     "You should be proud.",
+     "It is thanks to you I have come so far."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "天運すらも味方した。",
+     "今のボクには…怖いものなど何もない！"
+    ],
+    "en": [
+     "Luck itself is on my side.",
+     "Now there is nothing at all to fear!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "これくらいは当然の結果さ。",
+     "一体ボクを誰だと思っているんだ？"
+    ],
+    "en": [
+     "An expected outcome.",
+     "Who do you think I am?"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "この力…良い感じじゃないか。",
+     "わかるよ…ボクはまだまだ強くなる。"
+    ],
+    "en": [
+     "This new power... Feels very nice.",
+     "I can tell... I can still become stronger."
+    ]
+   }
+  },
+  "249": {
+   "fullarts_cutin": {
+    "jp": [
+     "はい、深呼吸。"
+    ],
+    "ro": [
+     "Hai, shinkokyū."
+    ],
+    "en": [
+     "Okay, deep breath."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "本気でいくよ！"
+    ],
+    "ro": [
+     "Honki de iku yo!"
+    ],
+    "en": [
+     "Here I go, for real!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "滾ってきたーっ！"
+    ],
+    "ro": [
+     "Tagitte kitaa!"
+    ],
+    "en": [
+     "I'm getting fired up!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "超特大、ぶちかます！"
+    ],
+    "ro": [
+     "Chō-tokudai, buchikamasu!"
+    ],
+    "en": [
+     "I'm letting loose a super-sized one!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "アースクエイカー！"
+    ],
+    "ro": [
+     "Āsu Kueikā!"
+    ],
+    "en": [
+     "Earthquaker!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "ぶち割れろー！"
+    ],
+    "ro": [
+     "Buchiwarero!"
+    ],
+    "en": [
+     "Shatter!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "ギガグランドスラム！"
+    ],
+    "ro": [
+     "Giga Gurando Suramu!"
+    ],
+    "en": [
+     "Giga Grand Slam!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "騎士団の特攻隊長！",
+     "リヴィエラ様とはあたしのこと！",
+     "いっちょよろしくー！"
+    ],
+    "en": [
+     "Commander of the Vanguard Battalion at your service!",
+     "If you haven't heard of me before, Riviera's the name!",
+     "The pleasure is mine!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "あたしは元バウンティハンター。",
+     "いつ自由の身に戻ってもいいんだから。",
+     "…ちゃんと捕まえといてね♪"
+    ],
+    "en": [
+     "Don't forget I was a bounty hunter!",
+     "You could say I'm a free spirit!",
+     "Keep your eyes on me...and don't let me go!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "あたしはまだまだ強くなるよ。",
+     "お姫ちゃんのために。",
+     "騎士団のみんなのために！"
+    ],
+    "en": [
+     "I'm on way to even MORE Power!",
+     "For our Little Lady...",
+     "And for the rest of the Juno Templars!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "これが限界の向こう側…",
+     "やっぱあたしって最強かも！"
+    ],
+    "en": [
+     "I've crossed my own limit... again!",
+     "Huh, maybe I really am the strongest!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "よっしゃー！",
+     "運も味方につけて",
+     "向かうところ敵なし！"
+    ],
+    "en": [
+     "Yess!",
+     "With fortune on my side,",
+     "there's no one who can stop me!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "お、サンキュー！",
+     "恩は仕事で返すよ！",
+     "任せといて、あはは！"
+    ],
+    "en": [
+     "Awesome, thanks for that!",
+     "I promise I'll do a good job to repay the favor!",
+     "Just leave it to Riviera, haha!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "いいねー！いいねー！",
+     "何でもできちゃう気分になるよ。",
+     "ねえ、あたしと勝負してみる？"
+    ],
+    "en": [
+     "Now this is what I'm talking about!",
+     "I feel like I can do ANYTHING now!",
+     "Wanna challenge me?"
+    ]
+   }
+  },
+  "250": {
+   "fullarts_cutin": {
+    "jp": [
+     "覚悟はできている。"
+    ],
+    "ro": [
+     "Kakugo wa dekite iru."
+    ],
+    "en": [
+     "I'm ready for this."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "守りたいものがあるから！"
+    ],
+    "ro": [
+     "Mamoritai mono ga aru kara!"
+    ],
+    "en": [
+     "Because I have something to protect!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "全身全霊！"
+    ],
+    "ro": [
+     "Zenshin zenrei!"
+    ],
+    "en": [
+     "With all my heart and soul!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "蹴散らせ！"
+    ],
+    "ro": [
+     "Kechirase!"
+    ],
+    "en": [
+     "Scatter them!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "シタデル・アングリフ！"
+    ],
+    "ro": [
+     "Shitaderu Anguriffu!"
+    ],
+    "en": [
+     "Zitadelle Angriff!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "はあああっ！"
+    ],
+    "ro": [
+     "Haaaa!"
+    ],
+    "en": [
+     "Haaah!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "グロスエルデ・アーテム！"
+    ],
+    "ro": [
+     "Gurosuerude Ātemu!"
+    ],
+    "en": [
+     "Great Atem!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "待たせたね。騎士団の絶対防御、",
+     "「不破の大盾」セティス",
+     "これよりキミの盾となろう！"
+    ],
+    "en": [
+     "Sorry to keep you waiting.",
+     "I'm Thetis, the Immovable Shield.",
+     "I'm here to protect you!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "キミの想いは伝わった。",
+     "誰かを護りたいという気持ち、ボクにも分かる。",
+     "さあ、共に戦おう！"
+    ],
+    "en": [
+     "I know what it means.",
+     "I understand your desire to protect somebody.",
+     "That's why I will help you!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "護りたいひとたちがいる。",
+     "だからボクは強くなれるんだ。",
+     "今までも、そしてこれからも。"
+    ],
+    "en": [
+     "There are people I want to protect.",
+     "That's why I will train harder,",
+     "as I did until now."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "壁にぶつかったならよじ登れ。",
+     "登れない高さならぶち壊せ。",
+     "彼女の言葉…思い出したよ。"
+    ],
+    "en": [
+     "If you find a wall, climb it.",
+     "If it's too high, break it down.",
+     "I remember her words..."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "不吉を払うこの力…。",
+     "これでもう、ボクの盾に死角はない！"
+    ],
+    "en": [
+     "This power can win bad luck!",
+     "Now my shield has no weak points!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "目指す頂きはまだ見えない…",
+     "でも、これだけは自信をもって言えるんだ。",
+     "今日、またひとつ強くなれた。"
+    ],
+    "en": [
+     "I still don't see the goal...",
+     "but I can say I made one step forward",
+     "to become stronger!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "日々の鍛錬は裏切らない。",
+     "あの人の言った言葉だ。",
+     "ボクは強くなることでそれを証明していく。"
+    ],
+    "en": [
+     "Training doesn't betray.",
+     "Somebody once said so.",
+     "And I'll become stronger to prove it!"
+    ]
+   }
+  },
+  "251": {
+   "skill_a": {
+    "jp": [
+     "氷斬波！"
+    ],
+    "ro": [
+     "Hyōzanha!"
+    ],
+    "en": [
+     "Freeze Wave!"
+    ]
+   },
+   "skill_b": {
+    "jp": [
+     "くおおおっ！"
+    ],
+    "ro": [
+     "Kuooo!"
+    ],
+    "en": [
+     "Kuoooh!"
+    ]
+   },
+   "skill_c": {
+    "jp": [
+     "受けてみろ！"
+    ],
+    "ro": [
+     "Uketemiro!"
+    ],
+    "en": [
+     "Take this!"
+    ]
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "容赦はしない！"
+    ],
+    "ro": [
+     "Yōsha wa shinai!"
+    ],
+    "en": [
+     "I'll show no mercy!"
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "刹那に煌めけ！"
+    ],
+    "ro": [
+     "Setsuna ni kirameke!"
+    ],
+    "en": [
+     "Flash in an instant!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "俺の全てを！"
+    ],
+    "ro": [
+     "Ore no subete wo!"
+    ],
+    "en": [
+     "Everything I have!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "今ここに！"
+    ],
+    "ro": [
+     "Ima koko ni!"
+    ],
+    "en": [
+     "Here and now!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "抜刀術・飛閃！"
+    ],
+    "ro": [
+     "Battōjutsu: Hisen!"
+    ],
+    "en": [
+     "Quick Draw: Brilliant Blade!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "解き放つ！"
+    ],
+    "ro": [
+     "Tokihanatsu!"
+    ],
+    "en": [
+     "Unleash!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "絶技・氷迅天衝！"
+    ],
+    "ro": [
+     "Zetsugi: Hyōjin Tenshō!"
+    ],
+    "en": [
+     "Arcana: Sonic Polar Vortex!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "ジュノー騎士団の団長、ヴォックスだ。",
+     "この剣に誓って、必ずあなたを",
+     "守り抜いてみせる！"
+    ],
+    "en": [
+     "I am Vox, leader of the Juno Templars.",
+     "My sword shall",
+     "keep you safe!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "待たせたな。",
+     "あとは全て俺に任せておけ。",
+     "あなたに勝利と栄光を約束しよう。"
+    ],
+    "en": [
+     "It's been long enough.",
+     "Leave the rest to me.",
+     "I promise you victory and honor."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "ありがとう。おかげでここまで",
+     "たどり着くことが出来た。これからは、",
+     "いつでもあなたの剣となり、盾となろう。"
+    ],
+    "en": [
+     "Thank you. You've helped",
+     "me this far. Now, I shall",
+     "be your sword and shield whenever you have need."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "限界なんて何度でも超えてみせる。",
+     "今までもそうしてきただろう？"
+    ],
+    "en": [
+     "I will surpass every limit set before me.",
+     "Haven't I done so many times before?"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "これが望みを叶える力か。",
+     "俺も見放されていないようだな。"
+    ],
+    "en": [
+     "This is the power to fulfill wishes...",
+     "It looks like I haven't been forgotten."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "協力に感謝する。",
+     "必ず期待に応えてみせよう。",
+     "ジュノー騎士団の名にかけて！"
+    ],
+    "en": [
+     "I appreciate the help.",
+     "I'll make sure you're not disappointed.",
+     "I stake my name on it!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "よし！良い手応えだ！",
+     "大切なものを護り抜くため",
+     "俺はまだまだ強くなってみせる！"
+    ],
+    "en": [
+     "Right! That feels good!",
+     "I'll keep getting stronger",
+     "to protect what needs to be protected!"
+    ]
+   }
+  },
+  "252": {
+   "fullarts_cutin": {
+    "jp": [
+     "本気で行くか。"
+    ],
+    "ro": [
+     "Honki de iku ka."
+    ],
+    "en": [
+     "Time to get serious."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "消し飛べ！"
+    ],
+    "ro": [
+     "Keshitobe!"
+    ],
+    "en": [
+     "Be blown away!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "これで終わりだ！"
+    ],
+    "ro": [
+     "Kore de owari da!"
+    ],
+    "en": [
+     "This ends now!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "灰燼と化せ！"
+    ],
+    "ro": [
+     "Kaijin to kase!"
+    ],
+    "en": [
+     "Turn to ash!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "ギガンティック・ヴァニッシュ！"
+    ],
+    "ro": [
+     "Gigantikku Vanisshu!"
+    ],
+    "en": [
+     "Gigantic Vanish!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "うおおおおっ！"
+    ],
+    "ro": [
+     "Uooooo!"
+    ],
+    "en": [
+     "Raaaah!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "アブソリュート・カリング！"
+    ],
+    "ro": [
+     "Abusoryūto Karingu!"
+    ],
+    "en": [
+     "Absolute Culling!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "レオーネ騎士団団長デュークだ。",
+     "我が力は万の兵をも凌駕する。",
+     "共にゆこう、栄光の道を！"
+    ],
+    "en": [
+     "My name is Duke, leader of the Leone Templars!",
+     "10,000 soldiers are no match for me!",
+     "Follow me to glory!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "俺を選ぶか。",
+     "お前の前に立ちふさがる、どんな強敵も困難",
+     "も、この大剣で斬り伏せてやろう。"
+    ],
+    "en": [
+     "Do you choose me?",
+     "No foe nor trial shall stand in",
+     "the way of my mighty sword!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "今なら分かる…。",
+     "お前がいたから俺は強くなれた。",
+     "共に戦えたこと、誇りに思う。"
+    ],
+    "en": [
+     "I understand now... Thanks to you,",
+     "I have become stronger. I am honored",
+     "to have fought alongside you."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "たゆまぬ努力は己の限界すら超えてゆく。",
+     "故に俺はどこまでも強くなれる。"
+    ],
+    "en": [
+     "Tireless efforts will unlock your limits.",
+     "My quest for strength will never end!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "あいつらと、そしてお前と出会えたこと…。",
+     "俺はそれを天運と呼ぶことにしよう。"
+    ],
+    "en": [
+     "Meeting the Templars,",
+     "not to mention you...",
+     "That's what I call luck."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "この力、悪くない…。",
+     "さあ、次だ！"
+    ],
+    "en": [
+     "This power... I do not mind it.",
+     "Now bring me my next opponent!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "日々の鍛錬は裏切らない。",
+     "俺はそれを己が大剣をもって証明していく。"
+    ],
+    "en": [
+     "Train every day and your body won't betray you.",
+     "I'll prove it to you with this sword."
+    ]
+   }
+  },
+  "266": {
+   "fullarts_cutin": {
+    "jp": [
+     "本気で行く！"
+    ],
+    "ro": [
+     "Honki de iku!"
+    ],
+    "en": [
+     "I'm going all out!"
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "炎迅よ、刹那に響け！"
+    ],
+    "ro": [
+     "Enjin yo, setsuna ni hibike!"
+    ],
+    "en": [
+     "Blazing gale, roar in an instant!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "今こそ応えよ！"
+    ],
+    "ro": [
+     "Ima koso kotae yo!"
+    ],
+    "en": [
+     "Answer me now!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "猛り狂う魂の炎よ！"
+    ],
+    "ro": [
+     "Takerikuru tamashii no honō yo!"
+    ],
+    "en": [
+     "Raging flames of my soul!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "抜刀術・緋閃！"
+    ],
+    "ro": [
+     "Battōjutsu: Hisen!"
+    ],
+    "en": [
+     "Quick Draw: Flame Blade!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "一閃！"
+    ],
+    "ro": [
+     "Issen!"
+    ],
+    "en": [
+     "One strike!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "絶技・炎迅天衝！"
+    ],
+    "ro": [
+     "Zetsugi: Enjin Tenshō!"
+    ],
+    "en": [
+     "Arcana: Sonic Flame Vortex!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "ボクは騎士団の剣だ。",
+     "迷いはないよ。そんなもの、あの日この剣で断ち切った。"
+    ],
+    "en": [
+     "I am the blade of the templars.",
+     "I do not hesitate. I killed that hesitation that day, with this blade."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "あの日の誓いは、今も胸の内に…。ボクはもう、立ち止まったりはしない。"
+    ],
+    "en": [
+     "I still hold that oath deep in my heart... I will never hold back again."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "剣の道はいつだって険しい。",
+     "でも、ボクはひとりじゃない。",
+     "君にも感謝を。"
+    ],
+    "en": [
+     "The way of the sword is hard,",
+     "but I am not alone.",
+     "I offer you my thanks."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "限界なんて、彼らと何度でも超えてきた。そしてこれからは、キミも一緒だ。"
+    ],
+    "en": [
+     "I have broken every limit before me. And now, I will go on with you."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "天運なんて信じない。",
+     "けれど、ここに辿り着けたこと…騎士団の皆に感謝する。"
+    ],
+    "en": [
+     "I don't believe in fate.",
+     "I am grateful to the Templars for helping me come this far."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "立ち止まっていられない。",
+     "強くなることはボクの使命だ。"
+    ],
+    "en": [
+     "Nothing is going to stop me.",
+     "It is my destiny to grow strong."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "どこまでも強くなってみせる。",
+     "慢心も迷いも捨てて…。"
+    ],
+    "en": [
+     "I will show you how far I can go.",
+     "I have cast off pride and hesitation."
+    ]
+   }
+  },
+  "267": {
+   "fullarts_cutin": {
+    "jp": [
+     "本気で行くよー！"
+    ],
+    "ro": [
+     "Honki de iku yo!"
+    ],
+    "en": [
+     "Here I go, for real!"
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "来たれ！裁きの雷！"
+    ],
+    "ro": [
+     "Kitare! Sabaki no ikazuchi!"
+    ],
+    "en": [
+     "Come forth! Lightning of judgment!"
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "もう怒った！"
+    ],
+    "ro": [
+     "Mō okotta!"
+    ],
+    "en": [
+     "Now I'm mad!"
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "全魔力解放！"
+    ],
+    "ro": [
+     "Zen-maryoku kaihō!"
+    ],
+    "en": [
+     "Releasing all my magic!"
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "アーク・ライトニング！"
+    ],
+    "ro": [
+     "Āku Raitoningu!"
+    ],
+    "en": [
+     "Arc Lightning!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "これでも食らえー！"
+    ],
+    "ro": [
+     "Kore demo kurae!"
+    ],
+    "en": [
+     "Take this!"
+    ]
+   },
+   "fullarts_rank6_02": {
+    "jp": [
+     "レイジング・ブラスター！"
+    ],
+    "ro": [
+     "Reijingu Burasutā!"
+    ],
+    "en": [
+     "Raging Blaster!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "我らが王に誓う！"
+    ],
+    "ro": [
+     "Warera ga Ō ni chikau!"
+    ],
+    "en": [
+     "I swear it to our King!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "赤き血をもって大義を成さん！"
+    ],
+    "ro": [
+     "Akaki chi wo motte taigi wo nasan!"
+    ],
+    "en": [
+     "With crimson blood, I shall fulfill our great cause!"
+    ]
+   },
+   "fullarts_rank6_01": {
+    "jp": [
+     "マギアドライブ！"
+    ],
+    "ro": [
+     "Magia Doraibu!"
+    ],
+    "en": [
+     "Magia Drive!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "呼ばれて飛び出てじゃじゃんじゃ～ん！",
+     "レオーネ騎士団の天才魔術師",
+     "ロゼッタちゃん参上！"
+    ],
+    "en": [
+     "You called, and here I am! Tadaaaa!",
+     "Genius sorceress Rosetta of",
+     "the Leone Templars arrives!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "私を呼ぶ声、聞こえたよ。",
+     "行こ！これからキミの知らない景色を",
+     "見せてあげる！"
+    ],
+    "en": [
+     "I think I heard my name!",
+     "Let's go! I'm going to show you things",
+     "you've never seen!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "私の才能は天井知らず！",
+     "いざゆかん、さらなる高みへ！"
+    ],
+    "en": [
+     "There's no limit to my genius!",
+     "Now, to keep going higher!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "キミとふたりだからここまで来れた…。",
+     "これってスゴいことじゃない？"
+    ],
+    "en": [
+     "I got this far because of you...",
+     "Isn't this something else?!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "これが本当の幸運…。",
+     "やっぱ、キミって最高だね！"
+    ],
+    "en": [
+     "So this is what luck is...",
+     "You really are amazing!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "やったぁ！",
+     "また一つレベルアップ！",
+     "キミも一緒に喜んでくれる？"
+    ],
+    "en": [
+     "Woo hoo!",
+     "I've leveled up again!",
+     "Are you happy for me, too?"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "またまたパワーアップ！",
+     "もしかしなくても、私…天才？"
+    ],
+    "en": [
+     "Stronger yet again!",
+     "Oh, I think I must be... A genius?!"
+    ]
+   }
+  },
+  "268": {
+   "fullarts_cutin": {
+    "jp": [
+     "行きます！"
+    ],
+    "ro": [
+     "Ikimasu!"
+    ],
+    "en": [
+     "Here I go!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "赤き血よ。"
+    ],
+    "ro": [
+     "Akaki chi yo."
+    ],
+    "en": [
+     "O crimson blood."
+    ]
+   },
+   "fullarts_now_b_02": {
+    "jp": [
+     "あまねく満たせ。"
+    ],
+    "ro": [
+     "Amaneku mitase."
+    ],
+    "en": [
+     "Fill all things."
+    ]
+   },
+   "fullarts_cutin_b_02": {
+    "jp": [
+     "終わらせましょう。"
+    ],
+    "ro": [
+     "Owarasemashō."
+    ],
+    "en": [
+     "Let's end this."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "穿て、千の煌めき！"
+    ],
+    "ro": [
+     "Ugate, sen no kirameki!"
+    ],
+    "en": [
+     "Pierce, thousand gleams!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "全ては赤に染まる。"
+    ],
+    "ro": [
+     "Subete wa aka ni somaru."
+    ],
+    "en": [
+     "All is dyed in red."
+    ]
+   },
+   "fullarts_rank5_a": {
+    "jp": [
+     "サウザンドシュトラール！"
+    ],
+    "ro": [
+     "Sauzando Shutorāru!"
+    ],
+    "en": [
+     "Tausend Stral!"
+    ]
+   },
+   "fullarts_rank5_b": {
+    "jp": [
+     "ああっ、あーっ！"
+    ],
+    "ro": [
+     "Aa, aaa!"
+    ],
+    "en": [
+     "Ah, aaah!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "クリムゾンブラッド！"
+    ],
+    "ro": [
+     "Kurimuzon Buraddo!"
+    ],
+    "en": [
+     "Crimson Blood!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "ガナルディア王女",
+     "レオーネと申します。",
+     "不束者ですが、よろしくお願いします。"
+    ],
+    "en": [
+     "I am princess Leone of Granadia.",
+     "I might not be the help you",
+     "called for, but I'll do my best!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "騎士団が盟主レオーネです。",
+     "さあ、血の契約を交わしましょう。"
+    ],
+    "en": [
+     "Governor of the Templars,",
+     "Leone at your service.",
+     "Let us make a Blood Pact."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "紅き血の力…",
+     "それが破滅をもたらすものだとしても",
+     "私は最期まで貴方と共に…。"
+    ],
+    "en": [
+     "Crimson Blood...",
+     "Even if it brings destruction...",
+     "I will be with you until the end."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "もう駄目かもしれないって何度も思ったよ。",
+     "ありがとう…ずっとそばにいてくれて。"
+    ],
+    "en": [
+     "So many times...I thought it was over.",
+     "Thank you for staying by my side."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "世界は輝きに満ち溢れている…。",
+     "ふふっ…貴方が気づかせてくれたんですよ。"
+    ],
+    "en": [
+     "The world glistens in its beauty...",
+     "Hehe, you're the reason I know this!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "えっと…ありがとうございます。",
+     "これからも貴方の力になれるよう頑張ります。"
+    ],
+    "en": [
+     "Oh, w-why thank you...",
+     "I wish to be of help to you, too.",
+     "I'll try my best!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "強くなりたい。ずっと願っていたこと…。",
+     "ようやく一歩進めた気がします。"
+    ],
+    "en": [
+     "To be stronger...",
+     "I've always carried this wish.",
+     "And finally... a step forward."
+    ]
+   }
+  },
+  "322": {
+   "fullarts_cutin": {
+    "jp": [
+     "先手必勝！"
+    ],
+    "ro": [
+     "Sente hisshō!"
+    ],
+    "en": [
+     "Strike first, win for sure!"
+    ]
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "もう遅い！"
+    ],
+    "ro": [
+     "Mō osoi!"
+    ],
+    "en": [
+     "Too late!"
+    ]
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "赤き血よ。"
+    ],
+    "ro": [
+     "Akaki chi yo."
+    ],
+    "en": [
+     "O crimson blood."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "流星拳！"
+    ],
+    "ro": [
+     "Ryūsei-ken!"
+    ],
+    "en": [
+     "Meteor Fist!"
+    ]
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "我が血を喰らえ！"
+    ],
+    "ro": [
+     "Waga chi wo kurae!"
+    ],
+    "en": [
+     "Devour my blood!"
+    ]
+   },
+   "fullarts_now_b_01": {
+    "jp": [
+     "森羅を閉ざせ。"
+    ],
+    "ro": [
+     "Shinra wo tozase."
+    ],
+    "en": [
+     "Seal away all creation."
+    ]
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "メテオール・シュナイデン！"
+    ],
+    "ro": [
+     "Meteōru Shunaiden!"
+    ],
+    "en": [
+     "Meteor Schneiden!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "シュヴァルツ・ディ・ヴァーム！"
+    ],
+    "ro": [
+     "Shuvarutsu Di Vāmu!"
+    ],
+    "en": [
+     "Schwarzdorn Aufstand!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "ガナルディアへようこそ！",
+     "あなたにとって素敵な日々に",
+     "なりますように。"
+    ],
+    "en": [
+     "You made it! Welcome to Granadia!",
+     "May your time here be filled with joy!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "私も一緒に戦うわ。",
+     "守られてばかりなんて性に合わないもの。"
+    ],
+    "en": [
+     "I'm not just gonna let you fight for me alone.",
+     "We're in this together, remember?"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "さて、ここから本番よ。",
+     "私のとっておきを見せてあげるわ。"
+    ],
+    "en": [
+     "Don't you dare blink now.",
+     "You're about to see the true me."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "どうしたの？そんなに驚いて。",
+     "…ひょっとして私、何かやっちゃった？"
+    ],
+    "en": [
+     "What's going on? You look... shocked?",
+     "Oh no... I didn't overdo it again, did I?"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "また勝っちゃった！",
+     "私の幸運は誰にも止められないわ！"
+    ],
+    "en": [
+     "Chalk up another win for me!",
+     "No one's gonna stop my lucky streak!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "王女たるもの、このくらい……！",
+     "ダメだわ。ちょっと休憩させて～"
+    ],
+    "en": [
+     "For a queen, this should be...nothing!",
+     "...Who am I kidding, I need a break!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "私にしてはうまくできたんじゃない？",
+     "今のもう一回！"
+    ],
+    "en": [
+     "Not half-bad... If I don't say so myself!",
+     "Let's see if I can do that again!"
+    ]
+   }
+  },
+  "337": {
+   "fullarts_cutin": {
+    "jp": [
+     "ショータイムよ！"
+    ],
+    "ro": [
+     "Shōtaimu yo!"
+    ],
+    "en": [
+     "It's showtime!"
+    ]
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "海が呼んでるわ！"
+    ],
+    "ro": [
+     "Umi ga yonderu wa!"
+    ],
+    "en": [
+     "The sea is calling!"
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "ライドオン！"
+    ],
+    "ro": [
+     "Raido on!"
+    ],
+    "en": [
+     "Ride on!"
+    ]
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "へっへっへー。"
+    ],
+    "ro": [
+     "Hehhehhee."
+    ],
+    "en": [
+     "Heh heh heh."
+    ]
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "ディーパー☆GOGOGO！"
+    ],
+    "ro": [
+     "Dīpā GO GO GO!"
+    ],
+    "en": [
+     "Go, Diever, Go!"
+    ]
+   },
+   "fullarts_rank5_2": {
+    "jp": [
+     "流れに乗るわよ！"
+    ],
+    "ro": [
+     "Nagare ni noru wa yo!"
+    ],
+    "en": [
+     "Let's ride the current!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "みんな楽しんでる？"
+    ],
+    "ro": [
+     "Minna tanoshinderu?"
+    ],
+    "en": [
+     "Is everyone having fun?"
+    ]
+   },
+   "fullarts_rank6_2": {
+    "jp": [
+     "こっちこっちー！"
+    ],
+    "ro": [
+     "Kocchi kocchi!"
+    ],
+    "en": [
+     "Over here, over here!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "海なんてホント久しぶり。",
+     "なんだかドキドキしてきちゃった！",
+     "ねぇ、貴方はどう？"
+    ],
+    "en": [
+     "I haven't visited the beach in quite some time.",
+     "I'm almost quivering with anticipation!",
+     "How about you?"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "ほら、日陰にいたらもったいないわ。",
+     "こんな素敵な景色なかなか",
+     "お目にかかれないわよ？"
+    ],
+    "en": [
+     "You can't spend all day in the shade.",
+     "It's rare we get to enjoy such a splendid view!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "やったぁ！また私の勝ちね！",
+     "ん？勝負に集中できない？",
+     "えー、どうしてよー？"
+    ],
+    "en": [
+     "I won again!",
+     "Hm, you say you couldn't concentrate?",
+     "Is that my fault...or yours?"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "ほらそこ、ため息つかない。",
+     "夏はまだまだ始まったばかりよ！"
+    ],
+    "en": [
+     "Don't look so glum.",
+     "Summer has just begun!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "みてみて！星型の貝がら発見！",
+     "ふふ、今日は運がいいみたい。"
+    ],
+    "en": [
+     "Look, I found a star-shaped seashell!",
+     "Today must be my lucky day!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "海を甘くみちゃだめよ！",
+     "準備運動は忘れずにね。"
+    ],
+    "en": [
+     "The water may be calm, but don't forget",
+     "to warm up before swimming."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "ウォーミングアップおしまい！",
+     "…あら？へたり込んでどうしたの？"
+    ],
+    "en": [
+     "That should do it for our warm-up exercises!",
+     "Oh? Why do you look so exhausted?"
+    ]
+   }
+  },
+  "338": {
+   "fullarts_cutin": {
+    "jp": [
+     "で、出番ですね！"
+    ],
+    "ro": [
+     "De, deban desu ne!"
+    ],
+    "en": [
+     "M-my turn, right!"
+    ]
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "ドキドキします！"
+    ],
+    "ro": [
+     "Dokidoki shimasu!"
+    ],
+    "en": [
+     "My heart is racing!"
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "え？あれ？え？"
+    ],
+    "ro": [
+     "E? Are? E?"
+    ],
+    "en": [
+     "Huh? What? Huh?"
+    ]
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "えへへ、見てください！"
+    ],
+    "ro": [
+     "Ehehe, mite kudasai!"
+    ],
+    "en": [
+     "Ehehe, look at this!"
+    ]
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "こ、この辺りでしょうか！"
+    ],
+    "ro": [
+     "Ko, kono atari deshō ka!"
+    ],
+    "en": [
+     "A-around here, maybe?!"
+    ]
+   },
+   "fullarts_rank5_2": {
+    "jp": [
+     "当たってくださーい！"
+    ],
+    "ro": [
+     "Atatte kudasai!"
+    ],
+    "en": [
+     "Please hit!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "とっても綺麗です！"
+    ],
+    "ro": [
+     "Tottemo kirei desu!"
+    ],
+    "en": [
+     "It's so beautiful!"
+    ]
+   },
+   "fullarts_rank6_2": {
+    "jp": [
+     "わー！"
+    ],
+    "ro": [
+     "Waa!"
+    ],
+    "en": [
+     "Waaah!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "あ、あの…海は初めてなので、",
+     "楽しみだけど少しだけ不安です。",
+     "この手、離さないでいてくださいね？"
+    ],
+    "en": [
+     "Um, this is my first time going to the beach,",
+     "so I'm excited but a little worried.",
+     "Promise not to let go of my hand, OK?"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "わあぁっ！花火、とっても綺麗です！",
+     "…ふふふ、つい見とれちゃいますね。"
+    ],
+    "en": [
+     "Wow! The fireworks are so pretty!",
+     "Hehehe, I could watch them all night."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "海水がこんなに冷たいなんて…",
+     "潮風がこんなに気持ちいいなんて…",
+     "今日は新しい発見でいっぱいです！"
+    ],
+    "en": [
+     "I never knew the ocean water was so cool",
+     "and the sea air was so refreshing...",
+     "I've discovered a lot today!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "楽しい時間は本当にあっという間に",
+     "過ぎてしまうんですね…",
+     "あの…来年の夏、また一緒に遊んでくれますか？"
+    ],
+    "en": [
+     "Time really flies when you're having fun.",
+     "Would you like to come back again",
+     "next summer?"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "私、実は結構晴れ女なんですよ？"
+    ],
+    "en": [
+     "Wherever I go, the clouds seem to part!"
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "……ぷはぁっ！い、いえ！まったく泳げないわけじゃないんですよ？息継ぎしようとすると今みたいに沈んじゃうだけで…"
+    ],
+    "en": [
+     "*gasp* It's not that I can't swim at all,",
+     "but I sink whenever I try to catch my breath..."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "み、見てください！",
+     "あそこからここまで泳げたんです。",
+     "浮き輪なしですよ？大躍進です！"
+    ],
+    "en": [
+     "L-look at how far I swam!",
+     "And without floaties!",
+     "I'm learning so fast!"
+    ]
+   }
+  },
+  "342": {
+   "skill_1": {
+    "jp": [
+     "ドライ・ヴィレ！"
+    ],
+    "ro": [
+     "Dorai Vire!"
+    ],
+    "en": [
+     "Drei Wille!"
+    ]
+   },
+   "skill_2": {
+    "jp": [
+     "さあ、行け。"
+    ],
+    "ro": [
+     "Saa, ike."
+    ],
+    "en": [
+     "Now, go."
+    ]
+   },
+   "skill_3": {
+    "jp": [
+     "下がれ。"
+    ],
+    "ro": [
+     "Sagare."
+    ],
+    "en": [
+     "Stand back."
+    ]
+   },
+   "true_arts_cutin": {
+    "jp": [
+     "大いなる力よ。"
+    ],
+    "ro": [
+     "Ōinaru chikara yo."
+    ],
+    "en": [
+     "O great power."
+    ]
+   },
+   "true_arts_cutin_b": {
+    "jp": [
+     "我が手に集え。"
+    ],
+    "ro": [
+     "Waga te ni tsudoe."
+    ],
+    "en": [
+     "Gather in my hand."
+    ]
+   },
+   "true_arts": {
+    "jp": [
+     "降り注ぐ。"
+    ],
+    "ro": [
+     "Furisosogu."
+    ],
+    "en": [
+     "Rain down."
+    ]
+   },
+   "true_arts_r5": {
+    "jp": [
+     "フォルコメン・クラフト！"
+    ],
+    "ro": [
+     "Forukomen Kurafuto!"
+    ],
+    "en": [
+     "Komplette Kraft!"
+    ]
+   },
+   "true_arts_b1": {
+    "jp": [
+     "烈光の大剣。"
+    ],
+    "ro": [
+     "Rekkō no taiken."
+    ],
+    "en": [
+     "Greatsword of blazing light."
+    ]
+   },
+   "true_arts_r6_1": {
+    "jp": [
+     "ワイズ・ウント・スカイライト！"
+    ],
+    "ro": [
+     "Waizu unto Sukairaito!"
+    ],
+    "en": [
+     "Weisheit und Sky Light!"
+    ]
+   },
+   "true_arts_b2": {
+    "jp": [
+     "支配の大剣。"
+    ],
+    "ro": [
+     "Shihai no taiken."
+    ],
+    "en": [
+     "Greatsword of dominion."
+    ]
+   },
+   "true_arts_r6_2": {
+    "jp": [
+     "ワイズ・ウント・グランヴィス！"
+    ],
+    "ro": [
+     "Waizu unto Guranvisu!"
+    ],
+    "en": [
+     "Weisheit und Terra Master!"
+    ]
+   },
+   "true_arts_b3": {
+    "jp": [
+     "降魔の大剣。"
+    ],
+    "ro": [
+     "Kōma no taiken."
+    ],
+    "en": [
+     "Demon-subduing greatsword."
+    ]
+   },
+   "true_arts_r6_3": {
+    "jp": [
+     "ワイズ・ウント・ダークブリンガー！"
+    ],
+    "ro": [
+     "Waizu unto Dāku Buringā!"
+    ],
+    "en": [
+     "Weisheit und Dark Bringer!"
+    ]
+   },
+   "drop_05": {
+    "jp": [
+     "人族の願い、祈り、想い。",
+     "僕はそのすべてを聞き届けよう。",
+     "イスリーダの名を継ぐ者として"
+    ],
+    "en": [
+     "As bearer of the name Isliid,",
+     "I hear the wishes, prayers,",
+     "and hopes of all Humans."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "身に纏う空気が澄み渡っている。",
+     "やはり、キミが僕の待ち人のようだね"
+    ],
+    "en": [
+     "The fog is lifting.",
+     "You're indeed the one I waited for."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "呪縛は今、断ち切った。",
+     "先帝たちの想い描いた未来のその先へ、",
+     "今、僕が進もう"
+    ],
+    "en": [
+     "Now that I've cut away these binds,",
+     "I can continue beyond the future",
+     "my ancestors envisioned."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "帝剣よ、僕を祝福してくれるかい?"
+    ],
+    "en": [
+     "Are you blessing my growth, imperial blades?"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "君と僕がこうして繋がれたことに幸運を感じているよ"
+    ],
+    "en": [
+     "I feel great fortune in our connection."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "僕の力など先帝には遠く及ばないさ。",
+     "今はまだ、ね"
+    ],
+    "en": [
+     "This power pales in comparison to",
+     "my predecessor's, but only for the moment."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "星が僕を導いてくれたまで。",
+     "自惚れるつもりはないよ"
+    ],
+    "en": [
+     "If I ever have my nose in the air,",
+     "it's because I follow the stars for guidance."
+    ]
+   }
+  },
+  "344": {
+   "drop_05": {
+    "jp": [
+     "超絶、強く――",
+     "そしてちょっぴり大人になった",
+     "ロゼッタさん、可憐に参上!"
+    ],
+    "en": [
+     "It's me again, Rosetta!",
+     "Tougher, stronger,",
+     "and slightly more grown-up!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "このロゼッタさんにおまかせあれ。",
+     "キミの願いも私の願いも、",
+     "まとめて叶えてみせましょう♪"
+    ],
+    "en": [
+     "I'm not afraid to take action",
+     "if that'll make both of",
+     "our dreams come true!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "止まるわけにはいかない。私がやらなきゃ…",
+     "もう、私しかいないんだから"
+    ],
+    "en": [
+     "I can't stop now. It'll all up to me,",
+     "because I'm the only one left."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "ね!言った通りでしょ♪",
+     "私の辞書に不可能なんて言葉…",
+     "うん。今のところはないから!"
+    ],
+    "en": [
+     "That went just like I told you, right?",
+     "The word \"impossible\" doesn't",
+     "exist in my dictionary...anymore!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "幸運?まぁ...結局まだ生きてるわけだし、",
+     "そういうことにしておこっか"
+    ],
+    "en": [
+     "Am I lucky? Well, I'm still alive.",
+     "That's Luck enough for me."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "どう?先輩直伝のこの華麗な剣さばき!",
+     "なかなかどうして、サマになってるでしょ?"
+    ],
+    "en": [
+     "What do you think of these fancy blade",
+     "techniques I learned?",
+     "Not half bad, huh?"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "さあ、ここから先は誰も知らない新しい",
+     "ロゼッタさん。見逃したらもったいないよ?"
+    ],
+    "en": [
+     "Get a good look! You don't want to miss",
+     "when the brand-new Rosetta takes flight!"
+    ]
+   }
+  },
+  "357": {
+   "drop_05": {
+    "jp": [
+     "…いいわ。特別に眷族にしてあげる。",
+     "その代わり約束して。",
+     "簡単に壊れないって。"
+    ],
+    "en": [
+     "Fine, I'll make you my servant. But you have to promise me you can take some punishment."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "この力を…この姿を見てもなお、",
+     "ついて来るつもりなの？",
+     "随分なモノ好きもいたものね。"
+    ],
+    "en": [
+     "You still want to follow me even after",
+     "seeing the power of my new form?",
+     "You have some strange tastes."
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "満たされたのは紅き血の力。",
+     "色んなものと引き換えに手に入れた",
+     "お姫ちゃんとの絆。もう決して放さない――"
+    ],
+    "en": [
+     "The Crimson Blood fills me.",
+     "I trade everything I have for it.",
+     "I just never want to let the Little Lady go again…"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "限界なんて、この紅い血が壊してくれる。",
+     "そんなもので私を止めることはできない。"
+    ],
+    "en": [
+     "The Crimson Blood destroys everything.",
+     "Not even my own limits will stop me."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "これは運命であり使命。",
+     "紅き血に、誰よりも深く潜れた、",
+     "私だけに託された使命。"
+    ],
+    "en": [
+     "This is my calling, my destiny.",
+     "I have descended deeper into the blood",
+     "than anyone, and it has given me purpose."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "壊れちゃった…軽く力を入れただけなのに。",
+     "また、勝手に強くなってる。"
+    ],
+    "en": [
+     "It broke, but I barely even touched it.",
+     "I must've grown stronger."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "血の力で支配してしまえばいい。",
+     "何もかも、紅に染めてしまえばいい。"
+    ],
+    "en": [
+     "I don't care if I fall under the blood's power.",
+     "I'll dye everything crimson."
+    ]
+   }
+  },
+  "358": {
+   "drop_05": {
+    "jp": [
+     "金剛天地流拳士、セティス。",
+     "護るのではなく、取り戻すため。",
+     "今は、この拳にすべてを賭ける！"
+    ],
+    "en": [
+     "I am Thetis, Kongou Tenchi-Ryu fighter.",
+     "No longer do I defend in wait for the attack.",
+     "Now, I strike first...to take back what I lost!"
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "「武の道に終わりはない」…か。",
+     "よし！どうせならとことん突き詰めてやる！"
+    ],
+    "en": [
+     "They say the path of martial arts is endless. Well, let's find out exactly how endless it is!"
+    ]
+   },
+   "evolution_06": {
+    "jp": [
+     "我、即ち金剛――",
+     "拳も心も、もう決して砕けない。",
+     "リヴィエラ。今いくよ。"
+    ],
+    "en": [
+     "My body itself has become like diamond. These fists, nor my heart, will break. Riviera, I'm coming."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "キミの想いも、この拳に乗せて戦うよ。",
+     "どんな敵だろうと撃ち抜いてみせるさ。"
+    ],
+    "en": [
+     "I think of you as I fight.",
+     "Whatever obstructs us, I will destroy it."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "何事も地道な努力の積み重ねさ。",
+     "運に頼るのは、すべてやりきったその後だ。"
+    ],
+    "en": [
+     "In all things, you need solid, steady effort.",
+     "Relying on Luck comes later."
+    ]
+   },
+   "strength_05": {
+    "jp": [
+     "もう待ってるだけのボクじゃない。",
+     "キミを取り戻すために戦うんだ。"
+    ],
+    "en": [
+     "I won't hide behind a shield anymore.",
+     "I'll fight with all my soul if it means saving you."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "ただ、漫然と繰り返すな！",
+     "より迅く！より重く！",
+     "一撃一撃を全身全霊で放て！"
+    ],
+    "en": [
+     "No more repeating mistakes! Faster! Stronger! Each and every blow contains my whole spirit!"
+    ]
+   }
+  },
+  "363": {
+   "drop_06": {
+    "jp": [
+     "振り返りはしない。",
+     "護りたい人たちが目の前にいる。",
+     "あの人の想いも共にある。"
+    ],
+    "en": [
+     "I won't look back.",
+     "My purpose lies before me --",
+     "to protect them and their hopes."
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "力を欲するなら覚悟を見せてみろ。",
+     "師より受け継ぎしこの剣",
+     "決して軽くはないぞ。"
+    ],
+    "en": [
+     "Strength demands resolution.",
+     "The decision to carry his blade",
+     "was not one I made lightly."
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "立ちはだかる者はすべて斬り伏せる――",
+     "血の盟約を果たすため、",
+     "今こそボクは、剣鬼となろう。"
+    ],
+    "en": [
+     "I'll cut down every single obstacle.",
+     "To fulfill our blood pact,",
+     "I must become the Demon Edge."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "果たさなければならない約束があるんだ。",
+     "壁の一つや二つぶち抜いてみせるさ。"
+    ],
+    "en": [
+     "No barrier will stop me",
+     "from upholding my promise."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "運が良かったんじゃない。",
+     "ボクは生かされてここにいる。",
+     "あの人たちの想いの上に立っている。"
+    ],
+    "en": [
+     "I've come this far not just because",
+     "of Luck, but because their hopes",
+     "are there to support me."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "今のは悪くなかった。",
+     "斬決が体の一部になった感覚――",
+     "よし！もう一度だ！"
+    ],
+    "en": [
+     "That wasn't bad.",
+     "It felt like I became one with Zanketsu.",
+     "Now to do it again!"
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "死は別れじゃない。",
+     "あの人の剣はボクの中に息づいている。"
+    ],
+    "en": [
+     "Death was not farewell.",
+     "His blade lives on through me."
+    ]
+   }
+  },
+  "369": {
+   "drop_06": {
+    "jp": [
+     "この身に満ちるは、万物を統べし血の力。",
+     "ひれ伏せ。俺が、魔王ヴォックスだ。"
+    ],
+    "en": [
+     "The blood of dominion fills me.",
+     "Kneel; you stand before",
+     "Vox the Demon Lord."
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "さぁ、しもべよ。",
+     "我のために剣を取り敵を討て。",
+     "さすれば、我が世界に生きることを許そう。"
+    ],
+    "en": [
+     "Servant, take up your sword",
+     "in my name if you desire the right",
+     "to live in this world of mine."
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "ガナルディアに仇なす者よ。",
+     "震えて仰げ。真なる魔王の降臨を。"
+    ],
+    "en": [
+     "All who threaten Granadia should quake",
+     "in fear of the Demon Lord's advent."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "我が血は全てを呑みこむ。",
+     "城も、森も、国も、世界も、",
+     "憎しみも、悲しみも、すべて。"
+    ],
+    "en": [
+     "My blood consumes all: monuments, forests,",
+     "nations, worlds, hatred, sadness...everything."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "偶然ではない。天運でもない。",
+     "これは、俺と彼女が勝ち取った運命だ。"
+    ],
+    "en": [
+     "This isn't coincidence or Luck.",
+     "It's the destiny she helped me conquer."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "異常だ。剣を振るたびに、強くなっていくのが",
+     "実感できる。これが、黒き血の力……！"
+    ],
+    "en": [
+     "Strange. Power is building with each swing",
+     "of my blade. This must be the Ebony Blood!"
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "はぁはぁ……。問題ない。力は制御出来ている。",
+     "問題ない。俺はまだ、俺だ。"
+    ],
+    "en": [
+     "Nrgh... Don't worry, this power is under control.",
+     "There's no problem. I'm still me."
+    ]
+   }
+  },
+  "374": {
+   "drop_06": {
+    "jp": [
+     "あー！　いたいた！　やっほー！",
+     "もー、あんまり遅いから、",
+     "あたしの方から逢いにきちゃったよ！"
+    ],
+    "en": [
+     "Ah, there you are! Yoo-hoo!",
+     "Man, you're so slow,",
+     "I had to run over instead!"
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "リヴィエラ海賊団船長リヴィエラ参上！",
+     "なーんちゃって♪",
+     "へへ～、似合ってるっしょー♪"
+    ],
+    "en": [
+     "Captain Riviera of the Riviera Pirates here!",
+     "Just pulling your peg leg!",
+     "Hehe, but I sure look good like this, yeah?"
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "超・絶・追い風キターーーーー！この調子で伝説のお宝でも探しに行きますかー！もちろん最後まで付き合ってくれるよね？"
+    ],
+    "en": [
+     "Super-duper fair winds! How about going on",
+     "an adventure for legendary treasure? You're",
+     "sticking with me until we find something!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "またまたお宝はっけーん！",
+     "ひょっとしてボーナスステージってやつ？",
+     "こりゃ海賊はやめらんないねぇ！"
+    ],
+    "en": [
+     "Found yet another treasure chest!",
+     "Is this what they call a bonus stage?",
+     "I'm seriously hooked on being a pirate!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "おお！　こんなところにアイスクリームが落ちてる！",
+     "ラッキー♪　……ん？　どしたの？　そんなに慌てて。",
+     "別にひと口もらうぐらいよくない？"
+    ],
+    "en": [
+     "Whoa, I found some ice cream on the ground!",
+     "Lucky break! Huh, why are you in a tizzy?",
+     "Calm down, a single bite won't hurt!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "去年の水着だと胸まわりがちょっと、ね。",
+     "リヴィエラ姉さんってば、",
+     "まだまだ成長期なんだよねぇ。"
+    ],
+    "en": [
+     "Last year's swimsuit is a bit tight around the top.",
+     "That's how you know I'm young;",
+     "I've still got more growing to do!"
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "前方に敵影なし！　あっても問題なーし！",
+     "両舷全速前進、ヨーソローーー！！"
+    ],
+    "en": [
+     "No enemies sighted fore! No problems aft!",
+     "Full speed ahead! Yohoho!"
+    ]
+   }
+  },
+  "375": {
+   "drop_06": {
+    "jp": [
+     "Perf.ロゼッタ出動！ …み、水着じゃないですよ！これは R.アームっていう超武装デバイスで――顔赤い！？　う、うっさいわ！！"
+    ],
+    "en": [
+     "Perfect Rosetta taking off! Th-this isn't a swimsuit!",
+     "It's called the Rosetta Arm, a high-performance",
+     "battle devi-- My face isn't red! Sh-shut up!"
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "ロゼッタアームは武装…ロゼッタアームは",
+     "武装…そう、水着じゃないから恥ずかしくなんか",
+     "ない！って、そこー！ジロジロ見るの禁止ー！"
+    ],
+    "en": [
+     "The Rosetta Arm is a weapon...a weapon...",
+     "It's not a swimsuit, so there's nothing to be",
+     "embarrassed about! Hey, you! No staring!"
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "エネルギーユニットバージョンアップっ！",
+     "さっきまでの私と同じだと思わないでよね！"
+    ],
+    "en": [
+     "Energy Unit Version Up!",
+     "I'm a whole new me!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "いくよ。メタモルフォーゼ！",
+     "限・界・突・破っ！！"
+    ],
+    "en": [
+     "Time to metamorphose!",
+     "Limit Break!"
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "ここまでたどり着けたのも、",
+     "ひとえに私が超超ちょー天才だったから！",
+     "……なんてね。もう、ちゃんと感謝してますって…！"
+    ],
+    "en": [
+     "The reason I got this far is all because",
+     "I'm a super-duper genius! Just kidding!",
+     "I give credit to others when it's due!"
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "よぉーし！ ロゼッタアーム is さいっきょー！",
+     "ふっふーん♪ 今度こそ一泡吹かせてやるんだから！"
+    ],
+    "en": [
+     "Yeah, the Rosetta Arm is unstoppable!",
+     "Hehe, this time I'll catch everyone by surprise!"
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "すごい…！ このアーム、自ら学習して進化",
+     "してる…！研究者さんには「ロゼッタちゃんの為にがんばったで賞」をあげなきゃですね♪"
+    ],
+    "en": [
+     "Wow, this thing can learn and adapt!",
+     "I'll have to give the researcher in charge",
+     "a special reward for working so hard!"
+    ]
+   }
+  },
+  "380": {
+   "skill_a": {
+    "jp": [
+     "アイゼン・ヴァルツァー！"
+    ],
+    "ro": [
+     "Aizen Varutsā!"
+    ],
+    "en": [
+     "Eisen Walzer!"
+    ]
+   },
+   "skill_b": {
+    "jp": [
+     "踊れ！"
+    ],
+    "ro": [
+     "Odore!"
+    ],
+    "en": [
+     "Dance!"
+    ]
+   },
+   "skill_c": {
+    "jp": [
+     "削れ！"
+    ],
+    "ro": [
+     "Kezure!"
+    ],
+    "en": [
+     "Grind away!"
+    ]
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "大いなる意志を。"
+    ],
+    "ro": [
+     "Ōinaru ishi wo."
+    ],
+    "en": [
+     "By the great will."
+    ]
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "この身に宿れ。"
+    ],
+    "ro": [
+     "Kono mi ni yadore."
+    ],
+    "en": [
+     "Dwell within me."
+    ]
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "時は来た。"
+    ],
+    "ro": [
+     "Toki wa kita."
+    ],
+    "en": [
+     "The time has come."
+    ]
+   },
+   "fullarts_now_01": {
+    "jp": [
+     "光となれ。"
+    ],
+    "ro": [
+     "Hikari to nare."
+    ],
+    "en": [
+     "Become light."
+    ]
+   },
+   "fullarts_now_02": {
+    "jp": [
+     "圧倒せよ。"
+    ],
+    "ro": [
+     "Attō seyo."
+    ],
+    "en": [
+     "Overwhelm them."
+    ]
+   },
+   "fullarts_now_03": {
+    "jp": [
+     "邪を払え。"
+    ],
+    "ro": [
+     "Ja wo harae."
+    ],
+    "en": [
+     "Drive out evil."
+    ]
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "見よ、奇跡の顕現を。"
+    ],
+    "ro": [
+     "Miyo, kiseki no kengen wo."
+    ],
+    "en": [
+     "Behold, a miracle made manifest."
+    ]
+   },
+   "fullarts_now_c": {
+    "jp": [
+     "第四の扉よ、開け。"
+    ],
+    "ro": [
+     "Daiyon no tobira yo, hirake."
+    ],
+    "en": [
+     "Fourth gate, open."
+    ]
+   },
+   "fullarts_rank5_01": {
+    "jp": [
+     "ワイズ・フィア・スカイライト！"
+    ],
+    "ro": [
+     "Waizu Fia Sukairaito!"
+    ],
+    "en": [
+     "Weiss Furcht Sky Light!"
+    ]
+   },
+   "fullarts_rank5_02": {
+    "jp": [
+     "ワイズ・フィア・グランヴィス！"
+    ],
+    "ro": [
+     "Waizu Fia Guranvisu!"
+    ],
+    "en": [
+     "Weiss Furcht Terra Master!"
+    ]
+   },
+   "fullarts_rank5_03": {
+    "jp": [
+     "ワイズ・フィア・ダークブリンガー！"
+    ],
+    "ro": [
+     "Waizu Fia Dāku Buringā!"
+    ],
+    "en": [
+     "Weiss Furcht Dark Bringer!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "アレス・インデ・ヴンダー！"
+    ],
+    "ro": [
+     "Aresu Inde Vundā!"
+    ],
+    "en": [
+     "Alles im Wunder!"
+    ]
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "エンダー・ルーンマスター！"
+    ],
+    "ro": [
+     "Endā Rūnmasutā!"
+    ],
+    "en": [
+     "Rune Sovereign!"
+    ]
+   },
+   "fullarts_rank7_2": {
+    "jp": [
+     "さあ、最果てへと至ろう。"
+    ],
+    "ro": [
+     "Saa, saihate e to itarou."
+    ],
+    "en": [
+     "Now, let us reach the farthest end."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "顔を上げたまえ。",
+     "過去を厭う時間は、もう過ぎた。",
+     "新しい世界を、僕と共に始めよう。"
+    ],
+    "en": [
+     "Raise your head.",
+     "Release your hatred of the past.",
+     "Together, we'll start a new world."
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "さぁ、剣を取れ。",
+     "皇帝の剣が4本だけではないということを、",
+     "キミの力で証明してみせるがいい。"
+    ],
+    "en": [
+     "Come, take up arms.",
+     "Using your strength, I'll prove",
+     "there is more to me than my four blades."
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "すべてのピースは揃い、",
+     "全知全能に、今、僕は成った。",
+     "さあ、新世界の扉を開こう。"
+    ],
+    "en": [
+     "All the pieces are in place.",
+     "I have attained omnipotence.",
+     "The door to the new world awaits."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "今こそ道を拓こう。",
+     "イスリーダ皇帝として歩むべき道を。",
+     "かつての彼らがそうしたように。"
+    ],
+    "en": [
+     "I now pave a new path,",
+     "one fit for the emperor of Isliid...",
+     "just as those before me did."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "智、力、機、運、すべてをもって果たそう。",
+     "永きに渡る僕らイスリーダ皇帝の悲願を。"
+    ],
+    "en": [
+     "Wisdom, power, opportunity, Luck.",
+     "Obtaining all these is an emperor's goal."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "予測して躱したわけじゃない。",
+     "キミの思考の流れをね、「視た」んだ。",
+     "ニルシャナルの魔眼。ようやく馴染んできたよ。"
+    ],
+    "en": [
+     "I dodged your attack not because",
+     "I predicted it, but because I saw it.",
+     "I've mastered using Nirshanal's Orb."
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "軽く振っただけでこれか。",
+     "ルーンマスター。",
+     "やはりキミは、最高最悪の剣だね。"
+    ],
+    "en": [
+     "Just a light swing of Rune Sovereign,",
+     "and this was the result.",
+     "Your superiority is fearsome indeed."
+    ]
+   }
+  },
+  "408": {
+   "drop_06": {
+    "jp": [
+     "天才ふっかーーーつ！！文武両道、才色兼備、パーペキ魔剣士ロゼッタさん呼ばれてなくても即参上！！"
+    ],
+    "en": [
+     "The genius is back!",
+     "Smart, strong, cute, and flawless Rosetta!",
+     "I'll be there before you can say my name!"
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "輝け、7thアルテミス――",
+     "その光で、照らし、導け！",
+     "私を――レオーネのもとへ！"
+    ],
+    "en": [
+     "Shine on, Seventh Artemis!",
+     "Let your light illuminate my path!",
+     "Guide me to Leone!"
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "レオーネを紅き世界から救い出す。",
+     "逆境も苦難も無理も道理も押し込めて、",
+     "手を伸ばせ――私！！"
+    ],
+    "en": [
+     "I'll rescue Leone from the Crimson World.",
+     "I'll push back adversity, hardship,",
+     "impossibility, and logic, then reach out!"
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "ロゼッタさんの辞書に「諦める」って言葉はないっ！",
+     "だいぶ前にデリートしときましたから。"
+    ],
+    "en": [
+     "The word \"surrender\" doesn't exist in",
+     "my dictionary! I deleted it a long time ago."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "実力です。才能×努力の結果です！！",
+     "…運なんて軽い言葉で、片づけないでください。"
+    ],
+    "en": [
+     "This is my true power, the outcome of genius",
+     "and effort! Don't assume it's all due to LUCK."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "敵を知り己を知る。その上でしっかり対策を練る。",
+     "あと、勝つまでやる。"
+    ],
+    "en": [
+     "Know your enemy, know yourself,",
+     "then formulate a solid plan.",
+     "All that's left is to win."
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "負けっぱなしでいられるもんですか！",
+     "今度こそホントのホントに全力全開です。"
+    ],
+    "en": [
+     "I'm not going to be stuck as a loser!",
+     "This time I'm really, really going all out!"
+    ]
+   }
+  },
+  "411": {
+   "skill_a": {
+    "jp": [
+     "旋！"
+    ],
+    "ro": [
+     "Tsumuji!"
+    ],
+    "en": [
+     "Whirlwind!"
+    ]
+   },
+   "skill_b": {
+    "jp": [
+     "はあっ！"
+    ],
+    "ro": [
+     "Haa!"
+    ],
+    "en": [
+     "Hah!"
+    ]
+   },
+   "skill_c": {
+    "jp": [
+     "瞬け！"
+    ],
+    "ro": [
+     "Matatake!"
+    ],
+    "en": [
+     "Flash!"
+    ]
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "刮目したまえ。"
+    ],
+    "ro": [
+     "Katsumoku shitamae."
+    ],
+    "en": [
+     "Watch closely."
+    ]
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "全身全霊だ！"
+    ],
+    "ro": [
+     "Zenshin zenrei da!"
+    ],
+    "en": [
+     "With everything I have!"
+    ]
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "意志を集え。"
+    ],
+    "ro": [
+     "Ishi wo tsudoe."
+    ],
+    "en": [
+     "Gather your will."
+    ]
+   },
+   "fullarts_cutin_c_2": {
+    "jp": [
+     "力よ。"
+    ],
+    "ro": [
+     "Chikara yo."
+    ],
+    "en": [
+     "O power."
+    ]
+   },
+   "fullarts_now": {
+    "jp": [
+     "皇流剣技。"
+    ],
+    "ro": [
+     "Sumera-ryū kengi."
+    ],
+    "en": [
+     "Imperial-style swordsmanship."
+    ]
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "呪術刻印、解除。"
+    ],
+    "ro": [
+     "Jujutsu kokuin, kaijo."
+    ],
+    "en": [
+     "Curse seal, released."
+    ]
+   },
+   "fullarts_now_c": {
+    "jp": [
+     "因果刻印、解除。"
+    ],
+    "ro": [
+     "Inga kokuin, kaijo."
+    ],
+    "en": [
+     "Karma seal, released."
+    ]
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "時雨！"
+    ],
+    "ro": [
+     "Shigure!"
+    ],
+    "en": [
+     "Shigure!"
+    ]
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "我が身を、雷光と化せ！"
+    ],
+    "ro": [
+     "Waga mi wo, raikō to kase!"
+    ],
+    "en": [
+     "Turn my body into lightning!"
+    ]
+   },
+   "fullarts_rank6_2": {
+    "jp": [
+     "はあーっ！"
+    ],
+    "ro": [
+     "Haaa!"
+    ],
+    "en": [
+     "Haaah!"
+    ]
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "紫閃よ、迸れ！"
+    ],
+    "ro": [
+     "Shisen yo, hotobashire!"
+    ],
+    "en": [
+     "Violet flash, burst forth!"
+    ]
+   },
+   "fullarts_rank7_2": {
+    "jp": [
+     "恐れるものなど、何もない。"
+    ],
+    "ro": [
+     "Osoreru mono nado, nani mo nai."
+    ],
+    "en": [
+     "There is nothing left to fear."
+    ]
+   },
+   "drop_06": {
+    "jp": [
+     "――刻は、来た。",
+     "さぁ、数多の意思と共に",
+     "イスリーダ皇帝を始めよう。"
+    ],
+    "en": [
+     "The time has come.",
+     "Now, join the multitude of wills",
+     "and begin as Emperor Isliid."
+    ]
+   },
+   "drop_07": {
+    "jp": [
+     "空気が澄み渡っている。",
+     "あの日の青空のように。",
+     "キミが、僕の待ち人かい？"
+    ],
+    "en": [
+     "The air has cleared.",
+     "The skies are as blue as on that day.",
+     "Were you waiting for me?"
+    ]
+   },
+   "evolution_07": {
+    "jp": [
+     "刮目せよ。イスリーダ皇帝の力を。",
+     "これより僕は、この世界最後の神話を紡ぐ。"
+    ],
+    "en": [
+     "Pay heed to the might of Emperor Isliid.",
+     "I'll now spin this world's final myth."
+    ]
+   },
+   "limitbreak": {
+    "jp": [
+     "見くびらないで欲しいね。",
+     "人族の限界は、そこまで浅くない。"
+    ],
+    "en": [
+     "I wish you wouldn't underestimate me.",
+     "The limits of Humankind are not so shallow."
+    ]
+   },
+   "luckmax": {
+    "jp": [
+     "僕はイスリーダ皇帝となった。",
+     "責務でも、因縁でも、運命でもなく。",
+     "ただ、自分の選択、ただ、自分の意思で。"
+    ],
+    "en": [
+     "I have become Emperor Isliid.",
+     "Not by obligation or destiny,",
+     "but by my own choice, my own will."
+    ]
+   },
+   "strength_06": {
+    "jp": [
+     "スメラ流剣術、片手下段《無縫》。",
+     "縛り無きこの構えが生む剣筋は、無限。"
+    ],
+    "en": [
+     "The Sumera-ryu one-handed stance, Seamless.",
+     "Its possibilities are as endless as uncut cloth."
+    ]
+   },
+   "strength_07": {
+    "jp": [
+     "スメラ流剣術、歩法の秘伝《雷光》。",
+     "成れば、瞬きの内に勝負は決する。"
+    ],
+    "en": [
+     "The Sumera-ryu secret technique, Raiko.",
+     "With its enactment, the battle is decided in a flash."
+    ]
+   }
+  },
+  "417": {
+   "skill_a": {
+    "jp": [
+     "真王の棘！"
+    ],
+    "ro": [
+     "Shin'ō no toge!"
+    ],
+    "en": [
+     "Thorns of the True King!"
+    ],
+    "tl": 1
+   },
+   "skill_b": {
+    "jp": [
+     "蔓延れ！"
+    ],
+    "ro": [
+     "Habikore!"
+    ],
+    "en": [
+     "Spread!"
+    ],
+    "tl": 1
+   },
+   "skill_c": {
+    "jp": [
+     "お待ちなさい。"
+    ],
+    "ro": [
+     "Omachinasai."
+    ],
+    "en": [
+     "Wait right there."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "赤きひとひらよ。"
+    ],
+    "ro": [
+     "Akaki hitohira yo."
+    ],
+    "en": [
+     "O single crimson petal."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "虚無の世界より出でよ。"
+    ],
+    "ro": [
+     "Kyomu no sekai yori ideyo."
+    ],
+    "en": [
+     "Come forth from the world of nothingness."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "禍津星八つ。"
+    ],
+    "ro": [
+     "Magatsuboshi yattsu."
+    ],
+    "en": [
+     "Eight stars of calamity."
+    ],
+    "tl": 1
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "花葬幻日。"
+    ],
+    "ro": [
+     "Kasō Genjitsu."
+    ],
+    "en": [
+     "Floral Funeral Phantom Sun."
+    ],
+    "tl": 1
+   },
+   "fullarts_now_c": {
+    "jp": [
+     "最果ての空を結ぶ時。"
+    ],
+    "ro": [
+     "Saihate no sora wo musubu toki."
+    ],
+    "en": [
+     "When the farthest skies are bound together."
+    ],
+    "tl": 1
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "捻じれ舞え！"
+    ],
+    "ro": [
+     "Nejiremae!"
+    ],
+    "en": [
+     "Twist and dance!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank5_2": {
+    "jp": [
+     "深淵を裂く花！"
+    ],
+    "ro": [
+     "Shin'en wo saku hana!"
+    ],
+    "en": [
+     "Flower that tears the abyss!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "神砕くアギト！"
+    ],
+    "ro": [
+     "Kami kudaku Agito!"
+    ],
+    "en": [
+     "God-Crushing Jaws!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "汝が世界は閉ざされる。"
+    ],
+    "ro": [
+     "Nanji ga sekai wa tozasareru."
+    ],
+    "en": [
+     "Your world shall be sealed away."
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7_b": {
+    "jp": [
+     "グランドロスト！"
+    ],
+    "ro": [
+     "Gurando Rosuto!"
+    ],
+    "en": [
+     "Grand Lost!"
+    ],
+    "tl": 1
+   },
+   "drop_06": {
+    "jp": [
+     "探し続けてくれて、ありがとう。",
+     "見つけ出してくれて、ありがとう。",
+     "――うん、私はここにいるよ。"
+    ],
+    "en": [
+     "Thank you for never giving up the search.",
+     "Thank you for finding me.",
+     "—Yes, I'm right here."
+    ],
+    "tl": 1
+   },
+   "drop_07": {
+    "jp": [
+     "ようこそ、紅き深淵のさらに底、最果ての花園へ。",
+     "深淵の守り手…いいえ――",
+     "ガナルディアの盟主レオーネが歓迎いたします。"
+    ],
+    "en": [
+     "Welcome to the garden at the edge of the world, below even the crimson abyss.",
+     "Guardian of the abyss... No—",
+     "Leone, sovereign of Granadia, welcomes you."
+    ],
+    "tl": 1
+   },
+   "evolution_07": {
+    "jp": [
+     "この出会いに心からの感謝を。",
+     "この別れに惜しみなき祝福を。",
+     "花園史上最高の超魔術を、今ここに。"
+    ],
+    "en": [
+     "My heartfelt thanks for this meeting.",
+     "My unsparing blessings on this farewell.",
+     "And now, the greatest super magic in the garden's history."
+    ],
+    "tl": 1
+   },
+   "limitbreak": {
+    "jp": [
+     "今なら…貴方となら、",
+     "どこにでも行ける気がするんです。"
+    ],
+    "en": [
+     "Right now... with you,",
+     "I feel like I could go anywhere."
+    ],
+    "tl": 1
+   },
+   "luckmax": {
+    "jp": [
+     "フフフ、願いごと、叶っちゃいました♪"
+    ],
+    "en": [
+     "Heehee, my wish came true♪"
+    ],
+    "tl": 1
+   },
+   "strength_06": {
+    "jp": [
+     "この花園は究極に閉じた世界。",
+     "我が理想のみで構築された「完全なる世界」。"
+    ],
+    "en": [
+     "This garden is the ultimate closed world.",
+     "A \"Perfect World\" built from my ideals alone."
+    ],
+    "tl": 1
+   },
+   "strength_07": {
+    "jp": [
+     "限定空間における「完全なる世界」の構築。",
+     "それが我が力。魂の棺――花葬幻日。"
+    ],
+    "en": [
+     "Building a \"Perfect World\" within a bounded space.",
+     "That is my power. The soul's coffin—Floral Funeral Phantom Sun."
+    ],
+    "tl": 1
+   }
+  },
+  "434": {
+   "skill_a": {
+    "jp": [
+     "風切！"
+    ],
+    "ro": [
+     "Kazakiri!"
+    ],
+    "en": [
+     "Wind Cutter!"
+    ],
+    "tl": 1
+   },
+   "skill_b": {
+    "jp": [
+     "切り裂け！"
+    ],
+    "ro": [
+     "Kirisake!"
+    ],
+    "en": [
+     "Tear through!"
+    ],
+    "tl": 1
+   },
+   "skill_c": {
+    "jp": [
+     "はあっ！"
+    ],
+    "ro": [
+     "Haa!"
+    ],
+    "en": [
+     "Hah!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "守ってみせる！"
+    ],
+    "ro": [
+     "Mamotte miseru!"
+    ],
+    "en": [
+     "I'll protect them!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "道を切り開く！"
+    ],
+    "ro": [
+     "Michi wo kirihiraku!"
+    ],
+    "en": [
+     "I'll carve a path!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "戦場に集えし鬼武者たちよ！"
+    ],
+    "ro": [
+     "Senjō ni tsudoeshi onimusha-tachi yo!"
+    ],
+    "en": [
+     "Oni warriors gathered on the battlefield!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_hero": {
+    "jp": [
+     "今のボクの全力を見せる！"
+    ],
+    "ro": [
+     "Ima no boku no zenryoku wo miseru!"
+    ],
+    "en": [
+     "I'll show you everything I've got now!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now": {
+    "jp": [
+     "青き鋼よ、来い！"
+    ],
+    "ro": [
+     "Aoki hagane yo, koi!"
+    ],
+    "en": [
+     "Come, blue steel!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "穿て！鋼纏の槍！"
+    ],
+    "ro": [
+     "Ugate! Kōten no yari!"
+    ],
+    "en": [
+     "Pierce! Steel-clad spear!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now_c": {
+    "jp": [
+     "稲妻の如く音を超えろ！"
+    ],
+    "ro": [
+     "Inazuma no gotoku oto wo koero!"
+    ],
+    "en": [
+     "Outrun sound like lightning!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now_c_2": {
+    "jp": [
+     "嵐の如く無尽に駆けろ！"
+    ],
+    "ro": [
+     "Arashi no gotoku mujin ni kakero!"
+    ],
+    "en": [
+     "Race on without end like a storm!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "ブリッツシルト！"
+    ],
+    "ro": [
+     "Burittsu Shiruto!"
+    ],
+    "en": [
+     "Blitzschild!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "ヴィルベルボーラー！"
+    ],
+    "ro": [
+     "Viruberu Bōrā!"
+    ],
+    "en": [
+     "Wirbelbohrer!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "シュトゥルム・アングリフ！"
+    ],
+    "ro": [
+     "Shuturumu Anguriffu!"
+    ],
+    "en": [
+     "Sturm Angriff!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7_b": {
+    "jp": [
+     "稲妻の如く音を超えろ！"
+    ],
+    "ro": [
+     "Inazuma no gotoku oto wo koero!"
+    ],
+    "en": [
+     "Outrun sound like lightning!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7_b_2": {
+    "jp": [
+     "嵐の如く無尽に駆けろ！"
+    ],
+    "ro": [
+     "Arashi no gotoku mujin ni kakero!"
+    ],
+    "en": [
+     "Race on without end like a storm!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b_01": {
+    "jp": [
+     "呼び覚ませ。"
+    ],
+    "ro": [
+     "Yobisamase."
+    ],
+    "en": [
+     "Awaken it."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b_01_2": {
+    "jp": [
+     "魔血の真の力を！"
+    ],
+    "ro": [
+     "Maketsu no shin no chikara wo!"
+    ],
+    "en": [
+     "The true power of the demon blood!"
+    ],
+    "tl": 1
+   },
+   "fullarts_b_01": {
+    "jp": [
+     "魔血開眼！"
+    ],
+    "ro": [
+     "Maketsu Kaigan!"
+    ],
+    "en": [
+     "Demon Blood Awakening!"
+    ],
+    "tl": 1
+   },
+   "drop_06": {
+    "jp": [
+     "久しぶり。これで三度目…かな。今のボクは「断照の鬼武者」セティス。キミを護る盾に…そして立ちはだかる壁を貫く槍になろう。"
+    ],
+    "en": [
+     "Long time no see. This makes three times... I think. Now I'm Thetis, the Sun-Severing Oni Warrior. I'll be the shield that protects you... and the spear that pierces any wall in our way."
+    ],
+    "tl": 1
+   },
+   "drop_07": {
+    "jp": [
+     "たとえ騎士団の皆との繋がりを断つことに",
+     "なろうとも、ボクは彼女を救う。",
+     "その決意の証こそが、この姿であり、力だ。"
+    ],
+    "en": [
+     "Even if it means cutting my ties",
+     "with everyone in the Templars, I'll save her.",
+     "This form, this power, is the proof of that resolve."
+    ],
+    "tl": 1
+   },
+   "evolution_07": {
+    "jp": [
+     "迷いも過去も振り払って、ただ彼女の為にボクは進む。",
+     "いや、進み続けろとボクの本能が叫んでいる。"
+    ],
+    "en": [
+     "Shaking off my doubts and my past, I press on for her sake alone.",
+     "No—my instincts are screaming at me to keep going."
+    ],
+    "tl": 1
+   },
+   "limitbreak": {
+    "jp": [
+     "限界か…そんなモノは無いと",
+     "言える日が、また来るだろうか。"
+    ],
+    "en": [
+     "My limit, huh... Will the day come again",
+     "when I can say there's no such thing?"
+    ],
+    "tl": 1
+   },
+   "luckmax": {
+    "jp": [
+     "時には運に救われることもある。",
+     "ボクがこの力を得られたのも、数多の幸運の内の一つだ。"
+    ],
+    "en": [
+     "Sometimes luck is what saves you.",
+     "Gaining this power was just one of many strokes of luck for me."
+    ],
+    "tl": 1
+   },
+   "strength_06": {
+    "jp": [
+     "一つずつ、少しずつでも前に進むんだ。",
+     "ボクにはこれしか出来ないからね。"
+    ],
+    "en": [
+     "One step at a time, even a little, I keep moving forward.",
+     "It's the only thing I know how to do."
+    ],
+    "tl": 1
+   },
+   "strength_07": {
+    "jp": [
+     "鍛錬は裏切らない。日々積み重ねて来たモノ",
+     "全てが、ボクをここに立たせている。"
+    ],
+    "en": [
+     "Training never betrays you. Everything I've built up",
+     "day after day is what lets me stand here."
+    ],
+    "tl": 1
+   }
+  },
+  "438": {
+   "skill_a": {
+    "jp": [
+     "えいっ！"
+    ],
+    "ro": [
+     "Ei!"
+    ],
+    "en": [
+     "Hah!"
+    ],
+    "tl": 1
+   },
+   "skill_b": {
+    "jp": [
+     "痛いわよ！"
+    ],
+    "ro": [
+     "Itai wa yo!"
+    ],
+    "en": [
+     "This'll hurt!"
+    ],
+    "tl": 1
+   },
+   "skill_c": {
+    "jp": [
+     "どーん！"
+    ],
+    "ro": [
+     "Dōn!"
+    ],
+    "en": [
+     "Boom!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "びっくりさせてあげる！"
+    ],
+    "ro": [
+     "Bikkuri sasete ageru!"
+    ],
+    "en": [
+     "I'll give you a surprise!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "激しく行くわよ！"
+    ],
+    "ro": [
+     "Hageshiku iku wa yo!"
+    ],
+    "en": [
+     "Things are about to get wild!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "これが正義の必殺技！"
+    ],
+    "ro": [
+     "Kore ga seigi no hissatsu-waza!"
+    ],
+    "en": [
+     "This is the finishing move of justice!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_hero": {
+    "jp": [
+     "正義爆発！"
+    ],
+    "ro": [
+     "Seigi bakuhatsu!"
+    ],
+    "en": [
+     "Justice, explode!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now": {
+    "jp": [
+     "ビッグボール！"
+    ],
+    "ro": [
+     "Biggu Bōru!"
+    ],
+    "en": [
+     "Big Ball!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "おりゃおりゃおりゃー！"
+    ],
+    "ro": [
+     "Orya orya orya!"
+    ],
+    "en": [
+     "Take that, take that, take that!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "クラッシャー！"
+    ],
+    "ro": [
+     "Kurasshā!"
+    ],
+    "en": [
+     "Crusher!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "でりゃーっ！"
+    ],
+    "ro": [
+     "Deryaa!"
+    ],
+    "en": [
+     "Haaah!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank6_2": {
+    "jp": [
+     "インパクト！"
+    ],
+    "ro": [
+     "Inpakuto!"
+    ],
+    "en": [
+     "Impact!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "ウルティマ・セイントバスター！"
+    ],
+    "ro": [
+     "Urutima Seinto Basutā!"
+    ],
+    "en": [
+     "Ultima Saint Buster!"
+    ],
+    "tl": 1
+   },
+   "drop_06": {
+    "jp": [
+     "ハッピーハロウィーン！！今日はガナルディア国民総出のハロウィンイベントの日！色んな催しを用意しているから、楽しんでいってね！"
+    ],
+    "en": [
+     "Happy Halloween!! Today's the day of the all-Granadia Halloween event! We've got all kinds of events lined up, so enjoy yourself!"
+    ],
+    "tl": 1
+   },
+   "drop_07": {
+    "jp": [
+     "聖義の使者ジュノー、参上！",
+     "ダーク・ドラクレア三世！　貴方を討伐して、",
+     "レオーネや騎士団の皆を取り戻して見せるわ！"
+    ],
+    "en": [
+     "Juno, Envoy of Holy Justice, is here!",
+     "Dark Draclea III! I'll defeat you",
+     "and take back Leone and the Templars!"
+    ],
+    "tl": 1
+   },
+   "evolution_07": {
+    "jp": [
+     "イェーイ！　みんな楽しんでるー？ハロウィンもいよいよ後半戦！　私も参戦予定の血湧き肉躍る「乱闘イベント」が始まるわよ！"
+    ],
+    "en": [
+     "Yaaay! Everyone having fun? Halloween's entering the second half! The blood-pumping \"Brawl Event\" I'm joining is about to start!"
+    ],
+    "tl": 1
+   },
+   "limitbreak": {
+    "jp": [
+     "さぁて、気合は十分！",
+     "限界をぶっちぎっていくわよっ！"
+    ],
+    "en": [
+     "Alright, I'm all fired up!",
+     "I'm blasting right past my limits!"
+    ],
+    "tl": 1
+   },
+   "luckmax": {
+    "jp": [
+     "は～い、これ来場者特典のお菓子でー…あら？",
+     "あー…さっきので最後だったかぁ。",
+     "…仕方ない。貴方には私のサイン入り色紙をあげる。"
+    ],
+    "en": [
+     "He~re, these are sweets for our visitors... Huh?",
+     "Ah... that was the last one.",
+     "...Oh well. You get my signed autograph board instead."
+    ],
+    "tl": 1
+   },
+   "strength_06": {
+    "jp": [
+     "トリックオアトリート！",
+     "はい！　お菓子あげるわっ！"
+    ],
+    "en": [
+     "Trick or treat!",
+     "Here! Have some sweets!"
+    ],
+    "tl": 1
+   },
+   "strength_07": {
+    "jp": [
+     "レオーネ！　みんな！",
+     "私に聖女パワーを分けてちょうだい！！"
+    ],
+    "en": [
+     "Leone! Everyone!",
+     "Lend me your Saint Power!!"
+    ],
+    "tl": 1
+   }
+  },
+  "439": {
+   "skill_a": {
+    "jp": [
+     "暗黒よ、切り裂け！"
+    ],
+    "ro": [
+     "Ankoku yo, kirisake!"
+    ],
+    "en": [
+     "Darkness, rend them!"
+    ],
+    "tl": 1
+   },
+   "skill_b": {
+    "jp": [
+     "暗黒よ、奪え！"
+    ],
+    "ro": [
+     "Ankoku yo, ubae!"
+    ],
+    "en": [
+     "Darkness, take it all!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin": {
+    "jp": [
+     "闇の眷属たちよ。"
+    ],
+    "ro": [
+     "Yami no kenzoku-tachi yo."
+    ],
+    "en": [
+     "My kin of darkness."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_b": {
+    "jp": [
+     "暁のしもべたちよ。"
+    ],
+    "ro": [
+     "Akatsuki no shimobe-tachi yo."
+    ],
+    "en": [
+     "Servants of the dawn."
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_c": {
+    "jp": [
+     "深淵の闇におののくがいい！"
+    ],
+    "ro": [
+     "Shin'en no yami ni ononoku ga ii!"
+    ],
+    "en": [
+     "Tremble before the darkness of the abyss!"
+    ],
+    "tl": 1
+   },
+   "fullarts_cutin_hero": {
+    "jp": [
+     "深淵の扉よ、開け！"
+    ],
+    "ro": [
+     "Shin'en no tobira yo, hirake!"
+    ],
+    "en": [
+     "Gate of the abyss, open!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now": {
+    "jp": [
+     "世界を暗黒に誘え。"
+    ],
+    "ro": [
+     "Sekai wo ankoku ni izanae."
+    ],
+    "en": [
+     "Lure the world into darkness."
+    ],
+    "tl": 1
+   },
+   "fullarts_now_b": {
+    "jp": [
+     "その身を断罪の刃と化せ！"
+    ],
+    "ro": [
+     "Sono mi wo danzai no yaiba to kase!"
+    ],
+    "en": [
+     "Become the blade of judgment!"
+    ],
+    "tl": 1
+   },
+   "fullarts_now_c": {
+    "jp": [
+     "これこそ、我が魂の剣！"
+    ],
+    "ro": [
+     "Kore koso, waga tamashii no tsurugi!"
+    ],
+    "en": [
+     "This is the sword of my soul!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank5": {
+    "jp": [
+     "バット・スクランブル！"
+    ],
+    "ro": [
+     "Batto Sukuranburu!"
+    ],
+    "en": [
+     "Bat Scramble!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank6": {
+    "jp": [
+     "デッド・ダーク・エグゼキューション！"
+    ],
+    "ro": [
+     "Deddo Dāku Eguzekyūshon!"
+    ],
+    "en": [
+     "Dead Dark Execution!"
+    ],
+    "tl": 1
+   },
+   "fullarts_rank7": {
+    "jp": [
+     "ドラクレア・ソード！"
+    ],
+    "ro": [
+     "Dorakurea Sōdo!"
+    ],
+    "en": [
+     "Draclea Sword!"
+    ],
+    "tl": 1
+   },
+   "drop_06": {
+    "jp": [
+     "我は赤き月の下に君臨せし吸血鬼の王！",
+     "赤月王ヴォックス（withドラクレア三世）だっ！"
+    ],
+    "en": [
+     "I am the vampire king who reigns beneath the red moon!",
+     "Crimson Moon King Vox (with Draclea III)!"
+    ],
+    "tl": 1
+   },
+   "drop_07": {
+    "jp": [
+     "フハハ！　良かろう。受けて立つぞ聖女ジュノー。",
+     "だが、取ってつけたその聖女パワーで、",
+     "我を討つことは出来るかな？"
+    ],
+    "en": [
+     "Hahaha! Very well. I accept your challenge, Saint Juno.",
+     "But can that tacked-on Saint Power of yours",
+     "really defeat us?"
+    ],
+    "tl": 1
+   },
+   "evolution_07": {
+    "jp": [
+     "我と俺の相性がここまで良いとはな…",
+     "フハハ、良いぞ！　我らの力を合わせ、",
+     "立ち塞がる者を悉く討ち滅ぼしてみせよう！"
+    ],
+    "en": [
+     "I never knew we and I would get along this well...",
+     "Hahaha, splendid! With our powers combined,",
+     "we'll crush every last one who stands in our way!"
+    ],
+    "tl": 1
+   },
+   "limitbreak": {
+    "jp": [
+     "我らに限界など不要だ。",
+     "そうだろう？　俺様よ。"
+    ],
+    "en": [
+     "We have no need for limits.",
+     "Isn't that right, me?"
+    ],
+    "tl": 1
+   },
+   "luckmax": {
+    "jp": [
+     "古の時代、赤き月は不運の象徴だったとされていた。",
+     "だが、少なくとも我にとっては幸運の女神だったのだ。"
+    ],
+    "en": [
+     "In ancient times, the red moon was said to be a symbol of misfortune.",
+     "But for me, at least, it was a goddess of fortune."
+    ],
+    "tl": 1
+   },
+   "strength_06": {
+    "jp": [
+     "フハハ、滾る…滾るぞ！！",
+     "この吸血鬼の血が！！"
+    ],
+    "en": [
+     "Hahaha, it's boiling... It's boiling!!",
+     "This vampire blood of mine!!"
+    ],
+    "tl": 1
+   },
+   "strength_07": {
+    "jp": [
+     "フハハ、良いぞ。",
+     "我が暗黒が極まっていくのが分かる。"
+    ],
+    "en": [
+     "Hahaha, splendid.",
+     "I can feel my darkness reaching its peak."
+    ],
+    "tl": 1
+   }
+  }
+ }
+}

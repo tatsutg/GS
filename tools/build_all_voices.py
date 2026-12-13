@@ -17,7 +17,8 @@ Per base unit (all bases in unitsv2_detail, Global + Japan):
            star-keyed rows tagged (Enhance (5★)), a lower form's own sheet tagged with that form's name
 Banks: JP voice folder, Global folder for banks only Global has (Crunchyroll-Hime).
 Output: <out>/<base>/<slug>.m4a (AAC mono 48 kHz 96k), <out>/voices.json {units, subs}, <out>/_report.txt
-Bases in SKIP_BASES (hand-made entries in js/voices.js) are built only into the report, not the manifest.
+Bases in SKIP_BASES (hand-made entries in tools/voices_hand.json) are built only into the report; the hand entries
+are copied into voices.json as they are.
 """
 import argparse
 import glob
@@ -84,7 +85,7 @@ HAND_EN = {'真奥義発動中1': 'During True Arts 1', '真奥義発動中2': '
            '魔血開眼カットイン': 'Demon Blood Awakening cut in', '魔血開眼': 'Demon Blood Awakening'}
 # words in raw cue names (minigame / town lines) -> readable
 RAW_WORDS = {'Bulivisit': 'Visit', 'Buil': 'Building', 'Buillleavealone': 'Idle'}
-SKIP_BASES = set()   # filled from js/voices.js hand entries (main)
+SKIP_BASES = set()   # filled from tools/voices_hand.json (main)
 RANK = {'own': 0, 'generic': 1, 'generic-any-star': 2, 'hidden': 3, 'variant': 4, 'tagged': 4, 'fallback': 5, 'raw': 6}
 JP2EN = {}           # Japanese album name -> Global album name (filled in main from rows both servers have)
 
@@ -137,10 +138,15 @@ def extract(job):
                         '-movflags', '+faststart', dest], check=True)
 
 
+HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voices_hand.json')
+
+
+def hand():
+    return json.load(open(HAND, encoding='utf-8')) if os.path.exists(HAND) else {'units': {}, 'subs': {}}
+
+
 def hand_bases():
-    src = open(os.path.join(ROOT, '..', 'WEB-DEV', 'js', 'voices.js'), encoding='utf-8').read()
-    units = src[src.index('units: {'):]
-    return {int(b) for b in re.findall(r'^\s+(\d+): \[', units, re.M)}
+    return {int(b) for b in hand()['units']}
 
 
 SUBS_EN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice_subs_en.json'), encoding='utf-8'))
@@ -378,6 +384,9 @@ def main():
                 if done % 500 == 0:
                     print(f'  {done}/{len(jobs)}', file=sys.stderr)
     if not a.only:
+        h = hand()   # hand-made units win, as they are
+        manifest.update(h['units'])
+        subs.update(h['subs'])
         json.dump({'units': manifest, 'subs': subs}, open(os.path.join(out, 'voices.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, separators=(',', ':'))
         print('next: python -I tools/voice_subs_extra.py ' + out + '   (romaji + official skill names in the subtitles; needs cutlet)', file=sys.stderr)
