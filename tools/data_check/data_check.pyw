@@ -1,7 +1,7 @@
 r"""GS Data Check: what the website is still missing for each unit and equip. Read-only, changes no file.
 
-  "(3) Data check - GUI.bat"            the window (Units / Equips, Global / Japan, one row per unit with its icon)
-  python -I tools\data_check.pyw --cli  the same counts as text (also a quick self-check of the data paths)
+  "tools\data_check\Data check.bat"     the window (Units / Equips, Global / Japan, one row per unit with its icon)
+  python -I tools\data_check\data_check.pyw --cli  the same counts as text (also a quick self-check of the data paths)
 
 Units (one row per unit family, the top form's id):
   Icon / Art   unit_thumbnail_<id>.png / unit_detail_<id>.png in dlc/Japan/unit for every form
@@ -22,7 +22,7 @@ import json, os, re, sys, threading, time, webbrowser
 import tkinter as tk
 from tkinter import ttk
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # this app lives in tools/data_check/
 REPO = os.path.dirname(TOOLS)
 GH = os.path.dirname(REPO)
 DLC = os.path.join(REPO, 'dlc')
