@@ -131,15 +131,17 @@ def set_subs(menu=(), battle=()):
         save_json(p, d)
 
 
-def set_boss(texts=(), mech_add=None, boss_fix=None):
+def set_boss(texts=(), mech_add=None, boss_fix=None, notes=None):
     """texts [(JP gimmick line, English)] -> boss_text_ja2en.json; mech_add {enemy id: [[en, jp], ...]} and
-    boss_fix {quest id: [enemy id, ...]} -> quest_boss_hand.json (build_quests_detail.py reads both)"""
+    boss_fix {quest id: [enemy id, ...]} -> quest_boss_hand.json (build_quests_detail.py reads both).
+    notes {quest id: [exact match?, text]}: how the boss was checked against a source (Altema). Exact -> 'confirmed',
+    else -> 'pending' (Data Check shows it as needs confirmation)."""
     if texts:
         d = load_json(BOSS_TEXT)
         for jp, en in texts:
             d[jp] = en
         save_json(BOSS_TEXT, d)
-    if mech_add or boss_fix:
+    if mech_add or boss_fix or notes:
         d = load_json(BOSS_HAND)
         for eid, rows in (mech_add or {}).items():
             if not str(eid).isdigit():
@@ -148,6 +150,12 @@ def set_boss(texts=(), mech_add=None, boss_fix=None):
         for qid, ids in (boss_fix or {}).items():
             ids = [int(i) for i in ids]   # ValueError on a typo
             d.setdefault('boss_fix', {})[str(int(qid))] = ids
+        for qid, (ok, text) in (notes or {}).items():
+            qid = str(int(qid))
+            for k in ('confirmed', 'pending'):
+                d.setdefault(k, {}).pop(qid, None)
+            if text.strip():
+                d['confirmed' if ok else 'pending'][qid] = text.strip()
         save_json(BOSS_HAND, d)
 
 

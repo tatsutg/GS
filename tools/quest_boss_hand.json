@@ -1,5 +1,27 @@
 {
- "_about": "Hand edits made in the Data Check app, read by tools/build_quests_detail.py. boss_fix: quest id -> [enemy id, ...] (which enemy_master rows are that quest's bosses, in wave order). mech_add: enemy id -> [[English, 0, [], Japanese], ...] (gimmicks the game files do not carry). Boss gimmick translations live in tools/boss_text_ja2en.json.",
- "boss_fix": {},
- "mech_add": {}
+ "_about": "Hand edits made in the Data Check app, read by tools/build_quests_detail.py. boss_fix: quest id -> [enemy id, ...] (which enemy_master rows are that quest's bosses, in wave order). mech_add: enemy id -> [[English, 0, [], Japanese], ...] (gimmicks the game files do not carry). Boss gimmick translations live in tools/boss_text_ja2en.json. confirmed / pending = per quest, how the boss was checked against a source (Altema): confirmed = HP and resistances match exactly; pending = not exact, Data Check shows it as needs confirmation.",
+ "boss_fix": {
+  "2000805": [
+   200080020
+  ],
+  "2000807": [
+   200080024
+  ],
+  "2000808": [
+   200080028
+  ],
+  "2000809": [
+   200080903
+  ]
+ },
+ "mech_add": {},
+ "confirmed": {
+  "2000805": "Altema 英雄と鍛冶師: HP 300,000, no resists = enemy 200080020 (300000, all 0)",
+  "2000807": "Altema 【EX】武具の価値: HP 300,000, freeze 100 = 200080024",
+  "2000808": "Altema 【真EX】夢の剣を持つ資格: HP 555,500, freeze 100 = 200080028",
+  "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903"
+ },
+ "pending": {
+  "2000810": "Altema 【夢幻級】: HP 45,000,000, 0/100/100/80/0/80/80/0: no such row in the JP or GL export (200080904 is 25M, other resists)"
+ }
 }

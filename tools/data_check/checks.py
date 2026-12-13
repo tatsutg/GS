@@ -55,7 +55,7 @@ FIX = {
     'Lore': 'lore is not out yet in the game data: re-run the builds after the next update',
     'Upgrade': r'python -I tools\build_unit_upgrade.py',
     'Hero': r'add "{id}: {pt}" to HERO_UNITS in WEB-DEV\js\modal.js (both forms)',
-    'Boss': 'pick the boss enemy ids for each quest (Edit, saved in tools/quest_boss_hand.json), then rebuild quests_detail.json',
+    'Boss': 'the game data does not say which enemy is in which stage: Edit > Boss placement, match the candidates to a source (e.g. Altema HP and resistances)',
     'Gimmick': 'translate the lines (Edit, saved in tools/boss_text_ja2en.json), then rebuild quests_detail.json',
 }
 
@@ -237,6 +237,11 @@ def check(region):
     icons = qd.get('icons', {})
     has = lambda rel: bool(rel) and os.path.exists(os.path.join(DLC, rel))
     qrows = []
+    try:   # boss placements checked by hand against a source (Altema): exact -> confirmed, else pending
+        _h = json.load(open(os.path.join(TOOLS, 'quest_boss_hand.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        _h = {}
+    HAND = {k: _h.get(k) or {} for k in ('confirmed', 'pending')}
     for x in qd['dungeons']:
         cells, lines, fixes, steps, csteps = {}, [], [], [], {}
 
@@ -277,12 +282,16 @@ def check(region):
         else:
             put('Items', WARN if miss else OK, '%d no icon' % len(miss) if miss else str(len(items)), 'drops / rewards without icon: ' + ', '.join(miss[:12]) + (' …' if len(miss) > 12 else '') if miss else '%d drops / rewards, all with icons' % len(items), FIX['Quest art'], ('sync',), ('qdetail', region))
         brows = [b for q in qs for b in q.get('boss', [])]
+        pend = [(q, HAND['pending'][str(q['id'])]) for q in qs if str(q['id']) in HAND['pending']]
         if not x.get('boss') and not brows:
             put('Boss', NA, '', 'no boss in this dungeon')
         else:
             nostat = [q['n'] for q in qs if not any(b.get('hp') for b in q.get('boss', []))]
-            if not any(b.get('hp') for b in brows):
-                put('Boss', WARN, 'no stats', 'boss portrait only: no quest has boss stats (the export has no stage table)', FIX['Boss'], ('qdetail', region))
+            if pend:
+                put('Boss', WARN, 'needs confirmation', 'not an exact match with the source: ' + ' · '.join('%s: %s' % (q['n'], t) for q, t in pend),
+                    'compare the game rows with the source again (Edit > Boss placement), then mark the note as an exact match')
+            elif not any(b.get('hp') for b in brows):
+                put('Boss', WARN, 'no stats', 'boss portrait only: no quest has boss stats (the export has no stage table)', FIX['Boss'])   # no script can place them: Edit
             else:
                 put('Boss', OK, str(len(brows)), '%d boss rows with stats%s' % (len(brows), ' · no boss on: ' + ', '.join(nostat[:4]) if nostat else ''))
         ja = [m for b in brows for m in b.get('mech', []) if JA.search(m[0])]
@@ -297,7 +306,9 @@ def check(region):
                           icon=os.path.join(DLC, x['img']) if x.get('img') else '', art=os.path.join(DLC, x['top'] if has(x.get('top')) else x.get('img') or ''),
                           cells=cells, lines=lines, fixes=list(dict.fromkeys(fixes)), steps=steps, csteps=csteps,
                           kind='quests', region=region, rk=rk, sub_miss=[], lore={}, en_miss=[],
-                          quests=[dict(id=q['id'], n=q.get('n', ''), dif=q.get('dif'), boss=q.get('boss', [])) for q in qs],
+                          quests=[dict(id=q['id'], n=q.get('n', ''), dif=q.get('dif'), boss=q.get('boss', []),
+                                      note=['ok', HAND['confirmed'][str(q['id'])]] if str(q['id']) in HAND['confirmed'] else
+                                      ['pending', HAND['pending'][str(q['id'])]] if str(q['id']) in HAND['pending'] else None) for q in qs],
                           roster=x.get('boss', []), boss_ja=sorted({m[3] if len(m) > 3 else m[0] for m in ja}),
                           link=SITE + '?%stab=quests&quest=%s' % ('srv=jp&' if jp else '', x['id'])))
     return urows, erows, qrows

@@ -184,6 +184,38 @@ def enemy(region, eid):
     return None
 
 
+AIL_KEYS = ('poison', 'darkness', 'silent', 'paralyze', 'sickness', 'stun', 'freeze', 'burn')
+ENEMY_CACHE = {}
+
+
+def boss_candidates(region, r):
+    """every boss row (is_boss) whose id ties it to this dungeon or one of its quests. The stage -> enemy table is
+    server-side (not in the export), so these are what Edit offers to match by hand against a source like Altema."""
+    if region not in ENEMY_CACHE:
+        hits = glob.glob(os.path.join(checks.DLC, region, '_DATABASE', '*', 'enemy_master.json'))
+        ENEMY_CACHE[region] = {e['id']: e for e in json.load(open(hits[0], encoding='utf-8'))} if hits else {}
+    rows, did = ENEMY_CACHE[region], int(r['id'])
+    ids = set(range(did * 100, did * 100 + (100 if did < 1000000 else 1000)))
+    if did >= 1000000:
+        ids |= set(range(did, did + 100))
+    for x in r['quests']:
+        ids |= set(range(int(x['id']) * 100, int(x['id']) * 100 + 100))
+    look = {b['u']: b['n'] for b in r.get('roster') or []}   # enemy_master names are often empty
+    look.update({b['u']: b['n'] for x in r['quests'] for b in x['boss']})
+    used = {b.get('e'): x['n'] for x in r['quests'] for b in x['boss']}
+    out = []
+    for i in sorted(ids):
+        e = rows.get(i)
+        if not e or str(e.get('is_boss')) != '1':
+            continue
+        im = os.path.join(checks.DLC, region, 'unit', 'thumbnail', 'unit_thumbnail_%s.png' % e['unit_id'])
+        out.append({'id': i, 'n': e.get('name') or look.get(e['unit_id']) or 'unit %s' % e['unit_id'], 'lv': e.get('level'), 'hp': e.get('hp'),
+                    'atk': e.get('attack'), 'def': e.get('deffence'), 'brk': e.get('break_capacity'),
+                    'ail': [e.get('resistant_%s_base' % k) for k in AIL_KEYS], 'used': used.get(i, ''),
+                    'img': out_path(im) if os.path.exists(im) else ''})
+    return out
+
+
 VOICE_CACHE = {}
 
 
@@ -274,11 +306,12 @@ def edit(b):
     bt = [(jp, v.strip()) for jp, v in b.get('bossText', []) if v.strip()]
     ma = {k: v for k, v in (b.get('mechAdd') or {}).items() if v}
     bf = {k: v for k, v in (b.get('bossFix') or {}).items() if v}
-    if bt or ma or bf:
-        fixes.set_boss(bt, ma, bf)
+    bn = {k: v for k, v in (b.get('bossNote') or {}).items() if v}
+    if bt or ma or bf or bn:
+        fixes.set_boss(bt, ma, bf, bn)
         steps += [['qdetail', 'Global'], ['qdetail', 'Japan']]   # both servers read the same hand files
         done.append(', '.join(x for x in ('%d gimmick translations' % len(bt) if bt else '', '%d added gimmicks' % sum(map(len, ma.values())) if ma else '',
-                                          '%d boss placements' % len(bf) if bf else '') if x))
+                                          '%d boss placements' % len(bf) if bf else '', '%d source notes' % len(bn) if bn else '') if x))
     return {'steps': steps, 'done': done}
 
 
@@ -347,6 +380,7 @@ class H(BaseHTTPRequestHandler):
                     for b in x['boss']:
                         b['img'] = out_path(os.path.join(checks.DLC, b['img'])) if b.get('img') else ''
                 return self.send(200, {'id': r['id'], 'name': r['name'], 'quests': qs, 'banner': out_path(r.get('icon')),
+                                       'cands': boss_candidates(reg, r),
                                        'hand': fixes.load_json(fixes.BOSS_HAND) if os.path.exists(fixes.BOSS_HAND) else {}})
             if u.path == '/api/editinfo':   # the boxes the Edit window needs, split the way the English build looks them up
                 r = next((x for x in get_check(reg)['raw'][q.get('kind', 'units')] if x['id'] == q.get('id')), None)

@@ -357,8 +357,9 @@ async function loadBosses(r) {
     const d = await api(`/api/quest?region=${S.region}&id=${r.id}`);
     if (S.sel !== r) return;
     S.qd = d;
-    $('#bosses').innerHTML = d.quests.length ? d.quests.map(q => `<div class="qst"><header>${esc(q.n)}<span>${q.id}</span></header>
-      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss on this quest.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
+    const note = q => q.note ? `<div class="qnote ${q.note[0]}">${q.note[0] === 'ok' ? '✓ Exact match' : '! Needs confirmation'} · ${esc(q.note[1])}</div>` : '';
+    $('#bosses').innerHTML = d.quests.length ? d.quests.map(q => `<div class="qst"><header>${esc(q.n)}<span>${q.id}</span></header>${note(q)}
+      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss stats mapped. ✎ Edit › Boss placement.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
   } catch (e) { $('#bosses').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 
@@ -427,14 +428,29 @@ async function openEditor(r) {
       <div class="fld"><label>Boss</label><select id="mBoss">${bosses.map(([q, b]) => `<option value="${b.e}">${esc(q.n)} · ${esc(b.n)} (${b.e})</option>`).join('') || '<option value="">no boss with an enemy id</option>'}</select></div>
       <div class="fld"><label>English</label><input id="mEn" placeholder="Physical Damage Negated"></div>
       <div class="fld"><label>Japanese<small>optional, shown in 日本語 mode</small></label><input id="mJp"></div>
-      <div class="sec">Boss placement</div><div class="hint">Which enemy_master rows are each quest's bosses, in wave order (ids, comma-separated). Saved in quest_boss_hand.json (boss_fix). Change only what you checked in the game.</div>
+      <div class="sec">Boss placement</div><div class="hint">The game data does not say which enemy is in which stage, so match these boss rows (id tied to this dungeon) to a source such as Altema: HP and resistances must agree. Click a quest box, then click a row to add it. Saved in quest_boss_hand.json (boss_fix).</div>
+      <div class="cands">${(d.cands || []).map(c => `<button class="cand" data-cid="${c.id}" title="${AIL.map((a, i) => a + ' ' + c.ail[i] + '%').join(' · ')}">
+        ${c.img ? `<img src="${c.img}" alt="">` : '<i></i>'}<span><b>${esc(c.n)}</b> <small>${c.id} · Lv ${c.lv}</small><br>HP ${(+c.hp).toLocaleString()} · ATK ${fmt(c.atk)} · DEF ${fmt(c.def)} · <em>${c.ail.join('/')}</em></span>
+        ${c.used ? `<small class="used">${esc(c.used)}</small>` : ''}</button>`).join('') || '<div class="note">No boss rows carry this dungeon\'s or its quests\' ids: the stats are not in the game data.</div>'}</div>
+      <div class="hint">Resist order: poison / blind / seal / paralysis / disease / faint / freeze / burn.</div>
       ${d.quests.map(q => `<div class="fld"><label>${esc(q.n)}<small>${q.id}</small></label><div><input data-bf="${q.id}" data-was="${q.boss.map(b => b.e).filter(Boolean).join(', ')}" value="${q.boss.map(b => b.e).filter(Boolean).join(', ')}" placeholder="enemy ids">
-        <div class="hint" data-bfi="${q.id}"></div></div></div>`).join('')}`;
+        <div class="hint" data-bfi="${q.id}"></div>
+        <div class="nrow"><input data-bn="${q.id}" data-was="${esc(q.note ? q.note[0] + '|' + q.note[1] : '')}" value="${esc(q.note ? q.note[1] : '')}" placeholder="Source check, e.g. Altema HP 7,000,000, resists 10/20/150/… = 200080903">
+          <label class="ex"><input type="checkbox" data-bx="${q.id}" ${q.note && q.note[0] === 'ok' ? 'checked' : ''}> exact match</label></div></div></div>`).join('')}
+      <div class="hint">Exact match (HP and every resistance the same) = confirmed. Not exact = saved as Needs confirmation and shown on the Boss check.</div>`;
   }
   if ((r.steps || []).some(s => s[0] === 'hero')) body += `<div class="sec">Protagonist card</div><div class="note">Missing in modal.js: ▶ Run fix adds it.</div>`;
   if (!body) body = '<div class="note" style="margin-top:12px">Nothing to edit by hand for this one.</div>';
   modal(`<header><h2>Edit ${esc(r.name)}</h2><div>${r.id} · blank boxes are skipped · Save writes the files, then the rebuild they need runs</div></header>
     <div class="mbody">${body}</div><footer><span class="msg" id="eMsg"></span><button class="btn" data-close>Cancel</button><button class="btn p" id="eSave">Save + rebuild</button></footer>`);
+  let lastBf = $('#mbox').querySelector('[data-bf]');
+  $('#mbox').querySelectorAll('[data-bf]').forEach(inp => inp.addEventListener('focus', () => lastBf = inp));
+  $('#mbox').querySelectorAll('[data-cid]').forEach(c => c.onclick = () => {
+    if (!lastBf) return;
+    const ids = lastBf.value.split(/[ ,]+/).filter(Boolean);
+    if (!ids.includes(c.dataset.cid)) ids.push(c.dataset.cid);
+    lastBf.value = ids.join(', '); lastBf.dispatchEvent(new Event('change')); lastBf.focus();
+  });
   $('#mbox').querySelectorAll('[data-bf]').forEach(inp => inp.onchange = async () => {
     const out = $(`[data-bfi="${inp.dataset.bf}"]`), ids = inp.value.split(/[ ,]+/).filter(Boolean);
     out.textContent = '…';
@@ -450,6 +466,8 @@ async function openEditor(r) {
     b.battle = info.battle.map((x, i) => [x[1], $(`[data-bfix="${i}"]`).value, $(`[data-ben="${i}"]`).value]);
     b.bossText = v('[data-bt]').map(i => [info.boss_ja[+i.dataset.bt], i.value]);
     const me = $('#mEn'); if (me && me.value.trim() && $('#mBoss').value) b.mechAdd = { [$('#mBoss').value]: [[me.value.trim(), $('#mJp').value.trim()]] };
+    b.bossNote = {}; v('[data-bn]').forEach(i => { const ok = $(`[data-bx="${i.dataset.bn}"]`).checked, now = (ok ? 'ok' : 'pending') + '|' + i.value.trim();
+      if (i.value.trim() ? now !== i.dataset.was : i.dataset.was) b.bossNote[i.dataset.bn] = [ok, i.value.trim()]; });
     b.bossFix = {}; v('[data-bf]').forEach(i => { const now = i.value.split(/[ ,]+/).filter(Boolean).join(', '); if (now !== i.dataset.was) b.bossFix[i.dataset.bf] = now.split(', ').filter(Boolean); });
     try {
       const res = await api('/api/edit', b);
