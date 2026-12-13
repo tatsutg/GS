@@ -5,6 +5,8 @@ r"""GS Data Check: what the website is still missing for each unit and equip. Re
 
 Units (one row per unit family, the top form's id):
   Icon / Art   unit_thumbnail_<id>.png / unit_detail_<id>.png in dlc/Japan/unit for every form
+  SP Art       units with SP arts in the game DB (unit_sp_image_master): detail + icon files, sp_manifest.json entry,
+               and the Live animation when the game has one. Units without SP art are skipped.
   Sprite       every form in dlc/Japan/unit/animation/sprite_manifest.json
   Voice        the base in ../GS-voice/voices.json units
   Subs         voice lines with Japanese text but no English (voices.json subs)
@@ -31,12 +33,13 @@ JA = re.compile(r'[぀-ヿ一-鿿]')
 SOON = ('後日公開', 'Coming soon')
 OK, BAD, WARN, NA = 'ok', 'bad', 'warn', 'na'
 MARK = {OK: '✓', BAD: '✗', WARN: '!', NA: '–'}
-UCOLS = ['Icon', 'Art', 'Sprite', 'Voice', 'Subs', 'English', 'Lore', 'Upgrade', 'Hero']   # Released has its own date column
+UCOLS = ['Icon', 'Art', 'SP Art', 'Sprite', 'Voice', 'Subs', 'English', 'Lore', 'Upgrade', 'Hero']   # Released has its own date column
 ECOLS = ['Icon', 'English', 'Lore']
 FIX = {
     'Icon': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
     'Art': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
     'Sprite': r'python -I tools\build_sprite_manifest.py',
+    'SP Art': r'run "(1) Update game data - GUI.bat" for the files, then  python -I tools\build_sp_manifest.py',
     'Voice': r'python -I tools\build_all_voices.py --only {base}  then  python -I tools\build_all_voices.py --dry  then  python -I -X utf8 tools\voice_subs_extra.py ..\GS-voice',
     'Subs': r'add English in tools\voice_subs_en.json / voice_subs_battle_en.json, then  python -I -X utf8 tools\voice_subs_extra.py ..\GS-voice',
     'English': r'python -I tools\build_unitsv2_en.py --miss',
@@ -75,6 +78,10 @@ def check(region):
             m = re.search(r'const HERO_UNITS = \{(.*?)\};', f.read(), re.S)
         hero = dict(re.findall(r'(\d{9}):\s*(\d+)', m.group(1))) if m else {}
     art = os.path.join(DLC, 'Japan', 'unit')
+    spm = load(art, 'sp_manifest.json')['sp']
+    sps = {}
+    for r in others(region, 'unit_sp_image_master.json'):
+        sps.setdefault(str(r['base_unit_id']), []).append(r)
 
     urows = []
     for base, x in units.items():
@@ -94,6 +101,22 @@ def check(region):
         put('Icon', BAD if miss else OK, '%d missing' % len(miss) if miss else '', 'thumbnail missing: ' + ', '.join(miss) if miss else '%d forms' % len(forms), FIX['Icon'])
         miss = [f for f in forms if not os.path.exists(os.path.join(art, 'detail', 'unit_detail_%s.png' % f))]
         put('Art', BAD if miss else OK, '%d missing' % len(miss) if miss else '', 'detail art missing: ' + ', '.join(miss) if miss else '%d forms' % len(forms), FIX['Art'])
+        if base not in sps:
+            put('SP Art', NA, '', 'no SP art in the game')
+        else:
+            miss = []
+            for r in sorted(sps[base], key=lambda r: r['sp_number']):
+                n = str(r['sp_number'])
+                got = spm.get(base, {}).get(n, {})
+                for what, path in (('detail', 'sp_detail/unit_sp_detail_%s_%s.png'), ('icon', 'sp_icon/unit_sp_icon_%s_%s.png')):
+                    if not os.path.exists(os.path.join(art, path % (base, n))):
+                        miss.append('SP%s %s file' % (n, what))
+                if not got:
+                    miss.append('SP%s not in sp_manifest.json' % n)
+                elif r.get('spine_animation_name') and not got.get('a'):
+                    miss.append('SP%s Live animation' % n)
+            k = len(sps[base])
+            put('SP Art', BAD if miss else OK, '%d missing' % len(miss) if miss else str(k), '; '.join(miss) if miss else '%d SP art%s, files + manifest ok' % (k, 's' * (k > 1)), FIX['SP Art'])
         miss = [f for f in forms if f not in man]
         put('Sprite', BAD if miss else OK, '%d form%s' % (len(miss), 's' * (len(miss) > 1)) if miss else '', 'not in sprite_manifest.json: ' + ', '.join(miss) if miss else 'all forms in sprite_manifest.json', FIX['Sprite'])
         clips = vo['units'].get(base)
