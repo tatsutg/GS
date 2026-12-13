@@ -218,27 +218,38 @@ def boss_candidates(region, r):
 
 
 def _pct(t):
-    t = t.strip().rstrip('%')
-    return int(t) if t.lstrip('-').isdigit() else None   # Altema '-' = not stated, never matches
+    t = t.strip().rstrip('%').replace(',', '')
+    return int(t) if t.lstrip('-').isdigit() else None   # Altema '-' = not stated: matches any game value (user rule)
 
 
 def parse_altema(text, names):
     """Altema page text (Ctrl+A, Ctrl+C in the user's browser) -> {quest name: [{'hp', 'ail'[8]}]}.
     A quest's part runs from its title to the next quest title; only parts that hold a resistance table count."""
-    hits = sorted((m.start(), n) for n in names for m in re.finditer(re.escape(n), text))
+    hits = [(m.start(), m.end(), n) for n in names for m in re.finditer(re.escape(n), text)]
+    seen = {n for _, _, n in hits}
+    for n in names:   # Altema sometimes words the 【tag】 differently (【EX】 for 【EX1】): fall back to the title after 】
+        core = n.split('】', 1)[-1].strip()
+        if n not in seen and core != n and len(core) >= 3:
+            hits += [(m.start(), m.end(), n) for m in re.finditer(re.escape(core), text)]
+    # a title inside a longer one (暁星の双騎士 in 【真EX】暁星の双騎士、立つ) is not its own heading
+    hits = sorted((a, n) for a, b, n in hits if not any(a2 <= a and b <= b2 and (a2, b2) != (a, b) for a2, b2, _ in hits))
     out = {}
     for k, (at, n) in enumerate(hits):
         part = text[at:hits[k + 1][0] if k + 1 < len(hits) else len(text)]
+        hdr = [m.start() for m in re.finditer(r'ボス\s+属性', part)]
+        part = part[:hdr[1]] if len(hdr) > 1 else part   # next boss table = a heading this dungeon does not name
         if '毒耐性' not in part or n in out:
             continue
-        tok, bosses, hp, half = part.split(), [], None, {}
+        tok, bosses, hp, name, half = part.split(), [], None, '', {}
         for i, t in enumerate(tok):
             if t == 'HP':
-                hp = next((int(x.replace(',', '')) for x in tok[i + 1:i + 12] if re.fullmatch(r'[\d,]{3,}', x)), hp)
+                j = next((k for k in range(i + 1, min(i + 12, len(tok))) if re.fullmatch(r'[\d,]{3,}', tok[k])), None)
+                if j:
+                    hp, name = int(tok[j].replace(',', '')), ''.join(tok[i + 1:j - 2])   # name, element, race, HP
             elif t in ('毒耐性', '病気耐性') and len(tok) >= i + 8:
                 half[t] = [_pct(x) for x in tok[i + 4:i + 8]]
                 if t == '病気耐性' and '毒耐性' in half:
-                    bosses.append({'hp': hp, 'ail': half['毒耐性'] + half['病気耐性']})
+                    bosses.append({'hp': hp, 'ail': half['毒耐性'] + half['病気耐性'], 'n': name})
                     half = {}
         if bosses:
             out[n] = bosses
@@ -246,7 +257,8 @@ def parse_altema(text, names):
 
 
 def altema_match(region, r, text):
-    """per quest: Altema bosses vs this dungeon's boss rows. Exact = same HP and all 8 resistances."""
+    """per quest: Altema bosses vs this dungeon's boss rows. Exact = same HP and every resistance Altema states
+    (its '-' cells are not stated, user rule 2026-12-14), and only one row fits."""
     cands = boss_candidates(region, r)
     got = parse_altema(text, [x['n'] for x in r['quests']])
     res = []
@@ -257,9 +269,19 @@ def altema_match(region, r, text):
         ids, lines, ok = [], [], True
         for b in bs:
             show = 'HP %s, %s' % ('{:,}'.format(b['hp']) if b['hp'] else '?', '/'.join('-' if a is None else str(a) for a in b['ail']))
-            ex = [c['id'] for c in cands if c['hp'] == b['hp'] and c['ail'] == b['ail']]
+            same = lambda c: c['hp'] == b['hp'] and all(m is None or a == m for a, m in zip(c['ail'], b['ail']))
+            ex = [c['id'] for c in cands if same(c)]
+            gap = [n for n, m in zip(('poison', 'blind', 'seal', 'paralysis', 'disease', 'faint', 'freeze', 'burn'), b['ail']) if m is None]
+            show += ' (Altema \'-\' on %s)' % ', '.join(gap) if gap else ''
+            stated = sum(m is not None for m in b['ail'])
+            row = next((c for c in cands if c['id'] == ex[0]), {}) if len(ex) == 1 else {}
+            named = bool(b.get('n')) and bool(row.get('n')) and (row['n'] in b['n'] or b['n'] in row['n'])
+            if len(ex) == 1 and (stated >= 4 or named):   # HP alone is too weak: need 4+ stated resists or the same boss name
+                ids.append(ex[0]); lines.append('%s %s = game row %d %s exact' % (b.get('n', ''), show, ex[0], row.get('n', '')))
+                continue
             if len(ex) == 1:
-                ids.append(ex[0]); lines.append('%s = game row %d exact' % (show, ex[0]))
+                ok = False
+                lines.append('%s %s: only HP matches game row %d (%s); Altema states %d resists and the name differs' % (b.get('n', ''), show, ex[0], row.get('n', ''), stated))
                 continue
             ok = False
             if ex:
