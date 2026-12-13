@@ -429,6 +429,8 @@ async function openEditor(r) {
       <div class="fld"><label>English</label><input id="mEn" placeholder="Physical Damage Negated"></div>
       <div class="fld"><label>Japanese<small>optional, shown in 日本語 mode</small></label><input id="mJp"></div>
       <div class="sec">Boss placement</div><div class="hint">The game data does not say which enemy is in which stage, so match these boss rows (id tied to this dungeon) to a source such as Altema: HP and resistances must agree. Click a quest box, then click a row to add it. Saved in quest_boss_hand.json (boss_fix).</div>
+      <div class="fld"><label>Altema page<small>open the page in your browser, Ctrl+A, Ctrl+C, paste here</small></label><div><textarea id="altTxt" rows="3" placeholder="Paste the whole Altema page for this dungeon"></textarea>
+        <div class="nrow"><button class="btn" id="altGo" type="button">Match with game rows</button><span class="hint" id="altMsg"></span></div></div></div>
       <div class="cands">${(d.cands || []).map(c => `<button class="cand" data-cid="${c.id}" title="${AIL.map((a, i) => a + ' ' + c.ail[i] + '%').join(' · ')}">
         ${c.img ? `<img src="${c.img}" alt="">` : '<i></i>'}<span><b>${esc(c.n)}</b> <small>${c.id} · Lv ${c.lv}</small><br>HP ${(+c.hp).toLocaleString()} · ATK ${fmt(c.atk)} · DEF ${fmt(c.def)} · <em>${c.ail.join('/')}</em></span>
         ${c.used ? `<small class="used">${esc(c.used)}</small>` : ''}</button>`).join('') || '<div class="note">No boss rows carry this dungeon\'s or its quests\' ids: the stats are not in the game data.</div>'}</div>
@@ -451,6 +453,20 @@ async function openEditor(r) {
     if (!ids.includes(c.dataset.cid)) ids.push(c.dataset.cid);
     lastBf.value = ids.join(', '); lastBf.dispatchEvent(new Event('change')); lastBf.focus();
   });
+  if ($('#altGo')) $('#altGo').onclick = async () => {
+    const msg = $('#altMsg'); msg.textContent = '…';
+    try {
+      const m = await api('/api/altema', { region: S.region, id: r.id, text: $('#altTxt').value });
+      m.quests.forEach(x => {
+        const f = $(`[data-bf="${x.qid}"]`);
+        if (x.exact && f) { f.value = x.ids.join(', '); f.dispatchEvent(new Event('change')); }
+        if ($(`[data-bn="${x.qid}"]`)) $(`[data-bn="${x.qid}"]`).value = x.note;
+        if ($(`[data-bx="${x.qid}"]`)) $(`[data-bx="${x.qid}"]`).checked = x.exact;
+      });
+      const ok = m.quests.filter(x => x.exact).length;
+      msg.textContent = m.found ? `${m.found} quests read: ${ok} exact, ${m.quests.length - ok} need confirmation. Check, then Save + rebuild.` : 'No quest boss tables found in the pasted text.';
+    } catch (e) { msg.textContent = e.message; }
+  };
   $('#mbox').querySelectorAll('[data-bf]').forEach(inp => inp.onchange = async () => {
     const out = $(`[data-bfi="${inp.dataset.bf}"]`), ids = inp.value.split(/[ ,]+/).filter(Boolean);
     out.textContent = '…';

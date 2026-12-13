@@ -216,6 +216,63 @@ def boss_candidates(region, r):
     return out
 
 
+
+def _pct(t):
+    t = t.strip().rstrip('%')
+    return int(t) if t.lstrip('-').isdigit() else None   # Altema '-' = not stated, never matches
+
+
+def parse_altema(text, names):
+    """Altema page text (Ctrl+A, Ctrl+C in the user's browser) -> {quest name: [{'hp', 'ail'[8]}]}.
+    A quest's part runs from its title to the next quest title; only parts that hold a resistance table count."""
+    hits = sorted((m.start(), n) for n in names for m in re.finditer(re.escape(n), text))
+    out = {}
+    for k, (at, n) in enumerate(hits):
+        part = text[at:hits[k + 1][0] if k + 1 < len(hits) else len(text)]
+        if '毒耐性' not in part or n in out:
+            continue
+        tok, bosses, hp, half = part.split(), [], None, {}
+        for i, t in enumerate(tok):
+            if t == 'HP':
+                hp = next((int(x.replace(',', '')) for x in tok[i + 1:i + 12] if re.fullmatch(r'[\d,]{3,}', x)), hp)
+            elif t in ('毒耐性', '病気耐性') and len(tok) >= i + 8:
+                half[t] = [_pct(x) for x in tok[i + 4:i + 8]]
+                if t == '病気耐性' and '毒耐性' in half:
+                    bosses.append({'hp': hp, 'ail': half['毒耐性'] + half['病気耐性']})
+                    half = {}
+        if bosses:
+            out[n] = bosses
+    return out
+
+
+def altema_match(region, r, text):
+    """per quest: Altema bosses vs this dungeon's boss rows. Exact = same HP and all 8 resistances."""
+    cands = boss_candidates(region, r)
+    got = parse_altema(text, [x['n'] for x in r['quests']])
+    res = []
+    for x in r['quests']:
+        bs = got.get(x['n'])
+        if not bs:
+            continue
+        ids, lines, ok = [], [], True
+        for b in bs:
+            show = 'HP %s, %s' % ('{:,}'.format(b['hp']) if b['hp'] else '?', '/'.join('-' if a is None else str(a) for a in b['ail']))
+            ex = [c['id'] for c in cands if c['hp'] == b['hp'] and c['ail'] == b['ail']]
+            if len(ex) == 1:
+                ids.append(ex[0]); lines.append('%s = game row %d exact' % (show, ex[0]))
+                continue
+            ok = False
+            if ex:
+                lines.append('%s: %d game rows match (%s), pick one' % (show, len(ex), ', '.join(map(str, ex))))
+                continue
+            score = lambda c: (c['hp'] == b['hp']) * 9 + sum(a == m for a, m in zip(c['ail'], b['ail']))
+            top = max(map(score, cands), default=0)
+            near = [c for c in cands if top and score(c) == top][:4]
+            lines.append('%s: no exact game row' % show + (' (closest: %s)' % '; '.join('%d HP %s, %s' % (c['id'], '{:,}'.format(c['hp']), '/'.join(map(str, c['ail']))) for c in near) if near else ''))
+        res.append({'qid': x['id'], 'exact': ok, 'ids': ids if ok else [], 'note': 'Altema %s: %s' % (x['n'], '; '.join(lines))})
+    return {'quests': res, 'found': len(got)}
+
+
 VOICE_CACHE = {}
 
 
@@ -432,6 +489,9 @@ class H(BaseHTTPRequestHandler):
                     return self.send(200, edit(b))
                 except ValueError as ex:
                     return self.send(400, {'error': str(ex)})
+            if p == '/api/altema':   # pasted Altema page -> boss match per quest (Altema blocks automated fetches)
+                r = next((x for x in get_check(b.get('region', 'Japan'))['raw']['quests'] if x['id'] == b.get('id')), None)
+                return self.send(200, altema_match(b.get('region', 'Japan'), r, b.get('text', ''))) if r else self.send(404, {'error': 'no such dungeon'})
             if p == '/api/open':
                 if b.get('url', '').startswith('https://'):
                     webbrowser.open(b['url'])

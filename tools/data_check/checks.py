@@ -55,7 +55,7 @@ FIX = {
     'Lore': 'lore is not out yet in the game data: re-run the builds after the next update',
     'Upgrade': r'python -I tools\build_unit_upgrade.py',
     'Hero': r'add "{id}: {pt}" to HERO_UNITS in WEB-DEV\js\modal.js (both forms)',
-    'Boss': 'the game data does not say which enemy is in which stage: Edit > Boss placement, match the candidates to a source (e.g. Altema HP and resistances)',
+    'Boss': 'the game data does not say which enemy is in which stage (the server sends it at quest start): Edit > Boss placement, paste the Altema page, Match with game rows, Save',
     'Gimmick': 'translate the lines (Edit, saved in tools/boss_text_ja2en.json), then rebuild quests_detail.json',
 }
 
