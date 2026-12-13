@@ -208,11 +208,14 @@ def boss_candidates(region, r):
         e = rows.get(i)
         if not e or str(e.get('is_boss')) != '1':
             continue
-        im = os.path.join(checks.DLC, region, 'unit', 'thumbnail', 'unit_thumbnail_%s.png' % e['unit_id'])
+        im = next((x for x in (os.path.join(checks.DLC, rg, 'unit', 'thumbnail', 'unit_thumbnail_%s.png' % e['unit_id'])
+                               for rg in (region, 'Japan')) if os.path.exists(x)), '')   # Global keeps only GL-only files
+        sp = os.path.join(checks.DLC, 'ASSETS', 'enemy_sprite', 'enemy_sprite_%s.png' % e['unit_id'])
+        im = im or (sp if os.path.exists(sp) else '')   # enemy-only units: picture from the battle sprite, as the site uses
         out.append({'id': i, 'n': e.get('name') or look.get(e['unit_id']) or 'unit %s' % e['unit_id'], 'lv': e.get('level'), 'hp': e.get('hp'),
                     'atk': e.get('attack'), 'def': e.get('deffence'), 'brk': e.get('break_capacity'),
                     'ail': [e.get('resistant_%s_base' % k) for k in AIL_KEYS], 'used': used.get(i, ''),
-                    'img': out_path(im) if os.path.exists(im) else ''})
+                    'img': out_path(im) if im else ''})
     return out
 
 

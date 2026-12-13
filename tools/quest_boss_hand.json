@@ -144,6 +144,18 @@
   ],
   "2003813": [
    200380047
+  ],
+  "2003501": [
+   200350001
+  ],
+  "2003502": [
+   200350005
+  ],
+  "2003503": [
+   200350009
+  ],
+  "2003504": [
+   200350013
   ]
  },
  "mech_add": {},
@@ -152,7 +164,6 @@
   "2000807": "Altema 【EX】武具の価値: HP 300,000, freeze 100 = 200080024",
   "2000808": "Altema 【真EX】夢の剣を持つ資格: HP 555,500, freeze 100 = 200080028",
   "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903",
-  "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 exact",
   "2000320": "Altema 恐怖心と好奇心: ミラ HP 150,511, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030068 ミラ exact",
   "2000311": "Altema 【EX1】公女の暇つぶし: ミラ HP 300,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030036 ミラ exact",
   "2000322": "Altema 【EX2】約束の手合わせ: ミラ HP 500,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030073 ミラ exact",
@@ -195,13 +206,14 @@
   "2003810": "Altema 信じる、ということ: ニーア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200380029 ニーア exact",
   "2003811": "Altema 【EX1】碧眼の黒狐: メリア HP 600,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380033 メリア exact",
   "2003812": "Altema 【EX2】昏き素顔: メリア HP 1,000,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380039 メリア exact",
-  "2003813": "Altema 【真EX】ラ＝リズの秘戒律: メリア HP 1,400,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380047 メリア exact"
+  "2003813": "Altema 【真EX】ラ＝リズの秘戒律: メリア HP 1,400,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380047 メリア exact",
+  "2003501": "Altema 【EX1】神族の誇り: 義神輝将ガイア HP 600,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350001 義神輝将ガイア exact",
+  "2003502": "Altema 【EX2】蒼波の剣: 光醒神騎ガイア HP 1,100,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350005 光醒神騎ガイア exact",
+  "2003503": "Altema 【真EX】忠勇無双: 光醒神騎ガイア HP 1,400,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350009 光醒神騎ガイア exact",
+  "2003504": "Altema 【覚醒級】蒼華繚乱: 蒼華神輝ガイア HP 4,000,000, 300/300/300/300/300/300/300/100 = game row 200350013 ガイア exact",
+  "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact"
  },
  "pending": {
-  "2003501": "game row 200350001 (HP 600,000, resists 0/0/100/0/0/0/100/100), not yet compared with Altema",
-  "2003502": "game row 200350005 (HP 1,100,000, resists 0/0/100/0/0/0/100/100), not yet compared with Altema",
-  "2003503": "game row 200350009 (HP 1,400,000, resists 0/0/100/0/0/0/100/100), not yet compared with Altema",
-  "2003504": "game row 200350013 (HP 4,000,000, resists 300 all, burn 100), not yet compared with Altema",
   "2003307": "Altema 【限定EX】眼窩の幽光: カボシェルム HP 1,000,000, 100/100/100/100/100/100/100/- . Game row 200330023 カボシェルム (unit 500971513) HP 1,000,000, 100 x7, burn 0. Only burn differs ('-' on Altema vs 0).",
   "2000810": "Altema 【夢幻級】伝説の鍛冶師: ギリアム HP 45,000,000, 0/100/100/80/0/80/80/0. Game boss is 200080904: its script labels it 夢幻級_ギリアム and holds the HP 80/60/40/20 gimmicks, but the row says HP 25,000,000, 0/100/0/70/0/70/70/0 and the script changes neither. The server sends the live numbers at quest start. Not placed.",
   "2000404": "Altema ゴルドア要塞の騒乱: HP 220,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040018, 200040019), pick one",

@@ -328,6 +328,11 @@ async function openPanel(r) {
     $('#plan').innerHTML = pl.length ? `<div class="steps">${pl.map((t, i) => `<div class="step"><div class="n">${i + 1}</div><div>${esc(t)}</div></div>`).join('')}</div>`
       : `<div class="note">${r.prob ? 'Nothing a script can fix: these need a hand edit (✎ Edit) or the next game data.' : 'Nothing to fix.'}</div>`;
     $('#pFix').disabled = !pl.length;
+    if (!pl.length && r.kind === 'quests' && r.cells.Boss && r.cells.Boss[0] === 'warn') {   // no script can place a boss: send Run fix to the Altema match in Edit
+      $('#pFix').disabled = false; $('#pFix').textContent = '✎ Place boss';
+      $('#pFix').title = 'Boss stats come from the server, not a file: Edit › paste the Altema page › Match with game rows';
+      $('#pFix').onclick = () => openEditor(r);
+    }
   } catch (e) { $('#plan').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   if (r.kind === 'units' && r.cells.Voice[0] === 'ok') loadVoices(r);
   if (r.kind === 'quests') loadBosses(r);
