@@ -156,6 +156,9 @@
   ],
   "2003504": [
    200350013
+  ],
+  "2000810": [
+   200080904
   ]
  },
  "mech_add": {},
@@ -211,11 +214,11 @@
   "2003502": "Altema 【EX2】蒼波の剣: 光醒神騎ガイア HP 1,100,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350005 光醒神騎ガイア exact",
   "2003503": "Altema 【真EX】忠勇無双: 光醒神騎ガイア HP 1,400,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350009 光醒神騎ガイア exact",
   "2003504": "Altema 【覚醒級】蒼華繚乱: 蒼華神輝ガイア HP 4,000,000, 300/300/300/300/300/300/300/100 = game row 200350013 ガイア exact",
-  "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact"
+  "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact",
+  "2000810": "Placed on the user's call (2026-12-14): game row 200080904 ギリアム, script label 夢幻級_ギリアム, gimmicks match Altema and the GS Discord guide. Stats shown are the client row (HP 25,000,000, 0/100/0/70/0/70/70/0); Altema lists HP 45,000,000, 0/100/100/80/0/80/80/0, which the server sends at quest start."
  },
  "pending": {
   "2003307": "Altema 【限定EX】眼窩の幽光: カボシェルム HP 1,000,000, 100/100/100/100/100/100/100/- . Game row 200330023 カボシェルム (unit 500971513) HP 1,000,000, 100 x7, burn 0. Only burn differs ('-' on Altema vs 0).",
-  "2000810": "Altema 【夢幻級】伝説の鍛冶師: ギリアム HP 45,000,000, 0/100/100/80/0/80/80/0. Game boss is 200080904: its script labels it 夢幻級_ギリアム and holds the HP 80/60/40/20 gimmicks, but the row says HP 25,000,000, 0/100/0/70/0/70/70/0 and the script changes neither. The server sends the live numbers at quest start. Not placed.",
   "2000404": "Altema ゴルドア要塞の騒乱: HP 220,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040018, 200040019), pick one",
   "2000405": "Altema リアル×フェイク: HP 500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040020, 200040021), pick one",
   "2001121": "Altema 魂の願い: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
