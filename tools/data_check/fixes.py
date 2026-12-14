@@ -152,7 +152,11 @@ def set_boss(texts=(), mech_add=None, boss_fix=None, notes=None, region=None):
             d.setdefault('mech_add', {}).setdefault(str(eid), []).extend([[en, 0, [], jp] for en, jp in rows if en.strip()])
         for qid, ids in (boss_fix or {}).items():
             ids = [int(i) for i in ids]   # ValueError on a typo
-            d.setdefault(region, {}).setdefault('boss_fix', {})[str(int(qid))] = ids
+            bf = d.setdefault(region, {}).setdefault('boss_fix', {})
+            if ids:
+                bf[str(int(qid))] = ids
+            else:   # every boss removed in the editor
+                bf.pop(str(int(qid)), None)
         for qid, (ok, text) in (notes or {}).items():
             qid = str(int(qid))
             r = d.setdefault(region, {})

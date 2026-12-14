@@ -328,9 +328,9 @@ async function openPanel(r) {
     $('#plan').innerHTML = pl.length ? `<div class="steps">${pl.map((t, i) => `<div class="step"><div class="n">${i + 1}</div><div>${esc(t)}</div></div>`).join('')}</div>`
       : `<div class="note">${r.prob ? 'Nothing a script can fix: these need a hand edit (✎ Edit) or the next game data.' : 'Nothing to fix.'}</div>`;
     $('#pFix').disabled = !pl.length;
-    if (!pl.length && r.kind === 'quests' && r.cells.Boss && r.cells.Boss[0] === 'warn') {   // no script can place a boss: send Run fix to the Altema match in Edit
+    if (!pl.length && r.kind === 'quests' && r.cells.Boss && r.cells.Boss[0] === 'warn') {   // no script can place a boss: send Run fix to the boss cards in Edit
       $('#pFix').disabled = false; $('#pFix').textContent = '✎ Place boss';
-      $('#pFix').title = 'Boss stats come from the server, not a file: Edit › paste the Altema page › Match with game rows';
+      $('#pFix').title = 'The game files do not say which enemy each stage uses: pick the boss per stage in Edit';
       $('#pFix').onclick = () => openEditor(r);
     }
   } catch (e) { $('#plan').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
@@ -364,7 +364,7 @@ async function loadBosses(r) {
     S.qd = d;
     const note = q => q.note ? `<div class="qnote ${q.note[0]}">${q.note[0] === 'ok' ? '✓ Exact match' : '! Needs confirmation'} · ${esc(q.note[1])}</div>` : '';
     $('#bosses').innerHTML = d.quests.length ? d.quests.map(q => `<div class="qst"><header>${esc(q.n)}<span>${q.id}</span></header>${note(q)}
-      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss stats mapped. ✎ Edit › Boss placement.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
+      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss placed yet. ✎ Edit › Boss of each stage.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
   } catch (e) { $('#bosses').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 
@@ -429,55 +429,49 @@ async function openEditor(r) {
     const bosses = d.quests.flatMap(q => q.boss.filter(b => b.e).map(b => [q, b]));
     body += info.boss_ja.length ? `<div class="sec">Gimmick translations · ${info.boss_ja.length} lines</div><div class="hint">Saved in tools/boss_text_ja2en.json. Both servers use it.</div>
       ${info.boss_ja.map((jp, i) => `<div class="fld"><label>${esc(jp)}</label><input data-bt="${i}"></div>`).join('')}` : '';
-    body += `<div class="sec">Add a gimmick the game files do not carry</div><div class="hint">Saved in tools/quest_boss_hand.json (mech_add), shown on that boss on the site.</div>
-      <div class="fld"><label>Boss</label><select id="mBoss">${bosses.map(([q, b]) => `<option value="${b.e}">${esc(q.n)} · ${esc(b.n)} (${b.e})</option>`).join('') || '<option value="">no boss with an enemy id</option>'}</select></div>
+    const cands = d.cands || [], cmap = Object.fromEntries(cands.map(c => [String(c.id), c]));
+    const opt = c => `<option value="${c.id}">${esc(c.n)} · HP ${(+c.hp).toLocaleString()} · ${c.ail.join('/')} (${c.id})${c.used ? ' · now in ' + esc(c.used) : ''}</option>`;
+    body += `<div class="sec">Boss of each stage · ${S.region} server</div>
+      <div class="hint">The game files do not say which enemy each stage uses. Add the boss from the list (enemy rows tied to this event), then say whether a source matched it exactly. Only the ${S.region} server is changed.</div>
+      ${d.quests.map(q => { const st = q.note ? q.note[0] : '';
+        return `<div class="stg" data-q="${q.id}"><div class="stgh"><b>${esc(q.n)}</b><small>${q.id}</small></div>
+        <div class="chips" data-chips="${q.id}"></div>
+        <select data-add="${q.id}"><option value="">+ Add boss…</option>${cands.map(opt).join('')}<option value="other">Other enemy id…</option></select>
+        <div class="stat"><label><input type="radio" name="st${q.id}" value="ok" ${st === 'ok' ? 'checked' : ''}> Confirmed <small>a source matches HP and every resistance</small></label>
+          <label><input type="radio" name="st${q.id}" value="pending" ${st !== 'ok' ? 'checked' : ''}> Needs confirmation</label></div>
+        <input data-bn="${q.id}" data-ok="${st === 'ok' ? 1 : 0}" value="${esc(q.note ? q.note[1] : '')}" placeholder="Note (optional): where the boss was checked, e.g. Altema HP 7,000,000 matches"></div>`; }).join('')}
+      ${cands.length ? '<div class="hint">Resists in the list: poison / blind / seal / paralysis / disease / faint / freeze / burn.</div>' : '<div class="note">No enemy rows carry this event\'s ids: the stats are not in the game data.</div>'}`;
+    body += `<div class="sec">Extra gimmick line</div><div class="hint">Only for a gimmick the game files do not carry. Shared by both servers.</div>` + (bosses.length
+      ? `<div class="fld"><label>Boss</label><select id="mBoss">${bosses.map(([q, b]) => `<option value="${b.e}">${esc(q.n)} · ${esc(b.n)} (${b.e})</option>`).join('')}</select></div>
       <div class="fld"><label>English</label><input id="mEn" placeholder="Physical Damage Negated"></div>
-      <div class="fld"><label>Japanese<small>optional, shown in 日本語 mode</small></label><input id="mJp"></div>
-      <div class="sec">Boss placement</div><div class="hint">The game data does not say which enemy is in which stage, so match these boss rows (id tied to this dungeon) to a source such as Altema: HP and resistances must agree. Click a quest box, then click a row to add it. Saved in quest_boss_hand.json for ${S.region === "Japan" ? "the Japan" : "the Global"} server only (boss_fix); switch server to place the other.</div>
-      <div class="fld"><label>Altema page<small>open the page in your browser, Ctrl+A, Ctrl+C, paste here</small></label><div><textarea id="altTxt" rows="3" placeholder="Paste the whole Altema page for this dungeon"></textarea>
-        <div class="nrow"><button class="btn" id="altGo" type="button">Match with game rows</button><span class="hint" id="altMsg"></span></div></div></div>
-      <div class="cands">${(d.cands || []).map(c => `<button class="cand" data-cid="${c.id}" title="${AIL.map((a, i) => a + ' ' + c.ail[i] + '%').join(' · ')}">
-        ${c.img ? `<img src="${c.img}" alt="">` : '<i></i>'}<span><b>${esc(c.n)}</b> <small>${c.id} · Lv ${c.lv}</small><br>HP ${(+c.hp).toLocaleString()} · ATK ${fmt(c.atk)} · DEF ${fmt(c.def)} · <em>${c.ail.join('/')}</em></span>
-        ${c.used ? `<small class="used">${esc(c.used)}</small>` : ''}</button>`).join('') || '<div class="note">No boss rows carry this dungeon\'s or its quests\' ids: the stats are not in the game data.</div>'}</div>
-      <div class="hint">Resist order: poison / blind / seal / paralysis / disease / faint / freeze / burn.</div>
-      ${d.quests.map(q => `<div class="fld"><label>${esc(q.n)}<small>${q.id}</small></label><div><input data-bf="${q.id}" data-was="${q.boss.map(b => b.e).filter(Boolean).join(', ')}" value="${q.boss.map(b => b.e).filter(Boolean).join(', ')}" placeholder="enemy ids">
-        <div class="hint" data-bfi="${q.id}"></div>
-        <div class="nrow"><input data-bn="${q.id}" data-was="${esc(q.note ? q.note[0] + '|' + q.note[1] : '')}" value="${esc(q.note ? q.note[1] : '')}" placeholder="Source check, e.g. Altema HP 7,000,000, resists 10/20/150/… = 200080903">
-          <label class="ex"><input type="checkbox" data-bx="${q.id}" ${q.note && q.note[0] === 'ok' ? 'checked' : ''}> exact match</label></div></div></div>`).join('')}
-      <div class="hint">Exact match (HP and every resistance the same) = confirmed. Not exact = saved as Needs confirmation and shown on the Boss check.</div>`;
+      <div class="fld"><label>Japanese<small>optional, shown in 日本語 mode</small></label><input id="mJp"></div>`
+      : '<div class="note">Place a boss first (save), then add gimmick lines to it.</div>');
   }
   if ((r.steps || []).some(s => s[0] === 'hero')) body += `<div class="sec">Protagonist card</div><div class="note">Missing in modal.js: ▶ Run fix adds it.</div>`;
   if (!body) body = '<div class="note" style="margin-top:12px">Nothing to edit by hand for this one.</div>';
   modal(`<header><h2>Edit ${esc(r.name)}</h2><div>${r.id} · blank boxes are skipped · Save writes the files, then the rebuild they need runs</div></header>
     <div class="mbody">${body}</div><footer><span class="msg" id="eMsg"></span><button class="btn" data-close>Cancel</button><button class="btn p" id="eSave">Save + rebuild</button></footer>`);
-  let lastBf = $('#mbox').querySelector('[data-bf]');
-  $('#mbox').querySelectorAll('[data-bf]').forEach(inp => inp.addEventListener('focus', () => lastBf = inp));
-  $('#mbox').querySelectorAll('[data-cid]').forEach(c => c.onclick = () => {
-    if (!lastBf) return;
-    const ids = lastBf.value.split(/[ ,]+/).filter(Boolean);
-    if (!ids.includes(c.dataset.cid)) ids.push(c.dataset.cid);
-    lastBf.value = ids.join(', '); lastBf.dispatchEvent(new Event('change')); lastBf.focus();
-  });
-  if ($('#altGo')) $('#altGo').onclick = async () => {
-    const msg = $('#altMsg'); msg.textContent = '…';
-    try {
-      const m = await api('/api/altema', { region: S.region, id: r.id, text: $('#altTxt').value });
-      m.quests.forEach(x => {
-        const f = $(`[data-bf="${x.qid}"]`);
-        if (x.exact && f) { f.value = x.ids.join(', '); f.dispatchEvent(new Event('change')); }
-        if ($(`[data-bn="${x.qid}"]`)) $(`[data-bn="${x.qid}"]`).value = x.note;
-        if ($(`[data-bx="${x.qid}"]`)) $(`[data-bx="${x.qid}"]`).checked = x.exact;
-      });
-      const ok = m.quests.filter(x => x.exact).length;
-      msg.textContent = m.found ? `${m.found} quests read: ${ok} exact, ${m.quests.length - ok} need confirmation. Check, then Save + rebuild.` : 'No quest boss tables found in the pasted text.';
-    } catch (e) { msg.textContent = e.message; }
-  };
-  $('#mbox').querySelectorAll('[data-bf]').forEach(inp => inp.onchange = async () => {
-    const out = $(`[data-bfi="${inp.dataset.bf}"]`), ids = inp.value.split(/[ ,]+/).filter(Boolean);
-    out.textContent = '…';
-    const got = await Promise.all(ids.map(id => api(`/api/enemy?region=${S.region}&id=${id}`).catch(e => ({ error: e.message }))));
-    out.innerHTML = got.map((g, i) => g.error ? `<span style="color:var(--bad)">${esc(ids[i])}: not found</span>` : `${g.id}: HP ${fmt(g.hp)} · ATK ${fmt(g.attack)} · DEF ${fmt(g.deffence)}${g.is_boss ? ' · boss' : ''}`).join('<br>');
-  });
+  const place = {}, was = {};
+  if (r.kind === 'quests') {
+    const d = S.qd && S.qd.id === r.id ? S.qd : await api(`/api/quest?region=${S.region}&id=${r.id}`);
+    const cmap = Object.fromEntries((d.cands || []).map(c => [String(c.id), c]));
+    const chip = async (qid, id) => {
+      let c = cmap[id];
+      if (!c) { try { const g = await api(`/api/enemy?region=${S.region}&id=${id}`); c = cmap[id] = { id, n: g.name || 'enemy', hp: g.hp, ail: [] }; } catch (e) { c = { id, n: 'not found', hp: 0, ail: [], bad: 1 }; } }
+      return `<span class="chip${c.bad ? ' bad' : ''}">${c.img ? `<img src="${c.img}" alt="">` : ''}<b>${esc(c.n)}</b> ${id} · HP ${(+c.hp).toLocaleString()}${c.ail.length ? ' · ' + c.ail.join('/') : ''}<button type="button" data-rm="${qid}:${id}" title="Remove">×</button></span>`;
+    };
+    const draw = async qid => {
+      const box = $(`[data-chips="${qid}"]`);
+      box.innerHTML = place[qid].length ? (await Promise.all(place[qid].map(id => chip(qid, id)))).join('') : '<span class="hint">No boss yet</span>';
+      box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [q, id] = b.dataset.rm.split(':'); place[q] = place[q].filter(x => x !== id); draw(q); });
+    };
+    d.quests.forEach(q => { place[q.id] = q.boss.map(b => String(b.e || '')).filter(Boolean); was[q.id] = place[q.id].join(','); draw(q.id); });
+    $('#mbox').querySelectorAll('[data-add]').forEach(sel => sel.onchange = () => {
+      const q = sel.dataset.add; let id = sel.value; sel.value = '';
+      if (id === 'other') id = (prompt('Enemy id') || '').trim();
+      if (/^\d+$/.test(id) && !place[q].includes(id)) { place[q].push(id); draw(q); }
+    });
+  }
   $('#eSave').onclick = async () => {
     const v = s => [...$('#mbox').querySelectorAll(s)];
     const b = { kind: r.kind, id: r.id, region: S.region, rk: r.rk };
@@ -487,9 +481,12 @@ async function openEditor(r) {
     b.battle = info.battle.map((x, i) => [x[1], $(`[data-bfix="${i}"]`).value, $(`[data-ben="${i}"]`).value]);
     b.bossText = v('[data-bt]').map(i => [info.boss_ja[+i.dataset.bt], i.value]);
     const me = $('#mEn'); if (me && me.value.trim() && $('#mBoss').value) b.mechAdd = { [$('#mBoss').value]: [[me.value.trim(), $('#mJp').value.trim()]] };
-    b.bossNote = {}; v('[data-bn]').forEach(i => { const ok = $(`[data-bx="${i.dataset.bn}"]`).checked, now = (ok ? 'ok' : 'pending') + '|' + i.value.trim();
-      if (i.value.trim() ? now !== i.dataset.was : i.dataset.was) b.bossNote[i.dataset.bn] = [ok, i.value.trim()]; });
-    b.bossFix = {}; v('[data-bf]').forEach(i => { const now = i.value.split(/[ ,]+/).filter(Boolean).join(', '); if (now !== i.dataset.was) b.bossFix[i.dataset.bf] = now.split(', ').filter(Boolean); });
+    b.bossNote = {}; b.bossFix = {};
+    v('[data-bn]').forEach(i => { const q = i.dataset.bn, st = $(`[name="st${q}"]:checked`).value, txt = i.value.trim();
+      if (place[q].join(',') !== was[q]) b.bossFix[q] = place[q];
+      // a status with no note text still needs a line, so the check can show it
+      const note = txt || (st === 'ok' ? 'Checked by hand: exact match.' : place[q].length ? 'Placed by hand, not checked against a source yet.' : '');
+      if (note !== (i.defaultValue || '') || (st === 'ok') !== (i.dataset.ok === '1')) b.bossNote[q] = [st === 'ok', note]; });
     try {
       const res = await api('/api/edit', b);
       if (!res.done.length) { $('#modal').hidden = true; return toast('Nothing changed', 'All boxes were blank.'); }
