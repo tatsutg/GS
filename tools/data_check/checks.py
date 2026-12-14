@@ -55,8 +55,8 @@ FIX = {
     'Lore': 'lore is not out yet in the game data: re-run the builds after the next update',
     'Upgrade': r'python -I tools\build_unit_upgrade.py',
     'Hero': r'add "{id}: {pt}" to HERO_UNITS in WEB-DEV\js\modal.js (both forms)',
-    'Boss': 'the game data does not say which enemy is in which stage (the server sends it at quest start): Edit > Boss of each stage: add the boss, mark Confirmed or Needs confirmation, Save',
-    'Gimmick': 'translate the lines (Edit, saved in tools/boss_text_ja2en.json), then rebuild quests_detail.json',
+    'Boss': 'the game data does not say which enemy is in which stage (the server sends it at quest start): placed by hand in tools/quest_boss_hand.json (per server)',
+    'Gimmick': 'translate the lines in tools/boss_text_ja2en.json, then rebuild quests_detail.json',
 }
 
 
@@ -309,7 +309,7 @@ def check(region):
             nostat = [q['n'] for q in qs if not any(b.get('hp') for b in q.get('boss', []))]
             if pend:
                 put('Boss', WARN, 'needs confirmation', 'not an exact match with the source: ' + ' · '.join('%s: %s' % (q['n'], t) for q, t in pend),
-                    'compare the game rows with a source again (Edit > Boss of each stage), then mark it Confirmed')
+                    'compare the game rows with a source again, then mark it confirmed in tools/quest_boss_hand.json')
             elif not any(b.get('hp') for b in brows):
                 put('Boss', WARN, 'no stats', 'boss portrait only: no quest has boss stats (the export has no stage table)', FIX['Boss'])   # no script can place them: Edit
             else:

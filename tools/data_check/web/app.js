@@ -104,7 +104,7 @@ function render() {
   const v = S.view, kinds = ['units', 'equips', 'quests'];
   $('#filters').innerHTML = kinds.includes(v) ? filtersHtml(v) : '';
   const titles = { overview: ['Overview', `Everything the site shows for ${S.region}`], units: ['Units', 'Art, icon, rarity and one bar per check'],
-    equips: ['Equips', 'Icon tiles · badge = problems'], quests: ['Quests', 'Whole banners · boss stats and gimmicks in the side panel'],
+    equips: ['Equips', 'Icon tiles · badge = problems'], quests: ['Quests', 'One row per dungeon · boss stats and gimmicks in the side panel'],
     compare: ['Compare servers', 'What Japan has that Global does not, and numbers that differ'], update: ['New game data', 'New units and everything the site needs for them'] };
   $('#title').textContent = titles[v][0]; $('#sub').textContent = titles[v][1];
   if (!S.data) return;
@@ -173,11 +173,10 @@ const COL_FIX = { Icon: 'sync', Art: 'sync', 'SP Art': 'sync', Banner: 'sync', C
 const COL_WHY = {
   Icon: 'not in the game files yet · a sync copies them once they are', Art: 'not in the game files yet · a sync copies them once they are',
   Voice: 'extract with build_all_voices', Sprite: 'rebuild sprite_manifest', Upgrade: 'rebuild unit_upgrade', Hero: 'add the protagonist card',
-  Subs: 'lines without English · type them in Edit', English: 'JP-only text · type it in Edit', Lore: 'lore not out yet in the game data',
-  'SP Art': 'files or manifest missing', Items: 'drop / reward icons not in the game files', Boss: 'portrait only · pick the boss ids in Edit',
-  Gimmick: 'gimmick lines still in Japanese · translate in Edit', Quests: 'dungeon without quests', Banner: 'banner file missing', Chapter: 'chapter art missing', Enemies: 'enemy icons missing',
+  Subs: 'lines without English yet', English: 'JP-only text, no English yet', Lore: 'lore not out yet in the game data',
+  'SP Art': 'files or manifest missing', Items: 'drop / reward icons not in the game files', Boss: 'stage boss not placed or not confirmed',
+  Gimmick: 'gimmick lines still in Japanese', Quests: 'dungeon without quests', Banner: 'banner file missing', Chapter: 'chapter art missing', Enemies: 'enemy icons missing',
 };
-const EDIT_COLS = new Set(['Subs', 'English', 'Gimmick', 'Boss']);
 const ring = (p, c) => { const r = 38, L = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="${r}" fill="none" stroke="#222936" stroke-width="9"/>
   <circle cx="46" cy="46" r="${r}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L * p} ${L}" transform="rotate(-90 46 46)"/>
   <text x="46" y="51" text-anchor="middle" fill="#e8ebf1" font-size="17" font-weight="600" font-family="Segoe UI">${Math.floor(p * 100)}%</text></svg>`; };
@@ -212,7 +211,7 @@ async function vOverview() {
     <div class="box"><h3>Needs attention <span>grouped by what fixes it</span></h3>
       ${G.slice(0, 7).map((g, i) => `<div class="att"><div class="av">${g.rs.slice(0, 4).map(r => r.icon ? `<img src="${r.icon}" alt="">` : `<i>${esc((r.name || '?')[0])}</i>`).join('')}</div>
         <div class="t"><b>${g.c} · ${g.rs.length} ${KIND_NAME[g.k].toLowerCase()}</b><span>${esc(COL_WHY[g.c] || '')} · ${esc(g.rs.slice(0, 3).map(r => r.name).join(', '))}${g.rs.length > 3 ? '…' : ''}</span></div>
-        ${g.steps.length ? `<button class="btn s ${COL_FIX[g.c] ? '' : 'p'}" data-g="${i}">${COL_FIX[g.c] ? 'Sync' : 'Fix ' + g.rs.length}</button>` : `<button class="btn s" data-go="${g.k}" data-prob="${g.c}">${EDIT_COLS.has(g.c) ? 'Edit' : 'Show'}</button>`}</div>`).join('') || '<div class="empty"><b>Nothing to do</b>Every check passes.</div>'}
+        ${g.steps.length ? `<button class="btn s ${COL_FIX[g.c] ? '' : 'p'}" data-g="${i}">${COL_FIX[g.c] ? 'Sync' : 'Fix ' + g.rs.length}</button>` : `<button class="btn s" data-go="${g.k}" data-prob="${g.c}">Show</button>`}</div>`).join('') || '<div class="empty"><b>Nothing to do</b>Every check passes.</div>'}
       <h3 style="margin-top:14px">Problems over the last checks <span id="trend"></span></h3><div class="spark" id="spark"><div class="empty" style="padding:20px">…</div></div></div></div>
     <div class="box" style="margin-top:16px"><h3>Recent activity <span>latest commits in GS, GS-voice and WEB-DEV</span></h3><div class="tl" id="tl"><span class="spin"></span></div></div>`;
   $('#covTabs').onclick = e => { const b = e.target.closest('button'); if (b) { S.covKind = b.dataset.v; vOverview(); } };
@@ -316,23 +315,17 @@ async function openPanel(r) {
       <div class="sec">Fix plan</div><div id="plan"><span class="spin"></span></div>
       ${r.kind === 'units' && r.cells.Voice[0] === 'ok' ? '<div class="sec">Voice lines <span class="lnk" id="vAll">play all</span></div><div class="vlist" id="voices"><span class="spin"></span></div>' : ''}
     </div>
-    <div class="pfoot"><button class="btn p" id="pFix" disabled>▶ Run fix</button><button class="btn" id="pEdit">✎ Edit</button><button class="btn" id="pSite">↗ Site</button><button class="btn" id="pDir" title="Open folder">📁</button></div>`;
+    <div class="pfoot"><button class="btn p" id="pFix" disabled>▶ Run fix</button><button class="btn" id="pSite">↗ Site</button><button class="btn" id="pDir" title="Open folder">📁</button></div>`;
   p.querySelector('.close').onclick = closePanel;
   $('#pSite').onclick = () => api('/api/open', { url: r.link });
   $('#pDir').onclick = () => api('/api/open', { path: decodeURIComponent((r.icon || r.art || '').split('p=')[1] || '') });
-  $('#pEdit').onclick = () => openEditor(r);
   $('#pFix').onclick = () => confirmRun(r.steps, `${r.id} ${r.name}`);
   try {
     const pl = r.steps.length ? (await api('/api/plan', { steps: r.steps })).steps : [];
     if (S.sel !== r) return;
     $('#plan').innerHTML = pl.length ? `<div class="steps">${pl.map((t, i) => `<div class="step"><div class="n">${i + 1}</div><div>${esc(t)}</div></div>`).join('')}</div>`
-      : `<div class="note">${r.prob ? 'Nothing a script can fix: these need a hand edit (✎ Edit) or the next game data.' : 'Nothing to fix.'}</div>`;
+      : `<div class="note">${r.prob ? 'Nothing a script can fix: these need new game data or a hand fix in the repo files.' : 'Nothing to fix.'}</div>`;
     $('#pFix').disabled = !pl.length;
-    if (!pl.length && r.kind === 'quests' && r.cells.Boss && r.cells.Boss[0] === 'warn') {   // no script can place a boss: send Run fix to the boss cards in Edit
-      $('#pFix').disabled = false; $('#pFix').textContent = '✎ Place boss';
-      $('#pFix').title = 'The game files do not say which enemy each stage uses: pick the boss per stage in Edit';
-      $('#pFix').onclick = () => openEditor(r);
-    }
   } catch (e) { $('#plan').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   if (r.kind === 'units' && r.cells.Voice[0] === 'ok') loadVoices(r);
   if (r.kind === 'quests') loadBosses(r);
@@ -364,7 +357,7 @@ async function loadBosses(r) {
     S.qd = d;
     const note = q => q.note ? `<div class="qnote ${q.note[0]}">${q.note[0] === 'ok' ? '✓ Exact match' : '! Needs confirmation'} · ${esc(q.note[1])}</div>` : '';
     $('#bosses').innerHTML = d.quests.length ? d.quests.map(q => `<div class="qst"><header>${esc(q.n)}<span>${q.id}</span></header>${note(q)}
-      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss placed yet. ✎ Edit › Boss of each stage.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
+      ${q.boss.length ? q.boss.map(bossHtml).join('') : '<div class="boss"><div></div><div class="hint">No boss placed yet.</div></div>'}</div>`).join('') : '<div class="note">No quests.</div>';
   } catch (e) { $('#bosses').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 
@@ -411,93 +404,6 @@ $('#dockToggle').onclick = () => $('#dockLog').hidden = !$('#dockLog').hidden;
 $('#dockClose').onclick = () => $('#dock').hidden = true;
 
 /* ------------------------------------------------------------------ editor */
-async function openEditor(r) {
-  let info; try { info = await api(`/api/editinfo?region=${S.region}&kind=${r.kind}&id=${r.id}`); } catch (e) { return toast('Cannot edit', e.message); }
-  const tz = r.rk === 'jp' ? 'JST' : 'Pacific';
-  let body = '';
-  if (r.kind !== 'quests') body += `<div class="sec">Release date · ${r.rk === 'jp' ? 'Japan' : 'Global'}</div>
-    <div class="fld"><label>Date<small>YYYY-MM-DD or YYYY-MM-DD HH:MM (${tz})</small></label><input id="eDate" value="${esc(info.date)}" placeholder="2026-12-13 15:00"></div>`;
-  if (info.en.length) body += `<div class="sec">English for JP-only text</div><div class="hint">One box per name or sentence, the way the English build looks it up. Blank = skip.</div>
-    ${info.en.map((x, i) => `<div class="fld"><label>${esc(x[0])}<small>${esc(x[1])}</small></label><input data-en="${i}"></div>`).join('')}`;
-  if (info.menu.length || info.battle.length) body += `<div class="sec">Subtitles without English</div>
-    ${info.menu.map((x, i) => `<div class="hint">${esc(x[0])} · fill every line or none</div>${x[1].map((jp, j) => `<div class="fld"><label>${esc(jp)}</label><input data-menu="${i}" data-j="${j}"></div>`).join('')}`).join('')}
-    ${info.battle.map((x, i) => `<div class="hint">${esc(x[0])} · battle line, heard by speech recognition</div>
-      <div class="fld"><label>Japanese<small>fix it if misheard</small></label><input data-bfix="${i}" value="${esc(x[1])}"></div>
-      <div class="fld"><label>English</label><input data-ben="${i}"></div>`).join('')}`;
-  if (r.kind === 'quests') {
-    const d = S.qd && S.qd.id === r.id ? S.qd : await api(`/api/quest?region=${S.region}&id=${r.id}`);
-    const bosses = d.quests.flatMap(q => q.boss.filter(b => b.e).map(b => [q, b]));
-    body += info.boss_ja.length ? `<div class="sec">Gimmick translations · ${info.boss_ja.length} lines</div><div class="hint">Saved in tools/boss_text_ja2en.json. Both servers use it.</div>
-      ${info.boss_ja.map((jp, i) => `<div class="fld"><label>${esc(jp)}</label><input data-bt="${i}"></div>`).join('')}` : '';
-    const cands = d.cands || [], cmap = Object.fromEntries(cands.map(c => [String(c.id), c]));
-    const opt = c => `<option value="${c.id}">${esc(c.n)} · HP ${(+c.hp).toLocaleString()} · ${c.ail.join('/')} (${c.id})${c.used ? ' · now in ' + esc(c.used) : ''}</option>`;
-    body += `<div class="sec">Boss of each stage · ${S.region} server</div>
-      <div class="hint">The game files do not say which enemy each stage uses. Add the boss from the list (enemy rows tied to this event), then say whether a source matched it exactly. Only the ${S.region} server is changed.</div>
-      ${d.quests.map(q => { const st = q.note ? q.note[0] : '';
-        return `<div class="stg" data-q="${q.id}"><div class="stgh"><b>${esc(q.n)}</b><small>${q.id}</small></div>
-        <div class="chips" data-chips="${q.id}"></div>
-        <select data-add="${q.id}"><option value="">+ Add boss…</option>${cands.map(opt).join('')}<option value="other">Other enemy id…</option></select>
-        <div class="stat"><label><input type="radio" name="st${q.id}" value="ok" ${st === 'ok' ? 'checked' : ''}> Confirmed <small>a source matches HP and every resistance</small></label>
-          <label><input type="radio" name="st${q.id}" value="pending" ${st !== 'ok' ? 'checked' : ''}> Needs confirmation</label></div>
-        <input data-bn="${q.id}" data-ok="${st === 'ok' ? 1 : 0}" value="${esc(q.note ? q.note[1] : '')}" placeholder="Note (optional): where the boss was checked, e.g. Altema HP 7,000,000 matches"></div>`; }).join('')}
-      ${cands.length ? '<div class="hint">Resists in the list: poison / blind / seal / paralysis / disease / faint / freeze / burn.</div>' : '<div class="note">No enemy rows carry this event\'s ids: the stats are not in the game data.</div>'}`;
-    body += `<div class="sec">Extra gimmick line</div><div class="hint">Only for a gimmick the game files do not carry. Shared by both servers.</div>` + (bosses.length
-      ? `<div class="fld"><label>Boss</label><select id="mBoss">${bosses.map(([q, b]) => `<option value="${b.e}">${esc(q.n)} · ${esc(b.n)} (${b.e})</option>`).join('')}</select></div>
-      <div class="fld"><label>English</label><input id="mEn" placeholder="Physical Damage Negated"></div>
-      <div class="fld"><label>Japanese<small>optional, shown in 日本語 mode</small></label><input id="mJp"></div>`
-      : '<div class="note">Place a boss first (save), then add gimmick lines to it.</div>');
-  }
-  if ((r.steps || []).some(s => s[0] === 'hero')) body += `<div class="sec">Protagonist card</div><div class="note">Missing in modal.js: ▶ Run fix adds it.</div>`;
-  if (!body) body = '<div class="note" style="margin-top:12px">Nothing to edit by hand for this one.</div>';
-  modal(`<header><h2>Edit ${esc(r.name)}</h2><div>${r.id} · blank boxes are skipped · Save writes the files, then the rebuild they need runs</div></header>
-    <div class="mbody">${body}</div><footer><span class="msg" id="eMsg"></span><button class="btn" data-close>Cancel</button><button class="btn p" id="eSave">Save + rebuild</button></footer>`);
-  const place = {}, was = {};
-  if (r.kind === 'quests') {
-    const d = S.qd && S.qd.id === r.id ? S.qd : await api(`/api/quest?region=${S.region}&id=${r.id}`);
-    const cmap = Object.fromEntries((d.cands || []).map(c => [String(c.id), c]));
-    const chip = async (qid, id) => {
-      let c = cmap[id];
-      if (!c) { try { const g = await api(`/api/enemy?region=${S.region}&id=${id}`); c = cmap[id] = { id, n: g.name || 'enemy', hp: g.hp, ail: [] }; } catch (e) { c = { id, n: 'not found', hp: 0, ail: [], bad: 1 }; } }
-      return `<span class="chip${c.bad ? ' bad' : ''}">${c.img ? `<img src="${c.img}" alt="">` : ''}<b>${esc(c.n)}</b> ${id} · HP ${(+c.hp).toLocaleString()}${c.ail.length ? ' · ' + c.ail.join('/') : ''}<button type="button" data-rm="${qid}:${id}" title="Remove">×</button></span>`;
-    };
-    const draw = async qid => {
-      const box = $(`[data-chips="${qid}"]`);
-      box.innerHTML = place[qid].length ? (await Promise.all(place[qid].map(id => chip(qid, id)))).join('') : '<span class="hint">No boss yet</span>';
-      box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [q, id] = b.dataset.rm.split(':'); place[q] = place[q].filter(x => x !== id); draw(q); });
-    };
-    d.quests.forEach(q => { place[q.id] = q.boss.map(b => String(b.e || '')).filter(Boolean); was[q.id] = place[q.id].join(','); draw(q.id); });
-    $('#mbox').querySelectorAll('[data-add]').forEach(sel => sel.onchange = () => {
-      const q = sel.dataset.add; let id = sel.value; sel.value = '';
-      if (id === 'other') id = (prompt('Enemy id') || '').trim();
-      if (/^\d+$/.test(id) && !place[q].includes(id)) { place[q].push(id); draw(q); }
-    });
-  }
-  $('#eSave').onclick = async () => {
-    const v = s => [...$('#mbox').querySelectorAll(s)];
-    const b = { kind: r.kind, id: r.id, region: S.region, rk: r.rk };
-    const date = $('#eDate'); if (date && date.value.trim() && date.value.trim() !== info.date) b.date = date.value.trim();
-    b.en = v('[data-en]').map(i => [info.en[+i.dataset.en][1], i.value]);
-    b.menu = info.menu.map((x, i) => [x[1], v(`[data-menu="${i}"]`).map(e => e.value)]);
-    b.battle = info.battle.map((x, i) => [x[1], $(`[data-bfix="${i}"]`).value, $(`[data-ben="${i}"]`).value]);
-    b.bossText = v('[data-bt]').map(i => [info.boss_ja[+i.dataset.bt], i.value]);
-    const me = $('#mEn'); if (me && me.value.trim() && $('#mBoss').value) b.mechAdd = { [$('#mBoss').value]: [[me.value.trim(), $('#mJp').value.trim()]] };
-    b.bossNote = {}; b.bossFix = {};
-    v('[data-bn]').forEach(i => { const q = i.dataset.bn, st = $(`[name="st${q}"]:checked`).value, txt = i.value.trim();
-      if (place[q].join(',') !== was[q]) b.bossFix[q] = place[q];
-      // a status with no note text still needs a line, so the check can show it
-      const note = txt || (st === 'ok' ? 'Checked by hand: exact match.' : place[q].length ? 'Placed by hand, not checked against a source yet.' : '');
-      if (note !== (i.defaultValue || '') || (st === 'ok') !== (i.dataset.ok === '1')) b.bossNote[q] = [st === 'ok', note]; });
-    try {
-      const res = await api('/api/edit', b);
-      if (!res.done.length) { $('#modal').hidden = true; return toast('Nothing changed', 'All boxes were blank.'); }
-      $('#modal').hidden = true; toast('Saved', res.done.join(' · '));
-      confirmRun(res.steps, `${r.name} (after edit)`);
-    } catch (e) { $('#eMsg').textContent = e.message; }
-  };
-}
-
-/* ------------------------------------------------------------------ palette */
-const pal = { items: [], i: 0 };
 function openPal() { $('#pal').hidden = false; const i = $('#palIn'); i.value = ''; palFill(''); i.focus(); }
 function closePal() { $('#pal').hidden = true; }
 function palFill(q) {
@@ -513,7 +419,6 @@ function palFill(q) {
     const r = top.r, nm = esc(r.name);
     if (r.steps.length) items.push({ g: 'Actions', sy: '▶', t: `Fix everything for ${nm}`, s: 'runs the fix plan', run: () => confirmRun(r.steps, `${r.id} ${r.name}`), key: '⇧ ↵' });
     items.push({ g: 'Actions', sy: '↗', t: `Open ${nm} on the dev site`, s: r.link.replace('https://', ''), run: () => api('/api/open', { url: r.link }), key: 'Ctrl ↵' });
-    items.push({ g: 'Actions', sy: '✎', t: `Edit ${nm}`, s: 'release date, English, subtitles, boss gimmicks', run: () => openEditor(r) });
     if (r.kind === 'units' && r.cells.Voice[0] === 'ok') items.push({ g: 'Actions', sy: '♪', t: `Play ${nm}'s voice lines`, s: `GS-voice/${r.base}`, run: async () => { S.sel = r; await openPanel(r); setTimeout(() => $('#vAll') && $('#vAll').click(), 400); } });
   }
   const cmds = [['◎', 'Go to Overview', () => go('overview')], ['◆', 'Go to Units', () => go('units')], ['⬡', 'Go to Equips', () => go('equips')], ['⚑', 'Go to Quests', () => go('quests')],
@@ -564,7 +469,6 @@ $('#nav').onclick = e => { const a = e.target.closest('a[data-v]'); if (a) go(a.
   await load(false);
   if (P.get('sel')) { const k = ['units', 'equips', 'quests'].includes(S.view) ? S.view : 'units', r = findRow(k, P.get('sel')); if (r) { S.sel = r; render(); openPanel(r); } }
   if (P.get('pal')) { openPal(); $('#palIn').value = P.get('pal'); palFill(P.get('pal')); }
-  if (P.get('edit') && S.sel) openEditor(S.sel);
   try {   // heads-up when the drive has newer game data than the site, and how many units are new since the last check
     const u = await api('/api/update?region=' + S.region);
     if (u.why.startsWith('new since') && u.units.length) $('#n-update').textContent = u.units.length, $('#n-update').className = 'new';

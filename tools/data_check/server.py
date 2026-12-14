@@ -4,14 +4,12 @@ data_check.pyw starts it and opens the window; it stops when the window closes.
 API (all need the X-Token header; the page gets the token in its URL):
   GET  /api/check?region=Japan[&fresh=1]   rows for units / equips / quests (quest boss details via /api/quest)
   GET  /api/quest?region=&id=               one dungeon: quests with boss stats, gimmicks, ailment resistances
-  GET  /api/enemy?region=&id=               one enemy_master row (to pick boss ids by hand)
   GET  /api/compare                         Japan vs Global (checks.compare)
   GET  /api/voices?base=                    the unit's voice buttons as the site has them
   GET  /api/overview?region=                history of past checks, recent git activity, uncommitted changes
   GET  /api/update?region=                  new game data on the drive? units new since the last check + their pipeline
   POST /api/plan {steps}                    the scripts a fix would run (titles only)
   POST /api/run {steps, what}               run them (one job at a time); GET /api/job for the live log
-  POST /api/edit {...}                      hand edits (fixes.py), returns the rebuild steps to run
   POST /api/open {url | path}               open a link in the default browser / a folder in Explorer
   GET  /img?p= /audio?p=                    files under the GitHub folder only
 """
@@ -174,52 +172,6 @@ def update(region):
             'units': rows, 'changes': changes()}
 
 
-def enemy(region, eid):
-    hits = glob.glob(os.path.join(checks.DLC, region, '_DATABASE', '*', 'enemy_master.json'))
-    if not hits:
-        return None
-    for e in json.load(open(hits[0], encoding='utf-8')):
-        if str(e.get('id')) == str(eid):
-            return {k: e.get(k) for k in ('id', 'unit_id', 'name', 'level', 'hp', 'attack', 'deffence', 'break_capacity', 'is_boss')}
-    return None
-
-
-AIL_KEYS = ('poison', 'darkness', 'silent', 'paralyze', 'sickness', 'stun', 'freeze', 'burn')
-ENEMY_CACHE = {}
-
-
-def boss_candidates(region, r):
-    """every boss row (is_boss) whose id ties it to this dungeon or one of its quests. The stage -> enemy table is
-    server-side (not in the export), so these are what Edit offers to place by hand."""
-    if region not in ENEMY_CACHE:
-        hits = glob.glob(os.path.join(checks.DLC, region, '_DATABASE', '*', 'enemy_master.json'))
-        ENEMY_CACHE[region] = {e['id']: e for e in json.load(open(hits[0], encoding='utf-8'))} if hits else {}
-    rows, did = ENEMY_CACHE[region], int(r['id'])
-    ids = set(range(did * 100, did * 100 + (100 if did < 1000000 else 1000)))
-    if did >= 1000000:
-        ids |= set(range(did, did + 100))
-    for x in r['quests']:
-        ids |= set(range(int(x['id']) * 100, int(x['id']) * 100 + 100))
-    look = {b['u']: b['n'] for b in r.get('roster') or []}   # enemy_master names are often empty
-    look.update({b['u']: b['n'] for x in r['quests'] for b in x['boss']})
-    used = {b.get('e'): x['n'] for x in r['quests'] for b in x['boss']}
-    out = []
-    for i in sorted(ids):
-        e = rows.get(i)
-        if not e or str(e.get('is_boss')) != '1':
-            continue
-        im = next((x for x in (os.path.join(checks.DLC, rg, 'unit', 'thumbnail', 'unit_thumbnail_%s.png' % e['unit_id'])
-                               for rg in (region, 'Japan')) if os.path.exists(x)), '')   # Global keeps only GL-only files
-        sp = os.path.join(checks.DLC, 'ASSETS', 'enemy_sprite', 'enemy_sprite_%s.png' % e['unit_id'])
-        im = im or (sp if os.path.exists(sp) else '')   # enemy-only units: picture from the battle sprite, as the site uses
-        out.append({'id': i, 'n': e.get('name') or look.get(e['unit_id']) or 'unit %s' % e['unit_id'], 'lv': e.get('level'), 'hp': e.get('hp'),
-                    'atk': e.get('attack'), 'def': e.get('deffence'), 'brk': e.get('break_capacity'),
-                    'ail': [e.get('resistant_%s_base' % k) for k in AIL_KEYS], 'used': used.get(i, ''),
-                    'img': out_path(im) if im else ''})
-    return out
-
-
-
 def voices(base):
     if 'v' not in VOICE_CACHE:
         VOICE_CACHE['v'] = checks.site_voices()
@@ -277,44 +229,6 @@ def run_job(steps, what):
         JOB.update(running=False, ok=ok)
     threading.Thread(target=work, daemon=True).start()
     return {'id': JOB['id'], 'steps': JOB['steps']}
-
-
-def edit(b):
-    """hand edits -> files (fixes.py); returns the rebuild steps and what was saved"""
-    kind, region, rk, steps, done = b.get('kind'), b.get('region', 'Japan'), b.get('rk', 'jp'), [], []
-    d = (b.get('date') or '').strip()
-    if d:
-        fixes.set_date(kind, b['id'], rk, d)
-        steps.append(['detail' if kind == 'units' else 'eqdetail', region])
-        done.append('release date %s' % d)
-    en = [(jp, v.strip()) for jp, v in b.get('en', []) if v.strip()]
-    if en:
-        fixes.set_gloss(kind, en)
-        steps.append(['en_units' if kind == 'units' else 'en_equips'])
-        done.append('%d English lines' % len(en))
-    menu = []
-    for jp, vals in b.get('menu', []):
-        vals = [v.strip() for v in vals]
-        if any(vals) and not all(vals):
-            raise ValueError('fill every line of a subtitle or none (the subtitle timing needs the same line count)')
-        if all(vals):
-            menu.append((jp, vals))
-    battle = [(h, f.strip(), e.strip()) for h, f, e in b.get('battle', []) if e.strip()]
-    if menu or battle:
-        fixes.set_subs(menu, battle)
-        steps.append(['subs'])
-        done.append('%d subtitle lines' % (len(menu) + len(battle)))
-    bt = [(jp, v.strip()) for jp, v in b.get('bossText', []) if v.strip()]
-    ma = {k: v for k, v in (b.get('mechAdd') or {}).items() if v}
-    bf = b.get('bossFix') or {}   # an empty list = boss removed
-    bn = {k: v for k, v in (b.get('bossNote') or {}).items() if v}
-    if bt or ma or bf or bn:
-        fixes.set_boss(bt, ma, bf, bn, b.get('region'))
-        # gimmick texts are shared by both servers; placements and notes only touch the server being edited
-        steps += [['qdetail', 'Global'], ['qdetail', 'Japan']] if bt or ma else [['qdetail', b.get('region')]]
-        done.append(', '.join(x for x in ('%d gimmick translations' % len(bt) if bt else '', '%d added gimmicks' % sum(map(len, ma.values())) if ma else '',
-                                          '%d boss placements' % len(bf) if bf else '', '%d source notes' % len(bn) if bn else '') if x))
-    return {'steps': steps, 'done': done}
 
 
 # ------------------------------------------------------------------------------------------------ http
@@ -381,24 +295,7 @@ class H(BaseHTTPRequestHandler):
                 for x in qs:
                     for b in x['boss']:
                         b['img'] = out_path(os.path.join(checks.DLC, b['img'])) if b.get('img') else ''
-                return self.send(200, {'id': r['id'], 'name': r['name'], 'quests': qs, 'banner': out_path(r.get('icon')),
-                                       'cands': boss_candidates(reg, r),
-                                       'hand': fixes.load_json(fixes.BOSS_HAND) if os.path.exists(fixes.BOSS_HAND) else {}})
-            if u.path == '/api/editinfo':   # the boxes the Edit window needs, split the way the English build looks them up
-                r = next((x for x in get_check(reg)['raw'][q.get('kind', 'units')] if x['id'] == q.get('id')), None)
-                if not r:
-                    return self.send(404, {'error': 'not found'})
-                sys.path.insert(0, checks.TOOLS)
-                from build_unitsv2_en import jsplit
-                en = []
-                for field, jp in r['en_miss']:
-                    parts = jsplit(jp) if 'Detail' in field else [jp.strip()]
-                    en += [['%s%s' % (field, ' %d' % (i + 1) if len(parts) > 1 else ''), p] for i, p in enumerate(parts)]
-                return self.send(200, {'en': en, 'menu': [[s, jp] for s, jp, asr in r['sub_miss'] if not asr],
-                                       'battle': [[s, line] for s, jp, asr in r['sub_miss'] if asr for line in jp],
-                                       'date': r['date'], 'rk': r['rk'], 'boss_ja': r.get('boss_ja', [])})
-            if u.path == '/api/enemy':
-                return self.send(200, enemy(reg, q.get('id')) or {'error': 'no enemy %s in %s enemy_master' % (q.get('id'), reg)})
+                return self.send(200, {'id': r['id'], 'name': r['name'], 'quests': qs, 'banner': out_path(r.get('icon'))})
             if u.path == '/api/compare':
                 c = checks.compare()
                 for k in c:
@@ -429,11 +326,6 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, {'steps': [t for t, _, _ in fixes.plan([tuple(s) for s in b.get('steps', [])])]})
             if p == '/api/run':
                 return self.send(200, run_job(b.get('steps', []), b.get('what', '')))
-            if p == '/api/edit':
-                try:
-                    return self.send(200, edit(b))
-                except ValueError as ex:
-                    return self.send(400, {'error': str(ex)})
             if p == '/api/open':
                 if b.get('url', '').startswith('https://'):
                     webbrowser.open(b['url'])
