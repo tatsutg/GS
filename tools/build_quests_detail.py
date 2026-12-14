@@ -163,13 +163,14 @@ MECH_ADD = {
     600000001: [["Super Recovery: heals continuously and never dies — this is a damage test. Deal as much as you can before the timer ends.",
                  0, [], "超回復（タイマーが切れるまでのダメージテスト）"]],
 }
-# Hand edits from the Data Check app (tools/data_check): {"boss_fix": {quest id: [enemy id, ...]},
-# "mech_add": {enemy id: [[en, 0, [], jp], ...]}}. They win over / add to the two tables above.
+# Hand edits from the Data Check app (tools/data_check): {"mech_add": {enemy id: [[en, 0, [], jp], ...]}} (both servers),
+# {"<Region>": {"boss_fix": {quest id: [enemy id, ...]}, ...}} (per server: the devs may change one server only).
+# They win over / add to the two tables above.
 HAND = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quest_boss_hand.json')
 if os.path.exists(HAND):
     with open(HAND, encoding='utf-8') as _f:
         _h = json.load(_f)
-    BOSS_FIX.update({int(k): [int(i) for i in v] for k, v in _h.get('boss_fix', {}).items()})
+    BOSS_FIX.update({int(k): [int(i) for i in v] for k, v in _h.get(REGION, {}).get('boss_fix', {}).items()})
     for _k, _v in _h.get('mech_add', {}).items():
         MECH_ADD[int(_k)] = MECH_ADD.get(int(_k), []) + _v
 

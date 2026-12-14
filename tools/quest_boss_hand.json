@@ -1,252 +1,504 @@
 {
- "_about": "Hand edits made in the Data Check app, read by tools/build_quests_detail.py. boss_fix: quest id -> [enemy id, ...] (which enemy_master rows are that quest's bosses, in wave order). mech_add: enemy id -> [[English, 0, [], Japanese], ...] (gimmicks the game files do not carry). Boss gimmick translations live in tools/boss_text_ja2en.json. confirmed / pending = per quest, how the boss was checked against a source (Altema): confirmed = HP and resistances match exactly; pending = not exact, Data Check shows it as needs confirmation.",
- "boss_fix": {
-  "2000805": [
-   200080020
-  ],
-  "2000807": [
-   200080024
-  ],
-  "2000808": [
-   200080028
-  ],
-  "2000809": [
-   200080903
-  ],
-  "2003505": [
-   200350017
-  ],
-  "2000406": [
-   200040024
-  ],
-  "2000407": [
-   200040028
-  ],
-  "2000408": [
-   200040804
-  ],
-  "2000320": [
-   200030068
-  ],
-  "2000311": [
-   200030036
-  ],
-  "2000322": [
-   200030073
-  ],
-  "2000323": [
-   200030075
-  ],
-  "2001123": [
-   200110076
-  ],
-  "2001125": [
-   200110086
-  ],
-  "2001126": [
-   200110089
-  ],
-  "2001411": [
-   200140036
-  ],
-  "2001422": [
-   200140073
-  ],
-  "2001423": [
-   200140076
-  ],
-  "2002111": [
-   200210037
-  ],
-  "2002122": [
-   200210075
-  ],
-  "2002811": [
-   200280037
-  ],
-  "2002822": [
-   200280076
-  ],
-  "2002823": [
-   200280080
-  ],
-  "2003210": [
-   200320029
-  ],
-  "2003211": [
-   200320033
-  ],
-  "2003212": [
-   200320039
-  ],
-  "2003213": [
-   200320048
-  ],
-  "2004911": [
-   200490042
-  ],
-  "2004912": [
-   200490047
-  ],
-  "2004605": [
-   200460013
-  ],
-  "2004611": [
-   200460032
-  ],
-  "2004612": [
-   200460038
-  ],
-  "2004613": [
-   200460043
-  ],
-  "2005107": [
-   200510023
-  ],
-  "2005111": [
-   200510033
-  ],
-  "2005112": [
-   200510039
-  ],
-  "2005113": [
-   200510048
-  ],
-  "2003705": [
-   200370013
-  ],
-  "2003708": [
-   200370023
-  ],
-  "2003709": [
-   200370027
-  ],
-  "2003710": [
-   200370028
-  ],
-  "2003711": [
-   200370032
-  ],
-  "2003712": [
-   200370038
-  ],
-  "2003713": [
-   200370046
-  ],
-  "2003810": [
-   200380029
-  ],
-  "2003811": [
-   200380033
-  ],
-  "2003812": [
-   200380039
-  ],
-  "2003813": [
-   200380047
-  ],
-  "2003501": [
-   200350001
-  ],
-  "2003502": [
-   200350005
-  ],
-  "2003503": [
-   200350009
-  ],
-  "2003504": [
-   200350013
-  ],
-  "2000810": [
-   200080904
-  ]
- },
+ "_about": "Boss placement checked by hand (Data Check > Edit > Boss placement), per server because the devs may change one server only: \"<Region>\": {\"boss_fix\": {quest: [enemy ids]}, \"confirmed\": {quest: note} (exact match with the source), \"pending\": {quest: note} (needs confirmation)}. mech_add (extra gimmick lines per enemy id) is shared.",
  "mech_add": {},
- "confirmed": {
-  "2000805": "Altema 英雄と鍛冶師: HP 300,000, no resists = enemy 200080020 (300000, all 0)",
-  "2000807": "Altema 【EX】武具の価値: HP 300,000, freeze 100 = 200080024",
-  "2000808": "Altema 【真EX】夢の剣を持つ資格: HP 555,500, freeze 100 = 200080028",
-  "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903",
-  "2000320": "Altema 恐怖心と好奇心: ミラ HP 150,511, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030068 ミラ exact",
-  "2000311": "Altema 【EX1】公女の暇つぶし: ミラ HP 300,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030036 ミラ exact",
-  "2000322": "Altema 【EX2】約束の手合わせ: ミラ HP 500,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030073 ミラ exact",
-  "2000323": "Altema 【真EX】公女の試練: ミラ HP 1,000,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030075 ミラ exact",
-  "2000406": "Altema 【真EX】「本物」とは: グラード HP 880,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040024 グラード exact",
-  "2000407": "Altema 【真EX・極】悪魔の証明: グラード HP 1,500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040028 グラード exact",
-  "2000408": "Altema 【覚醒級】魔族の誇り: 覚醒グラード HP 10,000,000, 30/-/1000/1000/-25/1000/1000/30 (Altema '-' on blind) = game row 200040804 グラード exact",
-  "2001123": "Altema 【真EX】神威の極光: 天閻神マールゼクス HP 1,000,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110076 天閻神マールゼクス exact",
-  "2001125": "Altema 【真EX・極】崩天降臨: 崩天神マールゼクス HP 850,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110086 崩天神マールゼクス exact",
-  "2001126": "Altema チャレンジクエスト: 天閻神マールゼクス HP 5,000,000, -/100/1000/1000/-/1000/1000/- (Altema '-' on poison, disease, burn) = game row 200110089 天閻神マールゼクス exact",
-  "2001411": "Altema 【EX1】手荒な再会の挨拶: ゼイオルグ HP 600,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140036 ゼイオルグ exact",
-  "2001422": "Altema 【EX2】武人の矜持: ゼイオルグ HP 1,000,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140073 ゼイオルグ exact",
-  "2001423": "Altema 【真EX】意思を継ぐ者へ: ゼイオルグ HP 800,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140076 ゼイオルグ exact",
-  "2002111": "Altema 【EX1】軍師の肩慣らし: フェン HP 650,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210037 フェン exact",
-  "2002122": "Altema 【EX2】フェンの本気: フェン HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210075 フェン exact",
-  "2002811": "Altema 【EX1】もっと強くなるために: エスト HP 500,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280037 エスト exact",
-  "2002822": "Altema 【EX2】あなたを倒せば…: エスト HP 800,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280076 エスト exact",
-  "2002823": "Altema 【真EX】逢魔ヶ時: 魔神帥オージュ HP 1,500,000, 100/100/100/100/-/100/100/100 (Altema '-' on disease) = game row 200280080 魔神帥オージュ exact",
-  "2003210": "Altema 溶岩洞の決戦: 猛餓獣樹ゴロンドーラ HP 400,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320029 猛餓獣樹ゴロンドーラ exact",
-  "2003211": "Altema 【EX1】謎の植物: 餓霊樹モルドーラ HP 500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320033 餓霊樹モルドーラ exact",
-  "2003212": "Altema 【EX2】植物達の襲撃: 餓霊樹モルドーラ HP 800,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320039 餓霊樹モルドーラ exact",
-  "2003213": "Altema 【真EX】魔樹のカリスマ: 猛餓獣樹ゴロンドーラ HP 1,500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320048 猛餓獣樹ゴロンドーラ exact",
-  "2004911": "Altema 【EX】公女の手ほどき: シーリア HP 850,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490042 シーリア exact",
-  "2004912": "Altema 【真EX】気高き力: シーリア HP 1,200,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490047 覚醒シーリア exact",
-  "2004605": "Altema 貴婦人と魔獣: 魔獣ベルギラス HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200460013 魔獣ベルギラス exact",
-  "2004611": "Altema 【EX1】孤児院の守護者: 古代機姫ラプレ HP 500,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460032 古代機姫ラプレ exact",
-  "2004612": "Altema 【EX2】苛烈なる王女: 焔斧王姫リシュリー HP 700,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200460038 焔斧王姫リシュリー exact",
-  "2004613": "Altema 【真EX】機嬢と王女: 滅壊機神ラプレ HP 1,200,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460043 滅壊機神ラプレ exact",
-  "2005107": "Altema 捨て身の工作: 神樹弓師アシュ・トト HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200510023 神樹弓師アシュ・トト exact",
-  "2005111": "Altema 【EX1】隠遁の結界魔術: 隠魔導公オンファン HP 500,000, -/-/100/-/100/-/-/- (Altema '-' on poison, blind, paralysis, faint, freeze, burn) = game row 200510033 隠魔導公オンファン exact",
-  "2005112": "Altema 【EX2】慧眼なる竜学者: 竜継学師ルーヴェ HP 700,000, 100/-/100/-/100/50/-/- (Altema '-' on blind, paralysis, freeze, burn) = game row 200510039 竜継学師ルーヴェ exact",
-  "2005113": "Altema 【真EX】五凶星の遺志: 輝焔斧后リシュリー HP 880,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200510048 輝焔斧后リシュリー exact",
-  "2003705": "Altema 伝説の目撃者: 冥蝕竜マヴロスギア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370013 冥蝕竜マヴロスギア exact",
-  "2003708": "Altema 光と闇の双騎士: 羅将オロチ HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370023 羅将オロチ exact",
-  "2003709": "Altema 哀しき冥鴉: 魔鎌姫リリー HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370027 魔鎌姫リリー exact",
-  "2003710": "Altema 双騎士の最期: 冥黒騎皇レグルス HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370028 冥黒騎皇レグルス exact",
-  "2003711": "Altema 【EX1】冥鴉の異端児: 封魔騎帝レグルス HP 700,000, -/100/-/30/-/-/30/- (Altema '-' on poison, seal, disease, faint, burn) = game row 200370032 封魔騎帝レグルス exact",
-  "2003712": "Altema 【EX2】光の騎士: 天聖の騎姫フィーナ HP 1,000,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370038 天聖の騎姫フィーナ exact",
-  "2003713": "Altema 【真EX】暁星の双騎士、立つ: 双聖騎神フィーナ HP 1,550,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370046 双聖騎神フィーナ exact",
-  "2003810": "Altema 信じる、ということ: ニーア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200380029 ニーア exact",
-  "2003811": "Altema 【EX1】碧眼の黒狐: メリア HP 600,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380033 メリア exact",
-  "2003812": "Altema 【EX2】昏き素顔: メリア HP 1,000,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380039 メリア exact",
-  "2003813": "Altema 【真EX】ラ＝リズの秘戒律: メリア HP 1,400,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380047 メリア exact",
-  "2003501": "Altema 【EX1】神族の誇り: 義神輝将ガイア HP 600,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350001 義神輝将ガイア exact",
-  "2003502": "Altema 【EX2】蒼波の剣: 光醒神騎ガイア HP 1,100,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350005 光醒神騎ガイア exact",
-  "2003503": "Altema 【真EX】忠勇無双: 光醒神騎ガイア HP 1,400,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350009 光醒神騎ガイア exact",
-  "2003504": "Altema 【覚醒級】蒼華繚乱: 蒼華神輝ガイア HP 4,000,000, 300/300/300/300/300/300/300/100 = game row 200350013 ガイア exact",
-  "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact",
-  "2000810": "Placed on the user's call (2026-12-14): game row 200080904 ギリアム, script label 夢幻級_ギリアム, gimmicks match Altema and the GS Discord guide. Stats shown are the client row (HP 25,000,000, 0/100/0/70/0/70/70/0); Altema lists HP 45,000,000, 0/100/100/80/0/80/80/0, which the server sends at quest start."
+ "Japan": {
+  "boss_fix": {
+   "2000805": [
+    200080020
+   ],
+   "2000807": [
+    200080024
+   ],
+   "2000808": [
+    200080028
+   ],
+   "2000809": [
+    200080903
+   ],
+   "2003505": [
+    200350017
+   ],
+   "2000406": [
+    200040024
+   ],
+   "2000407": [
+    200040028
+   ],
+   "2000408": [
+    200040804
+   ],
+   "2000320": [
+    200030068
+   ],
+   "2000311": [
+    200030036
+   ],
+   "2000322": [
+    200030073
+   ],
+   "2000323": [
+    200030075
+   ],
+   "2001123": [
+    200110076
+   ],
+   "2001125": [
+    200110086
+   ],
+   "2001126": [
+    200110089
+   ],
+   "2001411": [
+    200140036
+   ],
+   "2001422": [
+    200140073
+   ],
+   "2001423": [
+    200140076
+   ],
+   "2002111": [
+    200210037
+   ],
+   "2002122": [
+    200210075
+   ],
+   "2002811": [
+    200280037
+   ],
+   "2002822": [
+    200280076
+   ],
+   "2002823": [
+    200280080
+   ],
+   "2003210": [
+    200320029
+   ],
+   "2003211": [
+    200320033
+   ],
+   "2003212": [
+    200320039
+   ],
+   "2003213": [
+    200320048
+   ],
+   "2004911": [
+    200490042
+   ],
+   "2004912": [
+    200490047
+   ],
+   "2004605": [
+    200460013
+   ],
+   "2004611": [
+    200460032
+   ],
+   "2004612": [
+    200460038
+   ],
+   "2004613": [
+    200460043
+   ],
+   "2005107": [
+    200510023
+   ],
+   "2005111": [
+    200510033
+   ],
+   "2005112": [
+    200510039
+   ],
+   "2005113": [
+    200510048
+   ],
+   "2003705": [
+    200370013
+   ],
+   "2003708": [
+    200370023
+   ],
+   "2003709": [
+    200370027
+   ],
+   "2003710": [
+    200370028
+   ],
+   "2003711": [
+    200370032
+   ],
+   "2003712": [
+    200370038
+   ],
+   "2003713": [
+    200370046
+   ],
+   "2003810": [
+    200380029
+   ],
+   "2003811": [
+    200380033
+   ],
+   "2003812": [
+    200380039
+   ],
+   "2003813": [
+    200380047
+   ],
+   "2003501": [
+    200350001
+   ],
+   "2003502": [
+    200350005
+   ],
+   "2003503": [
+    200350009
+   ],
+   "2003504": [
+    200350013
+   ],
+   "2000810": [
+    200080904
+   ]
+  },
+  "confirmed": {
+   "2000805": "Altema 英雄と鍛冶師: HP 300,000, no resists = enemy 200080020 (300000, all 0)",
+   "2000807": "Altema 【EX】武具の価値: HP 300,000, freeze 100 = 200080024",
+   "2000808": "Altema 【真EX】夢の剣を持つ資格: HP 555,500, freeze 100 = 200080028",
+   "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903",
+   "2000320": "Altema 恐怖心と好奇心: ミラ HP 150,511, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030068 ミラ exact",
+   "2000311": "Altema 【EX1】公女の暇つぶし: ミラ HP 300,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030036 ミラ exact",
+   "2000322": "Altema 【EX2】約束の手合わせ: ミラ HP 500,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030073 ミラ exact",
+   "2000323": "Altema 【真EX】公女の試練: ミラ HP 1,000,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030075 ミラ exact",
+   "2000406": "Altema 【真EX】「本物」とは: グラード HP 880,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040024 グラード exact",
+   "2000407": "Altema 【真EX・極】悪魔の証明: グラード HP 1,500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040028 グラード exact",
+   "2000408": "Altema 【覚醒級】魔族の誇り: 覚醒グラード HP 10,000,000, 30/-/1000/1000/-25/1000/1000/30 (Altema '-' on blind) = game row 200040804 グラード exact",
+   "2001123": "Altema 【真EX】神威の極光: 天閻神マールゼクス HP 1,000,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110076 天閻神マールゼクス exact",
+   "2001125": "Altema 【真EX・極】崩天降臨: 崩天神マールゼクス HP 850,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110086 崩天神マールゼクス exact",
+   "2001126": "Altema チャレンジクエスト: 天閻神マールゼクス HP 5,000,000, -/100/1000/1000/-/1000/1000/- (Altema '-' on poison, disease, burn) = game row 200110089 天閻神マールゼクス exact",
+   "2001411": "Altema 【EX1】手荒な再会の挨拶: ゼイオルグ HP 600,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140036 ゼイオルグ exact",
+   "2001422": "Altema 【EX2】武人の矜持: ゼイオルグ HP 1,000,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140073 ゼイオルグ exact",
+   "2001423": "Altema 【真EX】意思を継ぐ者へ: ゼイオルグ HP 800,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140076 ゼイオルグ exact",
+   "2002111": "Altema 【EX1】軍師の肩慣らし: フェン HP 650,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210037 フェン exact",
+   "2002122": "Altema 【EX2】フェンの本気: フェン HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210075 フェン exact",
+   "2002811": "Altema 【EX1】もっと強くなるために: エスト HP 500,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280037 エスト exact",
+   "2002822": "Altema 【EX2】あなたを倒せば…: エスト HP 800,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280076 エスト exact",
+   "2002823": "Altema 【真EX】逢魔ヶ時: 魔神帥オージュ HP 1,500,000, 100/100/100/100/-/100/100/100 (Altema '-' on disease) = game row 200280080 魔神帥オージュ exact",
+   "2003210": "Altema 溶岩洞の決戦: 猛餓獣樹ゴロンドーラ HP 400,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320029 猛餓獣樹ゴロンドーラ exact",
+   "2003211": "Altema 【EX1】謎の植物: 餓霊樹モルドーラ HP 500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320033 餓霊樹モルドーラ exact",
+   "2003212": "Altema 【EX2】植物達の襲撃: 餓霊樹モルドーラ HP 800,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320039 餓霊樹モルドーラ exact",
+   "2003213": "Altema 【真EX】魔樹のカリスマ: 猛餓獣樹ゴロンドーラ HP 1,500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320048 猛餓獣樹ゴロンドーラ exact",
+   "2004911": "Altema 【EX】公女の手ほどき: シーリア HP 850,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490042 シーリア exact",
+   "2004912": "Altema 【真EX】気高き力: シーリア HP 1,200,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490047 覚醒シーリア exact",
+   "2004605": "Altema 貴婦人と魔獣: 魔獣ベルギラス HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200460013 魔獣ベルギラス exact",
+   "2004611": "Altema 【EX1】孤児院の守護者: 古代機姫ラプレ HP 500,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460032 古代機姫ラプレ exact",
+   "2004612": "Altema 【EX2】苛烈なる王女: 焔斧王姫リシュリー HP 700,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200460038 焔斧王姫リシュリー exact",
+   "2004613": "Altema 【真EX】機嬢と王女: 滅壊機神ラプレ HP 1,200,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460043 滅壊機神ラプレ exact",
+   "2005107": "Altema 捨て身の工作: 神樹弓師アシュ・トト HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200510023 神樹弓師アシュ・トト exact",
+   "2005111": "Altema 【EX1】隠遁の結界魔術: 隠魔導公オンファン HP 500,000, -/-/100/-/100/-/-/- (Altema '-' on poison, blind, paralysis, faint, freeze, burn) = game row 200510033 隠魔導公オンファン exact",
+   "2005112": "Altema 【EX2】慧眼なる竜学者: 竜継学師ルーヴェ HP 700,000, 100/-/100/-/100/50/-/- (Altema '-' on blind, paralysis, freeze, burn) = game row 200510039 竜継学師ルーヴェ exact",
+   "2005113": "Altema 【真EX】五凶星の遺志: 輝焔斧后リシュリー HP 880,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200510048 輝焔斧后リシュリー exact",
+   "2003705": "Altema 伝説の目撃者: 冥蝕竜マヴロスギア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370013 冥蝕竜マヴロスギア exact",
+   "2003708": "Altema 光と闇の双騎士: 羅将オロチ HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370023 羅将オロチ exact",
+   "2003709": "Altema 哀しき冥鴉: 魔鎌姫リリー HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370027 魔鎌姫リリー exact",
+   "2003710": "Altema 双騎士の最期: 冥黒騎皇レグルス HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370028 冥黒騎皇レグルス exact",
+   "2003711": "Altema 【EX1】冥鴉の異端児: 封魔騎帝レグルス HP 700,000, -/100/-/30/-/-/30/- (Altema '-' on poison, seal, disease, faint, burn) = game row 200370032 封魔騎帝レグルス exact",
+   "2003712": "Altema 【EX2】光の騎士: 天聖の騎姫フィーナ HP 1,000,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370038 天聖の騎姫フィーナ exact",
+   "2003713": "Altema 【真EX】暁星の双騎士、立つ: 双聖騎神フィーナ HP 1,550,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370046 双聖騎神フィーナ exact",
+   "2003810": "Altema 信じる、ということ: ニーア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200380029 ニーア exact",
+   "2003811": "Altema 【EX1】碧眼の黒狐: メリア HP 600,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380033 メリア exact",
+   "2003812": "Altema 【EX2】昏き素顔: メリア HP 1,000,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380039 メリア exact",
+   "2003813": "Altema 【真EX】ラ＝リズの秘戒律: メリア HP 1,400,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380047 メリア exact",
+   "2003501": "Altema 【EX1】神族の誇り: 義神輝将ガイア HP 600,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350001 義神輝将ガイア exact",
+   "2003502": "Altema 【EX2】蒼波の剣: 光醒神騎ガイア HP 1,100,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350005 光醒神騎ガイア exact",
+   "2003503": "Altema 【真EX】忠勇無双: 光醒神騎ガイア HP 1,400,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350009 光醒神騎ガイア exact",
+   "2003504": "Altema 【覚醒級】蒼華繚乱: 蒼華神輝ガイア HP 4,000,000, 300/300/300/300/300/300/300/100 = game row 200350013 ガイア exact",
+   "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact",
+   "2000810": "Placed on the user's call (2026-12-14): game row 200080904 ギリアム, script label 夢幻級_ギリアム, gimmicks match Altema and the GS Discord guide. Stats shown are the client row (HP 25,000,000, 0/100/0/70/0/70/70/0); Altema lists HP 45,000,000, 0/100/100/80/0/80/80/0, which the server sends at quest start."
+  },
+  "pending": {
+   "2003307": "Altema 【限定EX】眼窩の幽光: カボシェルム HP 1,000,000, 100/100/100/100/100/100/100/- . Game row 200330023 カボシェルム (unit 500971513) HP 1,000,000, 100 x7, burn 0. Only burn differs ('-' on Altema vs 0).",
+   "2000404": "Altema ゴルドア要塞の騒乱: HP 220,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040018, 200040019), pick one",
+   "2000405": "Altema リアル×フェイク: HP 500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040020, 200040021), pick one",
+   "2001121": "Altema 魂の願い: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
+   "2001111": "Altema 【EX1】閃光の向こうに: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
+   "2001122": "Altema 【EX2】神霊の魂光: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
+   "2001124": "Altema 崩天神、顕現: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
+   "2002121": "Altema 真相: CODEXTF：ERASER HP 600,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): only HP matches game row 200210071 (ＣＯＤＥ ＸＴＦ：ＥＲＡＳＥＲ); Altema states 0 resists and the name differs",
+   "2002123": "Altema 【真EX】孤高の軍師: HP 1,300,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200210080, 200210089), pick one",
+   "2002821": "Altema ソードマスターの娘として: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200280037, 200280072), pick one",
+   "2004601": "Altema 大戦終結の真実を求めて: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004602": "Altema 旅立ちの決意: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004603": "Altema 頼れる研究仲間: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004604": "Altema 四人の探求者: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004606": "Altema 押しかけお嬢様: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
+   "2004607": "Altema 華やぐ旅路: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
+   "2004608": "Altema 迫る封魔域: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
+   "2004609": "Altema 歴史の真実: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
+   "2004610": "Altema 待ち受ける真相: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460028, 200460032), pick one",
+   "2005101": "Altema 使者と密約: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005102": "Altema 迫りくる刺客: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005103": "Altema 貴嬢の苦悩: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005104": "Altema 暗殺者の罠: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005105": "Altema 埋まらぬ溝: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
+   "2005106": "Altema 学者の予感: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
+   "2005108": "Altema 最後の標的: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
+   "2005109": "Altema 密やかな日々: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
+   "2005110": "Altema 再会、そして: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510029, 200510033), pick one",
+   "2003706": "Altema 描かれなかった物語: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
+   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one"
+  }
  },
- "pending": {
-  "2003307": "Altema 【限定EX】眼窩の幽光: カボシェルム HP 1,000,000, 100/100/100/100/100/100/100/- . Game row 200330023 カボシェルム (unit 500971513) HP 1,000,000, 100 x7, burn 0. Only burn differs ('-' on Altema vs 0).",
-  "2000404": "Altema ゴルドア要塞の騒乱: HP 220,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040018, 200040019), pick one",
-  "2000405": "Altema リアル×フェイク: HP 500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040020, 200040021), pick one",
-  "2001121": "Altema 魂の願い: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
-  "2001111": "Altema 【EX1】閃光の向こうに: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
-  "2001122": "Altema 【EX2】神霊の魂光: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
-  "2001124": "Altema 崩天神、顕現: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
-  "2002121": "Altema 真相: CODEXTF：ERASER HP 600,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): only HP matches game row 200210071 (ＣＯＤＥ ＸＴＦ：ＥＲＡＳＥＲ); Altema states 0 resists and the name differs",
-  "2002123": "Altema 【真EX】孤高の軍師: HP 1,300,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200210080, 200210089), pick one",
-  "2002821": "Altema ソードマスターの娘として: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200280037, 200280072), pick one",
-  "2004601": "Altema 大戦終結の真実を求めて: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
-  "2004602": "Altema 旅立ちの決意: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
-  "2004603": "Altema 頼れる研究仲間: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
-  "2004604": "Altema 四人の探求者: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
-  "2004606": "Altema 押しかけお嬢様: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
-  "2004607": "Altema 華やぐ旅路: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
-  "2004608": "Altema 迫る封魔域: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
-  "2004609": "Altema 歴史の真実: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
-  "2004610": "Altema 待ち受ける真相: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460028, 200460032), pick one",
-  "2005101": "Altema 使者と密約: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
-  "2005102": "Altema 迫りくる刺客: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
-  "2005103": "Altema 貴嬢の苦悩: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
-  "2005104": "Altema 暗殺者の罠: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
-  "2005105": "Altema 埋まらぬ溝: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
-  "2005106": "Altema 学者の予感: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
-  "2005108": "Altema 最後の標的: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
-  "2005109": "Altema 密やかな日々: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
-  "2005110": "Altema 再会、そして: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510029, 200510033), pick one",
-  "2003706": "Altema 描かれなかった物語: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
-  "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one"
+ "Global": {
+  "boss_fix": {
+   "2000805": [
+    200080020
+   ],
+   "2000807": [
+    200080024
+   ],
+   "2000808": [
+    200080028
+   ],
+   "2000809": [
+    200080903
+   ],
+   "2003505": [
+    200350017
+   ],
+   "2000406": [
+    200040024
+   ],
+   "2000407": [
+    200040028
+   ],
+   "2000408": [
+    200040804
+   ],
+   "2000320": [
+    200030068
+   ],
+   "2000311": [
+    200030036
+   ],
+   "2000322": [
+    200030073
+   ],
+   "2000323": [
+    200030075
+   ],
+   "2001123": [
+    200110076
+   ],
+   "2001125": [
+    200110086
+   ],
+   "2001126": [
+    200110089
+   ],
+   "2001411": [
+    200140036
+   ],
+   "2001422": [
+    200140073
+   ],
+   "2001423": [
+    200140076
+   ],
+   "2002111": [
+    200210037
+   ],
+   "2002122": [
+    200210075
+   ],
+   "2002811": [
+    200280037
+   ],
+   "2002822": [
+    200280076
+   ],
+   "2002823": [
+    200280080
+   ],
+   "2003210": [
+    200320029
+   ],
+   "2003211": [
+    200320033
+   ],
+   "2003212": [
+    200320039
+   ],
+   "2003213": [
+    200320048
+   ],
+   "2004911": [
+    200490042
+   ],
+   "2004912": [
+    200490047
+   ],
+   "2004605": [
+    200460013
+   ],
+   "2004611": [
+    200460032
+   ],
+   "2004612": [
+    200460038
+   ],
+   "2004613": [
+    200460043
+   ],
+   "2005107": [
+    200510023
+   ],
+   "2005111": [
+    200510033
+   ],
+   "2005112": [
+    200510039
+   ],
+   "2005113": [
+    200510048
+   ],
+   "2003705": [
+    200370013
+   ],
+   "2003708": [
+    200370023
+   ],
+   "2003709": [
+    200370027
+   ],
+   "2003710": [
+    200370028
+   ],
+   "2003711": [
+    200370032
+   ],
+   "2003712": [
+    200370038
+   ],
+   "2003713": [
+    200370046
+   ],
+   "2003810": [
+    200380029
+   ],
+   "2003811": [
+    200380033
+   ],
+   "2003812": [
+    200380039
+   ],
+   "2003813": [
+    200380047
+   ],
+   "2003501": [
+    200350001
+   ],
+   "2003502": [
+    200350005
+   ],
+   "2003503": [
+    200350009
+   ],
+   "2003504": [
+    200350013
+   ],
+   "2000810": [
+    200080904
+   ]
+  },
+  "confirmed": {
+   "2000805": "Altema 英雄と鍛冶師: HP 300,000, no resists = enemy 200080020 (300000, all 0) (Global row identical to Japan)",
+   "2000807": "Altema 【EX】武具の価値: HP 300,000, freeze 100 = 200080024 (Global row identical to Japan)",
+   "2000808": "Altema 【真EX】夢の剣を持つ資格: HP 555,500, freeze 100 = 200080028 (Global row identical to Japan)",
+   "2000809": "Altema 【覚醒級】灼鉄の鍛冶: HP 7,000,000, 10/20/150/30/10/100/100/10 = 200080903 (Global row identical to Japan)",
+   "2003505": "Altema 【夢幻級】忠義の一撃: 蒼華神輝ガイア HP 30,000,000, 100/80/100/100/100/100/100/0 = game row 200350017 蒼華神輝ガイア exact (Global row identical to Japan)",
+   "2000406": "Altema 【真EX】「本物」とは: グラード HP 880,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040024 グラード exact (Global row identical to Japan)",
+   "2000407": "Altema 【真EX・極】悪魔の証明: グラード HP 1,500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint) = game row 200040028 グラード exact (Global row identical to Japan)",
+   "2000408": "Altema 【覚醒級】魔族の誇り: 覚醒グラード HP 10,000,000, 30/-/1000/1000/-25/1000/1000/30 (Altema '-' on blind) = game row 200040804 グラード exact (Global row identical to Japan)",
+   "2000320": "Altema 恐怖心と好奇心: ミラ HP 150,511, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030068 ミラ exact (Global row identical to Japan)",
+   "2000311": "Altema 【EX1】公女の暇つぶし: ミラ HP 300,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030036 ミラ exact (Global row identical to Japan)",
+   "2000322": "Altema 【EX2】約束の手合わせ: ミラ HP 500,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030073 ミラ exact (Global row identical to Japan)",
+   "2000323": "Altema 【真EX】公女の試練: ミラ HP 1,000,000, 100/-/-/-/-/-/-/100 (Altema '-' on blind, seal, paralysis, disease, faint, freeze) = game row 200030075 ミラ exact (Global row identical to Japan)",
+   "2001123": "Altema 【真EX】神威の極光: 天閻神マールゼクス HP 1,000,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110076 天閻神マールゼクス exact (Global row identical to Japan)",
+   "2001125": "Altema 【真EX・極】崩天降臨: 崩天神マールゼクス HP 850,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint) = game row 200110086 崩天神マールゼクス exact (Global row identical to Japan)",
+   "2001126": "Altema チャレンジクエスト: 天閻神マールゼクス HP 5,000,000, -/100/1000/1000/-/1000/1000/- (Altema '-' on poison, disease, burn) = game row 200110089 天閻神マールゼクス exact (Global row identical to Japan)",
+   "2001411": "Altema 【EX1】手荒な再会の挨拶: ゼイオルグ HP 600,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140036 ゼイオルグ exact (Global row identical to Japan)",
+   "2001422": "Altema 【EX2】武人の矜持: ゼイオルグ HP 1,000,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140073 ゼイオルグ exact (Global row identical to Japan)",
+   "2001423": "Altema 【真EX】意思を継ぐ者へ: ゼイオルグ HP 800,000, -/-/100/100/-/-/30/- (Altema '-' on poison, blind, disease, faint, burn) = game row 200140076 ゼイオルグ exact (Global row identical to Japan)",
+   "2002111": "Altema 【EX1】軍師の肩慣らし: フェン HP 650,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210037 フェン exact (Global row identical to Japan)",
+   "2002122": "Altema 【EX2】フェンの本気: フェン HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200210075 フェン exact (Global row identical to Japan)",
+   "2002811": "Altema 【EX1】もっと強くなるために: エスト HP 500,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280037 エスト exact (Global row identical to Japan)",
+   "2002822": "Altema 【EX2】あなたを倒せば…: エスト HP 800,000, -/-/-/-/-/-/100/100 (Altema '-' on poison, blind, seal, paralysis, disease, faint) = game row 200280076 エスト exact (Global row identical to Japan)",
+   "2002823": "Altema 【真EX】逢魔ヶ時: 魔神帥オージュ HP 1,500,000, 100/100/100/100/-/100/100/100 (Altema '-' on disease) = game row 200280080 魔神帥オージュ exact (Global row identical to Japan)",
+   "2003210": "Altema 溶岩洞の決戦: 猛餓獣樹ゴロンドーラ HP 400,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320029 猛餓獣樹ゴロンドーラ exact (Global row identical to Japan)",
+   "2003211": "Altema 【EX1】謎の植物: 餓霊樹モルドーラ HP 500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320033 餓霊樹モルドーラ exact (Global row identical to Japan)",
+   "2003212": "Altema 【EX2】植物達の襲撃: 餓霊樹モルドーラ HP 800,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320039 餓霊樹モルドーラ exact (Global row identical to Japan)",
+   "2003213": "Altema 【真EX】魔樹のカリスマ: 猛餓獣樹ゴロンドーラ HP 1,500,000, 100/-/100/30/-/-/100/1 (Altema '-' on blind, disease, faint) = game row 200320048 猛餓獣樹ゴロンドーラ exact (Global row identical to Japan)",
+   "2004911": "Altema 【EX】公女の手ほどき: シーリア HP 850,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490042 シーリア exact (Global row identical to Japan)",
+   "2004912": "Altema 【真EX】気高き力: シーリア HP 1,200,000, 100/30/100/20/30/-/-/- (Altema '-' on faint, freeze, burn) = game row 200490047 覚醒シーリア exact (Global row identical to Japan)",
+   "2004605": "Altema 貴婦人と魔獣: 魔獣ベルギラス HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200460013 魔獣ベルギラス exact (Global row identical to Japan)",
+   "2004611": "Altema 【EX1】孤児院の守護者: 古代機姫ラプレ HP 500,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460032 古代機姫ラプレ exact (Global row identical to Japan)",
+   "2004612": "Altema 【EX2】苛烈なる王女: 焔斧王姫リシュリー HP 700,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200460038 焔斧王姫リシュリー exact (Global row identical to Japan)",
+   "2004613": "Altema 【真EX】機嬢と王女: 滅壊機神ラプレ HP 1,200,000, 100/20/100/-/100/30/100/100 (Altema '-' on paralysis) = game row 200460043 滅壊機神ラプレ exact (Global row identical to Japan)",
+   "2005107": "Altema 捨て身の工作: 神樹弓師アシュ・トト HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200510023 神樹弓師アシュ・トト exact (Global row identical to Japan)",
+   "2005111": "Altema 【EX1】隠遁の結界魔術: 隠魔導公オンファン HP 500,000, -/-/100/-/100/-/-/- (Altema '-' on poison, blind, paralysis, faint, freeze, burn) = game row 200510033 隠魔導公オンファン exact (Global row identical to Japan)",
+   "2005112": "Altema 【EX2】慧眼なる竜学者: 竜継学師ルーヴェ HP 700,000, 100/-/100/-/100/50/-/- (Altema '-' on blind, paralysis, freeze, burn) = game row 200510039 竜継学師ルーヴェ exact (Global row identical to Japan)",
+   "2005113": "Altema 【真EX】五凶星の遺志: 輝焔斧后リシュリー HP 880,000, 70/20/100/100/100/30/-/20 (Altema '-' on freeze) = game row 200510048 輝焔斧后リシュリー exact (Global row identical to Japan)",
+   "2003705": "Altema 伝説の目撃者: 冥蝕竜マヴロスギア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370013 冥蝕竜マヴロスギア exact (Global row identical to Japan)",
+   "2003708": "Altema 光と闇の双騎士: 羅将オロチ HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370023 羅将オロチ exact (Global row identical to Japan)",
+   "2003709": "Altema 哀しき冥鴉: 魔鎌姫リリー HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370027 魔鎌姫リリー exact (Global row identical to Japan)",
+   "2003710": "Altema 双騎士の最期: 冥黒騎皇レグルス HP 800,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200370028 冥黒騎皇レグルス exact (Global row identical to Japan)",
+   "2003711": "Altema 【EX1】冥鴉の異端児: 封魔騎帝レグルス HP 700,000, -/100/-/30/-/-/30/- (Altema '-' on poison, seal, disease, faint, burn) = game row 200370032 封魔騎帝レグルス exact (Global row identical to Japan)",
+   "2003712": "Altema 【EX2】光の騎士: 天聖の騎姫フィーナ HP 1,000,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370038 天聖の騎姫フィーナ exact (Global row identical to Japan)",
+   "2003713": "Altema 【真EX】暁星の双騎士、立つ: 双聖騎神フィーナ HP 1,550,000, 100/100/100/100/100/-/100/100 (Altema '-' on faint) = game row 200370046 双聖騎神フィーナ exact (Global row identical to Japan)",
+   "2003810": "Altema 信じる、ということ: ニーア HP 400,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn) = game row 200380029 ニーア exact (Global row identical to Japan)",
+   "2003811": "Altema 【EX1】碧眼の黒狐: メリア HP 600,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380033 メリア exact (Global row identical to Japan)",
+   "2003812": "Altema 【EX2】昏き素顔: メリア HP 1,000,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380039 メリア exact (Global row identical to Japan)",
+   "2003813": "Altema 【真EX】ラ＝リズの秘戒律: メリア HP 1,400,000, 50/100/100/30/80/-/30/50 (Altema '-' on faint) = game row 200380047 メリア exact (Global row identical to Japan)",
+   "2003501": "Altema 【EX1】神族の誇り: 義神輝将ガイア HP 600,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350001 義神輝将ガイア exact (Global row identical to Japan)",
+   "2003502": "Altema 【EX2】蒼波の剣: 光醒神騎ガイア HP 1,100,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350005 光醒神騎ガイア exact (Global row identical to Japan)",
+   "2003503": "Altema 【真EX】忠勇無双: 光醒神騎ガイア HP 1,400,000, -/-/100/-/-/-/100/100 (Altema '-' on poison, blind, paralysis, disease, faint) = game row 200350009 光醒神騎ガイア exact (Global row identical to Japan)",
+   "2003504": "Altema 【覚醒級】蒼華繚乱: 蒼華神輝ガイア HP 4,000,000, 300/300/300/300/300/300/300/100 = game row 200350013 ガイア exact (Global row identical to Japan)",
+   "2000810": "Placed on the user's call (2026-12-14): game row 200080904 ギリアム, script label 夢幻級_ギリアム, gimmicks match Altema and the GS Discord guide. Stats shown are the client row (HP 25,000,000, 0/100/0/70/0/70/70/0); Altema lists HP 45,000,000, 0/100/100/80/0/80/80/0, which the server sends at quest start. (Global row identical to Japan)"
+  },
+  "pending": {
+   "2003307": "Altema 【限定EX】眼窩の幽光: カボシェルム HP 1,000,000, 100/100/100/100/100/100/100/- . Game row 200330023 カボシェルム (unit 500971513) HP 1,000,000, 100 x7, burn 0. Only burn differs ('-' on Altema vs 0).",
+   "2000404": "Altema ゴルドア要塞の騒乱: HP 220,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040018, 200040019), pick one",
+   "2000405": "Altema リアル×フェイク: HP 500,000, 100/100/30/30/-/-/30/30 (Altema '-' on disease, faint): 2 game rows match (200040020, 200040021), pick one",
+   "2001121": "Altema 魂の願い: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
+   "2001111": "Altema 【EX1】閃光の向こうに: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
+   "2001122": "Altema 【EX2】神霊の魂光: HP 800,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110036, 200110073), pick one",
+   "2001124": "Altema 崩天神、顕現: HP 500,000, 100/-/100/100/-/-/100/100 (Altema '-' on blind, disease, faint): 2 game rows match (200110069, 200110083), pick one",
+   "2002121": "Altema 真相: CODEXTF：ERASER HP 600,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): only HP matches game row 200210071 (ＣＯＤＥ ＸＴＦ：ＥＲＡＳＥＲ); Altema states 0 resists and the name differs",
+   "2002123": "Altema 【真EX】孤高の軍師: HP 1,300,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200210080, 200210089), pick one",
+   "2002821": "Altema ソードマスターの娘として: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200280037, 200280072), pick one",
+   "2004601": "Altema 大戦終結の真実を求めて: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004602": "Altema 旅立ちの決意: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004603": "Altema 頼れる研究仲間: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004604": "Altema 四人の探求者: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200460001, 200460004, 200460007, 200460012), pick one",
+   "2004606": "Altema 押しかけお嬢様: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
+   "2004607": "Altema 華やぐ旅路: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460016, 200460019), pick one",
+   "2004608": "Altema 迫る封魔域: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
+   "2004609": "Altema 歴史の真実: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460023, 200460027), pick one",
+   "2004610": "Altema 待ち受ける真相: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200460028, 200460032), pick one",
+   "2005101": "Altema 使者と密約: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005102": "Altema 迫りくる刺客: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005103": "Altema 貴嬢の苦悩: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005104": "Altema 暗殺者の罠: HP 23,049, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 4 game rows match (200510001, 200510004, 200510007, 200510012), pick one",
+   "2005105": "Altema 埋まらぬ溝: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
+   "2005106": "Altema 学者の予感: HP 150,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510018, 200510019), pick one",
+   "2005108": "Altema 最後の標的: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
+   "2005109": "Altema 密やかな日々: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
+   "2005110": "Altema 再会、そして: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510029, 200510033), pick one",
+   "2003706": "Altema 描かれなかった物語: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
+   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one"
+  }
  }
 }

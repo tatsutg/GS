@@ -390,8 +390,9 @@ def edit(b):
     bf = {k: v for k, v in (b.get('bossFix') or {}).items() if v}
     bn = {k: v for k, v in (b.get('bossNote') or {}).items() if v}
     if bt or ma or bf or bn:
-        fixes.set_boss(bt, ma, bf, bn)
-        steps += [['qdetail', 'Global'], ['qdetail', 'Japan']]   # both servers read the same hand files
+        fixes.set_boss(bt, ma, bf, bn, b.get('region'))
+        # gimmick texts are shared by both servers; placements and notes only touch the server being edited
+        steps += [['qdetail', 'Global'], ['qdetail', 'Japan']] if bt or ma else [['qdetail', b.get('region')]]
         done.append(', '.join(x for x in ('%d gimmick translations' % len(bt) if bt else '', '%d added gimmicks' % sum(map(len, ma.values())) if ma else '',
                                           '%d boss placements' % len(bf) if bf else '', '%d source notes' % len(bn) if bn else '') if x))
     return {'steps': steps, 'done': done}

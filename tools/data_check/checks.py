@@ -65,6 +65,20 @@ def load(*p):
         return json.load(f)
 
 
+GAME = [next((p for p in ('%s:\\game data\\%s GRAND SUMMONERS\\dlc' % (d, f) for d in 'GFEDC') if os.path.isdir(p)), None) for f in ('JP', 'GL')]
+# where the site build looks for a drop / reward icon by type (build_quests_detail.icon_of); other types count as there
+ICON_REL = {5: 'material/material_thumbnail_%s.png', 13: 'cook/thumbnail/cook_thumbnail_%s.png', 22: 'event/event_icon_%s.png'}
+
+
+def game_has(key):
+    """'<type>:<id>' -> does the game copy on the drive hold the icon sync_dlc would copy? (unknown types: assume yes)"""
+    t, i = key.split(':', 1)
+    rel = ICON_REL.get(int(t)) if t.isdigit() else None
+    if not rel:
+        return True
+    return any(g and os.path.exists(os.path.join(g, *(rel % i).split('/'))) for g in GAME)
+
+
 def others(region, name):
     return load(DLC, region, '_DATABASE', 'others', name)
 
@@ -241,7 +255,7 @@ def check(region):
         _h = json.load(open(os.path.join(TOOLS, 'quest_boss_hand.json'), encoding='utf-8'))
     except (OSError, ValueError):
         _h = {}
-    HAND = {k: _h.get(k) or {} for k in ('confirmed', 'pending')}
+    HAND = {k: _h.get(region, {}).get(k) or {} for k in ('confirmed', 'pending')}   # per server
     for x in qd['dungeons']:
         cells, lines, fixes, steps, csteps = {}, [], [], [], {}
 
@@ -276,11 +290,17 @@ def check(region):
             for rw in q.get('rew', []):
                 items['%s:%s' % (rw[1], rw[2])] = rw[3]
         miss = sorted(n for k, n in items.items() if not has(icons.get(k)))
+        # sync can only copy what the game copy holds: some old event items have no icon there,
+        # so offering Run fix for those just re-runs a no-op
+        can_sync = any(game_has(k) for k, n in items.items() if not has(icons.get(k)))
         put('Quests', OK if qs else WARN, str(len(qs)) if qs else 'none', '%d quests' % len(qs) if qs else 'no quests in this dungeon', FIX['Quests'], ('qdetail', region))
         if not items:
             put('Items', NA, '', 'no drops / rewards')
         else:
-            put('Items', WARN if miss else OK, '%d no icon' % len(miss) if miss else str(len(items)), 'drops / rewards without icon: ' + ', '.join(miss[:12]) + (' …' if len(miss) > 12 else '') if miss else '%d drops / rewards, all with icons' % len(items), FIX['Quest art'], ('sync',), ('qdetail', region))
+            put('Items', WARN if miss else OK, '%d no icon' % len(miss) if miss else str(len(items)),
+                'drops / rewards without icon: ' + ', '.join(miss[:12]) + (' …' if len(miss) > 12 else '') +
+                ('' if can_sync else ' (not in the game copy either: nothing to sync)') if miss
+                else '%d drops / rewards, all with icons' % len(items), FIX['Quest art'], *((('sync',), ('qdetail', region)) if can_sync or not miss else ()))
         brows = [b for q in qs for b in q.get('boss', [])]
         pend = [(q, HAND['pending'][str(q['id'])]) for q in qs if str(q['id']) in HAND['pending']]
         if not x.get('boss') and not brows:
