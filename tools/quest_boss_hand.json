@@ -161,6 +161,12 @@
    ],
    "2000810": [
     200080904
+   ],
+   "2002301": [
+    200230003
+   ],
+   "2002302": [
+    200230007
    ]
   },
   "confirmed": {
@@ -248,7 +254,10 @@
    "2005109": "Altema 密やかな日々: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
    "2005110": "Altema 再会、そして: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510029, 200510033), pick one",
    "2003706": "Altema 描かれなかった物語: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
-   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one"
+   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
+   "2002301": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). First group boss 200230003 隠遁の術士クオン HP 300,000, resists all 0. Placed on EX (battle 20023010101). Stats may differ from the server.",
+   "2002302": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). Second group boss 200230007 守護術神クオン HP 655,500, resists all 0. Placed on 真EX (battle_relation sends it to battlemaster 20023010102, the EX battle family). Stats may differ from the server.",
+   "2002303": "No enemy rows in the game data for 覚醒級 (battlemaster 20023030101, no 2002303xx rows): the server sends them at quest start. Needs an outside source."
   }
  },
  "Global": {
@@ -411,6 +420,12 @@
    ],
    "2000810": [
     200080904
+   ],
+   "2002301": [
+    200230003
+   ],
+   "2002302": [
+    200230007
    ]
   },
   "confirmed": {
@@ -498,7 +513,10 @@
    "2005109": "Altema 密やかな日々: HP 52,140, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510027, 200510028), pick one",
    "2005110": "Altema 再会、そして: HP 500,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200510029, 200510033), pick one",
    "2003706": "Altema 描かれなかった物語: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
-   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one"
+   "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
+   "2002301": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). First group boss 200230003 隠遁の術士クオン HP 300,000, resists all 0. Placed on EX (battle 20023010101). Stats may differ from the server.",
+   "2002302": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). Second group boss 200230007 守護術神クオン HP 655,500, resists all 0. Placed on 真EX (battle_relation sends it to battlemaster 20023010102, the EX battle family). Stats may differ from the server.",
+   "2002303": "No enemy rows in the game data for 覚醒級 (battlemaster 20023030101, no 2002303xx rows): the server sends them at quest start. Needs an outside source."
   }
  }
 }
