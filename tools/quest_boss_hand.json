@@ -170,6 +170,34 @@
    ],
    "2002303": [
     202232311
+   ],
+   "2000409": [
+    200040901
+   ],
+   "2002609": [
+    200260903,
+    200260904,
+    200260905
+   ],
+   "2005701": [
+    200570001
+   ],
+   "2005702": [
+    200570005
+   ],
+   "2005703": [
+    200570009,
+    200570013
+   ],
+   "2005704": [
+    200570020,
+    200570023
+   ],
+   "2006902": [
+    2006905
+   ],
+   "2006903": [
+    2006909
    ]
   },
   "confirmed": {
@@ -260,7 +288,15 @@
    "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
    "2002301": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). First group boss 200230003 隠遁の術士クオン HP 300,000, resists all 0. Placed on EX (battle 20023010101). Stats may differ from the server.",
    "2002302": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). Second group boss 200230007 守護術神クオン HP 655,500, resists all 0. Placed on 真EX (battle_relation sends it to battlemaster 20023010102, the EX battle family). Stats may differ from the server.",
-   "2002303": "Game data only, by structure: enemy rows 202232308-202232312 match no quest (there is no quest 2022323). The group is 守護術神クオン 202232311 (HP 2,800,000, paralysis 50, freeze 50) with three heroes and ミキュオン, the same 3 heroes + Kuon shape as this dungeon's EX / 真EX groups, at awakening-stage strength. The game's own battle 20023030101 for this quest has no rows. Needs a source or a recording to confirm."
+   "2002303": "Game data only, by structure: enemy rows 202232308-202232312 match no quest (there is no quest 2022323). The group is 守護術神クオン 202232311 (HP 2,800,000, paralysis 50, freeze 50) with three heroes and ミキュオン, the same 3 heroes + Kuon shape as this dungeon's EX / 真EX groups, at awakening-stage strength. The game's own battle 20023030101 for this quest has no rows. Needs a source or a recording to confirm.",
+   "2000409": "Game data only, by row structure (no outside source): row 200040901 覚醒グラード HP 30,000,000 sits under this quest's own id (quest*100+01), with 2 ダキュオン adds.",
+   "2002609": "Game data only, by row structure (no outside source): rows 200260903 ニーア 3,700,000, 200260904 覚醒ニーア 5,800,000, 200260905 覚醒グラード 7,900,000 sit under this quest's own id (quest*100+n).",
+   "2005701": "Game data only, by row structure (no outside source): the dungeon rows come in groups, one boss + adds each, HP rising: 001-004 (竜武騎将ロスト 300,000) is the first group.",
+   "2005702": "Game data only, by row structure (no outside source): second row group 005-008: 竜武騎将ロスト 700,000 + adds.",
+   "2005703": "Game data only, by row structure (no outside source): third row group 009-014: 武神竜帥ロスト 2,000,000 + 竜軍将帥ジェラルド 400,000 + adds.",
+   "2005704": "Game data only, by row structure (no outside source): last row group 020-023: 武神竜帥ロスト 25,000,000 + 竜軍将帥ジェラルド 5,000,000 + 2 ピキュオン (夢幻級 has its own battle 20057040101).",
+   "2006902": "Game data only, by row structure (no outside source): row groups: 901+902-904 (SX-602型) EX, 905+906-908 (SX-602型Limited) 真EX, 909+910-913 (four heroes) 覚醒級, 915-918 夢幻級. 神機総帥ヴィシャス 800,000.",
+   "2006903": "Game data only, by row structure (no outside source): third row group 909-913: 神機総帥ヴィシャス 2,300,000 + four hero adds (was shown on 真EX before)."
   }
  },
  "Global": {
@@ -432,6 +468,30 @@
    ],
    "2002303": [
     202232311
+   ],
+   "2000409": [
+    200040901
+   ],
+   "2002609": [
+    200260903,
+    200260904,
+    200260905
+   ],
+   "2005701": [
+    200570001
+   ],
+   "2005702": [
+    200570005
+   ],
+   "2005703": [
+    200570009,
+    200570013
+   ],
+   "2006902": [
+    2006905
+   ],
+   "2006903": [
+    2006909
    ]
   },
   "confirmed": {
@@ -522,7 +582,14 @@
    "2003707": "Altema 冥蝕竜の呪い: HP 50,000, -/-/-/-/-/-/-/- (Altema '-' on poison, blind, seal, paralysis, disease, faint, freeze, burn): 2 game rows match (200370016, 200370019), pick one",
    "2002301": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). First group boss 200230003 隠遁の術士クオン HP 300,000, resists all 0. Placed on EX (battle 20023010101). Stats may differ from the server.",
    "2002302": "Game data only (no outside source): enemy_master has 8 rows for this dungeon, 200230000-200230007, in two groups of 4 (3 hero units + 1 boss Kuon each). Second group boss 200230007 守護術神クオン HP 655,500, resists all 0. Placed on 真EX (battle_relation sends it to battlemaster 20023010102, the EX battle family). Stats may differ from the server.",
-   "2002303": "Game data only, by structure: enemy rows 202232308-202232312 match no quest (there is no quest 2022323). The group is 守護術神クオン 202232311 (HP 2,800,000, paralysis 50, freeze 50) with three heroes and ミキュオン, the same 3 heroes + Kuon shape as this dungeon's EX / 真EX groups, at awakening-stage strength. The game's own battle 20023030101 for this quest has no rows. Needs a source or a recording to confirm."
+   "2002303": "Game data only, by structure: enemy rows 202232308-202232312 match no quest (there is no quest 2022323). The group is 守護術神クオン 202232311 (HP 2,800,000, paralysis 50, freeze 50) with three heroes and ミキュオン, the same 3 heroes + Kuon shape as this dungeon's EX / 真EX groups, at awakening-stage strength. The game's own battle 20023030101 for this quest has no rows. Needs a source or a recording to confirm.",
+   "2000409": "Game data only, by row structure (no outside source): row 200040901 覚醒グラード HP 30,000,000 sits under this quest's own id (quest*100+01), with 2 ダキュオン adds.",
+   "2002609": "Game data only, by row structure (no outside source): rows 200260903 ニーア 3,700,000, 200260904 覚醒ニーア 5,800,000, 200260905 覚醒グラード 7,900,000 sit under this quest's own id (quest*100+n).",
+   "2005701": "Game data only, by row structure (no outside source): the dungeon rows come in groups, one boss + adds each, HP rising: 001-004 (竜武騎将ロスト 300,000) is the first group.",
+   "2005702": "Game data only, by row structure (no outside source): second row group 005-008: 竜武騎将ロスト 700,000 + adds.",
+   "2005703": "Game data only, by row structure (no outside source): third row group 009-014: 武神竜帥ロスト 2,000,000 + 竜軍将帥ジェラルド 400,000 + adds.",
+   "2006902": "Game data only, by row structure (no outside source): row groups: 901+902-904 (SX-602型) EX, 905+906-908 (SX-602型Limited) 真EX, 909+910-913 (four heroes) 覚醒級, 915-918 夢幻級. 神機総帥ヴィシャス 800,000.",
+   "2006903": "Game data only, by row structure (no outside source): third row group 909-913: 神機総帥ヴィシャス 2,300,000 + four hero adds (was shown on 真EX before)."
   }
  }
 }
