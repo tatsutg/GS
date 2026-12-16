@@ -4,3 +4,4 @@ New Folder/
 dlc/**/*.zip
 # game Lua key, local only
 tools/lua_key.txt
+__pycache__/
