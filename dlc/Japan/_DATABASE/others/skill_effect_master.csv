@@ -64621,37 +64621,37 @@ HPを300回復。",44,300283100,2,2,100,-1,1,100,,,,0,0,100,0,0,0,0,0,None,None,
 301451101,20秒間、味方全体の被ダメージを合計1500無効化。,98,301451100,2,20,1500,-1,1,1500,,,,None,None,100,1,None,None,None,None,None,None,24,None,None,None,None,None,0
 301451102,さらに、ダメージ無効化が付与されている味方ユニットは物理ダメージ60%UP。,17,301451100,2,20,60,-1,1,60,,,,None,None,100,1,551,98,1,None,None,None,28,None,None,None,1052,60,0
 301451103,さらに、ダメージ無効化が付与されている味方ユニットは物理ダメージ60%UP。,238,301451100,2,20,60,-1,1,60,,,,None,None,100,1,551,98,1,None,None,None,,None,None,None,1052,60,0
-301452001,15秒間、味方全体の物理ダメージを5%軽減。,21,301452000,2,15,-5,-1,1,-5,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452001,15秒間、味方全体の物理被ダメージ5%軽減。,21,301452000,2,15,-5,-1,1,-5,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452002,さらに、味方全体の攻撃力・,13,301452000,2,15,30,-1,1,30,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,30,0
 301452003,防御力30%UP。,15,301452000,2,15,30,-1,1,30,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,30,0
-301452011,15秒間、味方全体の物理ダメージを6%軽減。,21,301452010,2,15,-6,-1,1,-6,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452011,15秒間、味方全体の物理被ダメージ6%軽減。,21,301452010,2,15,-6,-1,1,-6,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452012,さらに、味方全体の攻撃力・,13,301452010,2,15,32,-1,1,32,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,32,0
 301452013,防御力32%UP。,15,301452010,2,15,32,-1,1,32,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,32,0
-301452021,15秒間、味方全体の物理ダメージを7%軽減。,21,301452020,2,15,-7,-1,1,-7,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452021,15秒間、味方全体の物理被ダメージ7%軽減。,21,301452020,2,15,-7,-1,1,-7,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452022,さらに、味方全体の攻撃力・,13,301452020,2,15,34,-1,1,34,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,34,0
 301452023,防御力34%UP。,15,301452020,2,15,34,-1,1,34,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,34,0
-301452031,15秒間、味方全体の物理ダメージを8%軽減。,21,301452030,2,15,-8,-1,1,-8,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452031,15秒間、味方全体の物理被ダメージ8%軽減。,21,301452030,2,15,-8,-1,1,-8,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452032,さらに、味方全体の攻撃力・,13,301452030,2,15,36,-1,1,36,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,36,0
 301452033,防御力36%UP。,15,301452030,2,15,36,-1,1,36,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,36,0
-301452041,15秒間、味方全体の物理ダメージを9%軽減。,21,301452040,2,15,-9,-1,1,-9,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452041,15秒間、味方全体の物理被ダメージ9%軽減。,21,301452040,2,15,-9,-1,1,-9,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452042,さらに、味方全体の攻撃力・,13,301452040,2,15,38,-1,1,38,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,38,0
 301452043,防御力38%UP。,15,301452040,2,15,38,-1,1,38,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,38,0
-301452051,15秒間、味方全体の物理ダメージを10%軽減。,21,301452050,2,15,-10,-1,1,-10,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452051,15秒間、味方全体の物理被ダメージ10%軽減。,21,301452050,2,15,-10,-1,1,-10,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452052,さらに、味方全体の攻撃力・,13,301452050,2,15,40,-1,1,40,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,40,0
 301452053,防御力40%UP。,15,301452050,2,15,40,-1,1,40,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,40,0
-301452061,15秒間、味方全体の物理ダメージを11%軽減。,21,301452060,2,15,-11,-1,1,-11,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452061,15秒間、味方全体の物理被ダメージ11%軽減。,21,301452060,2,15,-11,-1,1,-11,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452062,さらに、味方全体の攻撃力・,13,301452060,2,15,42,-1,1,42,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,42,0
 301452063,防御力42%UP。,15,301452060,2,15,42,-1,1,42,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,42,0
-301452071,15秒間、味方全体の物理ダメージを12%軽減。,21,301452070,2,15,-12,-1,1,-12,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452071,15秒間、味方全体の物理被ダメージ12%軽減。,21,301452070,2,15,-12,-1,1,-12,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452072,さらに、味方全体の攻撃力・,13,301452070,2,15,44,-1,1,44,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,44,0
 301452073,防御力44%UP。,15,301452070,2,15,44,-1,1,44,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,44,0
-301452081,15秒間、味方全体の物理ダメージを13%軽減。,21,301452080,2,15,-13,-1,1,-13,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452081,15秒間、味方全体の物理被ダメージ13%軽減。,21,301452080,2,15,-13,-1,1,-13,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452082,さらに、味方全体の攻撃力・,13,301452080,2,15,46,-1,1,46,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,46,0
 301452083,防御力46%UP。,15,301452080,2,15,46,-1,1,46,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,46,0
-301452091,15秒間、味方全体の物理ダメージを14%軽減。,21,301452090,2,15,-14,-1,1,-14,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452091,15秒間、味方全体の物理被ダメージ14%軽減。,21,301452090,2,15,-14,-1,1,-14,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452092,さらに、味方全体の攻撃力・,13,301452090,2,15,48,-1,1,48,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,48,0
 301452093,防御力48%UP。,15,301452090,2,15,48,-1,1,48,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,48,0
-301452101,15秒間、味方全体の物理ダメージを15%軽減。,21,301452100,2,15,-15,-1,1,-15,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
+301452101,15秒間、味方全体の物理被ダメージ15%軽減。,21,301452100,2,15,-15,-1,1,-15,,,,None,None,100,1,2,None,None,None,None,None,21,None,None,None,None,None,0
 301452102,さらに、味方全体の攻撃力・,13,301452100,2,15,50,-1,1,50,,,,None,None,100,1,None,None,None,None,None,None,3,None,None,None,49644,50,0
 301452103,防御力50%UP。,15,301452100,2,15,50,-1,1,50,,,,None,None,100,1,None,None,None,None,None,None,5,None,None,None,1050,50,0
 301453101,4400%の樹属性魔法ダメージ。,69,301453100,1,0,4400,-1,1,4400,,,,None,None,100,0,None,None,None,None,None,None,,None,None,11721,None,None,0
@@ -83086,16 +83086,18 @@ HPを300回復。",44,300283100,2,2,100,-1,1,100,,,,0,0,100,0,0,0,0,0,None,None,
 698924041,片足スタンプ：10%で3秒気絶,89,69892404,4,3,1,-1,1,1,,,,None,None,10,2,None,None,None,None,None,None,79,None,None,13,0,0,0
 698924051,ダーク・シュナイダー：80%で15秒暗闇（命中率50%ダウン）,93,69892405,4,15,50,-1,1,50,,,,None,None,80,2,None,None,None,None,None,None,83,None,None,4,0,0,0
 698924061,イービル・エンド・ロア：80%で15秒暗闇（命中率50%ダウン）,93,69892406,4,15,50,-1,1,50,,,,None,None,80,2,None,None,None,None,None,None,83,None,None,4,0,0,0
-698925041,火炎弾：被ダメージ35%アップ 45秒（重複あり）,21,69892504,4,45,35,-1,1,35,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
-698925081,焔燼鳳迸襲：燃焼 20秒 毎秒1000,97,69892508,4,20,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
-698925101,焔燼鳳迸襲（HPトリガー）：燃焼 20秒 毎秒1000,97,69892510,4,20,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
+698925041,火炎弾：被ダメージ40%アップ 45秒（重複あり）,21,69892504,4,45,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
+698925081,焔燼鳳迸襲：燃焼 20秒 毎秒1500,97,69892508,4,20,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
+698925101,焔燼鳳迸襲（HPトリガー）：燃焼 30秒 毎秒1500,97,69892510,4,30,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
 698926021,パワーダンク：18%で4秒気絶,89,69892602,4,4,1,-1,1,1,,,,None,None,18,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698926031,咆哮：攻撃力38%ダウン 30秒（重複しない）,13,69892603,4,30,-38,-1,1,-38,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,602602,0,0
-698926091,人族キラー：与ダメージ180%UP,72,69892609,1,-1,180,-1,1,180,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698926092,人族キラー：相手の被ダメージ180%UP（当たった人族に30秒）,17,69892609,1,-1,1,-1,1,1,,,,None,None,100,2,283,180,1,6026283,None,None,,None,None,None,0,0,0
-698926101,闇属性の耐性65％UP,65,69892610,1,-1,65,-1,1,65,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698926031,咆哮：攻撃力55%ダウン 30秒（重複しない）,13,69892603,4,30,-55,-1,1,-55,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,602602,0,0
+698926091,人族キラー：与ダメージ300%UP,72,69892609,1,-1,300,-1,1,300,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698926092,人族キラー：相手の被ダメージ300%UP（当たった人族に30秒）,17,69892609,1,-1,1,-1,1,1,,,,None,None,100,2,283,300,1,6026283,None,None,,None,None,None,0,0,0
+698926101,闇属性の耐性85％UP,65,69892610,1,-1,85,-1,1,85,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698927021,拡散レーザー：暗闇耐性50%ダウン 30秒（重複しない）,56,69892702,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,72,None,None,None,60270201,0,0
+698927022,拡散レーザー：暗闇回避率50%ダウン 30秒（重複しない）,105,69892702,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60270202,0,0
 698927041,接近攻撃：被ダメージ25%アップ 30秒（重複あり）,21,69892704,4,30,25,-1,1,25,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
-698927051,ダークネスガンマ：50%で10秒暗闇（命中率50%ダウン）,93,69892705,4,10,50,-1,1,50,,,,None,None,50,2,None,None,None,None,None,None,83,None,None,4,0,0,0
+698927051,ダークネスガンマ：80%で10秒暗闇（命中率80%ダウン）,93,69892705,4,10,80,-1,1,80,,,,None,None,80,2,None,None,None,None,None,None,83,None,None,4,0,0,0
 698928011,火球：60%で燃焼 15秒 秒間1500,97,69892801,4,15,15000,-1,1,15000,,,,None,None,60,2,None,None,None,None,None,None,87,None,None,8,0,0,0
 698928021,スタンプ：被ダメージ35%アップ 30秒（重複あり）,21,69892802,4,30,35,-1,1,35,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698928051,クリムゾンブレス：燃焼 15秒 秒間1500,97,69892805,4,15,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
@@ -83110,10 +83112,12 @@ HPを300回復。",44,300283100,2,2,100,-1,1,100,,,,0,0,100,0,0,0,0,0,None,None,
 698930062,オーバーローズ：奥義ゲージ150ダウン,124,69893006,4,1,150,-1,1,150,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,0,0,0
 698930071,毒・麻痺・病気の敵へのクリティカル率100%UP,22,69893007,1,-1,100,-1,1,100,,,,None,None,100,1,369,90,91,94,None,None,,None,None,None,0,0,0
 698931021,パワーダンク：20%で4秒気絶,89,69893102,4,4,1,-1,1,1,,,,None,None,20,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698931031,咆哮：攻撃力40%ダウン 30秒（重複しない）,13,69893103,4,30,-40,-1,1,-40,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603102,0,0
-698931091,人族キラー：与ダメージ200%UP,72,69893109,1,-1,200,-1,1,200,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698931092,人族キラー：相手の被ダメージ200%UP（当たった人族に30秒）,17,69893109,1,-1,1,-1,1,1,,,,None,None,100,2,283,200,1,6031283,None,None,,None,None,None,0,0,0
-698931101,光属性の耐性70％UP,64,69893110,1,-1,70,-1,1,70,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698931031,咆哮：攻撃力57%ダウン 30秒（重複しない）,13,69893103,4,30,-57,-1,1,-57,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603102,0,0
+698931091,人族キラー：与ダメージ320%UP,72,69893109,1,-1,320,-1,1,320,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698931092,人族キラー：相手の被ダメージ320%UP（当たった人族に30秒）,17,69893109,1,-1,1,-1,1,1,,,,None,None,100,2,283,320,1,6031283,None,None,,None,None,None,0,0,0
+698931101,光属性の耐性110％UP,64,69893110,1,-1,110,-1,1,110,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698932021,玉からレーザー：氷結耐性50%ダウン 30秒（重複しない）,59,69893202,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,75,None,None,None,60320201,0,0
+698932022,玉からレーザー：氷結回避率50%ダウン 30秒（重複しない）,108,69893202,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60320202,0,0
 698932041,ドッスンして接近：被ダメージ30%アップ 30秒（重複あり）,21,69893204,4,30,30,-1,1,30,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698932051,フロストストリーム：50%で6秒氷結,96,69893205,4,6,1,-1,1,1,,,,None,None,50,2,None,None,None,None,None,None,86,None,None,7,0,0,0
 698933021,スタンプ：被ダメージ35%アップ 30秒（重複あり）,21,69893302,4,30,35,-1,1,35,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
@@ -83123,37 +83127,43 @@ HPを300回復。",44,300283100,2,2,100,-1,1,100,,,,0,0,100,0,0,0,0,0,None,None,
 698934081,テュノスブランテー：毒 20秒 毎秒1000,90,69893408,4,20,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698934101,テュノスブランテー（HPトリガー）：毒 20秒 毎秒1000,90,69893410,4,20,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698935021,パワーダンク：22%で5秒気絶,89,69893502,4,5,1,-1,1,1,,,,None,None,22,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698935031,咆哮：攻撃力42%ダウン 30秒（重複しない）,13,69893503,4,30,-42,-1,1,-42,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603502,0,0
-698935091,人族キラー：与ダメージ220%UP,72,69893509,1,-1,220,-1,1,220,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698935092,人族キラー：相手の被ダメージ220%UP（当たった人族に30秒）,17,69893509,1,-1,1,-1,1,1,,,,None,None,100,2,283,220,1,6035283,None,None,,None,None,None,0,0,0
-698935101,闇属性の耐性70％UP,65,69893510,1,-1,70,-1,1,70,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698935031,咆哮：攻撃力59%ダウン 30秒（重複しない）,13,69893503,4,30,-59,-1,1,-59,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603502,0,0
+698935091,人族キラー：与ダメージ340%UP,72,69893509,1,-1,340,-1,1,340,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698935092,人族キラー：相手の被ダメージ340%UP（当たった人族に30秒）,17,69893509,1,-1,1,-1,1,1,,,,None,None,100,2,283,340,1,6035283,None,None,,None,None,None,0,0,0
+698935101,闇属性の耐性135％UP,65,69893510,1,-1,135,-1,1,135,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698936021,玉からレーザー：燃焼耐性50%ダウン 30秒（重複しない）,60,69893602,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,76,None,None,None,60360201,0,0
+698936022,玉からレーザー：燃焼回避率50%ダウン 30秒（重複しない）,109,69893602,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60360202,0,0
 698936041,地ならし：被ダメージ30%アップ 30秒（重複あり）,21,69893604,4,30,30,-1,1,30,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698936051,インフェルノブラスト：60%で12秒燃焼（毎秒1500）,97,69893605,4,12,15000,-1,1,15000,,,,None,None,60,2,None,None,None,None,None,None,87,None,None,8,0,0,0
 698937021,スタンプ：被ダメージ40%アップ 30秒（重複あり）,21,69893702,4,30,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
-698937051,ゲイルブレス：毒 15秒 秒間1000,90,69893705,4,15,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
-698937061,ガイアグリーフ：毒 15秒 秒間1000,90,69893706,4,15,10000,-1,1,10000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
+698937051,ゲイルブレス：毒 15秒 秒間1500,90,69893705,4,15,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
+698937061,ガイアグリーフ：毒 15秒 秒間1500,90,69893706,4,15,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698938041,火炎弾：被ダメージ40%アップ 45秒（重複あり）,21,69893804,4,45,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698938081,焔燼鳳迸襲：燃焼 20秒 毎秒1500,97,69893808,4,20,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
 698938101,焔燼鳳迸襲（HPトリガー）：燃焼 20秒 毎秒1500,97,69893810,4,20,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,87,None,None,8,0,0,0
 698939021,パワーダンク：24%で5秒気絶,89,69893902,4,5,1,-1,1,1,,,,None,None,24,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698939031,咆哮：攻撃力44%ダウン 30秒（重複しない）,13,69893903,4,30,-44,-1,1,-44,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603902,0,0
-698939091,人族キラー：与ダメージ240%UP,72,69893909,1,-1,240,-1,1,240,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698939092,人族キラー：相手の被ダメージ240%UP（当たった人族に30秒）,17,69893909,1,-1,1,-1,1,1,,,,None,None,100,2,283,240,1,6039283,None,None,,None,None,None,0,0,0
-698939101,光属性の耐性75％UP,64,69893910,1,-1,75,-1,1,75,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698939031,咆哮：攻撃力61%ダウン 30秒（重複しない）,13,69893903,4,30,-61,-1,1,-61,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,603902,0,0
+698939091,人族キラー：与ダメージ360%UP,72,69893909,1,-1,360,-1,1,360,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698939092,人族キラー：相手の被ダメージ360%UP（当たった人族に30秒）,17,69893909,1,-1,1,-1,1,1,,,,None,None,100,2,283,360,1,6039283,None,None,,None,None,None,0,0,0
+698939101,光属性の耐性160％UP,64,69893910,1,-1,160,-1,1,160,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
 698940021,降雷：30%で3秒麻痺,91,69894002,4,3,1,-1,1,1,,,,None,None,30,2,None,None,None,None,None,None,81,None,None,3,0,0,0
+698941021,玉からレーザー乱射：毒耐性50%ダウン 30秒（重複しない）,53,69894102,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,69,None,None,None,60410201,0,0
+698941022,玉からレーザー乱射：毒回避率50%ダウン 30秒（重複しない）,102,69894102,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60410202,0,0
 698941041,ドッスンして接近：被ダメージ30%アップ 30秒（重複あり）,21,69894104,4,30,30,-1,1,30,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698941051,ヴァインドアイレ：60%で12秒毒（毎秒1500）,90,69894105,4,12,15000,-1,1,15000,,,,None,None,60,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698942021,スタンプ：被ダメージ40%アップ 30秒（重複あり）,21,69894202,4,30,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
-698942051,ジャッジメントブレス：40%で6秒麻痺,91,69894205,4,6,1,-1,1,1,,,,None,None,40,2,None,None,None,None,None,None,81,None,None,3,0,0,0
-698942061,シャイニングクライ：40%で6秒麻痺,91,69894206,4,6,1,-1,1,1,,,,None,None,40,2,None,None,None,None,None,None,81,None,None,3,0,0,0
+698942051,ジャッジメントブレス：85%で10秒麻痺,91,69894205,4,10,1,-1,1,1,,,,None,None,85,2,None,None,None,None,None,None,81,None,None,3,0,0,0
+698942061,シャイニングクライ：85%で10秒麻痺,91,69894206,4,10,1,-1,1,1,,,,None,None,85,2,None,None,None,None,None,None,81,None,None,3,0,0,0
 698943041,羽飛ばし：被ダメージ40%アップ 45秒（重複あり）,21,69894304,4,45,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698943081,レイジングブリザード：氷結 12秒,96,69894308,4,12,1,-1,1,1,,,,None,None,100,2,None,None,None,None,None,None,86,None,None,7,0,0,0
 698943101,レイジングブリザード（HPトリガー）：氷結 12秒,96,69894310,4,12,1,-1,1,1,,,,None,None,100,2,None,None,None,None,None,None,86,None,None,7,0,0,0
 698944021,パワーダンク：27%で5秒気絶,89,69894402,4,5,1,-1,1,1,,,,None,None,27,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698944031,咆哮：攻撃力47%ダウン 30秒（重複しない）,13,69894403,4,30,-47,-1,1,-47,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,604402,0,0
-698944091,人族キラー：与ダメージ270%UP,72,69894409,1,-1,270,-1,1,270,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698944092,人族キラー：相手の被ダメージ270%UP（当たった人族に30秒）,17,69894409,1,-1,1,-1,1,1,,,,None,None,100,2,283,270,1,6044283,None,None,,None,None,None,0,0,0
-698944101,闇属性の耐性75％UP,65,69894410,1,-1,75,-1,1,75,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698944031,咆哮：攻撃力63%ダウン 30秒（重複しない）,13,69894403,4,30,-63,-1,1,-63,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,604402,0,0
+698944091,人族キラー：与ダメージ380%UP,72,69894409,1,-1,380,-1,1,380,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698944092,人族キラー：相手の被ダメージ380%UP（当たった人族に30秒）,17,69894409,1,-1,1,-1,1,1,,,,None,None,100,2,283,380,1,6044283,None,None,,None,None,None,0,0,0
+698944101,闇属性の耐性185％UP,65,69894410,1,-1,185,-1,1,185,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698945021,玉からレーザー乱射：麻痺耐性50%ダウン 30秒（重複しない）,54,69894502,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,70,None,None,None,60450201,0,0
+698945022,玉からレーザー乱射：麻痺回避率50%ダウン 30秒（重複しない）,103,69894502,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60450202,0,0
 698945041,ドッスンして接近：被ダメージ35%アップ 30秒（重複あり）,21,69894504,4,30,35,-1,1,35,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698945051,サントルヒル：55%で7秒麻痺,91,69894505,4,7,1,-1,1,1,,,,None,None,55,2,None,None,None,None,None,None,81,None,None,3,0,0,0
 698946021,両足スタンプ：被ダメージ40%アップ 30秒（重複あり）,21,69894602,4,30,40,-1,1,40,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
@@ -83163,10 +83173,12 @@ HPを300回復。",44,300283100,2,2,100,-1,1,100,,,,0,0,100,0,0,0,0,0,None,None,
 698947081,テュノスブランテー：毒 20秒 毎秒1500,90,69894708,4,20,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698947101,テュノスブランテー（HPトリガー）：毒 20秒 毎秒1500,90,69894710,4,20,15000,-1,1,15000,,,,None,None,100,2,None,None,None,None,None,None,80,None,None,2,0,0,0
 698948021,パワーダンク：30%で6秒気絶,89,69894802,4,6,1,-1,1,1,,,,None,None,30,2,None,None,None,None,None,None,79,None,None,13,0,0,0
-698948031,咆哮：攻撃力50%ダウン 30秒（重複しない）,13,69894803,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,604802,0,0
-698948091,人族キラー：与ダメージ300%UP,72,69894809,1,-1,300,-1,1,300,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
-698948092,人族キラー：相手の被ダメージ300%UP（当たった人族に30秒）,17,69894809,1,-1,1,-1,1,1,,,,None,None,100,2,283,300,1,6048283,None,None,,None,None,None,0,0,0
-698948101,光属性の耐性80％UP,64,69894810,1,-1,80,-1,1,80,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698948031,咆哮：攻撃力65%ダウン 30秒（重複しない）,13,69894803,4,30,-65,-1,1,-65,,,,None,None,100,2,None,None,None,None,None,None,4,None,None,None,604802,0,0
+698948091,人族キラー：与ダメージ400%UP,72,69894809,1,-1,400,-1,1,400,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698948092,人族キラー：相手の被ダメージ400%UP（当たった人族に30秒）,17,69894809,1,-1,1,-1,1,1,,,,None,None,100,2,283,400,1,6048283,None,None,,None,None,None,0,0,0
+698948101,光属性の耐性210％UP,64,69894810,1,-1,210,-1,1,210,,,,None,None,100,1,None,None,None,None,None,None,,None,None,None,0,0,0
+698949021,拡散レーザー：暗闇耐性50%ダウン 30秒（重複しない）,56,69894902,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,72,None,None,None,60490201,0,0
+698949022,拡散レーザー：暗闇回避率50%ダウン 30秒（重複しない）,105,69894902,4,30,-50,-1,1,-50,,,,None,None,100,2,None,None,None,None,None,None,,None,None,None,60490202,0,0
 698949041,接近攻撃：被ダメージ35%アップ 30秒（重複あり）,21,69894904,4,30,35,-1,1,35,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0
 698949051,ダークネスガンマ：60%で12秒暗闇（命中率80%ダウン）,93,69894905,4,12,80,-1,1,80,,,,None,None,60,2,None,None,None,None,None,None,83,None,None,4,0,0,0
 698950031,斬り払い：被ダメージ30%アップ 600秒（重複あり）,21,69895003,4,600,30,-1,1,30,,,,None,None,100,2,None,None,None,None,None,None,139,None,None,None,-1,0,0

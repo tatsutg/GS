@@ -15,24 +15,44 @@ boss:add(C.KindDragon{ fire = { neckAngle = 295 } })
 boss:add(C.SpineSPGain{ value = 30 })
 
 -- 出典: トリガーの奥義の間は怯まない（被ブレイク 0）／開幕の INFO 2 行目（ドラゴンシリーズの共通）
-boss:add(C.Start{ C.SetAttackDelay{ 5 }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE1", text = "反射・HP吸収・奥義ゲージ低下耐性" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE2", text = "氷結・病気のとき被ダメージアップ" }, function(self, e) self:addEventListener('takeBreakeDamageValue', function(d, ev) if d._hpTrigActive == true then ev.value = 0 end end) end })
+boss:add(C.Start{ C.SetAttackDelay{ 5 }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE1", text = "反射・HP吸収・奥義ゲージ低下耐性・庇う無効" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE2", text = "氷結・病気のとき被ダメージアップ" }, C.Say{ color = C.Color.yellow, key = "KILLER_MESSAGE1", text = "竜族キラーを持たないユニットからのダメージ軽減" }, C.Say{ color = C.Color.yellow, key = "KILLER_MESSAGE2", text = "炎属性キラーを持たないユニットからのダメージ軽減" }, function(self, e) self:addEventListener('takeBreakeDamageValue', function(d, ev) if d._hpTrigActive == true then ev.value = 0 end end) end })
 
--- 出典: トリガーの発動から撃ち終わりまで、受けるダメージ ×0.05／氷結・病気でないとき ×0.2
+-- 出典: トリガーの発動から撃ち終わりまで、受けるダメージ ×0.05／氷結・病気でないとき ×0.1
 boss:add(C.Defense{
   { mult = 0.05, when = function(self, e) return self._hpTrigActive == true end },
-  { mult = 0.2, bossStatus = { 96, 94 }, negate = true },
+  { mult = 0.1, bossStatus = { 96, 94 }, negate = true },
+})
+
+-- 出典: 氷結するたびに氷結耐性 30% アップ（重ねがけ。野宮 2026-12-14）
+boss:add(C.OnStatus{ key = "freezeResist", types = { 96 }, actions = { C.StackBuff{ target = C.Targeting{ pick = "self" }, id = 602802631, type = 59, value = 30, max = 9999, icon = 65 }, C.StackBuff{ target = C.Targeting{ pick = "self" }, id = 602802632, type = 108, value = 30, max = 9999, icon = 0 }, C.Say{ color = C.Color.yellow, key = "FREEZE_MESSAGE1", text = "氷結耐性アップ" } } })
+
+-- 出典: 竜族キラーも炎属性キラーも持たない相手からのダメージ ×0.8（2026-12-14。25〜49 層のユニークでないボスの共通）
+boss:add(C.Defense{
+  { mult = 0.8, negate = true, when = function(self, e)
+  local a = e.enemy
+  if a == nil then return true end
+  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
+  local tc = a:getTeamUnitCondition()
+  if tc:findConditionWithType(77) ~= nil then return true end
+  local n = tc:getAllConditionsSize()
+  for i = 0, n - 1 do
+    local c = tc:getAllConditionsAt(i)
+    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 1 then return true end
+  end
+  return false
+end },
 })
 
 -- 出典: 小技: 火球 → スタンプ → 噛みつき → 踏み潰し のくり返し
 boss:add(C.Attack{ sets = { { 1 }, { 2 }, { 3 }, { 4 } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "skill1", [6] = "skill2" } })
 
--- 出典: トリガー以外の奥義はすべてクリムゾンブレス。撃つたびに与ダメージ 30% アップ（上限なし・アイコンに回数）
-boss:add(C.Smash{ sets = { { 5 } }, onUse = { [5] = { C.StackBuff{ target = C.Targeting{ pick = "self" }, id = 602802601, type = 17, value = 30, max = 9999, icon = 26, group = -1 }, C.Say{ color = C.Color.yellow, key = "ARTS5_MESSAGE1", text = "与ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "skill1", [6] = "skill2" } })
+-- 出典: トリガー以外の奥義はすべてクリムゾンブレス。撃つたびに与ダメージ 36% アップ（上限なし・アイコンに回数）
+boss:add(C.Smash{ sets = { { 5 } }, onUse = { [5] = { C.StackBuff{ target = C.Targeting{ pick = "self" }, id = 602802601, type = 17, value = 36, max = 9999, icon = 26, group = -1 }, C.Say{ color = C.Color.yellow, key = "ARTS5_MESSAGE1", text = "与ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "skill1", [6] = "skill2" } })
 
 -- 出典: HP70・40%: スキップ不可・奥義（イラプション）と同時・ゲージは引き継ぐ
 boss:add(C.Phases{
-  { at = 70, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 602802690, hpRate = 0.1, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP70_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._hpTrigPending = true; self._hpTrigActive = true end, function(self, e) local u = self.unit; if u:getBreakPoint() <= 0 then u:setBreakPoint(u:getBaseBreakCapacity()) end end, C.AttachBuff{ target = C.Targeting{ pick = "self" }, id = 602802611, type = 17, value = 50, time = 999999, icon = 26, group = -1 }, C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 602802622, type = 180, value = 1, time = 999999, icon = 0, group = -1, script = { id = 546, v1 = 2, v2 = 1 } }, C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 602802623, type = 180, value = 1, time = 999999, icon = 0, group = -1, script = { id = 546, v1 = 2, v2 = 2 } }, C.UseSkill{ index = 6, keepGauge = true, cutin = C.Cutin.TrueArts }, C.Say{ color = C.Color.yellow, key = "HP70_MESSAGE1", text = "与ダメージアップ" }, C.Say{ color = C.Color.yellow, key = "HP70_MESSAGE2", text = "奥義中被ダメージ軽減" }, C.Say{ color = C.Color.red, key = "HP70_MESSAGE3", text = "物攻・魔攻装備をロック" } }, deferWhileBreak = true },
-  { at = 40, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 602802690, hpRate = 0.15, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP40_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._hpTrigPending = true; self._hpTrigActive = true end, function(self, e) local u = self.unit; if u:getBreakPoint() <= 0 then u:setBreakPoint(u:getBaseBreakCapacity()) end end, C.AttachBuff{ target = C.Targeting{ pick = "self" }, id = 602802612, type = 17, value = 50, time = 999999, icon = 26, group = -1 }, C.SetSpineSPGain{ 40 }, C.UseSkill{ index = 6, keepGauge = true, cutin = C.Cutin.TrueArts }, C.Say{ color = C.Color.yellow, key = "HP40_MESSAGE1", text = "与ダメージ・奥義ゲージ上昇量アップ" }, C.Say{ color = C.Color.yellow, key = "HP40_MESSAGE2", text = "奥義中被ダメージ軽減" } }, deferWhileBreak = true },
+  { at = 70, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 602802690, hpRate = 0.15, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP70_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._hpTrigPending = true; self._hpTrigActive = true end, function(self, e) local u = self.unit; if u:getBreakPoint() <= 0 then u:setBreakPoint(u:getBaseBreakCapacity()) end end, C.AttachBuff{ target = C.Targeting{ pick = "self" }, id = 602802611, type = 17, value = 50, time = 999999, icon = 26, group = -1 }, C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 602802622, type = 180, value = 1, time = 999999, icon = 0, group = -1, script = { id = 546, v1 = 2, v2 = 1 } }, C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 602802623, type = 180, value = 1, time = 999999, icon = 0, group = -1, script = { id = 546, v1 = 2, v2 = 2 } }, C.UseSkill{ index = 6, keepGauge = true, cutin = C.Cutin.TrueArts }, C.Say{ color = C.Color.yellow, key = "HP70_MESSAGE1", text = "与ダメージアップ" }, C.Say{ color = C.Color.yellow, key = "HP70_MESSAGE2", text = "奥義中被ダメージ軽減" }, C.Say{ color = C.Color.red, key = "HP70_MESSAGE3", text = "物攻・魔攻装備をロック" } }, deferWhileBreak = true },
+  { at = 40, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 602802690, hpRate = 0.2, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP40_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._hpTrigPending = true; self._hpTrigActive = true end, function(self, e) local u = self.unit; if u:getBreakPoint() <= 0 then u:setBreakPoint(u:getBaseBreakCapacity()) end end, C.AttachBuff{ target = C.Targeting{ pick = "self" }, id = 602802612, type = 17, value = 50, time = 999999, icon = 26, group = -1 }, C.SetSpineSPGain{ 40 }, C.UseSkill{ index = 6, keepGauge = true, cutin = C.Cutin.TrueArts }, C.Say{ color = C.Color.yellow, key = "HP40_MESSAGE1", text = "与ダメージ・奥義ゲージ上昇量アップ" }, C.Say{ color = C.Color.yellow, key = "HP40_MESSAGE2", text = "奥義中被ダメージ軽減" } }, deferWhileBreak = true },
 })
 
 -- 出典: トリガーのイラプションを撃ち終わったら窓を閉じる（×0.05・被ブレイク 0 を外す）

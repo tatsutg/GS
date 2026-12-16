@@ -9,7 +9,7 @@ boss:add(C.NoHitStop{})
 boss:add(C.SpineSPGain{ value = 30 })
 
 -- 出典: 開幕の INFO・構えの奥義ゲージ 0・拘束（検証2 1001902 の掴みを写して、構えの中で掴み・定位置の 2 秒後に奥義へ）
-boss:add(C.Start{ C.SetAttackDelay{ 5 }, C.SetSpineSPGain{ index = 6, value = 0 }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE1", text = "反射・HP吸収・奥義ゲージ低下耐性・庇う無効" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE2", text = "闇属性耐性アップ・人族キラー" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE3", text = "ダメージの大きいものをターゲット" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE4", text = "ターゲットへのクリティカル率アップ" }, function(self, e)
+boss:add(C.Start{ C.SetAttackDelay{ 5 }, C.SetSpineSPGain{ index = 6, value = 0 }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE1", text = "反射・HP吸収・奥義ゲージ低下耐性・庇う無効" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE2", text = "闇属性耐性アップ・人族キラー" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE3", text = "ダメージの大きいものをターゲット" }, C.Say{ color = C.Color.yellow, key = "START_MESSAGE4", text = "ターゲットへのクリティカル率アップ" }, C.Say{ color = C.Color.yellow, key = "KILLER_MESSAGE1", text = "魔族キラーを持たないユニットからのダメージ軽減" }, C.Say{ color = C.Color.yellow, key = "KILLER_MESSAGE2", text = "闇属性キラーを持たないユニットからのダメージ軽減" }, function(self, e)
   if self._grabWired then return end
   self._grabWired = true
   -- 拘束する相手＝トリガーのときのターゲット（累計ダメージ最大）。居なければ生きている一番左
@@ -107,22 +107,39 @@ end })
 -- 出典: ラグシェルムの共通: 累計ダメージの大きいユニットをターゲット＋ターゲットへのクリティカル率 100% アップ（被クリティカル率 +100。エコーズ 21 層・検証2 と同じ）
 boss:add(C.HateTarget{ rule = "hate", icon = 14, targetBuff = { id = 604402601, type = 23, value = 100, icon = 13, group = -1 } })
 
+-- 出典: 魔族キラーも闇属性キラーも持たない相手からのダメージ ×0.5（2026-12-14。25〜49 層のユニークでないボスの共通）
+boss:add(C.Defense{
+  { mult = 0.5, negate = true, when = function(self, e)
+  local a = e.enemy
+  if a == nil then return true end
+  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
+  local tc = a:getTeamUnitCondition()
+  if tc:findConditionWithType(79) ~= nil then return true end
+  local n = tc:getAllConditionsSize()
+  for i = 0, n - 1 do
+    local c = tc:getAllConditionsAt(i)
+    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 5 then return true end
+  end
+  return false
+end },
+})
+
 -- 出典: 原典の重み（1・2・3・5 は 20、4 は 15）。構え（6）はトリガーだけ
 boss:add(C.Attack{ weights = { [1] = 20, [2] = 20, [3] = 20, [4] = 15, [5] = 20 }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
 
--- 出典: 奥義ゲージが溜まったらヘルグロリア（7）だけ。撃つたびに当たりに関係なく味方全員に 600 秒 被ダメージ 47% アップ（重複あり＝別々に重なる。ID は負で上書きしない）
-boss:add(C.Smash{ sets = { { 7 } }, onUse = { [7] = { C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = -604402, type = 21, value = 47, time = 600, icon = 139, group = -1 }, C.Say{ side = "player", color = C.Color.red, key = "ARTS7_MESSAGE1", text = "プレイヤーユニットの被ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
+-- 出典: 奥義ゲージが溜まったらヘルグロリア（7）だけ。撃つたびに当たりに関係なく味方全員に 600 秒 被ダメージ 52% アップ（重複あり＝別々に重なる。ID は負で上書きしない）
+boss:add(C.Smash{ sets = { { 7 } }, onUse = { [7] = { C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = -604402, type = 21, value = 52, time = 600, icon = 139, group = -1 }, C.Say{ side = "player", color = C.Color.red, key = "ARTS7_MESSAGE1", text = "プレイヤーユニットの被ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
 
 -- 出典: 構え（attack6）の tryGlab で掴む・トゥルーナイトメア（skill2）の glabEnd で離す（原典と同じ時点）
 boss:add(C.Timeline{ tryGlab = { function(self, e) if self._grabStart ~= nil then self._grabStart(self) end end }, glabEnd = { function(self, e) if self._grabEnd ~= nil then self._grabEnd(self) end end } })
 
 -- 出典: HP85%・70%・55%・40%・25%: 拘束（構え → 定位置の 2 秒後にトゥルーナイトメア）。構えから撃ち終わりまで無敵・奥義ゲージは引き継ぐ・奥義中は待つ（ブレイク中は待つ・バリアは既定）
 boss:add(C.Phases{
-  { at = 85, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.1, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP85_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP85_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
-  { at = 70, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.15, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP70_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP70_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
-  { at = 55, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.2, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP55_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP55_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
-  { at = 40, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.25, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP40_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP40_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
-  { at = 25, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.3, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP25_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP25_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
+  { at = 85, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.3, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP85_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP85_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
+  { at = 70, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.35, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP70_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP70_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
+  { at = 55, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.4, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP55_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP55_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
+  { at = 40, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.45, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP40_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP40_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
+  { at = 25, stop = true, deferWhileSkill = true, actions = { C.AddBarrier{ id = 604402690, hpRate = 0.5, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP25_BARRIER", text = "ダメージ無効化バリア" }, C.Say{ color = C.Color.red, key = "HP25_MESSAGE1", text = "トゥルーナイトメアの構え" }, function(self, e) if self._tnTrigger ~= nil then self._tnTrigger(self, e) end end }, deferWhileBreak = true },
 })
 
 -- 出典: トゥルーナイトメア（8）の撃ち終わり: 離す・拘束した相手の累計ダメージを 0（次は 2 番手がターゲット）・無敵を外す
