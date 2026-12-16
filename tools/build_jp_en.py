@@ -205,13 +205,17 @@ class Pairs(dict):
     Exchange": no clear winner, dropped). A GL text that 3+ different JP texts map to is a generic label
     from a loose join (enemy display names by unit id, shop notes by icon): dropped too, never a guess.
     Trusted pairs (same row id: dungeon, quest, item, unit, banner with the same picture) keep GL's own
-    text even when it is generic: the JP page in English then reads like the GL page"""
+    text even when it is generic: the JP page in English then reads like the GL page. A JP text with trusted pairs
+    A unit's own form name (trusted='unit') beats loose joins: 聖騎士ロイ = "Ultimate Paladin Roy", not the enemy-name
+    joins; other same-id text (a GL banner's "Costumed Charlotte") stays"""
     key = staticmethod(lambda v: re.sub(r'\W+', '', v).lower())
 
     def __init__(self):
         super().__init__()
         self.votes = {}
         self.trusted = set()
+        self.tvotes = {}
+        self.idtext = set()   # trusted by a same-id join other than a unit's form name (banner, quest, item ...)
 
     def setdefault(self, k, v, trusted=False):
         # GL names carry stray spaces / line breaks: one line, unless JP has breaks too
@@ -220,6 +224,11 @@ class Pairs(dict):
             return v
         if trusted:
             self.trusted.add(k)
+            if trusted not in ('unit', 'unitname'):
+                self.idtext.add(k)
+            else:
+                t = self.tvotes.setdefault(k, {})
+                t[v] = t.get(v, 0) + (10 if trusted == 'unitname' else 1)   # the unit's main Name over its other forms
         c = self.votes.setdefault(k, {})
         c[v] = c.get(v, 0) + 1
         return v
@@ -240,6 +249,9 @@ class Pairs(dict):
             if len(ks) >= 3:
                 for k in ks - self.trusted:
                     del self[k]
+        for k, t in self.tvotes.items():
+            if k not in self or k not in self.idtext:   # fills gaps / beats loose joins, never same-id text
+                self[k] = max(t.items(), key=lambda x: x[1])[0]
         return self
 
 
@@ -291,7 +303,16 @@ def unit_names(pairs):
             if (k == 'Name' or k.endswith('★ Name')) and isinstance(v, str) and has_jp(v):
                 n = e.get(k)
                 if n and not has_jp(n):
-                    pairs.setdefault(v, n, True)
+                    pairs.setdefault(v, n, 'unitname' if k == 'Name' else 'unit')
+    # equip names: JP equipsv2_detail -> equipsv2_en researched names of JP-only equips (_src 'tl'), by equip id.
+    # Its GL-text rows ('gl') are joined on ids GL reuses for other collab equips (JP 5233 マジカルルビー = GL
+    # "Gourikimaru EV"), so those are left to the voted joins above
+    eq_en = load(os.path.join(OTH('Japan'), 'equipsv2_en.json')).get('equips', {})
+    for q in load(os.path.join(OTH('Japan'), 'equipsv2_detail.json')).get('equips', []):
+        e = eq_en.get(str(q.get('b'))) or {}
+        n = e.get('_src') == 'tl' and e.get('n')
+        if n and has_jp(q.get('n') or '') and not has_jp(n):
+            pairs.setdefault(q['n'], n, 'unit')
     # banners by id
     gb = {b['id']: b for b in sg.get('banners', [])}
     for b in sj.get('banners', []):
