@@ -410,6 +410,8 @@ def main():
     for k, v in gloss.items():
         if not k.startswith('_') and k not in d:
             d[k] = v
+    # _force: hand English that beats a wrong same-id join (GL reuses banner ids: JP 40211 10周年記念 チケット召喚 = GL "Equip Summon")
+    d.update(gloss.get('_force', {}))
     # whole strings (and the pieces RULES look up) that only the memory knows
     todo = list(need)
     while todo:
