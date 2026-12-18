@@ -199,6 +199,25 @@ def main():
                 best[key] = r['skill_id']
         return [skill_ref(v) for v in best.values()]
 
+    # crafted equips (EV ...): item_recipe_master rows whose first ingredient is an equip (type 8, the precursor at
+    # max level and max limit break). The crafted item is already max, so it has no enhance / limit break of its own.
+    base_of = {x['id']: x['base_item_id'] for x in items}
+    craft = {}
+    for r in load('item_recipe_master', 'data2'):
+        if num(r.get('material_1_type')) != 8:
+            continue
+        ing = []
+        for i in range(1, 6):
+            t, mid, val = num(r.get(f'material_{i}_type')), num(r.get(f'material_{i}_item_id')), num(r.get(f'material_{i}_item_value'))
+            if not (mid and val):
+                continue
+            if t == 8:
+                ing.append(['e', base_of.get(mid, mid), val])
+            else:
+                M[mid] = clean(mats.get(mid, {}).get('name')) or str(mid)
+                ing.append(['m', mid, val])
+        craft[r['created_item_id']] = [num(r.get('need_coin')), ing]
+
     out = []
     for base, xs in fam.items():
         xs.sort(key=lambda r: (r['evolution_stage'], r['id']))
@@ -252,6 +271,10 @@ def main():
         }
         # release date from the sheet: earliest dated stage of the family (GL date on Global, JP on Japan).
         # The sheet's Equip ID is the stage IMAGE id (stages row index 2), not the item id.
+        # craft: [Gren, [['e', precursor equip base id, count] | ['m', material id, count], ...]]
+        cr = next((craft[x[1]] for x in stages if x[1] in craft), None)
+        if cr:
+            rec['craft'] = cr
         rels = [rel_by_id[st[2]] for st in stages if st[2] in rel_by_id]
         if rels:
             rec['rel'] = min(rels)
