@@ -23,8 +23,9 @@ most unit / equip thumbnails only exist under dlc/Japan/, so a Global build must
 A reward still without a picture borrows one from an item of the same name (or Material family: "Insignia", ...).
 Others (stamps, collab SP arts, ...) have no icon in the repo: the site shows a badge.
 
-Output: {"built", "shops": [{id, k: 'town'|'event', n, img, imgs, cur: [name, icon], s, e, f, gone, items: [[name, kind,
-         icon, amount, price, limit, note, old]]}]}  (s / e empty for permanent shops; limit -1 = no limit)
+Output: {"built", "shops": [{id, k: 'town'|'event', n, img, imgs, cur: [name, icon], s, e, f, gone, p, items: [[name, kind,
+         icon, amount, price, limit, note, old]]}]}  (s / e empty for permanent shops; limit -1 = no limit;
+         p = list order in the game, shop_banner_master.priority, highest first)
 
 Old data is kept (the game reuses ids and names, and the DB only has what is on sale now):
   - banner versions: the user keeps each new banner next to the original as <name>-N.png (alchemy_exchange_banner_2.png,
@@ -290,6 +291,11 @@ def main():
                 by_word.get((kind_key[x[1]], n.split()[-1])) if x[1] == 'Material' and n else '') or ''
 
     shops = merge_old(shops, now)
+    # p: the banner's place in the game's Exchange list (shop_banner_master.priority, highest first; ties by id)
+    prio = {b['id']: num(b.get('priority')) for b in load('shop_banner_master')}
+    for sh in shops:
+        if sh['id'] in prio:
+            sh['p'] = prio[sh['id']]
     data = {'built': now, 'shops': shops}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
