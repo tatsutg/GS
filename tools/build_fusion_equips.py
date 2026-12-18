@@ -161,7 +161,26 @@ def main():
                             if os.path.exists(os.path.join(GS, 'dlc', reg, 'item', 'craft', 'effect', 'brand', b['brand_icon']))), '')}
               for b in load('ci_brand_master')]
     base = {t['type']: t['initial_weight'] for t in load('ci_type_init_master')}
-    data = {'types': TYPES, 'equips': out, 'mystika': grades, 'unique': unique, 'brands': brands, 'base': base, 'stats': stats}
+    # Crests a Fusion Equip can get: crest levels (rune_master) with a craft_skill_id, whose skill_master text is the
+    # Fusion version of the crest. [name, [[level, text], ...]] per crest family (rune_type_master), game order.
+    def load_any(name):
+        for sub in ('others', 'data1', 'data2', 'data3', 'data4', 'initial'):
+            f = os.path.join(GS, 'dlc', REGION, '_DATABASE', sub, name + '.json')
+            if os.path.exists(f):
+                with open(f, encoding='utf-8') as fh:
+                    return json.load(fh)
+        return []
+    rtype = {t['id']: text(t['name']) for t in load_any('rune_type_master')}
+    sk = {x['id']: x for x in load('skill_master')}
+    fam = {}
+    for r in sorted(load_any('rune_master'), key=lambda r: (r['type_id'], r['level'], r['is_plus'])):
+        d = sk.get(r.get('craft_skill_id') or 0)
+        if not d:
+            continue
+        lv = f"Lv{r['level']}{'+' if r['is_plus'] else ''}"
+        fam.setdefault(r['type_id'], [rtype.get(r['type_id']) or text(r['name']).rsplit(' Lv', 1)[0], []])[1].append([lv, text(d.get('description'))])
+    crests = list(fam.values())
+    data = {'types': TYPES, 'equips': out, 'mystika': grades, 'unique': unique, 'brands': brands, 'base': base, 'stats': stats, 'crests': crests}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{len(out)} fusion equips, {len(grades)} Mystika -> {OUT}')
