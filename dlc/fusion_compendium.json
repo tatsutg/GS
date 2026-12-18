@@ -155,5 +155,91 @@
     "v": [
       "Party HP auto-recovery by 200."
     ]
+  },
+  "35001000": {
+    "b": 7,
+    "v": [
+      "Target [Element] DMG taken DOWN 50%."
+    ]
+  },
+  "35002000": {
+    "b": 2,
+    "v": [
+      "Party [Phys/Mag] DMG taken DOWN 40%."
+    ]
+  },
+  "35003000": {
+    "b": 4,
+    "v": [
+      "Target [Phys/Mag] DMG taken DOWN 55%."
+    ]
+  },
+  "35004000": {
+    "b": 5,
+    "v": [
+      "Negates target DMG taken by 3000."
+    ]
+  },
+  "35005000": {
+    "b": 8,
+    "v": [
+      "Party [Element] DMG taken DOWN 35%."
+    ]
+  },
+  "35006000": {
+    "b": 6,
+    "v": [
+      "DMG taken Negation by 1500."
+    ]
+  },
+  "36001000": {
+    "b": 8,
+    "v": [
+      "Party [Element] DMG taken DOWN 45%."
+    ]
+  },
+  "36002000": {
+    "b": 2,
+    "v": [
+      "Party [Phys/Mag] DMG taken DOWN 50%."
+    ]
+  },
+  "36003000": {
+    "b": 6,
+    "v": [
+      "DMG taken Negation by 2000."
+    ]
+  },
+  "36004000": {
+    "b": 7,
+    "v": [
+      "Target [Element] DMG taken DOWN 60%."
+    ]
+  },
+  "36005000": {
+    "b": 4,
+    "v": [
+      "Target [Phys/Mag] DMG taken DOWN 65%."
+    ]
+  },
+  "36006000": {
+    "b": 5,
+    "v": [
+      "Negates target DMG taken by 4000."
+    ]
+  },
+  "85010000": {
+    "b": 0,
+    "v": [
+      "Party Magic DMG taken DOWN 30%.",
+      "User [Element]: DMG UP 75%."
+    ]
+  },
+  "86006000": {
+    "b": 0,
+    "v": [
+      "Party Physical DMG taken DOWN 40%.",
+      "Break power UP 50%."
+    ]
   }
 }
