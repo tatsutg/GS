@@ -3,7 +3,7 @@ Build dlc/Global/_DATABASE/others/items_detail.json for the website's Items tab.
 
 Reads the decrypted GL DB exports in dlc/Global/_DATABASE/*/ and writes one row per item:
   - Materials        (material_master)                  image: material/material_thumbnail_<id>.png
-  - Crest Materials  (ci_generic_ / ci_unique_material)  image: material/generic_<id>.png, unique_<id>.png
+  - Mystika  (ci_generic_ / ci_unique_material: Common / Unique, Fusion Craft materials)  image: material/generic_<id>.png, unique_<id>.png
   - Event Items      (event_item_master)                 image: event/event_item_<id>.png (128 px), else event_icon_<id>.png;
                                                          else the picture of an item of the same name (reruns)
   - Food             (food_master + cooking_recipe)      image: cook/thumbnail/cook_thumbnail_<id>.png
@@ -224,11 +224,15 @@ def main():
         if english(m['name']):
             row('mat', m['id'], clean(m['name']), num(m['rarity']), clean(m['description']),
                 img(f"material/material_thumbnail_{m['id']}.png"), MAT_TYPE.get(m['type'], 'Other'))
+    # Mystika (Fusion Craft materials), named like the game's Mystika List: Common (graded) and Unique
     for c in load('ci_generic_material_master'):
+        rng = re.search(r'★(\d-\d)', c['description'] or '')
+        add(use, ('crest', c['id']), 'craft', 'Fusion Craft', f"10 of one grade make a ★{rng.group(1)} Fusion Equip" if rng else '10 of one grade make a Fusion Equip')
         row('crest', c['id'], clean(c['name']), num(c['material_rarity']), clean(c['description']),
-            img(f"material/generic_{c['id']}.png"), 'Mystika')
+            img(f"material/generic_{c['id']}.png"), 'Common')
     for c in load('ci_unique_material_master'):
-        row('crest', c['id'], clean(c['name']), 0, clean(c['description']), img(f"material/unique_{c['id']}.png"), 'Catalyst')
+        add(use, ('crest', c['id']), 'craft', 'Fusion Craft', 'Added to a fusion for its effect')
+        row('crest', c['id'], clean(c['name']), 0, clean(c['description']), img(f"material/unique_{c['id']}.png"), 'Unique')
     for e in events:
         if english(e['name']):
             # event_item_<id> is the 128 px picture; event_icon_<id> the 32 px list icon (pixelated when shown big)
@@ -354,7 +358,7 @@ def main():
         if not r.get('img'):
             r['img'] = by_name.get((r['k'], r['n'].lower())) or by_id.get((r['k'], r['id']), '')
 
-    data = {'cats': {'mat': 'Materials', 'crest': 'Crest Materials', 'event': 'Event Items',
+    data = {'cats': {'mat': 'Materials', 'crest': 'Mystika', 'event': 'Event Items',
                      'food': 'Food', 'rune': 'Crests', 'tool': 'Tools & Tickets', 'ticket': 'Raid Tickets'},
             'items': out, 'crests': crests, 'shrines': sorted(shrines, key=lambda x: x['id'])}
     with open(OUT, 'w', encoding='utf-8') as f:
