@@ -1,0 +1,159 @@
+{
+  "_note": "Fusion Equip Compendium, typed from in-game screenshots (the values and brands are not in the game files). design id -> b: brand id (1 Astral, 2 Energy, 3 Buster, 4 Dominion, 5 Chronos, 6 Thanatos, 7 Sense, 8 Vital; 0 = none shown), v: the Compendium's skill lines as written in game. Merged by tools/build_fusion_equips.py.",
+  "11001000": {
+    "b": 0,
+    "v": [
+      "[Element] DMG 800%.",
+      "HP recovery by 300."
+    ]
+  },
+  "11002000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 800%.",
+      "ATK UP 20%."
+    ]
+  },
+  "11003000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 800%.",
+      "Skill CT speed UP 25%."
+    ]
+  },
+  "12001000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 1400%.",
+      "CRI rate UP 20%."
+    ]
+  },
+  "12002000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Skill CT speed UP 35%."
+    ]
+  },
+  "12003000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Accuracy UP 20%."
+    ]
+  },
+  "12004000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Arts gauge 12 UP."
+    ]
+  },
+  "12005000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 1400%.",
+      "ATK UP 30%."
+    ]
+  },
+  "13001000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Skill CT speed UP 45%."
+    ]
+  },
+  "13002000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Arts gauge 15 UP."
+    ]
+  },
+  "13003000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 2400%.",
+      "BE output UP 40%."
+    ]
+  },
+  "13004000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Accuracy UP 35%."
+    ]
+  },
+  "31001000": {
+    "b": 5,
+    "v": [
+      "Negates target DMG taken by 500."
+    ]
+  },
+  "31002000": {
+    "b": 4,
+    "v": [
+      "Target [Phys/Mag] DMG taken DOWN 15%."
+    ]
+  },
+  "31003000": {
+    "b": 7,
+    "v": [
+      "Target [Element] DMG taken DOWN 15%."
+    ]
+  },
+  "32001000": {
+    "b": 4,
+    "v": [
+      "Target [Phys/Mag] DMG taken DOWN 25%."
+    ]
+  },
+  "32002000": {
+    "b": 5,
+    "v": [
+      "Negates target DMG taken by 1000."
+    ]
+  },
+  "32003000": {
+    "b": 8,
+    "v": [
+      "Party [Element] DMG taken DOWN 25%."
+    ]
+  },
+  "33001000": {
+    "b": 4,
+    "v": [
+      "Target [Phys/Mag] DMG taken DOWN 35%."
+    ]
+  },
+  "33002000": {
+    "b": 8,
+    "v": [
+      "Party [Element] DMG taken DOWN 20%."
+    ]
+  },
+  "33003000": {
+    "b": 6,
+    "v": [
+      "DMG taken Negation by 750."
+    ]
+  },
+  "34001000": {
+    "b": 8,
+    "v": [
+      "Party [Element] DMG taken DOWN 25%."
+    ]
+  },
+  "34002000": {
+    "b": 2,
+    "v": [
+      "Party [Phys/Mag] DMG taken DOWN 30%."
+    ]
+  },
+  "34003000": {
+    "b": 0,
+    "v": [
+      "Party HP auto-recovery by 200."
+    ]
+  }
+}

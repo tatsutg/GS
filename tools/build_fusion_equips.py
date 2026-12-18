@@ -125,6 +125,15 @@ def main():
                        'lv': need.get(m['material_rarity'], 0),
                        'd': re.sub(r'\s*\n\s*', ' · ', (m['description'] or '').split('\nCrafts')[0]).strip()})
     stats = {s['rarity']: s['total_status_value'] for s in load('ci_rarity_status_val_master')}
+    # the in-game Compendium's base values and brand, typed from screenshots (dlc/fusion_compendium.json)
+    comp_path = os.path.join(GS, 'dlc', 'fusion_compendium.json')
+    comp = json.load(open(comp_path, encoding='utf-8')) if os.path.exists(comp_path) else {}
+    for rec in out:
+        c = comp.get(str(rec['id']))
+        if c:
+            rec['cv'] = c['v']
+            if c.get('b'):
+                rec['br'] = c['b']
     unique = [{'id': u['id'], 'k': u['type'], 'n': u['name'], 'd': u['description'], 'img': matpic('unique', u['id']),
                'v': [u[f'value{i}'] for i in range(1, 6)]} for u in uniq]
     brands = [{'id': b['id'], 'n': BRAND_EN.get(b['id'], b['brand_name']) if REGION == 'Global' else b['brand_name'],
