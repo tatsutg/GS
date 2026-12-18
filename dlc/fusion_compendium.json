@@ -241,5 +241,133 @@
       "Party Physical DMG taken DOWN 40%.",
       "Break power UP 50%."
     ]
+  },
+  "41001000": {
+    "b": 5,
+    "v": [
+      "Target HP recovery by 1800."
+    ]
+  },
+  "41002000": {
+    "b": 7,
+    "v": [
+      "Target HP auto-recovery by 300."
+    ]
+  },
+  "42001000": {
+    "b": 5,
+    "v": [
+      "Target HP recovery by 3600."
+    ]
+  },
+  "42002000": {
+    "b": 7,
+    "v": [
+      "Target HP auto-recovery by 600."
+    ]
+  },
+  "43001000": {
+    "b": 7,
+    "v": [
+      "Target HP auto-recovery by 900."
+    ]
+  },
+  "43002000": {
+    "b": 5,
+    "v": [
+      "Target HP recovery by 5400."
+    ]
+  },
+  "43003000": {
+    "b": 8,
+    "v": [
+      "Party HP auto-recovery by 300."
+    ]
+  },
+  "44001000": {
+    "b": 8,
+    "v": [
+      "Party HP auto-recovery by 400."
+    ]
+  },
+  "44002000": {
+    "b": 6,
+    "v": [
+      "Party HP recovery by 2400."
+    ]
+  },
+  "44003000": {
+    "b": 3,
+    "v": [
+      "[Element] units: HP auto-recovery by 480."
+    ]
+  },
+  "45001000": {
+    "b": 7,
+    "v": [
+      "Target HP auto-recovery by 1500."
+    ]
+  },
+  "45002000": {
+    "b": 8,
+    "v": [
+      "Party HP auto-recovery by 500."
+    ]
+  },
+  "45003000": {
+    "b": 6,
+    "v": [
+      "Party HP recovery by 3000."
+    ]
+  },
+  "45004000": {
+    "b": 3,
+    "v": [
+      "[Element] units: HP auto-recovery by 600."
+    ]
+  },
+  "46001000": {
+    "b": 3,
+    "v": [
+      "[Element] units: HP auto-recovery by 720."
+    ]
+  },
+  "46002000": {
+    "b": 3,
+    "v": [
+      "[Element] units: HP recovery by 4320."
+    ]
+  },
+  "46003000": {
+    "b": 6,
+    "v": [
+      "Party HP recovery by 3600."
+    ]
+  },
+  "46004000": {
+    "b": 8,
+    "v": [
+      "Party HP auto-recovery by 600."
+    ]
+  },
+  "95001000": {
+    "b": 0,
+    "v": [
+      "HP heal effect UP 50%."
+    ]
+  },
+  "95002000": {
+    "b": 0,
+    "v": [
+      "Party HP recovery by 4000.",
+      "[Element] units: HP UP 20%."
+    ]
+  },
+  "96001000": {
+    "b": 0,
+    "v": [
+      "Party HP auto-recovery by 1000.",
+      "[Phys/Mag] DMG UP 100%."
+    ]
   }
 }
