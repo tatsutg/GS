@@ -25,6 +25,10 @@ on:
       - 'dlc/Global/item/**'
       - 'dlc/Japan/item/**'
       - 'tools/build_equipsv2_detail.py'
+      - 'tools/build_fusion_equips.py'
+      - 'dlc/*/_DATABASE/others/ci_*.json'
+      - 'dlc/Japan/_DATABASE/others/skill_master.json'
+      - 'dlc/Japan/_DATABASE/others/skill_effect_master.json'
       - '.github/workflows/build-equipsv2.yml'
   workflow_dispatch: # manual "Run workflow" button
 
@@ -52,15 +56,18 @@ jobs:
       - name: Build equipsv2_detail.json
         run: python tools/build_equipsv2_detail.py
 
+      - name: Build fusion_equips.json (Global + Japan)
+        run: python tools/build_fusion_equips.py && GS_REGION=Japan python tools/build_fusion_equips.py
+
       - name: Commit if changed
         # retries if another build pushed first (see tools/ci_commit_push.sh)
-        run: bash tools/ci_commit_push.sh "Auto-build Equips V2 detail from GL DB [skip ci]" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json" "dlc/v2_servers.json"
+        run: bash tools/ci_commit_push.sh "Auto-build Equips V2 detail from GL DB [skip ci]" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json" "dlc/v2_servers.json" "dlc/Global/_DATABASE/others/fusion_equips.json" "dlc/Japan/_DATABASE/others/fusion_equips.json"
 
       # Always purge: the built file may also arrive in your own push (then "No changes" above),
       # and jsDelivr would keep serving the old copy for up to 12 hours.
       - name: Purge jsDelivr cache
         run: |
-          for f in "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json"; do
+          for f in "dlc/Global/_DATABASE/others/fusion_equips.json" "dlc/Japan/_DATABASE/others/fusion_equips.json" "dlc/Global/_DATABASE/others/equipsv2_detail.json" "dlc/Global/_DATABASE/others/ability_icons.json" "dlc/Global/item/gl_items.json"; do
             for i in 1 2 3; do
               if curl -fsS "https://purge.jsdelivr.net/gh/tatsutg/GS@main/$f" > /dev/null; then
                 echo "Purged $f"; break
