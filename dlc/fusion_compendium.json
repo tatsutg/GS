@@ -582,5 +582,517 @@
     "v": [
       "Auto-fills Party Arts gauges by 8 (except own)."
     ]
+  },
+  "13005000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 2400%.",
+      "ATK UP 50%."
+    ]
+  },
+  "13006000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 2400%.",
+      "CRI rate UP 30%."
+    ]
+  },
+  "14001000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Arts gauge 25 UP."
+    ]
+  },
+  "14002000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Accuracy UP 50%."
+    ]
+  },
+  "14003000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Skill CT speed UP 70%."
+    ]
+  },
+  "14004000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 5000%.",
+      "CRI rate UP 50%."
+    ]
+  },
+  "14005000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 5000%.",
+      "ATK UP 80%."
+    ]
+  },
+  "14006000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 5000%.",
+      "BE output UP 50%."
+    ]
+  },
+  "15001000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Accuracy UP 70%."
+    ]
+  },
+  "15002000": {
+    "b": 4,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Enemy Physical resistance DOWN 40%."
+    ]
+  },
+  "15003000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Arts gauge 30 UP."
+    ]
+  },
+  "15004000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Physical DMG UP 100%."
+    ]
+  },
+  "15005000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Break power UP 65%."
+    ]
+  },
+  "15006000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 8000%.",
+      "ATK UP 150%."
+    ]
+  },
+  "15007000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Skill CT speed UP 120%."
+    ]
+  },
+  "15008000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 8000%.",
+      "BE output UP 80%."
+    ]
+  },
+  "15009000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 8000%.",
+      "CRI rate UP 80%."
+    ]
+  },
+  "65001000": {
+    "b": 0,
+    "v": [
+      "Dark DMG 7000%.",
+      "Enemy Dark resistance DOWN 60%."
+    ]
+  },
+  "65003000": {
+    "b": 0,
+    "v": [
+      "Fire DMG 5500%.",
+      "Fire DMG UP 125%."
+    ]
+  },
+  "65004000": {
+    "b": 0,
+    "v": [
+      "Water DMG 7000%.",
+      "Enemy Water resistance DOWN 60%."
+    ]
+  },
+  "65005000": {
+    "b": 0,
+    "v": [
+      "Earth DMG 5500%.",
+      "Earth DMG UP 125%."
+    ]
+  },
+  "16001000": {
+    "b": 4,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Enemy Physical resistance DOWN 50%."
+    ]
+  },
+  "16002000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Physical DMG UP 150%."
+    ]
+  },
+  "16003000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 10000%.",
+      "CRI rate UP 100%."
+    ]
+  },
+  "16004000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Accuracy UP 100%."
+    ]
+  },
+  "16005000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Break power UP 100%."
+    ]
+  },
+  "16006000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 10000%.",
+      "ATK UP 200%."
+    ]
+  },
+  "16007000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Skill CT speed UP 150%."
+    ]
+  },
+  "16008000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Arts gauge 50 UP."
+    ]
+  },
+  "16009000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 10000%.",
+      "BE output UP 130%."
+    ]
+  },
+  "21001000": {
+    "b": 0,
+    "v": [
+      "[Element] DMG 800%.",
+      "HP recovery by 300."
+    ]
+  },
+  "21002000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 800%.",
+      "ATK UP 20%."
+    ]
+  },
+  "21003000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 800%.",
+      "Skill CT speed UP 25%."
+    ]
+  },
+  "22001000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Arts gauge 12 UP."
+    ]
+  },
+  "22002000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 1400%.",
+      "BE output UP 20%."
+    ]
+  },
+  "22003000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 1400%.",
+      "ATK UP 30%."
+    ]
+  },
+  "22004000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Accuracy UP 20%."
+    ]
+  },
+  "22005000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 1400%.",
+      "Skill CT speed UP 35%."
+    ]
+  },
+  "23001000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Skill CT speed UP 45%."
+    ]
+  },
+  "23002000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Accuracy UP 35%."
+    ]
+  },
+  "23003000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 2400%.",
+      "BE output UP 40%."
+    ]
+  },
+  "23004000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 2400%.",
+      "Arts gauge 15 UP."
+    ]
+  },
+  "23005000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 2400%.",
+      "ATK UP 50%."
+    ]
+  },
+  "23006000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 2400%.",
+      "CRI rate UP 30%."
+    ]
+  },
+  "24001000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Arts gauge 25 UP."
+    ]
+  },
+  "24002000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Accuracy UP 50%."
+    ]
+  },
+  "24003000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 5000%.",
+      "CRI rate UP 50%."
+    ]
+  },
+  "24004000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 5000%.",
+      "BE output UP 50%."
+    ]
+  },
+  "24005000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 5000%.",
+      "Skill CT speed UP 70%."
+    ]
+  },
+  "24006000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 5000%.",
+      "ATK UP 80%."
+    ]
+  },
+  "25001000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Accuracy UP 70%."
+    ]
+  },
+  "25002000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Magic DMG UP 100%."
+    ]
+  },
+  "25003000": {
+    "b": 4,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Enemy Magic resistance DOWN 40%."
+    ]
+  },
+  "25004000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Arts gauge 30 UP."
+    ]
+  },
+  "25005000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Break power UP 65%."
+    ]
+  },
+  "25006000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 8000%.",
+      "Skill CT speed UP 120%."
+    ]
+  },
+  "25007000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 8000%.",
+      "ATK UP 150%."
+    ]
+  },
+  "25008000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 8000%.",
+      "BE output UP 80%."
+    ]
+  },
+  "25009000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 8000%.",
+      "CRI rate UP 80%."
+    ]
+  },
+  "75001000": {
+    "b": 0,
+    "v": [
+      "Dark DMG 5500%.",
+      "Dark DMG UP 125%."
+    ]
+  },
+  "75002000": {
+    "b": 0,
+    "v": [
+      "Light DMG 11000%.",
+      "Accuracy UP 65%.",
+      "Enemy Magic resistance DOWN 40%."
+    ]
+  },
+  "75003000": {
+    "b": 0,
+    "v": [
+      "Earth DMG 4000%.",
+      "Enemy [Status ailment] resistance DOWN 25%. Chance of [Status ailment]."
+    ]
+  },
+  "75004000": {
+    "b": 0,
+    "v": [
+      "Water DMG 5500%.",
+      "Water DMG UP 125%."
+    ]
+  },
+  "26001000": {
+    "b": 7,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Accuracy UP 100%."
+    ]
+  },
+  "26002000": {
+    "b": 4,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Enemy Magic resistance DOWN 50%."
+    ]
+  },
+  "26003000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Magic DMG UP 150%."
+    ]
+  },
+  "26004000": {
+    "b": 2,
+    "v": [
+      "[Element] DMG 10000%.",
+      "BE output UP 130%."
+    ]
+  },
+  "26005000": {
+    "b": 6,
+    "v": [
+      "[Element] DMG 10000%.",
+      "CRI rate UP 100%."
+    ]
+  },
+  "26006000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Break power UP 100%."
+    ]
+  },
+  "26007000": {
+    "b": 8,
+    "v": [
+      "[Element] DMG 10000%.",
+      "ATK UP 200%."
+    ]
+  },
+  "26008000": {
+    "b": 5,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Skill CT speed UP 150%."
+    ]
+  },
+  "26009000": {
+    "b": 1,
+    "v": [
+      "[Element] DMG 10000%.",
+      "Arts gauge 50 UP."
+    ]
+  },
+  "76001000": {
+    "b": 0,
+    "v": [
+      "Fire DMG 20000%.",
+      "Enemy Fire resistance DOWN 60%."
+    ]
   }
 }
