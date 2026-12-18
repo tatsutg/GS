@@ -125,15 +125,35 @@ def main():
                        'lv': need.get(m['material_rarity'], 0),
                        'd': re.sub(r'\s*\n\s*', ' · ', (m['description'] or '').split('\nCrafts')[0]).strip()})
     stats = {s['rarity']: s['total_status_value'] for s in load('ci_rarity_status_val_master')}
-    # the in-game Compendium's base values and brand, typed from screenshots (dlc/fusion_compendium.json)
-    comp_path = os.path.join(GS, 'dlc', 'fusion_compendium.json')
-    comp = json.load(open(comp_path, encoding='utf-8')) if os.path.exists(comp_path) else {}
+    # the game's Fusion Compendium file (downloaded with the game): Glyph type (ci_brand_id), the Compendium's
+    # base values (summary) and the value ranges when made (description). Missing file: skill text with '?'.
+    album_path = os.path.join(GS, 'dlc', REGION, 'json', 'craft_item_album', 'craft_item_album_data.json')
+    album = {a['craft_item_id']: a for a in json.load(open(album_path, encoding='utf-8'))['craft_item_album_data']} \
+        if os.path.exists(album_path) else {}
     for rec in out:
-        c = comp.get(str(rec['id']))
-        if c:
-            rec['cv'] = c['v']
-            if c.get('b'):
-                rec['br'] = c['b']
+        a = album.get(rec['id'])
+        if a:
+            rec['cv'] = [x.strip() for x in str(a['summary']).splitlines() if x.strip()]
+            rec['fx'] = [text(x) for x in str(a['description']).splitlines() if text(x)]
+            if a.get('ci_brand_id'):
+                rec['br'] = a['ci_brand_id']
+            # Specials have a fixed element: their art effect is effect_<1 Fire .. 5 Dark> (regular designs roll it)
+            m = re.match(r'effect_(\d+)\.png', a.get('image_effect') or '')
+            named = re.search(r'(?<!/)\b(Fire|Water|Earth|Light|Dark) DMG', ' '.join(rec['fx']))   # a few have no image_effect
+            if rec.get('sp') and m and 1 <= int(m.group(1)) <= 6:
+                rec['el'] = int(m.group(1)) - 1
+            elif rec.get('sp') and named:
+                rec['el'] = ['Fire', 'Water', 'Earth', 'Light', 'Dark'].index(named.group(1))
+            # random extra skills by slot, as the game's Compendium shows them: the pattern with the most slots
+            # (pattern 1 = one skill, pattern 2 = two; slot 1 is the same in both). Each [icon, text].
+            pats = a.get('add_skill_pattern_list') or []
+            big = max(pats, key=lambda p: len(p['group_list'])) if pats else {'group_list': []}
+            slots = {g['group_no']: [[f"Japan/item/craft/randomskill/{e['tumbnail_name']}.png", text(e['name'])]
+                                     for e in g['skill_effect_list']] for g in big['group_list']}
+            if slots:
+                rec['add'] = [slots[k] for k in sorted(slots)]
+            if a.get('cool_time_rate_min'):
+                rec['ct'] = [a['cool_time_rate_min'], a['cool_time_rate_max']]
     unique = [{'id': u['id'], 'k': u['type'], 'n': u['name'], 'd': u['description'], 'img': matpic('unique', u['id']),
                'v': [u[f'value{i}'] for i in range(1, 6)]} for u in uniq]
     brands = [{'id': b['id'], 'n': BRAND_EN.get(b['id'], b['brand_name']) if REGION == 'Global' else b['brand_name'],

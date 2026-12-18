@@ -26,7 +26,7 @@ on:
       - 'dlc/Japan/item/**'
       - 'tools/build_equipsv2_detail.py'
       - 'tools/build_fusion_equips.py'
-      - 'dlc/fusion_compendium.json'
+      - 'dlc/*/json/craft_item_album/**'
       - 'dlc/*/_DATABASE/others/ci_*.json'
       - 'dlc/Japan/_DATABASE/others/skill_master.json'
       - 'dlc/Japan/_DATABASE/others/skill_effect_master.json'
