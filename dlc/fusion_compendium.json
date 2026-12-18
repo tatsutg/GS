@@ -369,5 +369,218 @@
       "Party HP auto-recovery by 1000.",
       "[Phys/Mag] DMG UP 100%."
     ]
+  },
+  "51001000": {
+    "b": 1,
+    "v": [
+      "Target Arts gauge 20 UP."
+    ]
+  },
+  "51002000": {
+    "b": 5,
+    "v": [
+      "Party Skill CT speed UP 20%."
+    ]
+  },
+  "52001000": {
+    "b": 1,
+    "v": [
+      "Target Arts gauge 30 UP."
+    ]
+  },
+  "52002000": {
+    "b": 3,
+    "v": [
+      "[Phys/Mag] DMG UP 30%."
+    ]
+  },
+  "53001000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG UP 40%."
+    ]
+  },
+  "53002000": {
+    "b": 5,
+    "v": [
+      "Party Skill CT speed UP 40%."
+    ]
+  },
+  "53003000": {
+    "b": 1,
+    "v": [
+      "Target Arts gauge 40 UP."
+    ]
+  },
+  "54001000": {
+    "b": 2,
+    "v": [
+      "Target Arts gauge auto-fill by 6."
+    ]
+  },
+  "54002000": {
+    "b": 1,
+    "v": [
+      "Target Arts gauge 50 UP."
+    ]
+  },
+  "54003000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG UP 60%."
+    ]
+  },
+  "54004000": {
+    "b": 5,
+    "v": [
+      "Party Break power UP 60%."
+    ]
+  },
+  "54005000": {
+    "b": 7,
+    "v": [
+      "Party Accuracy UP 60%."
+    ]
+  },
+  "55001000": {
+    "b": 2,
+    "v": [
+      "Party Arts gauge auto-fill by 3."
+    ]
+  },
+  "55002000": {
+    "b": 1,
+    "v": [
+      "[Element] units: Arts gauge 30 UP."
+    ]
+  },
+  "55003000": {
+    "b": 1,
+    "v": [
+      "Party Arts gauge 25 UP."
+    ]
+  },
+  "55004000": {
+    "b": 2,
+    "v": [
+      "Target Arts gauge auto-fill by 9."
+    ]
+  },
+  "55005000": {
+    "b": 2,
+    "v": [
+      "[Element] units: Arts gauge auto-fill by 4."
+    ]
+  },
+  "55006000": {
+    "b": 5,
+    "v": [
+      "Party Skill CT speed UP 80%."
+    ]
+  },
+  "55007000": {
+    "b": 5,
+    "v": [
+      "Party Break power UP 70%."
+    ]
+  },
+  "55008000": {
+    "b": 7,
+    "v": [
+      "Party Accuracy UP 80%."
+    ]
+  },
+  "55009000": {
+    "b": 6,
+    "v": [
+      "Party CRI rate UP 100%."
+    ]
+  },
+  "55010000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG UP 80%."
+    ]
+  },
+  "56001000": {
+    "b": 2,
+    "v": [
+      "Party Arts gauge auto-fill by 4."
+    ]
+  },
+  "56002000": {
+    "b": 2,
+    "v": [
+      "Target Arts gauge auto-fill by 12."
+    ]
+  },
+  "56003000": {
+    "b": 2,
+    "v": [
+      "[Element] units: Arts gauge auto-fill by 5."
+    ]
+  },
+  "56004000": {
+    "b": 1,
+    "v": [
+      "Target Arts gauge 150 UP."
+    ]
+  },
+  "56005000": {
+    "b": 1,
+    "v": [
+      "Party Arts gauge 40 UP."
+    ]
+  },
+  "56006000": {
+    "b": 1,
+    "v": [
+      "[Element] units: Arts gauge 50 UP."
+    ]
+  },
+  "56007000": {
+    "b": 7,
+    "v": [
+      "Party Accuracy UP 100%."
+    ]
+  },
+  "56008000": {
+    "b": 6,
+    "v": [
+      "Party CRI rate UP 120%."
+    ]
+  },
+  "56009000": {
+    "b": 3,
+    "v": [
+      "[Element] DMG UP 100%."
+    ]
+  },
+  "105001000": {
+    "b": 0,
+    "v": [
+      "Arts gauge auto-fill by 3.",
+      "[Element] units: Skill CT speed UP 40%."
+    ]
+  },
+  "105002000": {
+    "b": 0,
+    "v": [
+      "[Race] units: HP auto-recovery by 3.",
+      "Party HP UP 35%."
+    ]
+  },
+  "105003000": {
+    "b": 0,
+    "v": [
+      "Water DMG 2500%.",
+      "Enemy Break resistance DOWN 15%."
+    ]
+  },
+  "105004000": {
+    "b": 0,
+    "v": [
+      "Auto-fills Party Arts gauges by 8 (except own)."
+    ]
   }
 }
