@@ -111,7 +111,7 @@ def main():
             box[key].append([kind, name, detail])
 
     # ---- where to get materials ----
-    drop_q = defaultdict(lambda: defaultdict(int))   # material -> dungeon name -> quests
+    drop_q = defaultdict(lambda: defaultdict(list))   # material -> dungeon name -> [quest names]
     for q in load('quest_master'):
         place = dname.get(num(q.get('dungeon_id')), '')
         try:
@@ -120,7 +120,7 @@ def main():
             shown = []
         for d in shown if isinstance(shown, list) else []:
             if d.get('type') == 5 and english(place):
-                drop_q[d.get('id')][place] += 1
+                drop_q[d.get('id')][place].append(clean(q['name']))
         for k in ('questmission1', 'questmission2', 'questmission3', 'complete'):
             rt = q.get(k + '_reward_type')
             if rt in (22, 24):   # event item / tool
@@ -136,8 +136,14 @@ def main():
                 if english(where):
                     add(src, ('mat', num(q.get(k + '_reward_id'))), 'quest', where, f'{what} ×{n:,}' if n else what)
     for mid, places in drop_q.items():
-        for place, n in sorted(places.items(), key=lambda p: -p[1]):
-            add(src, ('mat', mid), 'drop', place, f'Drops in {n} quest{"s" if n > 1 else ""}')
+        for place, qs in sorted(places.items(), key=lambda p: -len(p[1])):
+            # which quests: their names (up to 4, then "+N more"); a quest named like its event is just the count
+            names = [x for x in dict.fromkeys(qs) if x and english(x) and x != place]
+            n = len(qs)
+            det = f'Drops in {n} quest{"s" if n > 1 else ""}'
+            if names:
+                det += ': ' + ', '.join(names[:4]) + (f' +{len(names) - 4} more' if len(names) > 4 else '')
+            add(src, ('mat', mid), 'drop', place, det)
     for s in load('event_shop_master'):
         cur = ev_items.get(s['need_item_id'], '')
         where = ev_name.get(s['event_id']) or (f'{cur} exchange' if cur else 'Event shop')
