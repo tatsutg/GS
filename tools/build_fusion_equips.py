@@ -8,6 +8,12 @@ Design id = picture id: <type 1-5><rarity 1-6><number 3 digits>000 (11001000 = P
 Skill = skill_master 400000000 + design id; its effects = skill_effect_master rows of that skill.
 Pictures: item/craft/thumbnail/item_thumbnail_<id>.png (Japan folder in the repo; same art on Global).
 
+Special designs (type digit 6-10 = Physical..Support, ★5/★6): made only when a boss Unique Mystika (type 6 in
+ci_unique_material_master: value1 type, value2 chance, value3 design id) is in the fusion and a ★5/★6 comes out.
+Their name comes from that Mystika's text ("Necro Ripper"); the skill is the 5xxxxxxxx skill of that name.
+
+Also out: brands (8, rolled; a Glyph raises one), Unique Mystika (with pictures), Mystika type weights
+(each Mystika adds attack/magic/defense/recovery/buff values to a base weight of 30 per type), Talent EXP table.
 Also out: Mystika grades (ci_generic_material_master: which ★ each grade crafts), the Talent level each grade
 needs (ci_craft_cond_master) and total stat points per ★ (ci_rarity_status_val_master).
 
@@ -45,6 +51,25 @@ def text(s):
     return re.sub(r'\{\d\}', '?', s).strip()
 
 
+def matpic(kind, i):
+    for reg in (REGION, 'Japan', 'Global'):
+        rel = f'{reg}/material/{kind}_{i}.png'
+        if os.path.exists(os.path.join(GS, 'dlc', rel)):
+            return rel
+    return ''
+
+
+def detail(i):
+    for reg in (REGION, 'Japan', 'Global'):
+        rel = f'{reg}/item/craft/detail/item_detail_{i}.png'
+        if os.path.exists(os.path.join(GS, 'dlc', rel)):
+            return rel
+    return ''
+
+
+BRAND_EN = {1: 'Astral', 2: 'Energy', 3: 'Buster', 4: 'Dominion', 5: 'Chronos', 6: 'Thanatos', 7: 'Sense', 8: 'Vital'}
+
+
 def main():
     skills = {s['id']: s for s in load('skill_master')}
     fx = {}
@@ -61,22 +86,53 @@ def main():
             continue
         s = skills[sid]
         effects = [text(e['name']) for e in sorted(fx.get(sid, []), key=lambda e: e['id']) if e.get('name')]
-        rec = {'id': i, 'n': s['name'], 't': t, 'r': r, 'img': img, 'fx': [x for x in effects if x]}
+        rec = {'id': i, 'n': s['name'], 't': t, 'r': r, 'img': img, 'det': detail(i), 'fx': [x for x in effects if x]}
         if not rec['fx'] and s.get('summary'):
             rec['fx'] = [text(x) for x in str(s['summary']).split('\n') if text(x)]
         if s.get('break_value'):
             rec['brk'] = s['break_value']
         out.append(rec)
+    # special designs: from the boss Unique Mystika that make them
+    uniq = load('ci_unique_material_master')
+    by_name = {}
+    for sid, sk in skills.items():
+        if 500000000 < sid < 600000000 and sid % 1000 == 0:
+            by_name.setdefault(sk['name'], sid)
+    for u in uniq:
+        if u['type'] != 6:
+            continue
+        i = u['value3']
+        t, r = i // 10000000 - 5, i // 1000000 % 10
+        m = re.search(r'[「"“]([^」"”]+)[」"”]', u['description'] or '')
+        sid = m and by_name.get(m.group(1))
+        img = pic(i)
+        if not (sid and img and t in TYPES):
+            continue
+        sk = skills[sid]
+        effects = [text(e['name']) for e in sorted(fx.get(sid, []), key=lambda e: e['id']) if e.get('name')]
+        rec = {'id': i, 'n': sk['name'], 't': t, 'r': r, 'img': img, 'det': detail(i), 'fx': [x for x in effects if x],
+               'sp': [u['id'], u['name'], matpic('unique', u['id']), u['value2']]}
+        if sk.get('break_value'):
+            rec['brk'] = sk['break_value']
+        out.append(rec)
     need = {c['material_rarity']: c['need_level'] for c in load('ci_craft_cond_master')}
     grades = []
     for m in load('ci_generic_material_master'):
         rng = re.search(r'★(\d)-(\d)', m['description'] or '')
-        grades.append({'id': m['id'], 'n': m['name'], 'g': m['material_rarity'], 'kind': m['type'],
+        grades.append({'id': m['id'], 'n': m['name'], 'g': m['material_rarity'], 'kind': m['type'], 'img': matpic('generic', m['id']),
+                       'w': [m['attack_value'], m['magic_value'], m['defense_value'], m['recovery_value'], m['buff_value']],
                        'lo': int(rng.group(1)) if rng else 0, 'hi': int(rng.group(2)) if rng else 0,
                        'lv': need.get(m['material_rarity'], 0),
                        'd': re.sub(r'\s*\n\s*', ' · ', (m['description'] or '').split('\nCrafts')[0]).strip()})
     stats = {s['rarity']: s['total_status_value'] for s in load('ci_rarity_status_val_master')}
-    data = {'types': TYPES, 'equips': out, 'mystika': grades, 'stats': stats}
+    unique = [{'id': u['id'], 'k': u['type'], 'n': u['name'], 'd': u['description'], 'img': matpic('unique', u['id']),
+               'v': [u[f'value{i}'] for i in range(1, 6)]} for u in uniq]
+    brands = [{'id': b['id'], 'n': BRAND_EN.get(b['id'], b['brand_name']) if REGION == 'Global' else b['brand_name'],
+               'img': next((f'{reg}/item/craft/effect/brand/{b["brand_icon"]}' for reg in (REGION, 'Japan', 'Global')
+                            if os.path.exists(os.path.join(GS, 'dlc', reg, 'item', 'craft', 'effect', 'brand', b['brand_icon']))), '')}
+              for b in load('ci_brand_master')]
+    base = {t['type']: t['initial_weight'] for t in load('ci_type_init_master')}
+    data = {'types': TYPES, 'equips': out, 'mystika': grades, 'unique': unique, 'brands': brands, 'base': base, 'stats': stats}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{len(out)} fusion equips, {len(grades)} Mystika -> {OUT}')
