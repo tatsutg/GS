@@ -148,7 +148,7 @@ def main():
             # (pattern 1 = one skill, pattern 2 = two; slot 1 is the same in both). Each [icon, text].
             pats = a.get('add_skill_pattern_list') or []
             big = max(pats, key=lambda p: len(p['group_list'])) if pats else {'group_list': []}
-            slots = {g['group_no']: [[f"Japan/item/craft/randomskill/{e['tumbnail_name']}.png", text(e['name'])]
+            slots = {g['group_no']: [[f"{REGION}/item/craft/randomskill/{e['tumbnail_name']}.png", text(e['name'])]
                                      for e in g['skill_effect_list']] for g in big['group_list']}
             if slots:
                 rec['add'] = [slots[k] for k in sorted(slots)]
