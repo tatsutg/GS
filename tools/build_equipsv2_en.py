@@ -295,10 +295,42 @@ def main():
     for o in equips.values():
         if o.get('_src') == 'tl' and o.get('n') and dq(o['n']) != o['n']:
             renamed[o['n']] = o['n'] = dq(o['n'])
+    # EV (crafted) equips: JP 極『X』 -> the base equip's English name + " EV", only its "quoted" part when it
+    # has one (GL: 極『幻静白儀』 = Silent Ritual EV, 極『カボシェルムのぬいぐるみ』 = Jack-O-Sherum Plushie EV;
+    # all 31 GL EV equips follow this). The base is the JP equip named X or "...『X』".
+    jname = {}
+    for e in J['equips']:
+        jname.setdefault(e['n'], e['b'])
+        m = re.search(r'『(.+)』$', e['n'] or '')
+        if m and not e['n'].startswith('極'):
+            jname.setdefault(m.group(1), e['b'])
+    n_ev, ev_names = 0, {}
+    for e in J['equips']:
+        m = re.fullmatch(r'極『(.+)』', e['n'] or '')
+        o = equips.get(str(e['b']))
+        if not m or (o and o.get('_src') == 'gl'):
+            continue
+        base = jname.get(m.group(1))
+        bn = (equips.get(str(base)) or {}).get('n') if base is not None else None
+        if not bn or JPCHR.search(bn):
+            continue
+        q = re.search(r'"(.+)"', bn)
+        new = (q.group(1) if q else bn) + ' EV'
+        if o is None:
+            o = equips[str(e['b'])] = {'_src': 'tl'}
+        if o.get('n') and o['n'] != new:
+            renamed[o['n']] = new
+        o['n'] = new
+        ev_names[e['n']] = new
+        n_ev += 1
+    for sid, js in JSKILLS.items():   # an EV equip's skill carries the equip's name
+        if js[0] in ev_names:
+            out_skills.setdefault(sid, {})['0'] = ev_names[js[0]]
     for sk in out_skills.values():
         if sk.get('0') in renamed:
             sk['0'] = renamed[sk['0']]
     stats['names_dq'] = len(renamed)
+    stats['names_ev'] = n_ev
 
     data = {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'),
             'equips': equips, 'skills': out_skills, 'tagNames': out_tags, 'mats': out_mats,
