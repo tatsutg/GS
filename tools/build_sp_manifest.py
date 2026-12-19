@@ -69,7 +69,9 @@ def main():
         a = atlas.get(key)
         if a:
             stem = a[:-len('.atlas')]
-            if os.path.exists(os.path.join(UNIT, 'sp_detail_animation', stem + '.json')):
+            js = os.path.join(UNIT, 'sp_detail_animation', stem + '.json')
+            # only a real SP detail animation (it has animation_ef_on); 369_1 ships a battle sprite skeleton
+            if os.path.exists(js) and '"animation_ef_on"' in open(js, encoding='utf8', errors='ignore').read():
                 pages = [p for p in atlas_pages(os.path.join(UNIT, 'sp_detail_animation', a))
                          if os.path.exists(os.path.join(UNIT, 'sp_detail_animation', p))]
                 row['a'] = [a, stem + '.json', pages]
