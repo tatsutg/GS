@@ -5,7 +5,7 @@ The site's Items > Crests tab shows the crest campaign running on the selected s
 countdown. event_master.json is 0.7 MB (GL) / 2.9 MB (JP), too big to load for one line, so this
 keeps only the events whose param.quest_id_list has Crest Palace quests (dungeons 4000000-4099999).
 
-    {"built": "...", "Global": [{"id", "type", "n", "rate", "s", "e"}, ...], "Japan": [...]}
+    {"built": "...", "Global": [{"id", "type", "n", "rate", "s", "e", "q": [quest ids]}, ...], "Japan": [...]}
 
 s / e keep the DB's offset ("2026-11-12 00:00:00+09:00"), so the site's new Date() is exact.
 Only campaigns that end within the last 30 days or later are kept (current + upcoming + just ended).
@@ -54,6 +54,8 @@ def campaigns(region, since):
         row = {'id': e['id'], 'type': e.get('type'), 'n': e.get('name') or '', 's': e.get('start_at'), 'e': e.get('end_at')}
         if 'rate' in p:
             row['rate'] = p['rate']
+        # the Crest Palace quests it covers (Quests tab marks their energy as cut)
+        row['q'] = sorted({int(q) for q in qs if (str(q).isdigit() or isinstance(q, int)) and _palace(q)})
         out.append(row)
     out.sort(key=lambda r: r['s'] or '')
     return out
