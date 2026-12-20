@@ -20,6 +20,7 @@ Runs in .github/workflows/build-unitsv2.yml. Manual run from the repo root:
     python tools/build_sp_manifest.py
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -62,9 +63,17 @@ def main():
     atlas = files('sp_detail_animation', r'unit_sp_detail_animation_(\d+)_(\d+)\.atlas')
     info = {(r['base_unit_id'], r['sp_number']): r for r in load('unit_sp_image_master')}
 
+    # base 65 ships a byte copy of Sublime Supernova Liza's art (364_1) with no DB row: not its own SP art
+    def digest(sub, f):
+        with open(os.path.join(UNIT, sub, f), 'rb') as fh:
+            return hashlib.md5(fh.read()).hexdigest()
+    owned = {digest('sp_detail', detail[k]) for k in detail if k in info}
+
     sp = {}
     for key in sorted(set(detail) | set(icon)):
         base, n = key
+        if key not in info and key in detail and digest('sp_detail', detail[key]) in owned:
+            continue
         row = {'d': detail.get(key, ''), 'i': icon.get(key, '')}
         a = atlas.get(key)
         if a:
