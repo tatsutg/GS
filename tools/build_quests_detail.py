@@ -51,6 +51,9 @@ NAME_FIX = {
     ('Global', 2014600): 'Knights of Blood Act 4: "Bloody Battle of the Capital" -Part 1-',
 }
 WEEKDAY = {8001: 'Monday', 8002: 'Tuesday', 8003: 'Wednesday', 8004: 'Thursday', 8005: 'Friday', 8006: 'Saturday', 8007: 'Sunday'}
+# Material Quests open by weekday (dungeon_type), from material_master.drop_information, e.g. Fire Ore:
+# "Materials Hidden In The Firelight (Tuesday Material Quests)" (1002), "Mysterious Materials (Saturday, Sunday Material Quests)" (1006)
+MAT_DAYS = {1001: ['Monday'], 1002: ['Tuesday'], 1003: ['Wednesday'], 1004: ['Thursday'], 1005: ['Friday'], 1006: ['Saturday', 'Sunday']}
 CAT = {0: 'Story', 2: 'Events', 6: 'Side Stories', 8: 'Summoners Road', 2002: 'Exploring', 7: 'Crest Palace', 4001: 'Material Quests'}
 # reward / drop "type" codes used by quest_master and display_item_list
 # (types 1-14 follow the game's own list commonstring TXT_NAME_* ids 50001-50014; 15 = Unit LB Stone, 16 = Equip LB
@@ -540,6 +543,10 @@ def main():
                'q': qs}
         if t in WEEKDAY:
             row['day'] = WEEKDAY[t]
+        if t in MAT_DAYS:
+            row['days'] = MAT_DAYS[t]
+        elif t == 4001 and not qs:
+            continue   # empty Material Quests folders (ids 11, 12): no quests, no banner
         # Story chapters: group the Story tab by its world-map chapter (map_id -> chapter no + name, dungeon_no = order)
         if cat == 'Story':
             mid = num(d.get('map_id'))
