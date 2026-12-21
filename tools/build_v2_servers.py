@@ -11,6 +11,7 @@ Run after build_unitsv2_detail.py / build_equipsv2_detail.py (both call it at th
 """
 import json
 import os
+import re
 
 GS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(GS, 'dlc', 'v2_servers.json')
@@ -24,10 +25,18 @@ def _load(region, name):
         return json.load(f)
 
 
+JA = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+
+
 def _bases(kind, region):
     if kind == 'units':
         d = _load(region, 'unitsv2_detail.json')
-        return None if d is None else {int(k) for k in d}
+        if d is None:
+            return None
+        # Global's DB ships some units before release, still with their Japanese name: not out on Global yet
+        # (105... ids are story NPCs, never released: left as they are)
+        return {int(k) for k, u in d.items()
+                if region != 'Global' or '_105' in str(u.get('Unit ID', '')) or not JA.search(str(u.get('Name', '')))}
     d = _load(region, 'equipsv2_detail.json')
     return None if d is None else {int(e['b']) for e in d.get('equips', [])}
 
