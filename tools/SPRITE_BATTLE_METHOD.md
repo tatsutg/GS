@@ -107,6 +107,42 @@ Files in `dlc/Japan/unit/battle_cutin/`. The form is the 6th digit of the unit i
 
 Site: `unitsprite.js` `cutArt` (CUT_FORM) and `battlesim.js` `artOf`.
 
+### Cut-in colours (decompiled 2026-12-23, `libcocos2dcpp.so` arm64, Global 4.1.2)
+
+Images: `link_burst_effect_line_<n>.png`, `link_burst_effect_lightning_<n>.png`. 1 Fire red, 2 Water blue, 3 Earth green,
+4 Light gold, 5 Dark purple. 6 (orange) and 7 (teal) exist; what uses them was not found.
+
+**Super Arts** (`FUN_00f43bcc`, `FUN_0106bdcc`, scene `SuperArtsCutin`): two numbers on the unit choose the images.
+
+| Unit field | Scene nodes | Lua argument |
+|---|---|---|
+| `+0x1498` | `sa_cutin_bottom_border1` (line), `sa_cutin_bottom_border2` (lightning) | 1st |
+| `+0x149c` | `sa_cutin_top_border1`, `sa_cutin_top_border2` | 2nd |
+
+- The constructor (`FUN_018d18f4`) sets both to 1. Unit setup (`0x18d90cc`) then sets both to the unit's element
+  (`+0x408`), or to the value of buff type 0x7b (123) when the unit has that buff.
+- Battle Lua can override: `unit:setSuperArtsCutInBorder(bottom, top)` (binding `0x199b110`).
+- Units with two colours: War Hero Fen `103617312` (3, 5), Kingsoul Orvell `104067412` (element = 4, 1).
+- Canaria `103717212` starts at 2 and moves 2, 3, 1 as her Super Arts changes her element.
+- Every other script that calls it passes the unit's own element, the same as the default.
+- The background `UI_cutin_bg1_00000` is not swapped by these two functions.
+
+**Cross Arts** (`FUN_00f5d9ec`): each side uses its own unit's element (`FUN_018d9b18`: buff 0x7b, else `+0x408`).
+`base_unit_1/2_cutin_direction` in `link_skill_master` decide which unit is on which side.
+
+**Protagonist mode** (`ProtagonistModeCutIn`, code near `0x106a4e0`): one number (component `+0x458`, at least 1) picks the
+line, lightning and `Battle/resource/bg_%02d.png`, with number 1 / `bg_01` as fallback. Where that number comes from was not traced.
+
+**Albion Blaze** (Guild Master Rayas `104247412`, move `skill5_AB`): own scene `Battle/AlbionBlaze/AlbionBlazeCutin.csb`, list
+`AlbionBlazeCutin` (305..389), images in `Battle/resource/al_blaze.plist`, art `battle_cutin_ab_104247412.png` in `ab_cutin_unit`.
+Exported as `ab` by `tools/build_cutins.py`. The scene's own keys match the user's recording (2026-12-22); nothing is added in code.
+
+**Arts / True Arts / Phantom Bullet**: no colour swap found. The only code that formats these image names is listed above,
+so they keep the images in their scene files.
+
+Site: `saBorder` in WEB-DEV `js/battle-cutin.js` (element = 7th digit of the unit id, checked on all 142 Global and 167 Japan
+units with a Super Arts). Not simulated: Canaria's colour change during a fight, buff 0x7b.
+
 ## 2d. Library moves (`<move>-library`): what the in-game unit preview plays
 
 166 JP unit skeletons have `<move>-library` (or `<move>library`) animations. Counts: skill3 67, skill2 58, skill1 53,

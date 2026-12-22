@@ -9,6 +9,7 @@ Reads the game's own cut-in scenes from a JP dlc dump and writes
   link  Battle.csb  cutin_node3 + name bar,             animation list "cutin_link" (390..466)  Cross Arts
   sa    Battle/SuperArts/SuperArtsCutin.csb,            animation list "SuperArtsCutin" (305..389)
   pb    Battle/PhantomBullet/PhantomBulletCutin.csb,    animation list "PhantomBulletCutin" (305..389)  Phantom Bullet
+  ab    Battle/AlbionBlaze/AlbionBlazeCutin.csb,        animation list "AlbionBlazeCutin" (305..389)  Rayas's Albion Blaze
   pb_roy / pb_roy2  SuperPhantomBulletCutin(_2).csb, same list   Holy Knight Roy's own (SP art 1 / 2)
 
 The unit's art goes into these nodes (the game adds it in code): arts cutin_layout (battle_cutin_<id>),
@@ -282,12 +283,14 @@ def image(res):
     # ph_bullet.plist has its own bg_04.png (dark red) next to Battle/resource/bg_04.png (Cross Arts Light streaks)
     if os.path.basename(res.get('plist') or '').startswith('ph_bullet'):
         name = 'ph_' + name
+    elif os.path.basename(res.get('plist') or '') == 'al_blaze.plist':   # its bg_05.png is not Battle/resource/bg_05.png either
+        name = 'ab_' + name
     dst = os.path.join(IMG, name)
     if os.path.exists(dst):
         return name
     if res.get('plist'):
         pl = os.path.join(COCO, res['plist'])
-        frame = name[3:] if name.startswith('ph_') and name[3:] in sheet_frames(pl)[0] else name
+        frame = name[3:] if name.startswith(('ph_', 'ab_')) and name[3:] in sheet_frames(pl)[0] else name
         if os.path.exists(pl) and frame in sheet_frames(pl)[0]:
             cut_frame(pl, frame, dst)
             return name
@@ -394,6 +397,13 @@ def main():
         attach(tree, lines, lo, hi)
         resolve(tree, particles)
         out['cutins'][key] = {'start': lo, 'end': hi, 'root': tree}
+
+    # Albion Blaze (Guild Master Rayas 104247412): battle_cutin_ab_<id> in ab_cutin_unit, hung like the Super Arts one
+    tree, lines, lists = load(os.path.join(COCO, 'Battle', 'AlbionBlaze', 'AlbionBlazeCutin.csb'))
+    lo, hi = lists['AlbionBlazeCutin']
+    attach(tree, lines, lo, hi)
+    resolve(tree, particles)
+    out['cutins']['ab'] = {'start': lo, 'end': hi, 'root': tree}
 
     with open(os.path.join(OUT, 'cutins.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, separators=(',', ':'))
