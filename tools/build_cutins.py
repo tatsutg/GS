@@ -10,6 +10,7 @@ Reads the game's own cut-in scenes from a JP dlc dump and writes
   sa    Battle/SuperArts/SuperArtsCutin.csb,            animation list "SuperArtsCutin" (305..389)
   pb    Battle/PhantomBullet/PhantomBulletCutin.csb,    animation list "PhantomBulletCutin" (305..389)  Phantom Bullet
   ab    Battle/AlbionBlaze/AlbionBlazeCutin.csb,        animation list "AlbionBlazeCutin" (305..389)  Rayas's Albion Blaze
+  pm    Battle/ProtagonistMode/ProtagonistModeCutIn.csb, animation list "PhantomBulletCutin" (305..389)  Protagonist Mode
   pb_roy / pb_roy2  SuperPhantomBulletCutin(_2).csb, same list   Holy Knight Roy's own (SP art 1 / 2)
 
 The unit's art goes into these nodes (the game adds it in code): arts cutin_layout (battle_cutin_<id>),
@@ -404,6 +405,13 @@ def main():
     attach(tree, lines, lo, hi)
     resolve(tree, particles)
     out['cutins']['ab'] = {'start': lo, 'end': hi, 'root': tree}
+
+    # Protagonist Mode: battle_cutin_hero_<id> in pb_cutin_unit (the scene is a copy of the Phantom Bullet one)
+    tree, lines, lists = load(os.path.join(COCO, 'Battle', 'ProtagonistMode', 'ProtagonistModeCutIn.csb'))
+    lo, hi = lists['PhantomBulletCutin']
+    attach(tree, lines, lo, hi)
+    resolve(tree, particles)
+    out['cutins']['pm'] = {'start': lo, 'end': hi, 'root': tree}
 
     with open(os.path.join(OUT, 'cutins.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, separators=(',', ':'))

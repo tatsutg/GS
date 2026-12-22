@@ -137,6 +137,14 @@ line, lightning and `Battle/resource/bg_%02d.png`, with number 1 / `bg_01` as fa
 `AlbionBlazeCutin` (305..389), images in `Battle/resource/al_blaze.plist`, art `battle_cutin_ab_104247412.png` in `ab_cutin_unit`.
 Exported as `ab` by `tools/build_cutins.py`. The scene's own keys match the user's recording (2026-12-22); nothing is added in code.
 
+**Protagonist Mode** (9 Ascension units, `unit_master.protagonist_type`): scene `Battle/ProtagonistMode/ProtagonistModeCutIn.csb`, list
+`PhantomBulletCutin` (305..389), art `battle_cutin_hero_<id>.png` in `pb_cutin_unit`, exported as `pm`. Voice `fullarts_cutin_hero`.
+Type 1 / 4 / 5 / 6 / 7 = the same-numbered `bg_0N`, `link_burst_effect_line_N`, `_lightning_N`; the front panel `pb_cutin_fg` takes
+`protagonist_type_master.color_code`, the back one stays white. The art comes in black and has its colours by frame ~329. Checked on the
+user's recording (2026-12-22, Imperial Form Illya `108477412`, type 4); types 1, 5, 6, 7 follow the sheet colours, no recording yet.
+NEEDS CONFIRMATION: the cut-in sound (no cue is named for it; the site uses the Phantom Bullet one).
+Not exported: ProtagonistArtsCutin, ProtagonistTrueArtsCutin, ProtagonistSuperArtsCutin.
+
 **Arts / True Arts / Phantom Bullet**: no colour swap found. The only code that formats these image names is listed above,
 so they keep the images in their scene files.
 
