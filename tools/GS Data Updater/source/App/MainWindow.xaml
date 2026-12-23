@@ -293,16 +293,21 @@
                         ToolTip="Translate what is still Japanese with LM Studio on this PC" />
                 <RadioButton x:Name="ShowUnits" GroupName="Kind" Content="Units" IsChecked="True" Click="PreviewFilter" VerticalAlignment="Center" MinWidth="0" Margin="4,0,14,0" />
                 <RadioButton x:Name="ShowEquips" GroupName="Kind" Content="Equips" Click="PreviewFilter" VerticalAlignment="Center" MinWidth="0" Margin="0,0,18,0" />
-                <CheckBox x:Name="OnlyLeft" Content="Only with Japanese left" Click="PreviewFilter" VerticalAlignment="Center" Margin="0,0,18,0" />
-                <TextBlock Text="Find" Style="{StaticResource Soft}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <TextBox x:Name="InfoSearch" TextChanged="PreviewFilter" MaxWidth="260" MinWidth="120" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,0,14,0"
-                         ToolTip="Find by name or id" AutomationProperties.Name="Find by name or id" />
+                <CheckBox x:Name="OnlyLeft" Content="Japanese left" Click="PreviewFilter" VerticalAlignment="Center" MinWidth="0" Margin="0,0,18,0" ToolTip="Only units / equips with text that is not translated yet" />
+                <CheckBox x:Name="OnlyDraft" Content="AI translation" Click="PreviewFilter" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="0" ToolTip="Only units / equips with text the AI translated" />
               </DockPanel>
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="270" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                <ListBox x:Name="InfoList" SelectionChanged="InfoPicked" ItemTemplate="{StaticResource InfoLine}" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0" />
-                <TextBlock x:Name="InfoEmpty" Style="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,20" IsHitTestVisible="False" />
+                <Grid>
+                  <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                  <DockPanel Margin="4,0,0,8">
+                    <TextBlock Text="Find" Style="{StaticResource Soft}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="InfoSearch" TextChanged="PreviewFilter" ToolTip="Find by name or id" AutomationProperties.Name="Find by name or id" />
+                  </DockPanel>
+                    <ListBox x:Name="InfoList" Grid.Row="1" SelectionChanged="InfoPicked" ItemTemplate="{StaticResource InfoLine}" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0" />
+                    <TextBlock x:Name="InfoEmpty" Grid.Row="1" Style="{StaticResource Soft}" HorizontalAlignment="Center" Margin="0,20" IsHitTestVisible="False" />
+                </Grid>
                 <ScrollViewer x:Name="InfoPanel" Grid.Column="1" Margin="12,0,0,0" VerticalScrollBarVisibility="Auto" Focusable="False" DataContext="{Binding SelectedItem, ElementName=InfoList}">
                   <StackPanel Margin="0,0,12,0">
                     <Image Source="{Binding Art, IsAsync=True}" MaxHeight="220" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality" />

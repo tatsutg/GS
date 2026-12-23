@@ -35,7 +35,8 @@ public class InfoItem
     IEnumerable<InfoText> Texts => Forms.SelectMany(f => f.Cards).SelectMany(c => new[] { c.Title, c.Text }).Append(Name);
     public IEnumerable<string> LeftLines => Texts.Where(t => t.Left).Select(t => t.Japanese);
     public bool HasLeft => LeftLines.Any();
-    public bool HasDraft => !HasLeft && Texts.Any(t => t.Draft);
+    public bool AnyDraft => Texts.Any(t => t.Draft);
+    public bool HasDraft => !HasLeft && AnyDraft;
     public string State => LeftLines.Distinct().Count() is > 0 and var n ? $"{n} Japanese" : HasDraft ? "AI translation" : "\u2713";
     public BitmapSource? Thumb => Picture(ThumbPath, 96);
     public BitmapSource? Art => Picture(ArtPath, 0);

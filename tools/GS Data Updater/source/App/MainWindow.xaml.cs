@@ -332,14 +332,14 @@ public partial class MainWindow : Window
         int? open = (InfoList.SelectedItem as InfoItem)?.Id;
         string q = InfoSearch.Text.Trim();
         var all = ShowUnits.IsChecked == true ? preview?.Units : preview?.Equips;
-        var shown = (all ?? []).Where(i => (OnlyLeft.IsChecked != true || i.HasLeft) && (q == "" || i.Id.ToString() == q
+        var shown = (all ?? []).Where(i => (OnlyLeft.IsChecked != true && OnlyDraft.IsChecked != true || OnlyLeft.IsChecked == true && i.HasLeft || OnlyDraft.IsChecked == true && i.AnyDraft) && (q == "" || i.Id.ToString() == q
             || i.Name.English.Contains(q, StringComparison.OrdinalIgnoreCase) || i.Name.Japanese.Contains(q, StringComparison.OrdinalIgnoreCase))).ToList();
         InfoList.ItemsSource = shown;
         InfoList.SelectedItem = shown.Find(i => i.Id == open) ?? shown.FirstOrDefault();
         int lines = preview == null ? 0 : preview.Units.Concat(preview.Equips).SelectMany(i => i.LeftLines).Distinct().Count();
         TranslateButton.Content = lines > 0 ? $"Translate {lines:N0} line{(lines == 1 ? "" : "s")}" : "All in English";
         TranslateButton.Tag = lines;
-        InfoEmpty.Text = preview == null ? "Loading..." : shown.Count > 0 ? "" : OnlyLeft.IsChecked == true && q == "" ? "Nothing left in Japanese." : "Nothing found.";
+        InfoEmpty.Text = preview == null ? "Loading..." : shown.Count > 0 ? "" : OnlyLeft.IsChecked == true && OnlyDraft.IsChecked != true && q == "" ? "Nothing left in Japanese." : "Nothing found.";
         ShowState();
     }
 
