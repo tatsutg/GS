@@ -136,6 +136,7 @@ function class:start(event)
     event.unit:getSkeleton():setScale(1.2);
 
     self.saveBP = 0
+    self.hpTriggerFlg = false
     return 1
 end
 
@@ -145,6 +146,14 @@ end
 function class:update(event)
     event.unit:setReduceHitStop(100,1)---ヒットストップ無効or時止め無効
     self:HPTriggersCheck(event.unit)
+
+    ---HP奥義が終わったら無敵を解除（次の通常攻撃まで待たない）
+    if event.unit:getUnitState() ~= kUnitState_skill and self.hpTriggerFlg then
+        self.hpTriggerFlg = false
+        self.gameUnit:setInvincibleTime(0)
+    elseif event.unit:getUnitState() == kUnitState_skill and self.hpTriggerFlg then
+        self.gameUnit:setInvincibleTime(5)
+    end
     return 1
 end
 
@@ -215,6 +224,7 @@ function class:takeSkill(event)
     end
 
     if event.index == 3 then
+        self.hpTriggerFlg = true
         event.unit:setNextAnimationName("skill2")
         event.unit:setNextAnimationEffectName("2-skill2") ---EFのアニメーション名に気をつける
     end

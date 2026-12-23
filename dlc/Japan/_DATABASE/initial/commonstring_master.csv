@@ -2630,7 +2630,7 @@ AI設定はAUTO時の設定を
 104228,TXT_ITEM_UNIT_LIMIT_BREAK_02,真域解放石,,,
 104229,TXT_DUNGEON_SCHEDULE_FITER_NAME_8,サマナーズロード,,,
 104230,TXT_DAILY_MISSION_TITLE_BEGINNER,初心者ミッション,,,
-104231,TXT_DAILY_MISSION_TITLE_COLLABORATION,ガチアクタコラボ限定ミッション,,,
+104231,TXT_DAILY_MISSION_TITLE_COLLABORATION,Fate/strange Fakeコラボ限定ミッション,,,
 104232,TXT_AUTO_PROGRESSION_CANCEL_CONFIRM,「OK」で自動進行を終了します,,,
 104233,TXT_AUTO_PROGRESSION_RESTART_REST_TIME,あと{}秒で自動進行します。,,,
 104234,TXT_AUTO_REPEAT_STOP_BUTTON,周回終了,,,
@@ -3757,7 +3757,7 @@ default AI Routine?",,
 200656,TXT_WOLFRIED_ONYX_EFFECT_DESC,オニキス出現中、レーダー使用不可,,,
 200657,TXT_WALLPAPER_HOME_ART_CONFIRM,"メモリアルアートはホームの表示設定が
 「アート」のときに表示されます
-ホ ームの表示設定を「アート」にしますか？",,,
+ホームの表示設定を「アート」にしますか？",,,
 200658,TXT_WALLPAPER_DECIDE,交換する,,,
 200659,TXT_WALLPAPER_LIST_EMPTY_SHOP,販売中のメモリアルアートはありません,,,
 200660,TXT_SUMMON_TITLE_WALLPAPER,メモリアルアート召喚 ,,,
@@ -3894,7 +3894,7 @@ Googleアカウントとの連携を解除しますか？",,,
 200767,TXT_ECHOES_SUPPORTER_RENT_COUNT,貸出：{0}回,,,
 200769,TXT_ECHOES_CAUTION_QUEST_KEY_SHORTAGE,"エコーの鍵が足りないため出撃できません
 鍵は毎日AM4:00に回復します
-クリア済みの層は鍵なしで挑戦できます",,,
+<Font Color=""#00FF00"">※クリア済みの層は鍵なしで挑戦できます</Font>",,,
 200770,TXT_ECHOES_QUEST_CAUTION_POPUP_TITLE,エコークエスト挑戦,,,
 200771,TXT_ECHOES_QUEST_CAUTION_POPUP_MSG_1,クエストクリア時に1つ消費します,,,
 200772,TXT_ECHOES_QUEST_CAUTION_POPUP_MSG_2,バトルリタイア・敗北時は消費しません,,,

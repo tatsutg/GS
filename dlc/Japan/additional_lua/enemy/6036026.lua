@@ -17,6 +17,7 @@ boss:add(C.Start{ C.SetAttackDelay{ 5 }, C.Say{ color = C.Color.yellow, key = "S
   C.AttachBuff{ target = C.Targeting{ side = 'player', pick = 'all' }, id = 603602612, type = 110, value = v, time = 999999, icon = 106, group = -1 }(self, e)
 end, C.Say{ side = "player", color = C.Color.yellow, key = "SUBTANK_MESSAGE1", text = "サブライフ消費：最大HP・回復量アップ" } } }, C.Say{ side = "player", color = C.Color.red, key = "START_MESSAGE3", text = "継続ダメージ増加" }, function(self, e)
   self._stDotN = 1
+  self._lowHpUp = nil
   self._stDotT = 0
   self._stChain = false
   self._stTrigSP = nil
@@ -63,19 +64,7 @@ boss:add(C.Orbs{ positions = { { -200, 360 }, { 200, 360 }, { 0, 410 } }, initia
 
 -- 出典: 精霊族キラーも炎属性キラーも持たない相手からのダメージ ×0.5（2026-12-14。25〜49 層のユニークでないボスの共通）
 boss:add(C.Defense{
-  { mult = 0.5, negate = true, when = function(self, e)
-  local a = e.enemy
-  if a == nil then return true end
-  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
-  local tc = a:getTeamUnitCondition()
-  if tc:findConditionWithType(74) ~= nil then return true end
-  local n = tc:getAllConditionsSize()
-  for i = 0, n - 1 do
-    local c = tc:getAllConditionsAt(i)
-    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 1 then return true end
-  end
-  return false
-end },
+  { mult = 0.5, negate = true, attackerAbility = { 40007300, 40007400, 40007500, 40007600, 40007700, 40007800, 40007900, 40008000, 40008100, 40008200, 40014300, 40014400, 40014500, 40014600, 40014700, 40014800, 40014900, 40015000, 40015100, 40015200, 40209000, 40210100, 40212700, 40302100, 40332300, 40332400, 40332500, 40332600, 40332700, 40332800, 40332900, 40333000, 40333100, 40333200 } },
 })
 
 -- 出典: 小技: 天からレーザー → 玉からレーザー → プレス → 地ならし のくり返し（仕様書の行動パターン）
@@ -88,7 +77,17 @@ boss:add(C.Smash{ sets = { { 5 } }, onUse = { [5] = { C.LightOrbs{ 1 }, C.Say{ c
 boss:add(C.Phases{
   { at = 75, deferWhileSkill = true, actions = { C.Invincible{ 9999 }, function(self, e) self._trigInvArm = true end, C.AddBarrier{ id = 603602690, hpRate = 0.25, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP75_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._stDotN = (self._stDotN or 1) + 1; self._stTrigSave = self.unit:getBurstPoint(); if self._stDotKeep ~= nil then self._stDotKeep(self) end end, C.Say{ side = "player", color = C.Color.red, key = "HP75_MESSAGE1", text = "継続ダメージ増加" }, C.UseSkill{ index = 5, keepGauge = false, onUse = { function(self, e) self._stTrigSP = self._stTrigSave; self._stTrigSave = nil end }, cutin = C.Cutin.TrueArts } }, stop = true, deferWhileBreak = true },
   { at = 50, deferWhileSkill = true, actions = { C.Invincible{ 9999 }, function(self, e) self._trigInvArm = true end, C.AddBarrier{ id = 603602690, hpRate = 0.3, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP50_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._stDotN = (self._stDotN or 1) + 1; self._stTrigSave = self.unit:getBurstPoint(); if self._stDotKeep ~= nil then self._stDotKeep(self) end end, C.Say{ side = "player", color = C.Color.red, key = "HP50_MESSAGE1", text = "継続ダメージ増加" }, C.UseSkill{ index = 5, keepGauge = false, onUse = { function(self, e) self._stTrigSP = self._stTrigSave; self._stTrigSave = nil end }, cutin = C.Cutin.TrueArts } }, stop = true, deferWhileBreak = true },
-  { at = 25, deferWhileSkill = true, actions = { C.Invincible{ 9999 }, function(self, e) self._trigInvArm = true end, C.AddBarrier{ id = 603602690, hpRate = 0.35, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP25_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._stDotN = (self._stDotN or 1) + 1; self._stTrigSave = self.unit:getBurstPoint(); if self._stDotKeep ~= nil then self._stDotKeep(self) end end, C.Say{ side = "player", color = C.Color.red, key = "HP25_MESSAGE1", text = "継続ダメージ増加" }, C.UseSkill{ index = 5, keepGauge = false, onUse = { function(self, e) self._stTrigSP = self._stTrigSave; self._stTrigSave = nil end }, cutin = C.Cutin.TrueArts } }, stop = true, deferWhileBreak = true },
+  { at = 25, deferWhileSkill = true, actions = { C.Invincible{ 9999 }, function(self, e) self._trigInvArm = true end, C.AddBarrier{ id = 603602690, hpRate = 0.35, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP25_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._stDotN = (self._stDotN or 1) + 1; self._stTrigSave = self.unit:getBurstPoint(); if self._stDotKeep ~= nil then self._stDotKeep(self) end end, C.Say{ side = "player", color = C.Color.red, key = "HP25_MESSAGE1", text = "継続ダメージ増加" }, function(self, e)
+  self._lowHpUp = 0.5
+  if self._lowHpWired then return end
+  self._lowHpWired = true
+  self:addEventListener('attackDamageValue', function(d, ev)
+    local r = d._lowHpUp
+    if r == nil or ev.enemy == nil or ev.value == nil or ev.value <= 0 then return end
+    local mx = ev.enemy:getCalcHPMAX()
+    if mx ~= nil and mx > 0 and ev.enemy:getHP() <= mx * 0.5 then ev.value = ev.value * (1 + r) end
+  end)
+end, C.Say{ color = C.Color.yellow, key = "HP25_MESSAGE2", text = "HP50%以下のユニットへの与ダメージアップ" }, C.UseSkill{ index = 5, keepGauge = false, onUse = { function(self, e) self._stTrigSP = self._stTrigSave; self._stTrigSave = nil end }, cutin = C.Cutin.TrueArts } }, stop = true, deferWhileBreak = true },
   { at = 0.1, stop = true, deferWhileSkill = true, actions = { C.Invincible{ 9999 }, function(self, e) self._trigInvArm = true end, C.AddBarrier{ id = 603602690, hpRate = 0.4, icon = 24 }, C.Say{ color = C.Color.yellow, key = "HP0_1_BARRIER", text = "ダメージ無効化バリア" }, function(self, e) self._stTrigSave = self.unit:getBurstPoint() end, C.SetHP{ rate = 0.4 }, C.Say{ color = C.Color.yellow, key = "HP0_MESSAGE1", text = "HP回復" }, C.UseSkill{ index = 5, keepGauge = false, onUse = { function(self, e) self._stTrigSP = self._stTrigSave; self._stTrigSave = nil end }, cutin = C.Cutin.TrueArts } }, deferWhileBreak = true },
 })
 

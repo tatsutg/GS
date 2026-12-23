@@ -208,10 +208,14 @@ class Memory:
             return
         # English slots must each take a JP token; an extra English number with no JP twin is a constant
         # GL spells out (快調時 = "when HP is 90% or more") and stays literal in the template
+        # "30秒間、30%UP": the same value twice, so take the one with the same unit (%, s) first
+        ja = canon(a)
+        unit = [kind(ja, m, True) for m in JP_TOK.finditer(ja)]
         used, perm, out, last = set(), [], [], 0
         for m in EN_TOK.finditer(b):
             k, v = m.lastgroup, m.group(m.lastgroup)
-            i = next((i for i, y in enumerate(na) if y == (k, v) and i not in used), None)
+            same = [i for i, y in enumerate(na) if y == (k, v) and i not in used]
+            i = next((i for i in same if unit[i] == kind(b, m, False)), same[0] if same else None)
             out.append(b[last:m.start()])
             last = m.end()
             if i is None:

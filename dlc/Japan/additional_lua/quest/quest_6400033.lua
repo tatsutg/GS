@@ -2,7 +2,7 @@
 local C = require('summoner.Choreo')
 local quest = C.createQuestClass{ label = "エコーズギミック33層", id = 6400033 }
 
--- 出典: 設計 シート1 35 行目 (2026-12-03-sheet1-r9.csv)
-quest:add(C.DamageRace{ waves = { [1] = { mode = "overkill", seconds = 90, goal = 215000000, formula = "72000000 * (1 + 0.5 * (n - 1)), 0, 100", defeatOnClear = true } } })
+-- 出典: 設計 シート1 35 行目 (2026-12-15-sheet1-r27.csv)
+quest:add(C.DamageRace{ waves = { [1] = { mode = "overkill", seconds = 90, goal = 200000000, formula = "67000000 * (1 + 0.5 * (n - 1)), 0, 100", defeatOnClear = true } } })
 
 quest:publish()

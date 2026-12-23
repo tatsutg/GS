@@ -184,15 +184,10 @@ function class:auraTimer(deltaTime,unit)
         ---シンカイガン
         unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD2].VOICE)
     end
+    self.auraTimerUnit = unit
     if self.isAura and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-        if self.AURA_INTERVAL < self.timer then
-            self.isAura = false
-            self.timer = 0
-            self:setBuffBoxList()
-            -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
-            self.aura:takeAnimation(0,"empty",true);
-            self.shinMode = false
-            self.emptyFLG = false
+        if self.AURA_INTERVAL < self.timer and self:isAuraTimerOwner(unit) then
+            self:endAuraByTimer(unit)
         else
             self.timer = self.timer + deltaTime
             if self.vanishFLG and not self.emptyFLG then
@@ -208,6 +203,42 @@ function class:auraTimer(deltaTime,unit)
             end
         end
     end
+end
+
+-- マルチでは操作端末だけが時間切れを判定し、他端末へ通知する
+function class:isAuraTimerOwner(unit)
+    if not megast.Battle:getInstance():isMultiPlay() then
+        return true
+    end
+    return unit:isMyunit()
+end
+
+function class:endAuraByTimer(unit)
+    self:endAura(unit)
+    if megast.Battle:getInstance():isMultiPlay() then
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
+    end
+end
+
+-- 時間切れによる解除
+function class:endAura(unit)
+    self.isAura = false
+    self.timer = 0
+    self:setBuffBoxList()
+    -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
+    self.aura:takeAnimation(0,"empty",true);
+    self.shinMode = false
+    self.emptyFLG = false
+end
+
+---------------------------------------------------------------------------------
+-- receive1 操作端末からの解除通知
+---------------------------------------------------------------------------------
+function class:receive1(args)
+    if self.isAura and self.auraTimerUnit ~= nil then
+        self:endAura(self.auraTimerUnit)
+    end
+    return 1
 end
 
 ---------------------------------------------------------------------------------

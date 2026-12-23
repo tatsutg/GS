@@ -71,7 +71,7 @@
 --                                          端末ごとに数がずれる。確定は update でホストが行う。
 --     countPartyElements bool  countParty = { by='element', live=false } の従来別名（編成時固定の属性数）。
 --   条件（複数指定時は when > mode > attackerBaseID > attackerRace > attackerElement > attackerMainElement >
---         attackerAttribute > attackerStatus > attackerTarget > attackerProtagonist > protagonistPresent >
+--         attackerAttribute > attackerStatus > attackerAbility > attackerTarget > attackerProtagonist > protagonistPresent >
 --         attackerLeaderElement > bossStatus の順で1つだけ評価）:
 --     when           function(self, event) -> bool   任意条件（エスケープ）
 --     mode           string|table  [[Mode]] の現在状態名（リストはいずれか一致）。
@@ -87,6 +87,11 @@
 --                                  { set = 1, attackerAttribute = { 'physical', 'magic' }, negate = true }
 --     attackerStatus number|table  攻撃側が持つ condition type（いずれか）。オービット弾は祖先で判定。
 --                                  「状態異常の敵からのダメージを軽減」の定型（escape 不要）。
+--     attackerAbility number|table  攻撃側（オービット弾は祖先）が持つアビリティの skill_master id（いずれか）。
+--                                  マスタから作ったバフ（getSkillDBID() > 0）の getID() で見る。Lua から直接付けたバフは見ない。
+--                                  「キラーを持たないユニットからのダメージ軽減」: { mult = 0.8, attackerAbility = {...}, negate = true }
+--                                  ⚠ YAML ではキラーの名前で書ける（attackerKiller: [精霊族, 水属性]。yaml_to_lua が id に展開する）。
+--                                  ⚠ 攻撃元が取れない被弾（継続ダメージなど）は negate でも不成立（＝等倍）。
 --     attackerProtagonist bool  攻撃側（オービット弾は祖先）が主人公化中（getIsProtagonistMode）。MEGA_D-9982
 --                                  「主人公化ユニットからの被ダメージアップ」: { mult = 1.5, attackerProtagonist = true }
 --     protagonistPresent bool   プレイヤー側に主人公化中のユニットがいる（Team:getProtagonistUnit。攻撃者は問わない）。MEGA_D-9982
@@ -322,6 +327,27 @@ local function conditionMatches(self, event, rule)
         end
         return false
     end
+    if rule.attackerAbility ~= nil then
+        -- 攻撃側（オービット弾は祖先）が指定のアビリティ（skill_master id）を持つか。
+        -- アビリティのバフは getID() が元の skill_master id（BattleSkill が ConditionData の DBID に入れる）。
+        local a = attackerUnit(event)
+        if a == nil then return false end
+        local ids = rule._abilitySet
+        if ids == nil then
+            ids = {}
+            local list = rule.attackerAbility
+            if type(list) == 'number' then list = { list } end
+            for i = 1, #list do ids[list[i]] = true end
+            rule._abilitySet = ids
+        end
+        local cond = a:getTeamUnitCondition()
+        local n = cond:getAllConditionsSize()
+        for i = 0, n - 1 do
+            local c = cond:getAllConditionsAt(i)
+            if c ~= nil and ids[c:getID()] and c:getSkillDBID() > 0 then return true end
+        end
+        return false
+    end
     if rule.attackerTarget ~= nil then
         -- 攻撃側（オービット弾は祖先）が HateTarget のターゲット（count で上位 N 体にしたときはその全員）か。
         -- 出典: サマナーエコーズ 22層 醒魔槍神アルヴィナの「ターゲットからの被ダメージ×0.5」。
@@ -402,6 +428,10 @@ local function ruleMatches(self, event, rule)
         if rule.superCritical ~= nil and isSuper ~= rule.superCritical then
             return false
         end
+    end
+    if rule.attackerAbility ~= nil and attackerUnit(event) == nil then
+        -- 攻撃元が取れない被弾（継続ダメージなど）は、negate でも掛けない（持っているか分からないので等倍）。
+        return false
     end
     local matched = conditionMatches(self, event, rule)
     if rule.negate then

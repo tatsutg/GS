@@ -210,16 +210,47 @@ function class:showTimer(unit,buffId)
 end
 
 function class:auraTimer(deltaTime,unit)
+    self.auraTimerUnit = unit
     if self.wingMode and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-        if self.TIMER_INTERVAL < self.time then
-            self.wingMode = false;
-            self.time = 0;
-            self:removeConditionAll(unit,self.BUFF_BOX_LIST);
-            unit:setSetupAnimationName("idle");
+        if self.TIMER_INTERVAL < self.time and self:isAuraTimerOwner(unit) then
+            self:endAuraByTimer(unit)
         else
             self.time = self.time + deltaTime;
         end
     end
+end
+
+-- マルチでは操作端末だけが時間切れを判定し、他端末へ通知する
+function class:isAuraTimerOwner(unit)
+    if not megast.Battle:getInstance():isMultiPlay() then
+        return true
+    end
+    return unit:isMyunit()
+end
+
+function class:endAuraByTimer(unit)
+    self:endAura(unit)
+    if megast.Battle:getInstance():isMultiPlay() then
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
+    end
+end
+
+-- 時間切れによる解除
+function class:endAura(unit)
+    self.wingMode = false;
+    self.time = 0;
+    self:removeConditionAll(unit,self.BUFF_BOX_LIST);
+    unit:setSetupAnimationName("idle");
+end
+
+---------------------------------------------------------------------------------
+-- receive1 操作端末からの解除通知
+---------------------------------------------------------------------------------
+function class:receive1(args)
+    if self.wingMode and self.auraTimerUnit ~= nil then
+        self:endAura(self.auraTimerUnit)
+    end
+    return 1
 end
 
 function class:addBuff(unit,buffBoxList)

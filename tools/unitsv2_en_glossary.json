@@ -43,6 +43,9 @@
   "帰宅部": "Go-Home Club"
  },
  "_va": {
+  "小野友樹": "Yuki Ono",
+  "小林ゆう": "Yu Kobayashi",
+  "関根明良": "Akira Sekine",
   "カズレーザー": "Kazlaser",
   "丸岡和佳奈": "Wakana Maruoka",
   "葉山翔太": "Shota Hayama",
@@ -559,5 +562,9 @@
  "#秒間、自身の最大HP#%ダメージ": "Deals DMG to self equal to #2% of own MAX HP for #1s",
  "#回目以降、#秒間、敵の物理耐性#%DOWN": "From the #1nd use on, reduces enemy's Physical resistance by #3% for #2s",
  "世界を識る者": "One Who Knows the World",
- "クエスト開始から#秒間、自身のスキルCT速度#%UP・奥義ゲージ#自然上昇": "For the first #1s of quest, increases own Skill CT Speed by #2% & auto-fills Arts gauge by #3"
+ "クエスト開始から#秒間、自身のスキルCT速度#%UP・奥義ゲージ#自然上昇": "For the first #1s of quest, increases own Skill CT Speed by #2% & auto-fills Arts gauge by #3",
+ "18000%の水属性魔法ダメージ。20秒間、味方全体のダメージ50%UP。さらに味方の水属性ユニットのダメージ50%UP。": "18000% Water DMG (Magic). Increases all allies' DMG by 50% & Water units get an extra 50% for 20s.",
+ "18000%の樹属性物理ダメージ。20秒間、味方の樹属性ユニットのダメージ100%UP。": "18000% Earth DMG (Physical). Increases Earth units' DMG by 100% for 20s.",
+ "20000%の炎属性魔法ダメージ。20秒間、味方全体の最大HP30%UP。さらに敵の燃焼・毒・病気耐性50%DOWN。": "20000% Fire DMG (Magic). Increases all allies' MAX HP by 30% & reduces enemy's Burn, Poison and Disease resistance by 50% for 20s.",
+ "20000%の炎属性物理ダメージ。20秒間、自身のスキルCT速度100%UP・物理攻撃装備のCT速度30%UP。": "20000% Fire DMG (Physical). Increases Skill CT speed by 100% & Physical Equip CT speed by 30% for 20s."
 }

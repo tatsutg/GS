@@ -167,29 +167,60 @@ function class:auraTimer(deltaTime,unit)
         ---マギアドライブ
         unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
     end
+    self.auraTimerUnit = unit
     if self.isAura and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-        if self.AURA_INTERVAL < self.timer then
-            ---MD1orMD2終了処理
-            self.isAura = false
-            self.timer = 0
-            self:setBuffBoxList()
-            self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
-            --unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
-            self.MD2FLG = 0
-            self.isAura2 = false
-            for id = 1036301,1036303 do
-                local condition = unit:getTeamUnitCondition():findConditionWithID(id)
-                if condition ~= nil then
-                    unit:getTeamUnitCondition():removeCondition(condition)
-                end
-            end
-            if self.aura ~= nil then
-                self.aura:takeAnimation(0,"empty",true)---オーラ消去
-            end
+        if self.AURA_INTERVAL < self.timer and self:isAuraTimerOwner(unit) then
+            self:endAuraByTimer(unit)
         else
             self.timer = self.timer + deltaTime
         end
     end
+end
+
+-- マルチでは操作端末だけが時間切れを判定し、他端末へ通知する
+function class:isAuraTimerOwner(unit)
+    if not megast.Battle:getInstance():isMultiPlay() then
+        return true
+    end
+    return unit:isMyunit()
+end
+
+function class:endAuraByTimer(unit)
+    self:endAura(unit)
+    if megast.Battle:getInstance():isMultiPlay() then
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
+    end
+end
+
+-- 時間切れによる解除
+function class:endAura(unit)
+    ---MD1orMD2終了処理
+    self.isAura = false
+    self.timer = 0
+    self:setBuffBoxList()
+    self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
+    --unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+    self.MD2FLG = 0
+    self.isAura2 = false
+    for id = 1036301,1036303 do
+        local condition = unit:getTeamUnitCondition():findConditionWithID(id)
+        if condition ~= nil then
+            unit:getTeamUnitCondition():removeCondition(condition)
+        end
+    end
+    if self.aura ~= nil then
+        self.aura:takeAnimation(0,"empty",true)---オーラ消去
+    end
+end
+
+---------------------------------------------------------------------------------
+-- receive1 操作端末からの解除通知
+---------------------------------------------------------------------------------
+function class:receive1(args)
+    if self.isAura and self.auraTimerUnit ~= nil then
+        self:endAura(self.auraTimerUnit)
+    end
+    return 1
 end
 
 ---------------------------------------------------------------------------------

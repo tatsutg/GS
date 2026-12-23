@@ -212,15 +212,11 @@ function class:auraTimer(deltaTime,unit)
         unit:setCutinVoice3(self.SURFACE_BOX_LIST[self.beforeMD2].VOICE)
     end
     if self.isAura and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-        if self.AURA_INTERVAL < self.timer then
-            self.isAura = false
-            self.timer = 0
-            self:setBuffBoxList()
-            -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
-            --unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
-            self.aura:takeAnimation(0,"empty",true);
-            self.shinMode = false
-            self.emptyFLG = false
+        if self.AURA_INTERVAL < self.timer and self:isAuraTimerOwner(unit) then
+            self:endAura()
+            if megast.Battle:getInstance():isMultiPlay() then
+                megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
+            end
         else
             self.timer = self.timer + deltaTime
             if self.vanishFLG and not self.emptyFLG then
@@ -236,6 +232,36 @@ function class:auraTimer(deltaTime,unit)
             end
         end
     end
+end
+
+-- マルチでは操作端末だけが時間切れを判定し、他端末へ通知する
+function class:isAuraTimerOwner(unit)
+    if not megast.Battle:getInstance():isMultiPlay() then
+        return true
+    end
+    return unit:isMyunit()
+end
+
+-- カイガン解除
+function class:endAura()
+    self.isAura = false
+    self.timer = 0
+    self:setBuffBoxList()
+    -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
+    --unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+    self.aura:takeAnimation(0,"empty",true);
+    self.shinMode = false
+    self.emptyFLG = false
+end
+
+---------------------------------------------------------------------------------
+-- receive1 操作端末からのカイガン解除通知
+---------------------------------------------------------------------------------
+function class:receive1(args)
+    if self.isAura then
+        self:endAura()
+    end
+    return 1
 end
 
 -- アビリティバフタイマー調整

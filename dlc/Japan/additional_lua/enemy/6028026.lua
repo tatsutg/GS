@@ -28,19 +28,7 @@ boss:add(C.OnStatus{ key = "freezeResist", types = { 96 }, actions = { C.StackBu
 
 -- 出典: 竜族キラーも炎属性キラーも持たない相手からのダメージ ×0.8（2026-12-14。25〜49 層のユニークでないボスの共通）
 boss:add(C.Defense{
-  { mult = 0.8, negate = true, when = function(self, e)
-  local a = e.enemy
-  if a == nil then return true end
-  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
-  local tc = a:getTeamUnitCondition()
-  if tc:findConditionWithType(77) ~= nil then return true end
-  local n = tc:getAllConditionsSize()
-  for i = 0, n - 1 do
-    local c = tc:getAllConditionsAt(i)
-    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 1 then return true end
-  end
-  return false
-end },
+  { mult = 0.8, negate = true, attackerAbility = { 40007300, 40007400, 40007500, 40007600, 40007700, 40007800, 40007900, 40008000, 40008100, 40008200, 40017300, 40017400, 40017500, 40017600, 40017700, 40017800, 40017900, 40018000, 40018100, 40018200, 40210100, 40212700, 40302100, 40332300, 40332400, 40332500, 40332600, 40332700, 40332800, 40332900, 40333000, 40333100, 40333200, 40342600 } },
 })
 
 -- 出典: 小技: 火球 → スタンプ → 噛みつき → 踏み潰し のくり返し

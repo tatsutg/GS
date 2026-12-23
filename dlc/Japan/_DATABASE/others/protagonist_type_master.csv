@@ -7,6 +7,7 @@ id,protagonist_name,effect_value,color_code,protagonist_description
     ""critical_gb_thunder"": 2.2,
     ""super_critical_gb_thunder"": 3.8
   }",#ff0000,敵・味方全体のクリティカルによるダメージ補正が1.25倍から{critical}倍になる。さらにスーパークリティカルによるダメージ補正が3.0倍から{super_critical}倍になる。
+3,守護型,"{""critical_resist"":50}",#2ae221,敵・味方全体のクリティカル耐性{critical_resist}%UP。
 4,天命型,"{""sp_floor"":50,""sp_floor_pvp"":10,""sp_floor_enemy"":20}",#ffff00,"味方の奥義ゲージが{sp_floor}を下回らなくなる。
 ボスの奥義玉が1個を下回らなくなる。ボス以外の敵の奥義使用間隔が{sp_floor_enemy}%短縮される。"
 5,終焉型,"{""final_damage"":1.5}",#9c00eb,敵・味方全体の最終ダメージを{final_damage}倍にする。

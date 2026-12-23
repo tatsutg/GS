@@ -109,26 +109,14 @@ boss:add(C.HateTarget{ rule = "hate", icon = 14, targetBuff = { id = 604802601, 
 
 -- 出典: 魔族キラーも闇属性キラーも持たない相手からのダメージ ×0.4（2026-12-14。25〜49 層のユニークでないボスの共通）
 boss:add(C.Defense{
-  { mult = 0.4, negate = true, when = function(self, e)
-  local a = e.enemy
-  if a == nil then return true end
-  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
-  local tc = a:getTeamUnitCondition()
-  if tc:findConditionWithType(79) ~= nil then return true end
-  local n = tc:getAllConditionsSize()
-  for i = 0, n - 1 do
-    local c = tc:getAllConditionsAt(i)
-    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 5 then return true end
-  end
-  return false
-end },
+  { mult = 0.4, negate = true, attackerAbility = { 40011300, 40011400, 40011500, 40011600, 40011700, 40011800, 40011900, 40012000, 40012100, 40012200, 40012201, 40019300, 40019400, 40019500, 40019600, 40019700, 40019800, 40019900, 40020000, 40020100, 40020200, 40212800, 40230600, 40238600, 40244700, 40297000, 40297100, 40326800, 40326900, 40327000, 40327100, 40327200, 40327300, 40327400, 40327500, 40327600, 40327700, 40331300, 40331400, 40331500, 40331600, 40331700, 40331800, 40331900, 40332000, 40332100, 40332200 } },
 })
 
 -- 出典: 原典の重み（1・2・3・5 は 20、4 は 15）。構え（6）はトリガーだけ
 boss:add(C.Attack{ weights = { [1] = 20, [2] = 20, [3] = 20, [4] = 15, [5] = 20 }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
 
--- 出典: 奥義ゲージが溜まったらヘルグロリア（7）だけ。撃つたびに当たりに関係なく味方全員に 600 秒 被ダメージ 54% アップ（重複あり＝別々に重なる。ID は負で上書きしない）
-boss:add(C.Smash{ sets = { { 7 } }, onUse = { [7] = { C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = -604802, type = 21, value = 54, time = 600, icon = 139, group = -1 }, C.Say{ side = "player", color = C.Color.red, key = "ARTS7_MESSAGE1", text = "プレイヤーユニットの被ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
+-- 出典: 奥義ゲージが溜まったらヘルグロリア（7）だけ。撃つたびに当たりに関係なく味方全員に 600 秒 被ダメージ 60% アップ（2026-12-21 野宮さん調整: 54 → 60%）（重複あり＝別々に重なる。ID は負で上書きしない）
+boss:add(C.Smash{ sets = { { 7 } }, onUse = { [7] = { C.AttachBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = -604802, type = 21, value = 60, time = 600, icon = 139, group = -1 }, C.Say{ side = "player", color = C.Color.red, key = "ARTS7_MESSAGE1", text = "プレイヤーユニットの被ダメージアップ" } } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "attack4", [5] = "attack5", [6] = "attack6", [7] = "skill1", [8] = "skill2" } })
 
 -- 出典: 構え（attack6）の tryGlab で掴む・トゥルーナイトメア（skill2）の glabEnd で離す（原典と同じ時点）
 boss:add(C.Timeline{ tryGlab = { function(self, e) if self._grabStart ~= nil then self._grabStart(self) end end }, glabEnd = { function(self, e) if self._grabEnd ~= nil then self._grabEnd(self) end end } })

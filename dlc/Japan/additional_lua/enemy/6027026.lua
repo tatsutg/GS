@@ -63,19 +63,7 @@ boss:add(C.Orbs{ initial = 1, outEvent = false, inEvent = false })
 
 -- 出典: 精霊族キラーも闇属性キラーも持たない相手からのダメージ ×0.8（2026-12-14。25〜49 層のユニークでないボスの共通）
 boss:add(C.Defense{
-  { mult = 0.8, negate = true, when = function(self, e)
-  local a = e.enemy
-  if a == nil then return true end
-  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
-  local tc = a:getTeamUnitCondition()
-  if tc:findConditionWithType(74) ~= nil then return true end
-  local n = tc:getAllConditionsSize()
-  for i = 0, n - 1 do
-    local c = tc:getAllConditionsAt(i)
-    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 5 then return true end
-  end
-  return false
-end },
+  { mult = 0.8, negate = true, attackerAbility = { 40011300, 40011400, 40011500, 40011600, 40011700, 40011800, 40011900, 40012000, 40012100, 40012200, 40012201, 40014300, 40014400, 40014500, 40014600, 40014700, 40014800, 40014900, 40015000, 40015100, 40015200, 40209000, 40212800, 40230600, 40244700, 40326800, 40326900, 40327000, 40327100, 40327200, 40327300, 40327400, 40327500, 40327600, 40327700 } },
 })
 
 -- 出典: 小技: 天身レーザー → 拡散レーザー → 衝撃波 → 接近攻撃 のくり返し（仕様書の行動パターン）

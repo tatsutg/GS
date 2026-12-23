@@ -146,21 +146,52 @@ function class:auraPosition(unit)
 end
 
 function class:auraTimer(deltaTime,unit)
+   self.auraTimerUnit = unit
    if self.isAura and megast.Battle:getInstance():getBattleState() == kBattleState_active then
-      if self.AURA_INTERVAL < self.timer then
-         self.isAura = false
-         self.timer = 0
-         self:setBuffBoxList()
-         -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
-         self:removeCondition(unit,self.BUFF_BOX_LIST[1].ID)
-         self:removeCondition(unit,self.BUFF_BOX_LIST[2].ID)
-         self:searchUnitEffect(unit,18,4001,0)
-         unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
-         self.aura:takeAnimation(0,"empty",true);
+      if self.AURA_INTERVAL < self.timer and self:isAuraTimerOwner(unit) then
+         self:endAuraByTimer(unit)
       else
          self.timer = self.timer + deltaTime
       end
    end
+end
+
+-- マルチでは操作端末だけが時間切れを判定し、他端末へ通知する
+function class:isAuraTimerOwner(unit)
+   if not megast.Battle:getInstance():isMultiPlay() then
+      return true
+   end
+   return unit:isMyunit()
+end
+
+function class:endAuraByTimer(unit)
+   self:endAura(unit)
+   if megast.Battle:getInstance():isMultiPlay() then
+      megast.Battle:getInstance():sendEventToLua(self.scriptID,1,0)
+   end
+end
+
+-- 時間切れによる解除
+function class:endAura(unit)
+   self.isAura = false
+   self.timer = 0
+   self:setBuffBoxList()
+   -- self:setSurface(unit,self.SURFACE_BOX_LIST[self.beforeMD])
+   self:removeCondition(unit,self.BUFF_BOX_LIST[1].ID)
+   self:removeCondition(unit,self.BUFF_BOX_LIST[2].ID)
+   self:searchUnitEffect(unit,18,4001,0)
+   unit:setCutinVoice2(self.SURFACE_BOX_LIST[self.beforeMD].VOICE)
+   self.aura:takeAnimation(0,"empty",true);
+end
+
+---------------------------------------------------------------------------------
+-- receive1 操作端末からの解除通知
+---------------------------------------------------------------------------------
+function class:receive1(args)
+   if self.isAura and self.auraTimerUnit ~= nil then
+      self:endAura(self.auraTimerUnit)
+   end
+   return 1
 end
 
 ---------------------------------------------------------------------------------

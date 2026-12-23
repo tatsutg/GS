@@ -1191,14 +1191,15 @@ end)
 ------
 -- baseValue: 1スタックあたりの値。省略時は a.value（呼び出し側で resolveValue 済みの値を渡す）。
 -- time     : 効果時間。呼び出し側で resolveValue 済みの値を渡す（nil なら 99999）。
-local function applyStacks(a, cond, addN, baseValue, time)
+-- setCount : 回数をこの値にする（任意。StackBuff の keep が使う。nil なら今までどおり 今の回数＋addN）。
+local function applyStacks(a, cond, addN, baseValue, time, setCount)
     local existing = cond:findConditionWithID(a.id)
     local old = (existing ~= nil and existing:getNumber()) or 0
     -- offset を使うときは、開幕に同じ id で付けた AttachBuff（アイコンの数が -1 で始まる）を 0 回と数える
     if a.offset ~= nil and old < 0 then
         old = 0
     end
-    local count = old + addN
+    local count = setCount or (old + addN)
     if a.max ~= nil and count > a.max then
         count = a.max
     end
@@ -1290,10 +1291,47 @@ end)
 --     event.stacks は「同時撃破ぶんを1回にまとめて積む」ための経路（Minions の onKill が入れる）。
 --     ⚠ addCondition にはクールタイムがあり、同フレームに複数回叩くと1回ぶんしか乗らない。
 --       確定数を合算して**1フレーム1回**で積むこと（実績: unit/103907112 の撃破カウント方式）。
+--   keep: true（任意）: 回数を対象ごとでなく、この id ひとつで数える（dispatcher の _keptStacks[id]）。
+--     対象には毎回その回数で付け直す。倒れていて付かなかったユニット・倒れて状態が消えたユニットにも、
+--     復活したら次の update で今の回数のまま付け直す（復活で 0 回に戻らない）。
+--     ⚠ time を書かない（永続）で使う。時間で切れると update でまた付くため。
+--     出典: エコーズ 30 層の時間経過のプレイヤーの被ダメージアップ（MEGA_D-9989。kojima 2026-12-16）
 ------
+local function keepStacks(a, d, e, addN, value, time)
+    d._keptStacks = d._keptStacks or {}
+    local k = d._keptStacks[a.id]
+    if k == nil then
+        k = { count = 0 }
+        d._keptStacks[a.id] = k
+        -- 復活したユニットへの付け直し（回数が合っていなければ今の回数で付ける。合っていれば何もしない）
+        d:addEventListener('update', function(self, ev)
+            if k.count <= 0 then return end
+            eachTarget(resolveTarget(a, self, ev), 'getTeamUnitCondition', function(u)
+                local cond = u:getTeamUnitCondition()
+                local c = cond:findConditionWithID(a.id)
+                if c == nil or c:getNumber() ~= k.count then
+                    applyStacks(a, cond, 0, k.value, k.time, k.count)
+                end
+            end)
+        end)
+    end
+    local count = k.count + addN
+    if a.max ~= nil and count > a.max then
+        count = a.max
+    end
+    k.count, k.value, k.time = count, value, time
+    eachTarget(resolveTarget(a, d, e), 'getTeamUnitCondition', function(u)
+        applyStacks(a, u:getTeamUnitCondition(), 0, value, time, count)
+    end)
+end
+
 _M.StackBuff = Action.define('StackBuff', function(a, d, e)
     local addN = a.stacks or (e ~= nil and e.stacks) or 1
     local value, time = resolveValue(a.value, d, e), resolveValue(a.time, d, e)
+    if a.keep then
+        keepStacks(a, d, e, addN, value, time)
+        return
+    end
     eachTarget(resolveTarget(a, d, e), 'getTeamUnitCondition', function(u)
         applyStacks(a, u:getTeamUnitCondition(), addN, value, time)
     end)

@@ -34,13 +34,13 @@ COLLABORATION_IMAGE_END_AT,2017-11-10 12:00:00,コラボタイトル画像表示
 COLLABORATION_IMAGE_START_AT,2017-11-10 11:00:00,コラボタイトル画像表示開始期間
 COLLABO_MISSION_IMAGE_INFO,"{
 ""collabo_mission_info"":{
-""clear_icon"":""mission/collabo_mission_clear_icon_gachi.png"",
-""header"":""mission/collabo_mission_header_gachi.png"",
-""list_bg"":""mission/collabo_mission_list_bg_gachi.png"",
-""home_icon_on"":""mission/home_collabomission_icon_on_gachi.png"",
-""home_icon_off"":""mission/home_collabomission_icon_off_gachi.png"",
-""start_time"" : ""2026-09-18 15:00:00"",
-""end_time"" : ""2026-10-14 23:59:59""
+""clear_icon"":""mission/collabo_mission_clear_icon_fake.png"",
+""header"":""mission/collabo_mission_header_fake.png"",
+""list_bg"":""mission/collabo_mission_list_bg_fake.png"",
+""home_icon_on"":""mission/home_collabo_mission_icon_on_fake.png"",
+""home_icon_off"":""mission/home_collabo_mission_icon_off_fake.png"",
+""start_time"" : ""2026-12-23 15:00:00"",
+""end_time"" : ""2027-01-25 23:59:59""
 }
 }",
 COLOR_SHADER_SET_TYPE,2,バトル・シナリオのカラーシェーダー反映方法タイプ
@@ -587,10 +587,10 @@ GB_TUTORIAL_END_PROGRESS,127,GBチュートリアル進行タイプ（GBチュ�
 GB_TUTORIAL_STAMINA_FREE_BATTLE_COUNT,30,チュートリアルステージでユニットスタミナ消費が0になるまでのバトル回数
 GLOBAL_BOTTOM_GACHA_IMAGE_INFO,"{
 ""gachaButton_info"":{
-""normal_name"":""summon/common/common_footer_button_summon_on_gachi.png"",
-""pressed_name"":""summon/common/common_footer_button_summon_off_gachi.png"",
-""start_time"" : ""2026-09-18 15:00:00"",
-""end_time"" : ""2026-10-14 23:59:59""
+""normal_name"":""summon/common/common_footer_button_summon_on_fake.png"",
+""pressed_name"":""summon/common/common_footer_button_summon_off_fake.png"",
+""start_time"" : ""2026-12-23 15:00:00"",
+""end_time"" : ""2027-01-25 23:59:59""
 }
 }",
 GOOGLEPLAY_URL,https://play.google.com/store/apps/details?id=jp.goodsmile.grandsummoners_android,GooglePlayのURL
@@ -681,7 +681,7 @@ HOME_INFORMATION_LINK_BUTTON_INFO,"{
   ]
 }",HOMEのお知らせ直リンクボタン設定
 HOME_LINK_BUTTON_ENABLED,1,ホームのリンクボタンの表示/非表示 0:非表示 1:表示
-HOME_LINK_BUTTON_URL,https://altema.jp/grandsummoners/,ホームのリンクボタンの遷移先のURL
+HOME_LINK_BUTTON_URL,https://campaign.grandsummoners.com/wiki-lite/,ホームのリンクボタンの遷移先のURL
 IDLE_GAME_CURRENT_MAP_SELECT,15,放置ゲームで進行中の章が選ばれる確率
 IDLE_GAME_DAMAGE_MAX,200,放置バトル最大ダメージ
 IDLE_GAME_DAMAGE_MIN,100,放置バトル最低ダメージ
@@ -880,9 +880,9 @@ TITLE_CALL_SETTING,"{
     ""events"" :
     [
         {
-            ""cue_name"" : ""unit_442"",
-            ""start_time"" : ""2026-12-11 15:00:00"",
-            ""end_time"" : ""2026-12-23 14:59:59""
+            ""cue_name"" : ""unit_440"",
+            ""start_time"" : ""2026-11-16 15:00:00"",
+            ""end_time"" : ""2026-11-30 14:59:59""
         }
     ]
 }",
@@ -890,14 +890,14 @@ TITLE_LWF_SETTING,"{
     ""events"" :
     [
        {
-            ""lwf_path"" : ""lwf/title_event_krom_20261211/title_event_krom_20261211.lwf"",
-            ""lua_path"" : ""lwf/title_event_krom_20261211/title_event_krom_20261211.lua"",
+            ""lwf_path"" : ""lwf/title_event_heliord_20261116/title_event_heliord_20261116.lwf"",
+            ""lua_path"" : ""lwf/title_event_heliord_20261116/title_event_heliord_20261116.lua"",
             ""skip_pass"" : ""bbxx"",
             ""tap_image_path"" : """",
             ""tap_image_posX"" : 0,
             ""tap_image_posY"" : 0,
-            ""start_time"" : ""2026-12-11 15:00:00"",
-            ""end_time"" : ""2026-12-23 14:59:59""
+            ""start_time"" : ""2026-11-16 15:00:00"",
+            ""end_time"" : ""2026-11-30 14:59:59""
         }
    ],
     ""default"" :

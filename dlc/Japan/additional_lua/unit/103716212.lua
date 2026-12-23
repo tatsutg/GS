@@ -20,6 +20,7 @@ function class:start(event)
     event.unit:setElementType(self.num)
     self.elementIconRefresh = true
     event.unit:setSuperArtsCutInBorder(self.num,self.num);
+    event.unit:setSetupAnimationName("");
     self:execAddBuff(event.unit,self.BUFF_BOX_LIST[self.num])
     megast.Battle:getInstance():updateConditionView();
     return 1

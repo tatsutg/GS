@@ -34,8 +34,8 @@ boss:add(C.Attack{ sets = { { 1 }, { 2 }, { 3 }, { 2 }, { 3 } }, anim = { [1] = 
 -- 出典: 奥義: 猛毒の風（4）→ 体液散布（5）の交互。オーバーローズ（6）は HP トリガーだけ（佐々木 2026-12-03 了承）
 boss:add(C.Smash{ sets = { { 4 }, { 5 } }, anim = { [1] = "attack1", [2] = "attack2", [3] = "attack3", [4] = "skill1", [5] = "skill2", [6] = "skill3" } })
 
--- 出典: 怪鳥シリーズと同じタイマー: 15 秒で一周・n 回目 +10+5(n−1)%（プレイヤーユニット全員の被ダメージ〔効果の種類 21〕・回数をアイコンに）。ブレイク中・無敵中は止まる・ボスが燃焼（上位燃焼＝猛炎 208 も）は 1/3（佐々木 2026-12-03。2026-12-14 に与ダメージ → プレイヤーの被ダメージ。kojima）
-boss:add(C.ExtraTimer{ key = "mordoraRage", maxTime = 15, loopLimit = 999, icon = { 26, 0 }, onRound = { C.StackBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 603002601, type = 21, value = 10, step = 5, icon = 139, group = -1 } }, speedRules = { { when = { invincible = true }, speed = 0 }, { when = { breaking = true }, speed = 0 }, { when = { status = { 97, 208 } }, speed = 0.333 } } })
+-- 出典: 15 秒で一周・n 回目 +10+10(n−1)%（2026-12-15 kojima: 怪鳥シリーズと同じ +10+5(n−1)% から変えた。プレイヤーユニット全員の被ダメージ〔効果の種類 21〕・回数をアイコンに）。ブレイク中・無敵中は止まる・ボスが燃焼（上位燃焼＝猛炎 208 も）は 1/3（佐々木 2026-12-03。2026-12-14 に与ダメージ → プレイヤーの被ダメージ。kojima）
+boss:add(C.ExtraTimer{ key = "mordoraRage", maxTime = 15, loopLimit = 999, icon = { 26, 0 }, onRound = { C.StackBuff{ target = C.Targeting{ side = "player", pick = "all" }, id = 603002601, type = 21, value = 10, step = 10, icon = 139, group = -1, keep = true } }, speedRules = { { when = { invincible = true }, speed = 0 }, { when = { breaking = true }, speed = 0 }, { when = { status = { 97, 208 } }, speed = 0.333 } } })
 
 -- 出典: HP80・60・40・20%: オーバーローズ（6）＆それぞれの効果＆バリア（既定）。2026-12-14（kojima）: どのトリガーでも状態異常回復（ボス自身）・HP80% は燃焼耐性 80% アップ・HP40% はプレイヤーユニット全員を病気（強制）
 boss:add(C.Phases{

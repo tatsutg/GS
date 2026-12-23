@@ -174,9 +174,16 @@ local function Phases(list)
             return
         end
         local hp = Utility.getUnitHealthRate(event.unit) * 100
+        local curHp = event.unit:getHP()
+        local maxHp = event.unit:getCalcHPMAX()
         for i = 1, #phases do
             local p = phases[i]
-            if not self._phaseFired[i] and (p.at or 0) >= hp and inMode(self, p) then
+            -- 到達の判定: HP 率（%）での比較に加えて、onDamageValue のクランプと同じ式（HP <= 最大HP × at × 0.01）でも成立させる。
+            -- stop で HP をちょうどラインに止めると、HP 率が小数の誤差で at をわずかに上回り（例 at 55 → 55.00000000000001）、
+            -- 発火しないまま pinned のクランプだけが続いて HP が削れなくなっていた（39・44・48 層の HP55%。野宮 2026-12-21）。
+            -- 今まで成立していた場面はそのまま（「または」で足すだけ）。増えるのは HP がちょうどライン上にあるときだけ。
+            local reached = (p.at or 0) >= hp or curHp <= maxHp * (p.at or 0) * 0.01
+            if not self._phaseFired[i] and reached and inMode(self, p) then
                 -- deferWhileBreak: ブレイク中は発火を保留し、ブレイク明けの update で発火する。
                 -- deferWhileSkill: 奥義中は発火を保留し、撃ち終わりの update で発火する。
                 -- 判定は毎フレーム走るので、ブレイク/奥義が明けた最初の update で自動的に成立する

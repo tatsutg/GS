@@ -67,6 +67,7 @@ _M.SetAttackSPGain = _M.AttackSPGain.Set                       -- 通常攻撃�
 _M.Reraise = require('summoner.Choreo.Components.Reraise')    -- 復活/HP0トリガー(dead で死亡を取り消す)
 _M.Dead = require('summoner.Choreo.Components.Dead')          -- 死亡時アクション(clearWave=ボス撃破でクリア)
 _M.OnPartyWipe = require('summoner.Choreo.Components.OnPartyWipe')  -- プレイヤー全滅時アクション(update で判定)
+_M.NoRevive = require('summoner.Choreo.Components.NoRevive')  -- 味方の蘇生を無効にする(自動蘇生を外し続け、蘇生したら倒し直す)
 _M.Mode = require('summoner.Choreo.Components.Mode')          -- 名前付きサブステート(状態マシン)
 _M.SetMode = _M.Mode.Set
 _M.OnStatus = require('summoner.Choreo.Components.OnStatus')  -- 状態異常になったら発火(エッジ)

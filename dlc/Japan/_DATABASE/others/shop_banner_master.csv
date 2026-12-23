@@ -35,6 +35,7 @@ id,shop_type,event_id,bg_name,description_text,priority,consume_image,consume_ty
 1030,None,1030,alchemy_exchange_banner_1030.png,,100000335,event/event_icon_103001.png,22,103001,0
 1031,None,1031,alchemy_exchange_banner_1031.png,,100000335,event/event_icon_103101.png,22,103101,0
 1032,None,1032,alchemy_exchange_banner_1032.png,,100000334,event/event_icon_103201.png,22,103201,0
+1033,None,1033,alchemy_exchange_banner_1033.png,,100000334,event/event_icon_103301.png,22,103301,0
 3000,None,3000,alchemy_exchange_banner_3000.png,,12200181,event/event_icon_300001.png,22,300001,0
 3001,None,3001,alchemy_exchange_banner_3001.png,,12200181,event/event_icon_300101.png,22,300101,0
 10001,None,10001,alchemy_exchange_banner_10001.png,,99999999,event/event_icon_1000101.png,22,1000101,0
@@ -403,6 +404,7 @@ id,shop_type,event_id,bg_name,description_text,priority,consume_image,consume_ty
 20093,None,20093,alchemy_exchange_banner_20093.png,,100000335,event/event_icon_2009301.png,22,2009301,0
 20095,None,20095,alchemy_exchange_banner_20095.png,,100000334,event/event_icon_2009501.png,22,2009501,0
 20096,None,20096,alchemy_exchange_banner_20096.png,,100000330,event/event_icon_2009601.png,22,2009601,0
+20097,None,20097,alchemy_exchange_banner_20097.png,,100000335,event/event_icon_2009701.png,22,2009701,0
 30000,None,30000,alchemy_exchange_banner_30000.png,,100000300,event/event_icon_3000001.png,22,3000001,0
 30001,None,30001,alchemy_exchange_banner_30001.png,,100000301,event/event_icon_3000101.png,22,3000101,0
 30100,None,30100,alchemy_exchange_banner_30100.png,,100000300,event/event_icon_3010001.png,22,3010001,0
@@ -1219,6 +1221,9 @@ id,shop_type,event_id,bg_name,description_text,priority,consume_image,consume_ty
 2087300,None,2087300,alchemy_exchange_banner_2007000.png,,11100108,event/event_icon_208730001.png,22,208730001,0
 2087400,None,2087400,alchemy_exchange_banner_2004000.png,,11100110,event/event_icon_208740001.png,22,208740001,0
 2087500,None,2087500,alchemy_exchange_banner_2007600.png,,11100109,event/event_icon_208750001.png,22,208750001,0
+2087600,None,2087600,alchemy_exchange_banner_2087600.png,,12200193,event/event_icon_208760001.png,22,208760001,0
+2087700,None,2087700,alchemy_exchange_banner_2000300.png,,11100111,event/event_icon_208770001.png,22,208770001,0
+2088900,None,2088900,alchemy_exchange_banner_2002100.png,,11100112,event/event_icon_208890001.png,22,208890001,0
 3000001,7,3000001,alchemy_exchange_banner_3000001.png,,12200167,event/event_icon_300000101.png,22,300000101,0
 3000003,7,3000003,alchemy_exchange_banner_3000003.png,,12200167,event/event_icon_300000301.png,22,300000301,0
 3000004,7,3000004,alchemy_exchange_banner_3000004.png,,12200167,event/event_icon_300000401.png,22,300000401,0

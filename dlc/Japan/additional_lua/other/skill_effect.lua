@@ -9153,10 +9153,9 @@ function id_91(unit,other,condition,value,value1,value2,value3)
     return 0;
 end
 
---HP回復量アップを強制適用
+--被ダメージ回復
 function id_92(unit,other,condition,value,value1,value2,value3)
-    local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-    value = value * rate
+    --被回復量アップはC++（BattleLogic::damageAffect）で掛ける
 
     if unit:getHP() >= 1 then
         return value;
@@ -10101,10 +10100,9 @@ function id_144(unit,other,condition,value,value1,value2,value3)
     return 0;
 end
 
---value1属性のユニットに対して付与　HP回復量アップを強制適用
+--value1属性のユニットに対して付与　被ダメージ回復
 function id_145(unit,other,condition,value,value1,value2,value3)
-    local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-    value = value * rate
+    --被回復量アップはC++（BattleLogic::damageAffect）で掛ける
 
     if unit:getHP() >= 1 then
         return value;
@@ -10768,8 +10766,10 @@ end
 
 function id_188(unit,other,condition,value,value1,value2,value3)
     if value1 ~= 0 then
-        local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-        value = value * rate
+        if condition:getConditionTypeAsInt() ~= 99 then
+            local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
+            value = value * rate
+        end
 
         if unit:getHP() >= 1 then
             return value;
@@ -11097,8 +11097,11 @@ end
 
 --HP回復量アップを強制適用　属性判定付き
 function id_219(unit,other,condition,value,value1,value2,value3)
-    local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-    value = value * rate
+    --被ダメージ回復（99）の被回復量アップはC++（BattleLogic::damageAffect）で掛ける
+    if condition:getConditionTypeAsInt() ~= 99 then
+        local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
+        value = value * rate
+    end
 
     if unit:getHP() >= 1 then
         return value;
@@ -11318,7 +11321,7 @@ function id_2302(unit,other,condition,value,value1,value2,value3)
     return value;
 end
 
---HP回復量アップを強制適用
+--被ダメージ回復　属性判定付き
 function id_231(unit,other,condition,value,value1,value2,value3)
 
     local element = other:getTeamUnitCondition():getDamageAffectInfo().skillElementType;
@@ -11327,8 +11330,7 @@ function id_231(unit,other,condition,value,value1,value2,value3)
         return 0;
     end
 
-    local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-    value = value * rate
+    --被回復量アップはC++（BattleLogic::damageAffect）で掛ける
 
     if unit:getHP() >= 1 then
         return value;
@@ -12268,14 +12270,12 @@ function id_281(unit,other,condition,value,value1,value2,value3)
     return value
 end
 
----HP回復量アップを強制適用+script62
+---被ダメージ回復+script62
 function id_282(unit,other,condition,value,value1,value2,value3)
     if condition:getIsPassive() == true then
         condition:setIsPassive(false);
     end
-    ---HP回復量アップを強制適用
-    local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-    value = value * rate
+    --被回復量アップはC++（BattleLogic::damageAffect）で掛ける
     if unit:getHP() >= 1 then
         return value;
     end
@@ -14850,9 +14850,7 @@ function id_507(unit,other,condition,value,value1,value2,value3)
     --相手が巨大ボス
     local target = getAncestorUnit(other);
     if target:getSize() == 3 then
-        --HP回復量アップを強制適用
-        local rate = 1 + unit:getTeamUnitCondition():findConditionValue(110) / 100;
-        value = value * rate;
+        --被回復量アップはC++（BattleLogic::damageAffect）で掛ける
         if unit:getHP() >= 1 then
             return value;
         end
@@ -15633,6 +15631,11 @@ function id_551(unit,other,condition,value,value1,value2,value3)
     return moveType(unit,value,value2);
 end
 
+--敵チームのボスが状態異常にかかっていれば効果量を返す（全体化用。判定は entirelyConditionValue で行うので、全体化で付いた状態の効果量はそのまま返す）
+function id_552(unit,other,condition,value,value1,value2,value3)
+    return value;
+end
+
 ---特定の効果タイプ(238)の時に毎フレーム呼ばれます。
 function updateCondition(unit, condition, type, dt, value, value1, value2, value3, value4, value5)
     if condition:getScriptID() == 337 then
@@ -16360,6 +16363,25 @@ function entirelyConditionValue(unit, target, type, value, scriptID, value1, val
             end
             return 0;
         end
+    end
+
+    --敵チームのボスが状態異常にかかっていれば効果量を返す
+    if scriptID == 552 then
+        local team = megast.Battle:getInstance():getTeam(not unit:getisPlayer());
+        if megast.Battle:getInstance():isPvp() then
+            team = megast.Battle:getInstance():getTeam(not unit:getisPvpPlayer());
+        end
+        for i = 0,7 do
+            local teamUnit = team:getTeamUnit(i);
+            if teamUnit ~= nil and teamUnit:getIsBoss() then
+                for _,v in pairs(getBadStatusList()) do
+                    if teamUnit:getTeamUnitCondition():findConditionValue(v) > 0 then
+                        return value;
+                    end
+                end
+            end
+        end
+        return 0;
     end
 
     if scriptID == 360 and value3 == 1 then

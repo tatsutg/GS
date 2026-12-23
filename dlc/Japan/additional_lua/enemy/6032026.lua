@@ -63,19 +63,7 @@ boss:add(C.Orbs{ positions = { { -200, 360 }, { 200, 360 }, { 0, 410 } }, initia
 
 -- 出典: 精霊族キラーも水属性キラーも持たない相手からのダメージ ×0.8（2026-12-14。25〜49 層のユニークでないボスの共通）
 boss:add(C.Defense{
-  { mult = 0.8, negate = true, when = function(self, e)
-  local a = e.enemy
-  if a == nil then return true end
-  while a:getParentTeamUnit() ~= nil do a = a:getParentTeamUnit() end
-  local tc = a:getTeamUnitCondition()
-  if tc:findConditionWithType(74) ~= nil then return true end
-  local n = tc:getAllConditionsSize()
-  for i = 0, n - 1 do
-    local c = tc:getAllConditionsAt(i)
-    if c ~= nil and c:getConditionTypeAsInt() == 17 and c:getScriptID() == 14 and c:getValue1() == 2 then return true end
-  end
-  return false
-end },
+  { mult = 0.8, negate = true, attackerAbility = { 40008300, 40008400, 40008500, 40008600, 40008700, 40008800, 40008900, 40009000, 40009100, 40009200, 40014300, 40014400, 40014500, 40014600, 40014700, 40014800, 40014900, 40015000, 40015100, 40015200, 40209000, 40210200, 40273500, 40289500, 40291100 } },
 })
 
 -- 出典: 小技: 天からレーザー → 玉からレーザー → その場でドッスン → ドッスンして接近 のくり返し（仕様書の行動パターン）

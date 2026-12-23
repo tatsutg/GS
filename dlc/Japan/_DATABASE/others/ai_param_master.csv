@@ -1085,6 +1085,7 @@ id,ui_type,type,param,title,icon,is_default
 52000002,1,52,2,主人公状態,ai_param_icon_protagonist_active.png,0
 52000003,1,52,3,主人公化不可,ai_param_icon_protagonist_disable.png,0
 53000001,1,53,1,覇道型,protagonist_type_01.png,1
+53000003,1,53,3,守護型,protagonist_type_03.png,0
 53000004,1,53,4,天命型,protagonist_type_04.png,0
 53000005,1,53,5,終焉型,protagonist_type_05.png,0
 53000006,1,53,6,破壊型,protagonist_type_06.png,0
