@@ -1,10 +1,10 @@
 @echo off
-rem Step 2, after "(1) Update game data". Builds Global units/equips (needed by the JP steps),
+rem Step 2, after "GS Data Updater - 1 Update". Builds Global units/equips (needed by the JP steps),
 rem the JP server data by hand (GitHub only auto-builds Global), then the JP English overlay.
 rem Global's official names replace hand names once Global has the unit/equip.
 rem Afterwards: commit + push.
 setlocal
-cd /d "%~dp0.."
+cd /d "%~dp0..\..\.."
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
 rem Global first: the JP English names and the JP-only list (dlc\v2_servers.json) read the

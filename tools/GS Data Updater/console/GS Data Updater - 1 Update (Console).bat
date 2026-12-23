@@ -6,7 +6,7 @@ rem then decrypts the game Lua (boss mechanics, unit kits) to dlc\<Region>\addit
 rem Lua key: GS_LUA_KEY, else tools\lua_key.txt (one line, never committed).
 rem Afterwards: commit + push. GitHub rebuilds Global by itself.
 setlocal
-cd /d "%~dp0.."
+cd /d "%~dp0..\..\.."
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
 
@@ -25,7 +25,7 @@ if defined GS_LUA_KEY (
 )
 echo.
 echo DONE. Check the lists above, then commit + push.
-echo For JP English, run "(2) Build JP data + English.bat" next.
+echo For JP English, run "GS Data Updater - 2 Build JP + English (Console).bat" next.
 pause
 exit /b 0
 

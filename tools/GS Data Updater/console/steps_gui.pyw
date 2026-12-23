@@ -1,7 +1,7 @@
 r"""Window versions of the two update .bat files (same scripts, same order, nothing to install).
 
-  steps_gui.pyw update  ->  "(1) Update game data - GUI.bat"   (decrypt DBs, sync game files, decrypt Lua)
-  steps_gui.pyw build   ->  "(2) Build JP data + English - GUI.bat"  (Global + JP builds, JP English)
+  steps_gui.pyw update  ->  "GS Data Updater - 1 Update (Old Window).bat"   (decrypt DBs, sync game files, decrypt Lua)
+  steps_gui.pyw build   ->  "GS Data Updater - 2 Build JP + English (Old Window).bat"  (Global + JP builds, JP English)
 
 One row per step, a GL and a JP column, a result column, progress bar, Stop, full log.
 A failed script stops the run (nothing after it runs), like the .bat files. Afterwards: commit + push.
@@ -11,7 +11,7 @@ import ctypes, os, queue, re, subprocess, sys, threading, winreg
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # tools\GS Data Updater\console\this file
 REPO = os.path.dirname(TOOLS)
 # python.exe next to this interpreter (pythonw.exe has no console output to read)
 PY = os.path.join(os.path.dirname(sys.executable), 'python.exe')
@@ -28,7 +28,7 @@ CONFIGS = {
               # JP first: GL skips files that are the same as in Japan
               (1, 'JP', 'sync_dlc.py', ['JP'], {}), (1, 'GL', 'sync_dlc.py', ['GL'], {}),
               (2, 'GL', 'decrypt_lua.py', ['Global'], 'lua'), (2, 'JP', 'decrypt_lua.py', ['Japan'], 'lua')],
-        done='DONE. Check the log, then commit + push. Next: "(2) Build JP data + English".'),
+        done='DONE. Check the log, then commit + push. Next: "GS Data Updater - 2 Build JP + English".'),
     'build': dict(
         title='Build JP data + English',
         rows=['1. Units', '2. Equips', '3. Summons', '4. Quests', '5. English units', '6. English equips'],

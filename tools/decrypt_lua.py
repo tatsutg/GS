@@ -11,7 +11,8 @@ The key is not stored in this repo. Give it one of two ways:
 --lib finds the key next to the "XXTEA" sign string in the game's native library
 (lib/arm64-v8a/libcocos2dcpp.so inside config.arm64_v8a.apk of the XAPK).
 
-Only files whose decrypted text changed are written. Run from the repo root.
+Only files whose decrypted text changed are written. A .lua with the same date + time as its .dat is ignored
+without decrypting (every checked .lua gets the date of its .dat); --all checks every file. Run from the repo root.
 """
 import os
 import re
@@ -62,6 +63,8 @@ if '--lib' in args:
     i = args.index('--lib')
     key = key_from_lib(args[i + 1])
     del args[i:i + 2]
+every = '--all' in args
+args = [a for a in args if a != '--all']
 if not key:
     sys.exit(__doc__)
 regions = args or ['Global', 'Japan']
@@ -74,19 +77,26 @@ for region in regions:
         for f in files:
             if not f.endswith('.dat'):
                 continue
-            raw = open(os.path.join(root, f), 'rb').read()
+            dat = os.path.join(root, f)
+            path = os.path.join(dst, os.path.relpath(root, src), f[:-4] + '.lua')
+            mt = os.path.getmtime(dat)
+            if not every and os.path.exists(path) and abs(os.path.getmtime(path) - mt) < 2:
+                same += 1
+                continue
+            raw = open(dat, 'rb').read()
             out = xxtea_decrypt(raw[len(SIGN):], key) if raw.startswith(SIGN) else None
             if out is None:
                 bad += 1
                 print('could not decrypt', os.path.relpath(os.path.join(root, f), GS))
                 continue
-            path = os.path.join(dst, os.path.relpath(root, src), f[:-4] + '.lua')
             # git checkout may turn LF into CRLF; that alone is not a change
             if os.path.exists(path) and open(path, 'rb').read().replace(b'\r\n', b'\n') == out.replace(b'\r\n', b'\n'):
+                os.utime(path, (mt, mt))
                 same += 1
                 continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, 'wb') as fh:
                 fh.write(out)
+            os.utime(path, (mt, mt))
             done += 1
     print(region, done, 'written,', same, 'unchanged,', bad, 'failed ->', dst)

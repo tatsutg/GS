@@ -3,7 +3,7 @@ Build dlc/Japan/_DATABASE/others/unitsv2_en.json: an English overlay for the JP 
 (the site shows it when the JP server is picked with the "English" text option). The Japanese
 unitsv2_detail.json stays untouched; this file only holds English strings for the same keys.
 
-No machine translation. Every English string comes from, in this order:
+Every English string comes from, in this order:
   1. Global's own text for the same thing
        same unit (base id) on GL      -> GL unitsv2_detail field (name, lore, skill text ...)
        same skill id in GL skill_master -> GL name / description
@@ -14,6 +14,7 @@ No machine translation. Every English string comes from, in this order:
      template GL has already translated somewhere gets GL's official wording with JP's numbers.
   3. tools/unitsv2_en_glossary.json, kept by hand: names (units, skills, passives) and the lines
      the two above cannot cover, researched against GL wording / official collab names.
+  4. tools/jp_en_auto.json: drafts by translate_jp_new.py (AI model on this PC), only where 1-3 have nothing.
 Whatever is still missing stays Japanese (the site shows the JP text for that field).
 
 Output: {"built", "units": {base: {field: text, "_forms": {form: {field: text}}}}, "stats": {...}}
@@ -35,6 +36,7 @@ OTH = lambda r: os.path.join(DLC, r, '_DATABASE', 'others')
 OUT = os.path.join(OTH('Japan'), 'unitsv2_en.json')
 DIFF_OUT = os.path.join(OTH('Japan'), 'unitsv2_diff.json')   # JP values / sentences GL does not have
 GLOSS = os.path.join(HERE, 'unitsv2_en_glossary.json')
+AUTO = os.path.join(HERE, 'jp_en_auto.json')   # machine drafts (translate_jp_new.py): used only where GL, memory and hand lines have nothing
 
 NUM = re.compile(r'\d+(?:\.\d+)?')
 ZEN = str.maketrans('０１２３４５６７８９％（）：／＋－　', '0123456789%():/+- ')
@@ -281,6 +283,8 @@ class Translator:
         # (JP and English order differ: "#秒間、...#%UP" -> "... by #2% for #1s"), a bare # the next one.
         self.g = {canon(k): v for k, v in gloss.items() if not k.startswith('_')}
         self.miss = collections.Counter()
+        self.auto = load(AUTO).get('t', {}) if os.path.exists(AUTO) else {}
+        self.left = {}   # whole fields still Japanese: {canon text: True = description, False = name / lore}
 
     def line(self, s):
         """one JP sentence -> EN or None"""
@@ -337,6 +341,17 @@ class Translator:
         return None
 
     def text(self, jp, hint=None, detail=True):
+        """like official(), then the machine draft"""
+        en, how = self.official(jp, hint, detail)
+        if how != 'miss':
+            return en, how
+        c = canon(jp)
+        if c in self.auto:
+            return self.auto[c], 'auto'
+        self.left[c] = detail
+        return en, how
+
+    def official(self, jp, hint=None, detail=True):
         """JP field -> (EN, source) or (None, 'miss'). hint = GL text of the same skill / unit field."""
         if not jp:
             return None, ''
@@ -537,6 +552,7 @@ def buff_diff(en, gl, jp, how, added=None):
 
 
 def main():
+    """builds both files; returns the lines still Japanese"""
     J = load(os.path.join(OTH('Japan'), 'unitsv2_detail.json'))
     G = load(os.path.join(OTH('Global'), 'unitsv2_detail.json'))
     JS = {s['id']: s for s in load(os.path.join(OTH('Japan'), 'skill_master.json'))}
@@ -629,11 +645,10 @@ def main():
                     gv = va.get(v) or gloss.get('_va', {}).get(v)
                 if gv:
                     en, how = gv, 'gl'
+                elif LORE.match(k) and gloss.get('_lore', {}).get(canon(v)):
+                    en, how = gloss['_lore'][canon(v)], 'hand'
                 else:
                     en, how = tr.text(v, None, detail=False)
-                    if not en and LORE.match(k):
-                        en, how = gloss.get('_lore', {}).get(canon(v)), 'hand'
-                        how = how if en else 'miss'
             else:
                 continue
             stats[how] += 1
@@ -683,11 +698,13 @@ def main():
     if '--miss' in sys.argv:
         for s, n in tr.miss.most_common():
             print(n, s)
+    print(f"{len(tr.left)} lines still Japanese")
     if tr.stale:
         print(f"{len(tr.stale)} lines left out: GL text has a number JP does not (add a glossary line):")
         for jp, en in dict(tr.stale).items():
             print('  JP:', norm(jp)[:150])
             print('  GL:', en[:150])
+    return tr.left
 
 
 if __name__ == '__main__':

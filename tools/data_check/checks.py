@@ -42,15 +42,15 @@ KINDS = ['units', 'equips', 'quests']
 ALL = 'All'
 RAR_ORDER = ['Ascension', 'Awoken', '6★', '5★', '4★', '3★', '2★', '1★']   # filter / sort order (units + equips)
 FIX = {
-    'Icon': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
-    'Art': 'Run "(1) Update game data - GUI.bat" (sync_dlc copies the game art)',
+    'Icon': 'Run GS Data Updater, step 1 (sync_dlc copies the game art)',
+    'Art': 'Run GS Data Updater, step 1 (sync_dlc copies the game art)',
     'Sprite': r'python -I tools\build_sprite_manifest.py',
-    'SP Art': r'run "(1) Update game data - GUI.bat" for the files, then  python -I tools\build_sp_manifest.py',
+    'SP Art': r'run GS Data Updater, step 1 for the files, then  python -I tools\build_sp_manifest.py',
     'Voice': r'python -I tools\build_all_voices.py --only {base}  then  python -I tools\build_all_voices.py --dry  then  python -I -X utf8 tools\voice_subs_extra.py ..\GS-voice',
     'Subs': r'add English in tools\voice_subs_en.json / voice_subs_battle_en.json, then  python -I -X utf8 tools\voice_subs_extra.py ..\GS-voice',
     'English': r'python -I tools\build_unitsv2_en.py --miss',
     'EquipEnglish': r'python -I tools\build_equipsv2_en.py --miss',
-    'Quest art': 'Run "(1) Update game data - GUI.bat" (sync_dlc), then rebuild quests_detail.json',
+    'Quest art': 'Run GS Data Updater, step 1 (sync_dlc), then rebuild quests_detail.json',
     'Quests': r'rebuild quests_detail.json:  python -I tools\build_quests_detail.py  (GS_REGION=Japan for JP)',
     'Lore': 'lore is not out yet in the game data: re-run the builds after the next update',
     'Upgrade': r'python -I tools\build_unit_upgrade.py',

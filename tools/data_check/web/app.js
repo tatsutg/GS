@@ -283,7 +283,7 @@ async function vUpdate() {
   const tops = f => [...new Set(f.map(p => p.split('/').slice(0, p.startsWith('dlc/') ? 3 : 2).join('/')))].slice(0, 4).join(' · ');
   $('#view').innerHTML = `
     <div class="hello ${u.fresh_data ? '' : 'calm'}"><div><div class="big">${u.fresh_data ? 'The game data on the drive is newer than the site data' : R.length ? `${esc(names.slice(0, 2).join(' and '))}${names.length > 2 ? ` and ${names.length - 2} more` : ''}` : 'No new units'}</div>
-      <span>${u.fresh_data ? 'Run “(1) Update game data - GUI.bat” first (it decrypts the DB and rebuilds), then re-check here.' : 'Everything the site needs, in order. Steps that need you (missing art, translations) wait for you.'}</span></div>
+      <span>${u.fresh_data ? 'Run GS Data Updater, step 1 first (it decrypts the DB and rebuilds), then re-check here.' : 'Everything the site needs, in order. Steps that need you (missing art, translations) wait for you.'}</span></div>
       <div class="new">${R.slice(0, 4).map(r => r.icon ? `<img src="${r.icon}" title="${esc(r.name)}" alt="">` : '').join('')}</div></div>
     <div class="pipe"><div class="pr h"><div>Unit</div>${P.map(p => `<div>${p[0]}</div>`).join('')}<div>Changelog</div></div>
       ${R.map(r => r.cells ? `<div class="pr"><div class="pu" data-uid="${r.id}">${r.icon ? `<img src="${r.icon}" alt="">` : '<div class="noi"></div>'}<div>${esc(r.name)}<span>${r.id}</span></div></div>

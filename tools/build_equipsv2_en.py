@@ -4,7 +4,7 @@ the exact counterpart of tools/build_unitsv2_en.py for equips. The Japanese equi
 stays untouched; this file only holds English strings for the same keys, shown when the JP server
 is picked with the "English" text option.
 
-No machine translation. Every English string comes from, in this order (same as the unit builder):
+Every English string comes from, in this order (same as the unit builder, AI drafts last):
   1. Global's own text for the same thing — same equip (base_item_id) on GL -> GL equipsv2_detail
      name / lore; same skill id in GL -> GL skill name / description. JP and GL share wording but
      not values (JP 200% vs GL 150% after a JP buff), so GL's sentence is kept and its numbers are
@@ -279,9 +279,7 @@ def main():
             if gl:
                 o['lore'] = gl
             else:
-                en, _ = tr.text(e['lore'], None, detail=False)
-                if not en:
-                    en = gloss.get('_lore', {}).get(canon(e['lore']))
+                en = gloss.get('_lore', {}).get(canon(e['lore'])) or tr.text(e['lore'], None, detail=False)[0]
                 if en:
                     o['lore'] = en
         if o:
@@ -322,6 +320,7 @@ def main():
             renamed[o['n']] = new
         o['n'] = new
         ev_names[e['n']] = new
+        tr.left.pop(canon(e['n']), None)
         n_ev += 1
     for sid, js in JSKILLS.items():   # an EV equip's skill carries the equip's name
         if js[0] in ev_names:
@@ -342,6 +341,8 @@ def main():
     if '--miss' in sys.argv:
         for s, n in tr.miss.most_common(60):
             print(n, s)
+    print(f"{len(tr.left)} lines still Japanese")
+    return tr.left
 
 
 if __name__ == '__main__':

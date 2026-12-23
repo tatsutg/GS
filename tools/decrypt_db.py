@@ -2,6 +2,9 @@
 # Run from PowerShell (the G:/F: removable drive is not visible to the Bash tool).
 #   python tools/decrypt_db.py GL    # or: JP   (default: both)
 # Key = nX2cr6uw+basename, PBKDF2-HMAC-SHA1 64000 -> AES-256-CBC per 1024B page, reserve=48.
+# A database whose exported files all have its own date + time is ignored (nothing changed since the last run).
+#   --check  only say which databases are waiting      --all  decrypt every database
+# Game data folder: GS_GAME_DATA, else "<drive>:\game data" on G to C.
 # Overwrites only changed/new table files and reports same/changed/new counts + new rows in key tables.
 import os, sys, csv, json, sqlite3, hashlib, tempfile, glob
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -16,8 +19,9 @@ KEY_TABLES = ('unit_master', 'item_equipment_master', 'summon_master', 'quest_ma
 
 
 def find_db_dir(folder):
-    for drv in 'GFEDC':
-        p = '%s:\\game data\\%s\\dlc\\db' % (drv, folder)
+    env = os.environ.get('GS_GAME_DATA')
+    for base in [env] if env else ['%s:\\game data' % drv for drv in 'GFEDC']:
+        p = os.path.join(base, folder, 'dlc', 'db')
         if os.path.isdir(p):
             return p
     return None
@@ -60,23 +64,39 @@ def export_table(con, table, db_out):
     if os.path.exists(jpath):
         status = 'same' if open(jpath, 'rb').read() == jnew else 'changed'
     if status != 'same':
+        open(cpath, 'wb').write(cnew)          # .json last: it is the one compared, so a stopped run is repaired next time
         open(jpath, 'wb').write(jnew)
-        open(cpath, 'wb').write(cnew)
     return status, dicts
 
 
-def run_region(rk):
+def up_to_date(enc, db_out):
+    """Every exported file carries the date of its database."""
+    mt = os.path.getmtime(enc)
+    files = [e for e in os.scandir(db_out) if e.is_file()] if os.path.isdir(db_out) else []
+    return bool(files) and all(abs(e.stat().st_mtime - mt) < 2 for e in files)
+
+
+def run_region(rk, check=False, every=False):
     folder, region = REGIONS[rk]
     src = find_db_dir(folder)
     if not src:
         print('[%s] db dir not found on any drive' % rk); return
     out_root = os.path.join(REPO, 'dlc', region, '_DATABASE')
     print('[%s] %s -> %s' % (rk, src, out_root))
+    if check:
+        wait = [os.path.basename(e)[len('encrypted_'):-len('.db')] for e in sorted(glob.glob(os.path.join(src, 'encrypted_*.db')))]
+        wait = [b for b in wait if not up_to_date(os.path.join(src, 'encrypted_%s.db' % b), os.path.join(out_root, b))]
+        print('[%s] %d databases to decrypt%s' % (rk, len(wait), ': ' + ', '.join(wait) if wait else '')); return
     counts = {'same': 0, 'changed': 0, 'new': 0}
     newcontent = {}
     for enc in sorted(glob.glob(os.path.join(src, 'encrypted_*.db'))):
         base = os.path.basename(enc)[len('encrypted_'):-len('.db')]
         db_out = os.path.join(out_root, base)
+        if not every and up_to_date(enc, db_out):
+            n = len(glob.glob(os.path.join(db_out, '*.json')))
+            counts['same'] += n
+            print('  %-10s same date, ignored (%d tables)' % (base, n))
+            continue
         os.makedirs(db_out, exist_ok=True)
         # old id sets for key tables (before overwrite)
         old_ids = {}
@@ -104,6 +124,11 @@ def run_region(rk):
                 if added:
                     newcontent.setdefault(base, {})[t] = [(d.get('id'), d.get('name')) for d in added]
         con.close(); os.unlink(tf.name)
+        if integ == 'ok':                      # give the files the date of the database, see up_to_date
+            mt = os.path.getmtime(enc)
+            for t in tables:
+                for ext in ('.json', '.csv'):
+                    os.utime(os.path.join(db_out, t + ext), (mt, mt))
         print('  %-10s integrity=%s  %d tables  (same %d / changed %d / new %d)'
               % (base, integ, len(tables), tc['same'], tc['changed'], tc['new']))
     print('[%s] TOTAL  same %d / changed %d / new %d' % (rk, counts['same'], counts['changed'], counts['new']))
@@ -117,6 +142,8 @@ def run_region(rk):
 
 
 if __name__ == '__main__':
-    arg = (sys.argv[1].upper() if len(sys.argv) > 1 else 'BOTH')
+    flags = [a for a in sys.argv[1:] if a.startswith('--')]
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    arg = (args[0].upper() if args else 'BOTH')
     for rk in (['GL', 'JP'] if arg == 'BOTH' else [arg]):
-        run_region(rk)
+        run_region(rk, '--check' in flags, '--all' in flags)

@@ -5,3 +5,6 @@ dlc/**/*.zip
 # game Lua key, local only
 tools/lua_key.txt
 __pycache__/
+# GS Data Updater: built app (its .NET + Python are big), made by source\build.bat
+/tools/GS Data Updater/app/
+/tools/GS Data Updater/*.exe
