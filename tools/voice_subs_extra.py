@@ -414,6 +414,13 @@ def main():
     kept = {k: subs.pop(k) for k in (json.load(open(hp, encoding='utf-8'))['subs'] if os.path.exists(hp) else {}) if k in subs}
     battle = snap_battle() if os.path.exists(BATTLE) else {}   # weak lines out, game spelling for names, translation map in
     print(f'battle lines merged: {merge_battle(subs, battle)}')
+    # lines joined from several game clips (build_all_voices.py JOIN): whole-line text and each part's start second
+    for b, m in json.load(open(os.path.join(HERE, 'voice_subs_joined.json'), encoding='utf-8')).items():
+        for s, x in m.items():
+            t = subs.setdefault(b, {}).setdefault(s, {})
+            if 'jp' in x:
+                t.pop('ro', None)
+            t.update(x)
     report = []
     fixed = fix_names(subs, skill_names(), report)
     ro = 0

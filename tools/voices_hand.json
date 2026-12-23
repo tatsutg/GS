@@ -3951,10 +3951,7 @@
    ],
    [
     "Super Arts cut in",
-    [
-     "fullarts_cutin_c",
-     "fullarts_cutin_c_2"
-    ]
+    "fullarts_cutin_c"
    ],
    [
     "During Arts",
@@ -4365,17 +4362,11 @@
    ],
    [
     "Name of Super Arts 2",
-    [
-     "fullarts_rank7_b",
-     "fullarts_rank7_b_2"
-    ]
+    "fullarts_rank7_b"
    ],
    [
     "Demon Blood Awakening cut in",
-    [
-     "fullarts_cutin_b_01",
-     "fullarts_cutin_b_01_2"
-    ]
+    "fullarts_cutin_b_01"
    ],
    [
     "Demon Blood Awakening",
@@ -8022,24 +8013,20 @@
    },
    "fullarts_cutin_c": {
     "jp": [
-     "意志を集え。"
+     "力よ。",
+     "意志よ、集え。"
     ],
     "ro": [
-     "Ishi wo tsudoe."
+     "Chikara yo.",
+     "Ishi yo, tsudoe."
     ],
     "en": [
-     "Gather your will."
-    ]
-   },
-   "fullarts_cutin_c_2": {
-    "jp": [
-     "力よ。"
+     "O power.",
+     "O will, gather."
     ],
-    "ro": [
-     "Chikara yo."
-    ],
-    "en": [
-     "O power."
+    "at": [
+     0,
+     0.7
     ]
    },
    "fullarts_now": {
@@ -8617,51 +8604,41 @@
    },
    "fullarts_rank7_b": {
     "jp": [
-     "稲妻の如く音を超えろ！"
-    ],
-    "ro": [
-     "Inazuma no gotoku oto wo koero!"
-    ],
-    "en": [
-     "Outrun sound like lightning!"
-    ],
-    "tl": 1
-   },
-   "fullarts_rank7_b_2": {
-    "jp": [
+     "稲妻の如く音を超えろ！",
      "嵐の如く無尽に駆けろ！"
     ],
     "ro": [
+     "Inazuma no gotoku oto wo koero!",
      "Arashi no gotoku mujin ni kakero!"
     ],
     "en": [
+     "Outrun sound like lightning!",
      "Race on without end like a storm!"
     ],
-    "tl": 1
+    "tl": 1,
+    "at": [
+     0,
+     1.85
+    ]
    },
    "fullarts_cutin_b_01": {
     "jp": [
-     "呼び覚ませ。"
-    ],
-    "ro": [
-     "Yobisamase."
-    ],
-    "en": [
-     "Awaken it."
-    ],
-    "tl": 1
-   },
-   "fullarts_cutin_b_01_2": {
-    "jp": [
+     "呼び覚ませ。",
      "魔血の真の力を！"
     ],
     "ro": [
+     "Yobisamase.",
      "Maketsu no shin no chikara wo!"
     ],
     "en": [
+     "Awaken it.",
      "The true power of the demon blood!"
     ],
-    "tl": 1
+    "tl": 1,
+    "at": [
+     0,
+     0.85
+    ]
    },
    "fullarts_b_01": {
     "jp": [

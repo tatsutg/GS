@@ -127,8 +127,64 @@ def read_streams(acb):
     return out
 
 
-# cues whose streams are parts of ONE line, not random picks (acb: one track with several notes): start of each part in ms
-JOIN = {'855_VOICE_FULLARTS_RANK7': [0, 700]}   # Saber (Fake): "Ex" + "calibur"
+# Cues whose streams are parts of ONE line, not random picks (acb: polyphonic tracks, or one track with several notes).
+# cue -> its clips: a stream number, or [(stream number, start ms), ...] played together as in the game.
+# Read from the JP voice banks 2026-12-24 (each part's start = the acb track's note times). Left out: Cross Arts cut-ins
+# (298-304: two units' lines, WEB-DEV js/unitsprite.js LINK_CUT).
+JOIN = {
+    '327_VOICE_FULLARTS_RANK6': [[(26, 0), (22, 1900)]],
+    '334_VOICE_FULLARTS_NOW_B': [[(23, 0), (1, 3000)]],
+    '378_VOICE_FULLARTS_RANK5': [[(25, 0), (26, 2500)]],
+    '389_VOICE_FULLARTS_RANK7': [[(28, 0), (29, 2400)]],
+    '407_VOICE_DAMAGE_B': [[(31, 0), (34, 0)]],
+    '407_VOICE_FULLARTS_CUTIN': [[(32, 0), (36, 0)]],
+    '407_VOICE_FULLARTS_CUTIN_B': [[(33, 0), (35, 0)]],
+    '407_VOICE_ITEM_2': [[(29, 0), (37, 0)]],
+    '411_VOICE_FULLARTS_CUTIN_C': [[(22, 0), (21, 700)]],
+    '434_VOICE_FULLARTS_CUTIN_B_01': [[(21, 0), (22, 850)]],
+    '434_VOICE_FULLARTS_RANK7_B': [[(27, 0), (31, 1850)]],
+    '776_VOICE_BATTLESTART': [[(12, 0), (1, 800)]],
+    '776_VOICE_BATTLEWIN_B_RIN': [[(2, 0), (14, 4200)]],
+    '776_VOICE_CONTINUE_DECISION': [[(15, 0), (3, 3000)]],
+    '776_VOICE_CONTINUE_RECEPTION': [[(4, 0), (16, 3200)]],
+    '777_VOICE_FULLARTS_NOW_C': [[(33, 0), (34, 8100)]],
+    '801_VOICE_FULLARTS_RANK6': [[(25, 0), (26, 0)]],
+    '805_VOICE_BATTLESTART': [[(8, 0), (9, 1400)]],
+    '812_VOICE_FULLARTS_RANK6': [[(27, 0), (26, 650)]],
+    '813_VOICE_DOWN': [[(18, 0), (17, 1000)], 19],
+    '820_VOICE_CONTINUE_DECISION': [[(15, 0), (14, 250)]],
+    '820_VOICE_DAMAGE_C': [[(20, 0), (21, 500)]],
+    '820_VOICE_SKILL_ALBUM': [[(35, 0), (37, 1100), (40, 2300)]],
+    '820_VOICE_SKILL_ALL': [[(36, 0), (38, 900), (39, 1900)]],
+    '821_VOICE_ATTACK_C': [6, [(8, 0), (7, 900)]],
+    '821_VOICE_CONTINUE_DECISION': [[(14, 0), (13, 750)]],
+    '821_VOICE_DOWN': [20, [(21, 0), (22, 1300)]],
+    '822_VOICE_SKILL_A': [[(31, 0), (30, 1400)]],
+    '855_VOICE_FULLARTS_RANK7': [[(28, 0), (29, 700)]],
+    '3339_VOICE_TITTLE': [[(15, 0), (16, 0)]],
+    '3407_VOICE_DROP_06': [[(1, 0), (26, 5500), (18, 6000)]],
+    '3407_VOICE_DROP_07': [[(2, 0), (28, 4900), (19, 5400)]],
+    '3407_VOICE_EVOLUTION_07': [[(21, 0), (31, 0), (3, 2400)]],
+    '3407_VOICE_FREE_B': [[(5, 0), (27, 7200), (23, 7900)]],
+    '3407_VOICE_FREE_F': [[(9, 0), (29, 8800), (22, 9400)]],
+    '3407_VOICE_STRENGTH_06': [[(20, 0), (30, 0), (16, 1100)]],
+    '3776_VOICE_DROP_06': [[(13, 0), (1, 2200)]],
+    '3776_VOICE_EVOLUTION_07': [[(2, 0), (14, 4000)]],
+    '3776_VOICE_FREE_A': [[(15, 0), (3, 7800)]],
+    '3776_VOICE_FREE_C': [[(17, 0), (4, 3500)]],
+    '3776_VOICE_FREE_F': [[(19, 0), (6, 7500)]],
+    '3776_VOICE_LIMITBREAK': [[(20, 0), (8, 2800)]],
+    '3776_VOICE_LUCKMAX': [[(21, 0), (9, 1700)]],
+    '3776_VOICE_PARTY': [[(22, 0), (10, 1400)]],
+    '3777_VOICE_FREE_A': [[(15, 0), (3, 2600)]],
+    '3784_VOICE_FREE_A': [[(3, 0), (9, 0)]],
+    '3797_VOICE_FREE_C': [[(5, 0), (6, 15200)]],
+    '3800_VOICE_DROP_06': [[(1, 0), (2, 1300)]],
+    '3802_VOICE_FREE_C': [[(5, 0), (6, 19000)]],
+    '3804_VOICE_FREE_B': [[(4, 0), (16, 12400), (5, 14800)]],
+    '3817_VOICE_STAMP_A': [[(13, 0), (17, 1250)]],
+    '3820_VOICE_PARTY': [[(10, 0), (11, 350), (12, 500)]],
+}
 
 
 def extract(job):
@@ -143,7 +199,7 @@ def extract(job):
             src += ['-i', wav]
         if len(parts) > 1:
             src += ['-filter_complex', ''.join(f'[{k}]adelay={ms}:all=1[d{k}];' for k, (_, ms) in enumerate(parts))
-                    + ''.join(f'[d{k}]' for k in range(len(parts))) + f'amix={len(parts)}:normalize=0']
+                    + ''.join(f'[d{k}]' for k in range(len(parts))) + f'amix={len(parts)}:normalize=0,alimiter=limit=0.97:level=0:latency=1']   # voices said at once can pass 0 dB
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *src, '-ac', '1', '-ar', '48000', '-c:a', 'aac', '-b:a', '96k',
                         '-movflags', '+faststart', dest], check=True)
 
@@ -324,7 +380,7 @@ def main():
                 notes.append(f"{r['cue']}: same audio as an earlier button, skipped")
                 continue
             used[r['acb']].update(fresh)
-            r['lines'] = [list(zip(fresh, JOIN[r['cn']]))] if r['cn'] in JOIN else fresh
+            r['lines'] = JOIN.get(r['cn'], fresh)
             kept.append(r)
         kept.sort(key=lambda r: (r['prio'], r['si'], r['cid']))
         uses, star_sets = {}, {}
