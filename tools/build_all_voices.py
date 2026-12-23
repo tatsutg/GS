@@ -390,6 +390,13 @@ def main():
         json.dump({'units': manifest, 'subs': subs}, open(os.path.join(out, 'voices.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, separators=(',', ':'))
         print('next: python -I tools/voice_subs_extra.py ' + out + '   (romaji + official skill names in the subtitles; needs cutlet)', file=sys.stderr)
+    elif not a.dry:   # only these units change; everything else in voices.json stays
+        p = os.path.join(out, 'voices.json')
+        d = json.load(open(p, encoding='utf-8'))
+        d['units'].update(manifest)
+        for b, m in subs.items():
+            d['subs'].setdefault(b, {}).update(m)
+        json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(out, '_report.txt' if not a.only else '_report_only.txt'), 'w', encoding='utf-8').write('\n'.join(report))
 
 
