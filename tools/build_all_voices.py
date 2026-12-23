@@ -127,14 +127,24 @@ def read_streams(acb):
     return out
 
 
+# cues whose streams are parts of ONE line, not random picks (acb: one track with several notes): start of each part in ms
+JOIN = {'855_VOICE_FULLARTS_RANK7': [0, 700]}   # Saber (Fake): "Ex" + "calibur"
+
+
 def extract(job):
-    acb, index, dest = job
+    acb, index, dest = job   # index: stream number, or [(stream number, start ms), ...] to join
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
         return
     with tempfile.TemporaryDirectory() as tmp:
-        wav = os.path.join(tmp, 'a.wav')
-        subprocess.run([VGM, '-s', str(index), '-o', wav, acb], capture_output=True, check=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-ac', '1', '-ar', '48000', '-c:a', 'aac', '-b:a', '96k',
+        parts, src = index if isinstance(index, list) else [(index, 0)], []
+        for k, (i, _) in enumerate(parts):
+            wav = os.path.join(tmp, f'{k}.wav')
+            subprocess.run([VGM, '-s', str(i), '-o', wav, acb], capture_output=True, check=True)
+            src += ['-i', wav]
+        if len(parts) > 1:
+            src += ['-filter_complex', ''.join(f'[{k}]adelay={ms}:all=1[d{k}];' for k, (_, ms) in enumerate(parts))
+                    + ''.join(f'[d{k}]' for k in range(len(parts))) + f'amix={len(parts)}:normalize=0']
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *src, '-ac', '1', '-ar', '48000', '-c:a', 'aac', '-b:a', '96k',
                         '-movflags', '+faststart', dest], check=True)
 
 
@@ -314,7 +324,7 @@ def main():
                 notes.append(f"{r['cue']}: same audio as an earlier button, skipped")
                 continue
             used[r['acb']].update(fresh)
-            r['lines'] = fresh
+            r['lines'] = [list(zip(fresh, JOIN[r['cn']]))] if r['cn'] in JOIN else fresh
             kept.append(r)
         kept.sort(key=lambda r: (r['prio'], r['si'], r['cid']))
         uses, star_sets = {}, {}
