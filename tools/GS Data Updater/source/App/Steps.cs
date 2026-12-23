@@ -77,7 +77,7 @@ public class Steps
 
     /// <summary>Writes nothing: says what an update would bring.</summary>
     public List<Job> Check() =>
-        [.. Update(true).Where(j => !j.NeedsLuaKey).Select(j => j with { Args = [.. j.Args, "--check"] })];
+        [.. Update(true).Select(j => j with { Args = [.. j.Args, "--check"], NeedsLuaKey = false })];
 
     public List<Job> Build()
     {
@@ -103,7 +103,7 @@ public partial class ScriptRunner(string gameData, string repo)
     [GeneratedRegex(@"^\[(?:GL|JP)\] (\d+) / (\d+) files \(\d+%\)")] private static partial Regex ProgressLine();
     [GeneratedRegex(@"^\[(?:GL|JP)\] (?:TOTAL  )?same (\d+) / changed (\d+) / new (\d+)")] private static partial Regex TotalLine();
     [GeneratedRegex(@"^(?:Global|Japan) (\d+) written, (\d+) unchanged, (\d+) failed")] private static partial Regex LuaLine();
-    [GeneratedRegex(@"^\[(?:GL|JP)\] (\d+) databases to decrypt")] private static partial Regex DbCheckLine();
+    [GeneratedRegex(@"^(?:\[(?:GL|JP)\]|Global|Japan) (\d+) (?:databases|files) to decrypt")] private static partial Regex WaitLine();
 
     [GeneratedRegex(@"^(\d+) lines still Japanese")] private static partial Regex LeftLine();
     [GeneratedRegex(@"^(\d+) translated, (\d+) still Japanese")] private static partial Regex TranslatedLine();
@@ -132,7 +132,7 @@ public partial class ScriptRunner(string gameData, string repo)
         if (TranslatedLine().Match(line) is { Success: true } tr) return tr.Groups[1].Value + " translated" + (tr.Groups[2].Value == "0" ? "" : $", {tr.Groups[2].Value} left");
         if (LuaLine().Match(line) is { Success: true } l)
             return (l.Groups[1].Value == "0" ? "no change" : l.Groups[1].Value + " written") + (l.Groups[3].Value == "0" ? "" : $", {l.Groups[3].Value} FAILED");
-        if (DbCheckLine().Match(line) is { Success: true } d) return d.Groups[1].Value == "0" ? "no change" : d.Groups[1].Value + " to decrypt";
+        if (WaitLine().Match(line) is { Success: true } d) return d.Groups[1].Value == "0" ? "no change" : d.Groups[1].Value + " to decrypt";
         int arrow = line.IndexOf(" -> ", StringComparison.Ordinal);   // build scripts: "1234 families -> path (KB)"
         return arrow > 0 && line[0] is not ('[' or '{') ? line[..arrow].Split(',')[0] : null;
     }

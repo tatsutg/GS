@@ -70,10 +70,12 @@ def export_table(con, table, db_out):
 
 
 def up_to_date(enc, db_out):
-    """Every exported file carries the date of its database."""
+    """Every exported table (.csv + .json) carries the date of its database.
+    A .json without a .csv is not a table: the build scripts keep unitsv2_detail.json and others in the same folder."""
     mt = os.path.getmtime(enc)
-    files = [e for e in os.scandir(db_out) if e.is_file()] if os.path.isdir(db_out) else []
-    return bool(files) and all(abs(e.stat().st_mtime - mt) < 2 for e in files)
+    dates = {e.name: e.stat().st_mtime for e in os.scandir(db_out) if e.is_file()} if os.path.isdir(db_out) else {}
+    tables = [n[:-4] for n in dates if n.endswith('.csv')]
+    return bool(tables) and all(abs(dates.get(t + ext, 0) - mt) < 2 for t in tables for ext in ('.csv', '.json'))
 
 
 def run_region(rk, check=False, every=False):

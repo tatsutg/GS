@@ -12,7 +12,8 @@ The key is not stored in this repo. Give it one of two ways:
 (lib/arm64-v8a/libcocos2dcpp.so inside config.arm64_v8a.apk of the XAPK).
 
 Only files whose decrypted text changed are written. A .lua with the same date + time as its .dat is ignored
-without decrypting (every checked .lua gets the date of its .dat); --all checks every file. Run from the repo root.
+without decrypting (every checked .lua gets the date of its .dat); --all checks every file.
+--check only counts the files that wait (no key needed, writes nothing). Run from the repo root.
 """
 import os
 import re
@@ -64,15 +65,16 @@ if '--lib' in args:
     key = key_from_lib(args[i + 1])
     del args[i:i + 2]
 every = '--all' in args
-args = [a for a in args if a != '--all']
-if not key:
+check = '--check' in args
+args = [a for a in args if a not in ('--all', '--check')]
+if not key and not check:
     sys.exit(__doc__)
 regions = args or ['Global', 'Japan']
 
 for region in regions:
     src = os.path.join(GS, 'dlc', region, 'additional')
     dst = os.path.join(GS, 'dlc', region, 'additional_lua')
-    done = same = bad = 0
+    done = same = bad = wait = 0
     for root, _, files in os.walk(src):
         for f in files:
             if not f.endswith('.dat'):
@@ -82,6 +84,9 @@ for region in regions:
             mt = os.path.getmtime(dat)
             if not every and os.path.exists(path) and abs(os.path.getmtime(path) - mt) < 2:
                 same += 1
+                continue
+            if check:
+                wait += 1
                 continue
             raw = open(dat, 'rb').read()
             out = xxtea_decrypt(raw[len(SIGN):], key) if raw.startswith(SIGN) else None
@@ -99,4 +104,7 @@ for region in regions:
                 fh.write(out)
             os.utime(path, (mt, mt))
             done += 1
+    if check:
+        print(region, wait, 'files to decrypt')
+        continue
     print(region, done, 'written,', same, 'unchanged,', bad, 'failed ->', dst)
