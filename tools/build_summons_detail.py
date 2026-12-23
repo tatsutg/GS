@@ -4,7 +4,7 @@ Build dlc/Global/_DATABASE/others/summons_detail.json for the website's Summon t
 From the decrypted GL DB:
   gacha_master       banners: name, type, dates, banner picture (dlc/Global/summon/banner/...)
                      param.information_image_list names the featured units / equips:
-                       unit/unit_summon_<base>_p.png, unit/with_animation_<unit id>_..., item/item_summon_<base>_p.png
+                       unit/unit_summon_<base>_p.png, unit/with_animation_<unit id>_..., item/item_summon_<base>_p.png or item_summon_<base>.png
                      (numbers >= 10000 there are banner ids, not units)
   gacha_step_up_master  the same image lists for each step of a STEP-UP banner
   gacha_button_master   summon buttons: a "ticket" button image marks a ticket banner (no free first multi)
@@ -141,7 +141,7 @@ def main():
         imgs = imgs + step_imgs.get(g['id'], [])
         feat = []
         for p in imgs:
-            m = re.search(r'unit_summon_(\d+)_', p) if kind == 'unit' else re.search(r'item_summon_(\d+)_', p)
+            m = re.search(r'unit_summon_(\d+)_', p) if kind == 'unit' else re.search(r'item_summon_(\d+)[_.]', p)
             b = int(m.group(1)) if m else 0
             if not b and kind == 'unit':
                 m = re.search(r'with_animation_(\d{9})_', p)
