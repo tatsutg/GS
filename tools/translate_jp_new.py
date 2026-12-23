@@ -35,6 +35,7 @@ import unicodedata
 import build_equipsv2_en as E
 import build_unitsv2_en as U
 from build_unitsv2_en import AUTO, JPCHR, OTH, canon, fix_nums_aligned, load, norm, nums_ok
+from build_v2_servers import gl_equip, gl_skill
 
 API = 'http://127.0.0.1:1234/v1/chat/completions'
 MODEL = os.environ.get('GS_LM_MODEL') or 'google/gemma-4-e4b'
@@ -120,7 +121,7 @@ def collect():
          for r in ('Japan', 'Global')}
     gsk = {s['id']: s for s in j['Global']['skill_master.json']}
     for s in j['Japan']['skill_master.json']:
-        g = gsk.get(s['id'])
+        g = gsk.get(gl_skill(s['id']))
         if g:
             put('name', s.get('name'), g.get('name'))
             put('detail', s.get('description'), g.get('description'))
@@ -143,7 +144,7 @@ def collect():
     je = j['Japan']['equipsv2_detail.json']
     en_eq = load(E.OUT)['equips'] if os.path.exists(E.OUT) else {}
     for e in sorted(je['equips'], key=lambda e: -e['b']):
-        g = ge.get(e['b']) or {}
+        g = ge.get(gl_equip(e['b'])) or {}
         put('lore', e.get('lore'), g.get('lore'))
         put('name', e.get('n'), g.get('n'))
         en = (en_eq.get(str(e['b'])) or {}).get('n')

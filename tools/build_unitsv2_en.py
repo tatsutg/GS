@@ -29,6 +29,8 @@ import re
 import sys
 from datetime import datetime, timezone
 
+from build_v2_servers import gl_skill
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 GS = os.path.dirname(HERE)
 DLC = os.path.join(GS, 'dlc')
@@ -579,7 +581,7 @@ def main():
     Memory.names = re.compile(r'\b(?:' + '|'.join(sorted(map(re.escape, gl_names), key=len, reverse=True)) + r')\b')
     mem = Memory()
     for i, s in JS.items():
-        g = GSK.get(i)
+        g = GSK.get(gl_skill(i))
         if g:
             mem.pair(s.get('name'), g.get('name'))
             mem.pair(s.get('description'), g.get('description'))

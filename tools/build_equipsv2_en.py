@@ -30,6 +30,7 @@ from datetime import datetime, timezone
 # Reuse the unit builder's translation engine. Importing it runs only module-level defs (its main()
 # is guarded by __main__), so nothing is built and no file is read on import.
 from build_unitsv2_en import (Memory, Translator, load, norm, canon, JPCHR, OTH, ELEM, RACE)
+from build_v2_servers import GL_EQUIP, GS, gl_equip, gl_skill as gl_id
 
 
 def _merge(a, b):
@@ -171,6 +172,17 @@ OUT = os.path.join(OTH('Japan'), 'equipsv2_en.json')
 GLOSS = os.path.join(HERE, 'equipsv2_en_glossary.json')
 
 
+def new_pairs(jp, gl):
+    """Global-only equips with the very same picture as a JP equip: the same equip under another id"""
+    def pic(region, e):
+        p = os.path.join(GS, 'dlc', region, 'item', 'thumbnail', f"item_thumbnail_{e['st'][-1][2]}.png")
+        return open(p, 'rb').read() if os.path.exists(p) else None
+    have = {e['b'] for e in jp} | set(GL_EQUIP.values())
+    todo = {pic('Global', e): e for e in gl if e['b'] not in have}
+    todo.pop(None, None)
+    return [(e, todo[p]) for e in jp for p in [pic('Japan', e) if todo else None] if p in todo]
+
+
 def main():
     J = load(os.path.join(OTH('Japan'), 'equipsv2_detail.json'))
     G = load(os.path.join(OTH('Global'), 'equipsv2_detail.json'))
@@ -181,6 +193,8 @@ def main():
     GSKILLS = G.get('skills', {})   # shared skill map in the detail file: id -> [name, text, break, fx]
     JSKILLS = J.get('skills', {})
     GEQ = {e['b']: e for e in G['equips']}
+    for j, g in new_pairs(J['equips'], G['equips']):
+        print(f"Same equip, two ids: JP {j['b']} {j['n']} = Global {g['b']} {g['n']} -> add to GL_EQUIP in tools/build_v2_servers.py")
 
     # GL names for the Memory "named subject" filter: equip names + unit names (abilities say
     # "when Engine is equipped"), so a GL line naming its owner is not learned as a reusable template.
@@ -204,12 +218,12 @@ def main():
 
     mem = Memory()
     for i, s in JSK.items():
-        g = GSK.get(i)
+        g = GSK.get(gl_id(i))
         if g:
             mem.pair(s.get('name'), g.get('name'))
             mem.pair(s.get('description'), g.get('description'))
     for sid, js in JSKILLS.items():
-        gs = GSKILLS.get(sid)
+        gs = GSKILLS.get(str(gl_id(sid)))
         if gs:
             mem.pair(js[0], gs[0])
             mem.pair(js[1], gs[1])
@@ -218,6 +232,7 @@ def main():
     stats = collections.Counter()
 
     def gl_skill(sid):
+        sid = str(gl_id(sid))
         gs = GSKILLS.get(sid)
         if gs:
             return gs[0], gs[1]
@@ -260,7 +275,7 @@ def main():
     # ---- per-equip: name + lore ----
     equips = {}
     for e in J['equips']:
-        g = GEQ.get(e['b'])
+        g = GEQ.get(gl_equip(e['b']))
         o = {}
         gn = (g or {}).get('n')
         if gn and JPCHR.search(gn):
