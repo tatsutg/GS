@@ -89,6 +89,41 @@ data = {'units': {b: [k for k in v if k in presets] for b, v in sorted(units.ite
 assert data['units'] and presets, 'no presets found: check GS_GAME'
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+
+# ai_options.json: every action and condition the game offers with the choices for each value, for the site's AI editor
+# (WEB-DEV js/crestclears.js). a / c rows = [icon, text with \x01{}\x02 per value, value types, unit base ids or 0, shrine or 0];
+# p = {type: {v: [titles], d: default, m: 1 = pick several}} or, for a run of numbers, {n: [min, max], s: suffix, d: default};
+# i = the icons a player can pick for an AI (ai_icon_<number>.png), in the game's order
+def blank(r):
+    ts = types(r)
+    keep, globals()['ptxt'] = ptxt, lambda v, t: '{}'
+    try:
+        return fill(r['description'], ts, ts)
+    finally:
+        globals()['ptxt'] = keep
+
+
+def param(rs):
+    ts = [r['title'] for r in rs]
+    d = next((i for i, r in enumerate(rs) if r['is_default'] == '1'), 0)
+    m = [re.fullmatch(r'(\d+)(%?)', t) for t in ts]
+    if len(ts) > 4 and all(m):
+        n = [int(x[1]) for x in m]
+        if n == list(range(n[0], n[0] + len(n))):
+            return {'n': [n[0], n[-1]], 's': m[0][2], 'd': n[d]}
+    return {'v': ts, 'd': d, **({'m': 1} if rs[0]['ui_type'] == '3' else {})}
+
+
+shrine = {r['id']: int(r['link_id']) for r in rows('ai_cond_group_master')}
+row = lambda r: [r['icon'], blank(r), types(r), json.loads(r['base_unit_ids'] or '0'), shrine.get(r.get('group_id'), 0)]
+used = {t for r in [*acts.values(), *conds.values()] for t in types(r)}
+opts = {'a': [row(r) for r in acts.values()], 'c': [row(r) for r in conds.values()],
+        'i': [int(r['icon_file']) for r in sorted(rows('ai_icon_master'), key=lambda r: -int(r['priority']))],
+        'p': {t: param([r for r in params.values() if int(r['type']) == t]) for t in sorted(used)}}
+with open(os.path.join(DB, 'ai_options.json'), 'w', encoding='utf-8') as f:
+    json.dump(opts, f, ensure_ascii=False, separators=(',', ':'))
+icons |= {('ai_icon', 'ai_icon_%d.png' % i) for i in opts['i']}
+icons |= {('ai_action_icon', r['icon']) for r in acts.values()} | {('ai_cond_icon', r['icon']) for r in conds.values()}
 os.makedirs(ICONS, exist_ok=True)
 miss = []
 for d, fn in sorted(icons):
