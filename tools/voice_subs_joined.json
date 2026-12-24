@@ -27,6 +27,13 @@
   "limitbreak": {"at": [0, 2.8]},
   "luckmax": {"at": [0, 1.7]}},
  "856": {
+  "limitbreak": {"ro": ["Yorokobe. dō yara kono ikusa,", "Ore ga honki ni naru beki", "Kachi to natta yō da."]},
+  "drop_07": {"ro": ["Kore wa ore ga mizukara musunda,", "Katachi aru yakujō no yō na mono da."]},
+  "evolution_07": {"ro": ["Banbutsu no dōri no wakaranu uchi wa,", "Tada ō taru ore no ikō ni me wo", "Kagayakasete oreba yoi."]},
+  "strength_07": {"ro": ["Ore wo mōshin suru na. me wo kagayakasetanara,", "Sono me wo motte shite onore no michi wo", "Mikiwameru koto da."]},
+  "strength_06": {"ro": ["Me ni utsuru mono ni me wo", "Kagayakasete oreba yoi.", "Ore no mae de wa subete ga kasunde", "Mierudarōga."]},
+  "fullarts_rank6": {"ro": ["Ore wo tanoshimase yo!"]},
+  "damage_c": {"jp": ["手癖の悪い奴だ。"], "ro": ["Tekuse no warui yatsu da."], "en": ["You have thieving hands."], "asr": 1},
   "attack_c": {"jp": ["雑種め！"], "ro": ["Zasshu me!"], "en": ["Mongrel!"], "asr": 1},
   "attack_c_2": {"jp": ["疾く失せよ！"], "ro": ["Toku useyo!"], "en": ["Begone at once!"], "asr": 1},
   "item": {"jp": ["裁定を下す。"], "ro": ["Saitei wo kudasu."], "en": ["I pass judgment."], "asr": 1},
@@ -47,6 +54,7 @@
   "free_f": {"jp": ["よかろう、許す。", "存分に我をねめ回し、子々孫々に語り継ぐがいい！"], "ro": ["Yokarō, yurusu.", "Zonbun ni ore wo nememawashi, shishi sonson ni kataritsugu ga ii!"], "en": ["Very well, I allow it.", "Gaze upon me all you like, and tell of it for generations to come!"], "asr": 1, "at": [0, 2]},
   "stamp_a": {"jp": ["我を楽しませよ！"], "ro": ["Ore wo tanoshimase yo!"], "en": ["Entertain me!"], "asr": 1}},
  "857": {
+  "damage_c": {"jp": ["クラスの違いさ。"], "ro": ["Kurasu no chigai sa."], "en": ["It's a difference in class."], "asr": 1},
   "attack_c": {"jp": ["仕方ないね。"], "ro": ["Shikata nai ne."], "en": ["It can't be helped."], "asr": 1},
   "attack_c_2": {"jp": ["僕に何の用だい？"], "ro": ["Boku ni nan no yō dai?"], "en": ["What do you want with me?"], "asr": 1},
   "item": {"jp": ["道具を使おう。"], "ro": ["Dōgu wo tsukaō."], "en": ["Let's use a tool."], "asr": 1},
@@ -67,6 +75,8 @@
   "free_f": {"jp": ["僕が来たのは、君たちのことを少し知りたいと思ったからだよ。"], "ro": ["Boku ga kita no wa, kimitachi no koto wo sukoshi shiritai to omottakara da yo."], "en": ["I came because I wanted to know a little about all of you."], "asr": 1},
   "stamp_a": {"jp": ["フルスロットルで行くよ。"], "ro": ["Furu surottoru de iku yo."], "en": ["I'll go full throttle."], "asr": 1}},
  "859": {
+  "skill_b": {"ro": ["Gedō me!"]},
+  "damage_c": {"jp": ["このままでは終わらせない！"], "ro": ["Kono mama de wa owarasenai!"], "en": ["I won't let it end like this!"], "asr": 1},
   "attack_c": {"jp": ["私の獲物だ！"], "ro": ["Watashi no emono da!"], "en": ["You are my prey!"], "asr": 1},
   "attack_c_2": {"jp": ["うるさい！黙れ！"], "ro": ["Urusai! damare!"], "en": ["Enough! Be silent!"], "asr": 1},
   "item": {"jp": ["消え失せよ！"], "ro": ["Kieuseyo!"], "en": ["Begone!"], "asr": 1},
@@ -87,6 +97,9 @@
   "free_f": {"jp": ["私はサーヴァントとしてここにいるが、アマゾネスの女王の立場だったとしても、", "対等な友のために身命を賭けることに、やぶさかではない。"], "ro": ["Watashi wa sāvanto to shite koko ni iruga, amazonesu no joō no tachiba datta to shite mo,", "Taitō na tomo no tame ni shinmyō wo kakeru koto ni, yabusaka de wa nai."], "en": ["I am here as a Servant, but even if I stood here as queen of the Amazons,", "I would gladly stake my life for a friend who is my equal."], "asr": 1, "at": [0, 5.9]},
   "stamp_a": {"jp": ["あの外道は私の獲物だ！"], "ro": ["Ano gedō wa watashi no emono da!"], "en": ["That fiend is my prey!"], "asr": 1}},
  "860": {
+  "damage_c": {"jp": ["ダメダメ、ダメだよ！"], "ro": ["Dame dame, dame da yo!"], "en": ["No, no, no good!"], "asr": 1},
+  "damage_b": {"jp": ["痛い！"], "ro": ["Itai!"], "en": ["Ouch!"], "asr": 1},
+  "attack_a_3": {"jp": ["せーのっ！"], "ro": ["Sē no!"], "en": ["Here we go!"], "asr": 1},
   "attack_c_2": {"jp": ["またね！"], "ro": ["Mata ne!"], "en": ["See you!"], "asr": 1},
   "item": {"jp": ["行っちゃおう？", "やっちゃおう！"], "ro": ["Icchaō?", "Yacchaō!"], "en": ["Shall we go?", "Let's do it!"], "asr": 1, "at": [0, 0.8]},
   "item_2": {"jp": ["どうかな？", "どうなのかな？"], "ro": ["Dō ka na?", "Dō na no ka na?"], "en": ["I wonder?", "How will it go?"], "asr": 1, "at": [0, 1]},
@@ -97,7 +110,7 @@
   "down_2": {"jp": ["あれれ？", "中身が希薄だ。"], "ro": ["Arere?", "Nakami ga kihaku da."], "en": ["Oh my?", "There's hardly anything inside."], "asr": 1, "at": [0, 1.1]},
   "continue_reception": {"jp": ["殺されちゃったー！どうする？どうする？", "ダメだよ。ちゃんと頭を冷やして、切り札を考えよう。"], "ro": ["Korosarechattā! dō suru? dō suru?", "Dame da yo. chanto atama wo hiyashite, kirifuda wo kangaeyō."], "en": ["I got killed! What do we do, what do we do?", "No, no. Let's cool our heads and think up a trump card."], "asr": 1, "at": [0, 3]},
   "continue_decision": {"jp": ["復活！", "おかえりなさい、ご主人様だよ。"], "ro": ["Fukkatsu!", "Okaeri nasai, goshujinsama da yo."], "en": ["I'm back!", "That's \"Welcome home, Master\" to you."], "asr": 1, "at": [0, 1.2]},
-  "party": {"jp": ["さあ、始まり始まり！", "何が起こるかな？"], "ro": ["Sā, hajimari hajimari!", "Nan ga okoru ka na?"], "en": ["Now, the show begins!", "What will happen, I wonder?"], "asr": 1, "at": [0, 1.7]},
+  "party": {"jp": ["さあ、始まり始まり！", "何が起こるかな？"], "ro": ["Sā, hajimari hajimari!", "Nani ga okoru ka na?"], "en": ["Now, the show begins!", "What will happen, I wonder?"], "asr": 1, "at": [0, 1.7]},
   "free_a": {"jp": ["召喚した後好きにしていいし、なんなら私を殺しに来るのもありだからね。"], "ro": ["Shōkan shita ato suki ni shite iishi, nan nara watashi wo koroshi ni kuru no mo aridakara ne."], "en": ["After you summon one, do as you like. You can even come and kill me, if you want."], "asr": 1},
   "free_b": {"jp": ["正義の味方って疲れない？", "悪人を気取ると楽だよ。", "何しても、「自分は悪人だから」で済ませられるから。", "狂ったふりするのも楽だよ。", "何しても全部、「自分は狂ってるから」で済ませられるから。", "アハッ、それは正義も一緒だったね。"], "ro": ["Seigi no mikata tte tsukarenai?", "Akunin wo kidoruto raku da yo.", "Nani shite mo, \"jibun wa akunin dakara\" de sumaserarerukara.", "Kurutta furi suru no mo raku da yo.", "Nani shite mo zenbu, \"jibun wa kurutterukara\" de sumaserarerukara.", "Aha, sore wa seigi mo issho datta ne."], "en": ["Isn't being a hero of justice tiring?", "Playing the villain is easy.", "Whatever you do, \"I'm a villain\" covers it.", "Pretending to be mad is easy too.", "Whatever you do, \"I'm mad\" covers all of it.", "Aha, but the same goes for justice."], "asr": 1, "at": [0, 3.2, 5.9, 11.4, 14.3, 20.9]},
   "free_c": {"jp": ["大丈夫。僕は君たちの味方だ。", "人間の味方だし、神様の味方だし、魔術師の味方だ。", "だから僕は、その全てが失われないように、楽しみを引き延ばしに来ただけさ。"], "ro": ["Daijōbu. boku wa kimitachi no mikata da.", "Ningen no mikata dashi, kamisama no mikata dashi, majutsushi no mikata da.", "Dakara boku wa, sono subete ga ushinawarenai yō ni, tanoshimi wo hikinobashi ni kita dake sa."], "en": ["Don't worry. I'm on your side.", "I'm on the side of humans, of gods, and of mages.", "So I only came to stretch out the fun, so that none of it is lost."], "asr": 1, "at": [0, 3.8, 10.6]},
@@ -106,6 +119,7 @@
   "free_f": {"jp": ["プレラーティが、清く正しい栄光の中で、偉大なる聖杯を勝ち取ると誓おう！"], "ro": ["Purerāti ga, kiyoku tadashii eikō no naka de, idai naru seihai wo kachitoru to chikaō!"], "en": ["I swear that Prelati shall win the great Holy Grail in pure and righteous glory!"], "asr": 1},
   "stamp_a": {"jp": ["嘘だけどね。"], "ro": ["Uso dakedo ne."], "en": ["That's a lie, though."], "asr": 1}},
  "855": {
+  "damage_c": {"jp": ["よし、切り替えた！"], "ro": ["Yoshi, kirikaeta!"], "en": ["All right, I've shaken it off!"], "asr": 1},
   "attack_c": {"jp": ["武威を示す！"], "ro": ["Bui wo shimesu!"], "en": ["Behold my might!"], "asr": 1},
   "attack_c_2": {"jp": ["腕試しだ！"], "ro": ["Udedameshi da!"], "en": ["A test of skill!"], "asr": 1},
   "item": {"jp": ["俺の宝具だ！"], "ro": ["Ore no hōgu da!"], "en": ["My Noble Phantasm!"], "asr": 1},
@@ -127,6 +141,7 @@
   "stamp_a": {"jp": ["汝が俺のマスターか？"], "ro": ["Nanji ga ore no masutā ka?"], "en": ["Are you my Master?"], "asr": 1},
   "stamp_b": {"jp": ["さあ、戦を始めようか！"], "ro": ["Sā, ikusa wo hajimeyō ka!"], "en": ["Now, shall we begin the battle?"], "asr": 1}},
  "858": {
+  "damage_c": {"jp": ["倒れるわけには…"], "ro": ["Taoreru wake ni wa..."], "en": ["I can't fall here..."], "asr": 1},
   "attack_c": {"jp": ["排除する。"], "ro": ["Haijo suru."], "en": ["I will eliminate you."], "asr": 1},
   "attack_c_2": {"jp": ["無視する。"], "ro": ["Mushi suru."], "en": ["I will ignore it."], "asr": 1},
   "item": {"jp": ["別の手だ。"], "ro": ["Betsu no te da."], "en": ["Another way, then."], "asr": 1},

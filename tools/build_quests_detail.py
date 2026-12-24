@@ -332,7 +332,9 @@ def main():
         if not key:
             return ''
         own = {5: f'material/material_thumbnail_{i}.png', 13: f'cook/thumbnail/cook_thumbnail_{i}.png', 22: f'event/event_icon_{i}.png'}.get(t)
-        return item_img.get((key, i)) or img(own)
+        # event items: the framed 128 px picture straight from the files (items_detail may be older); event_icon is the bare 32 px list icon
+        big = img(f'{REGION}/event/event_item_{i}.png') if t == 22 else ''
+        return big or item_img.get((key, i)) or img(own)
 
     def thing(t, i, n=0):
         t, i = num(t), num(i)
