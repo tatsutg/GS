@@ -87,6 +87,7 @@ for cmp in ('after', 'before'):
         put(im, part(cmp), 1.06, 104, 42.5)
         put(im, text(F2, str(w)), 1.7, 63.5, 40.6)
         save(im, 'c7_%d_%s' % (w, cmp))
+save(icon('cond', 5, 'cond94', 'anyone'), 'c5_any_diseased')
 save(icon('cond', 8, 'negative'), 'c8_not')
 for n in (1, 2, 3):
     save(icon('action', 5, 'equip%d' % n), 'a5_%d' % n)
