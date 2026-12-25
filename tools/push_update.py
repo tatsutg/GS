@@ -1,7 +1,7 @@
 """Commit and push what a game update changed (step 3 of GS Data Updater).
 
     python tools/push_update.py --status GL        how many files wait, writes nothing (GL or JP)
-    python tools/push_update.py --message "New update: Gachiakuta (Global)"
+    python tools/push_update.py --message "New update: Gachiakuta (Global)" --game GL     (GL, JP; default both)
 
 Only the files the update and build steps write are committed (PATHS). Anything else you changed in the repo
 stays as it is, also when it is already staged. GitHub's own builds commit to the same branch, so the push
@@ -51,7 +51,7 @@ def status(key):
     print(f'[{key}] ' + (f'{n} file{"s" * (n != 1)} to push' if n else 'commit not pushed yet' if wait else 'nothing to push'))
 
 
-def push(message):
+def push(message, games):
     branch = git('branch', '--show-current').strip()
     if branch != BRANCH:
         sys.exit(f'The repo is on "{branch or "no branch"}", not on {BRANCH}. Nothing was committed.')
@@ -59,7 +59,7 @@ def push(message):
     if any(os.path.exists(os.path.join(folder, x)) for x in ('MERGE_HEAD', 'rebase-merge', 'rebase-apply', 'CHERRY_PICK_HEAD')):
         sys.exit('The repo is in the middle of a merge or rebase. Finish that first. Nothing was committed.')
     # a path git has never seen and that does not exist would be an error
-    paths = [p for ps in PATHS.values() for p in ps if os.path.exists(os.path.join(REPO, p)) or git('ls-files', '--', p)]
+    paths = [p for k in games for p in PATHS[k] if os.path.exists(os.path.join(REPO, p)) or git('ls-files', '--', p)]
     files = changed(paths)
     if files:
         if not message.strip():
@@ -87,7 +87,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--status', choices=list(PATHS))
     ap.add_argument('--message', default='')
+    ap.add_argument('--game', choices=list(PATHS), help='only this game; the other one keeps waiting')
     a = ap.parse_args()
     if not shutil.which('git'):
         sys.exit('Git is not on this PC. Install it from git-scm.com, or push with GitHub Desktop.')
-    status(a.status) if a.status else push(a.message)
+    status(a.status) if a.status else push(a.message, [a.game] if a.game else list(PATHS))

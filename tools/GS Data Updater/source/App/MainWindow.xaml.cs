@@ -81,6 +81,7 @@ public partial class MainWindow : Window
     string region = "GL";
     int jobIndex, jobCount;
     bool closing;
+    bool copied;   // the lists show what the last update copied, not what a check found
 
     public MainWindow()
     {
@@ -148,7 +149,7 @@ public partial class MainWindow : Window
         stop = new();
         mode = what;
         runner = new(settings.From, settings.To);
-        var jobs = what switch { Mode.Check => steps.Check(), Mode.Update => steps.Update(settings.IgnoreSameDate), Mode.Build => steps.Build(), Mode.Push => steps.Push(UpdateMessage), _ => steps.Translate() };
+        var jobs = what switch { Mode.Check => steps.Check(), Mode.Update => steps.Update(settings.IgnoreSameDate), Mode.Build => steps.Build(), Mode.Push => steps.Push(UpdateMessage, GameKey), _ => steps.Translate() };
         if (what != Mode.Push) jobs.AddRange(steps.Waiting());
         steps.PushRow.Clear();
         (jobIndex, jobCount) = (0, jobs.Count);
@@ -156,6 +157,7 @@ public partial class MainWindow : Window
         if (what != Mode.Push) foreach (var row in game ? steps.UpdateRows : steps.BuildRows) if (what != Mode.Translate || row == steps.TranslateRow) row.Clear();
         (left, lastLine) = (0, "");
         if (game) foreach (var l in lists.Values) l.Clear();
+        if (game) copied = what == Mode.Update;
         Log.Clear();
         Bar.Value = 0;
         ShowCounts();
@@ -202,7 +204,7 @@ public partial class MainWindow : Window
         if (game) await LoadNewest();
         else if (what != Mode.Push) await LoadPreview();
         if (what == Mode.Push && failed == null && !stopped) PushName.Text = "";
-        else PickGame();
+        PickGame();
         notCompared = false;
         stop = null;
         runner = null;
@@ -290,9 +292,9 @@ public partial class MainWindow : Window
         foreach (var x in lists.Values)
         {
             int n = (x.ShowsNewest ? 0 : x.ImageCount) + x.Data.Count;
-            x.Say(n > 0 ? $"{n:N0} {(mode == Mode.Update ? "copied" : "new or updated")}" : stop != null ? "Checking..." : "Up to date");
+            x.Say(n > 0 ? $"{n:N0} {(copied ? "copied" : "new or updated")}" : stop != null ? "Checking..." : "Up to date");
         }
-        string where = mode == Mode.Update ? "Copied to the repo just now" : "Not in the repo yet";
+        string where = copied ? "Copied to the repo just now" : "Not in the repo yet";
         ImagesNote.Text = l.ShowsNewest ? $"No new {region} images. These are the newest ones in the repo." : found > 0 ? where : "Looking for new images...";
         DataNote.Text = l.Data.Count > 0 ? where : stop != null ? "Looking for new files..." : $"No new {region} files. Databases and Lua are listed in step 1.";
     }
@@ -301,8 +303,20 @@ public partial class MainWindow : Window
     async void StartBuild(object sender, RoutedEventArgs e) => await Run(Mode.Build);
 
     // ---- step 3: name the update, commit, push ----
-    bool PushWaits => steps.PushRow.GL.State == "todo" || steps.PushRow.JP.State == "todo";
-    bool OnlyUnpushed => new[] { steps.PushRow.GL, steps.PushRow.JP }.All(c => c.Text is "commit not pushed yet" or "nothing to push");
+    string GameKey => PushGame.SelectedIndex switch { 0 => "GL", 1 => "JP", _ => "" };
+    static int Waits(StepCell c) => int.TryParse(c.Text.Split(' ')[0], out int n) ? n : 0;
+    static string Count(int n) => $"{n:N0} file{(n == 1 ? "" : "s")}";
+    /// <summary>Files of the picked game, and those that keep waiting.</summary>
+    (int Go, int Stay) Picked
+    {
+        get
+        {
+            int gl = Waits(steps.PushRow.GL), jp = Waits(steps.PushRow.JP);
+            return GameKey switch { "GL" => (gl, jp), "JP" => (jp, gl), _ => (gl + jp, 0) };
+        }
+    }
+    bool OnlyUnpushed => Picked.Go == 0 && (steps.PushRow.GL.Text + steps.PushRow.JP.Text).Contains("not pushed yet");
+    bool PushWaits => Picked.Go > 0 || OnlyUnpushed;
     /// <summary>"New update: Gachiakuta (Global)"</summary>
     string UpdateMessage
     {
@@ -313,20 +327,28 @@ public partial class MainWindow : Window
         }
     }
 
-    void ShowMessage() => PushText.Text = UpdateMessage == "" ? "Pick or type what is new." : UpdateMessage;
+    void ShowMessage()
+    {
+        var (go, stay) = Picked;
+        string other = GameKey == "GL" ? "Japan" : "Global";
+        PushText.Text = (UpdateMessage == "" ? "Pick or type what is new." : UpdateMessage) + (stay > 0 ? $"\n{other}: {Count(stay)} not included" : "");
+        PushButton.Content = go > 0 ? $"Commit + push {Count(go)}" : "Commit + push";
+    }
     void MessageChanged(object sender, RoutedEventArgs e) { if (IsInitialized) Dispatcher.BeginInvoke(() => { ShowMessage(); ShowState(); }); }   // after the box took the pick
 
-    /// <summary>The game with the most waiting files; Japan alone often has a few news files.</summary>
+    /// <summary>The game with the most waiting files, or both when both have many: a few news files are not an update.</summary>
     void PickGame()
     {
-        static int Files(StepCell c) => int.TryParse(c.Text.Split(' ')[0], out int n) ? n : 0;
-        int gl = Files(steps.PushRow.GL), jp = Files(steps.PushRow.JP);
+        int gl = Waits(steps.PushRow.GL), jp = Waits(steps.PushRow.JP);
         if (gl + jp > 0) PushGame.SelectedIndex = Math.Min(gl, jp) * 5 > Math.Max(gl, jp) ? 2 : gl >= jp ? 0 : 1;
+        ShowMessage();
     }
 
     async void StartPush(object sender, RoutedEventArgs e)
     {
-        string files = OnlyUnpushed ? "The last commit is not on GitHub yet. It will be pushed." : $"{steps.PushRow.Detail}\n\nCommit name: {UpdateMessage}";
+        var (go, stay) = Picked;
+        string files = OnlyUnpushed ? "The last commit is not on GitHub yet. It will be pushed."
+            : $"{PushGame.Text}: {Count(go)}\nCommit name: {UpdateMessage}" + (stay > 0 ? $"\n\n{(GameKey == "GL" ? "Japan" : "Global")} keeps {Count(stay)} for its own push." : "");
         if (MessageBox.Show(this, files + "\n\nPush it to GitHub? The website will use it.", "Commit and push", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             await Run(Mode.Push);
     }

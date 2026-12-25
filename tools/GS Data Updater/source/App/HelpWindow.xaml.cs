@@ -33,7 +33,7 @@ public partial class HelpWindow : Window
                 "Press this to build."),
             new("Step 3: Commit + push", "Sends the new files to GitHub, so the website shows them.", "step3",
                 "How many files wait, for each game.",
-                "What is new and for which game. Pick one, or type your own.",
+                "What is new, and which game to push: Global, Japan or both. The other game keeps waiting for its own push.",
                 "The name of the update, like Gachiakuta. The line below shows how it will read on GitHub.",
                 "Press this to push. If it fails, for example offline, press it again later."),
             new("Global and Japan", "Click a picture to choose whose new files the tabs below show.", "games",

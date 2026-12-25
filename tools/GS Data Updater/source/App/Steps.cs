@@ -61,7 +61,9 @@ public class Steps
     public StepRow PushRow { get; } = new("Files to push");
     /// <summary>How many changed files the repo has; runs after every step.</summary>
     public List<Job> Waiting() => [.. Regions.Select(r => new Job(PushRow, r.Key, PushScript, ["--status", r.Key]))];
-    public List<Job> Push(string message) => [new(PushRow, "GL", PushScript, ["--message", message]), .. Waiting()];
+    /// <summary>game: "GL", "JP" or "" for both.</summary>
+    public List<Job> Push(string message, string game) =>
+        [new(PushRow, game == "JP" ? "JP" : "GL", PushScript, ["--message", message, .. game == "" ? Array.Empty<string>() : ["--game", game]]), .. Waiting()];
     public const string PushScript = "push_update.py";
 
     public List<Job> Update(bool ignoreSameDate)
