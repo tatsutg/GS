@@ -996,6 +996,7 @@ id,ui_type,type,param,title,icon,is_default
 52000002,1,52,2,Protagonized,ai_param_icon_protagonist_active.png,0
 52000003,1,52,3,unable to Protagonize,ai_param_icon_protagonist_disable.png,0
 53000004,1,53,4,Destined,protagonist_type_04.png,1
+53000007,1,53,7,Headstrong,protagonist_type_07.png,0
 54000001,1,54,1,ally team,ai_param_icon_anyone.png,1
 54000002,1,54,2,enemy team,ai_param_icon_someone.png,0
 1001000003,1,1001,3,is,ai_param_icon_positive.png,1

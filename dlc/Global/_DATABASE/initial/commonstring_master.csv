@@ -3660,6 +3660,98 @@ Buff",,
 200545,TXT_UNIT_DETAIL_LUCK,LUCK,LUCK,,
 200546,TXT_UNIT_DETAIL_SOLUCK,総LUCK,"Total
 LUCK",,
+200564,TXT_TRIAL_QUEST_POPUP_TITLE,おためしクエスト,Tryout Quest,,
+200565,TXT_TRIAL_QUEST_POPUP_DESC,"以下のユニットを編成して
+おためしクエストへ出撃できます","You can Battle with the 
+following unit(s):",,
+200582,TXT_POPUP_NOT_ALLOW_REVERSIBLE_UNIT,"相手が出撃不可ユニットを編成しているため
+バトルすることができません","Your opponent has an 
+unusable unit in their 
+Party.",,
+200583,TXT_POPUP_NOT_ALLOW_UNIT_SELF,"あなたの編成に重複したユニットまたは
+出撃不可ユニットが含まれているため
+バトルすることができません","You have an unusable 
+or duplicate unit in your 
+Party.",,
+200584,TXT_POPUP_NOT_ALLOW_UNIT_OPPONENT,"相手の編成に重複したユニットまたは
+出撃不可ユニットが含まれているため
+バトルすることができません","Your opponent has an 
+unusable or duplicate 
+unit in their Party.",,
+200585,TXT_POPUP_NOT_ALLOW_UNIT_BOTH,"編成に以下が含まれるためバトルできません
+あなたの編成：重複・使用禁止ユニット
+相手の編成　：重複・使用禁止ユニット","You cannot start the 
+Battle until both you and 
+your opponent have 
+removed all unusableor 
+duplicate units from your 
+Parties.",,
+200593,TXT_POPUP_NOT_ALLOW_UNIT_SELF_OVERLAP,"編成に以下が含まれるためバトルできません
+あなたの編成：重複ユニット","Unable to start Battle: 
+Duplicate unit(s) in your Party",,
+200594,TXT_POPUP_NOT_ALLOW_UNIT_SELF_NOTREVERSIBLE,"編成に以下が含まれるためバトルできません
+あなたの編成：出撃不可ユニット","Unable to start Battle: 
+Unusable unit(s) in your 
+Party",,
+200595,TXT_POPUP_NOT_ALLOW_UNIT_SELF_BOTH,"編成に以下が含まれるためバトルできません
+あなたの編成：重複・出撃不可ユニット","Unable to start Battle: 
+Duplicate/unusable units 
+in your Party",,
+200596,TXT_POPUP_NOT_ALLOW_UNIT_OPPONENT_OVERLAP,"編成に以下が含まれるためバトルできません
+相手の編成：重複ユニット","Unable to start Battle: 
+Duplicate unit(s) in 
+opponent's Party",,
+200597,TXT_POPUP_NOT_ALLOW_UNIT_OPPONENT_NOTREVERSIBLE,"編成に以下が含まれるためバトルできません
+相手の編成：出撃不可ユニット","Unable to start Battle: 
+Unusable unit(s) in 
+opponent's Party",,
+200598,TXT_POPUP_NOT_ALLOW_UNIT_OPPONENT_BOTH,"編成に以下が含まれるためバトルできません
+相手の編成：重複・出撃不可ユニット","Unable to start Battle: 
+Duplicate/unusable units 
+in opponent's Party",,
+200599,TXT_POPUP_NOT_ALLOW_UNIT_BOTH_OVERLAP,"編成に以下が含まれるためバトルできません
+あなたの編成：重複ユニット
+相手の編成　：重複ユニット","Unable to start Battle: 
+Duplicate units in your & opponent's Parties",,
+200600,TXT_POPUP_NOT_ALLOW_UNIT_BOTH_NOTREVERSIBLE,"編成に以下が含まれるためバトルできません
+あなたの編成：使用禁止ユニット
+相手の編成　：使用禁止ユニット","Unable to start Battle: 
+Unusable units in your & 
+opponent's Parties",,
+200601,TXT_POPUP_NOT_ALLOW_UNIT_SELF_OVERLAP_OPPONENT_NOTREVERSIBLE,"編成に以下が含まれるためバトルできません
+あなたの編成：重複ユニット
+相手の編成　：使用禁止ユニット","Unable to start Battle: 
+Duplicate unit(s) in your Party & unusable unit(s) 
+in opponent's Party",,
+200602,TXT_POPUP_NOT_ALLOW_UNIT_SELF_NOTREVERSIBLE_OPPONENT_OVERLAP,"編成に以下が含まれるためバトルできません
+あなたの編成：使用禁止ユニット
+相手の編成　：重複ユニット","Unable to start Battle: 
+Unusable unit(s) in your 
+Party & duplicate unit(s) in opponent's Party",,
+200603,TXT_POPUP_NOT_ALLOW_UNIT_SELF_BOTH_OPPONENT_NOTREVERSIBLE,"編成に以下が含まれるためバトルできません
+あなたの編成：重複・使用禁止ユニット
+相手の編成　：使用禁止ユニット","Unable to start Battle: 
+Duplicate/unusable units 
+in your Party & unusable 
+unit(s) in opponent's Party",,
+200604,TXT_POPUP_NOT_ALLOW_UNIT_SELF_BOTH_OPPONENT_OVERLAP,"編成に以下が含まれるためバトルできません
+あなたの編成：重複・使用禁止ユニット
+相手の編成　：重複ユニット","Unable to start Battle: 
+Duplicate/unusable units 
+in your Party & duplicate unit(s) in opponent's Party",,
+200605,TXT_POPUP_NOT_ALLOW_UNIT_SELF_OVERLAP_OPPONENT_BOTH,"編成に以下が含まれるためバトルできません
+あなたの編成：重複ユニット
+相手の編成　：重複・使用禁止ユニット","Unable to start Battle: 
+Duplicate unit(s) in your Party & duplicate
+ /unusable units 
+in opponent's Party",,
+200606,TXT_POPUP_NOT_ALLOW_UNIT_SELF_NOTREVERSIBLE_OPPONENT_BOTH,"編成に以下が含まれるためバトルできません
+あなたの編成：使用禁止ユニット
+相手の編成　：重複・使用禁止ユニット","Unable to start Battle: 
+Unusable unit(s) in 
+your Party & 
+duplicate/unusable units 
+in opponent's Party",,
 300001,TXT_RUNE_DIALOG_NOTRUNESELECT_TITLE,未選択の紋章石,Unselected Crest,0,0
 300002,TXT_RUNE_DIALOG_NOTRUNESELECT_DESC,未選択の紋章石があります。,There is an unselected Crest,0,0
 300003,TXT_RUNE_DIALOG_EQUIPCHANGEWARNING_TITLE,流転の雫,Flux Drop,0,0

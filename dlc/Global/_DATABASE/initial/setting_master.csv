@@ -29,13 +29,13 @@ COIN_RARE4,100,レア度による強化合成時の消費コイン
 COIN_RARE5,100,レア度による強化合成時の消費コイン
 COLLABO_MISSION_IMAGE_INFO,"{
 ""collabo_mission_info"":{
-""clear_icon"":""mission/mission_icon_clear_collabo_ReZERO.png"",
-""header"":""mission/collabomission_banner_rezero2026.png"",
-""list_bg"":""mission/collabo_mission_list_bg_20251016.png"",
-""home_icon_on"":""mission/home_collabomission_icon01_on_ReZERO.png"",
-""home_icon_off"":""mission/home_collabomission_icon01_off_ReZERO.png"",
-""start_time"" : ""2026-11-05 18:00:00"",
-""end_time"" : ""2026-12-24 17:59:59""
+""clear_icon"":""mission/mission_icon_clear_collabo_Gachiakuta.png"",
+""header"":""mission/collabomission_banner_Gachiakuta.png"",
+""list_bg"":""mission/collabo_mission_list_bg_Gachiakuta.png"",
+""home_icon_on"":""mission/home_collabomission_icon01_on_Gachiakuta.png"",
+""home_icon_off"":""mission/home_collabomission_icon01_off_Gachiakuta.png"",
+""start_time"" : ""2026-12-24 18:00:00"",
+""end_time"" : ""2027-02-04 17:59:59""
 }
 }",
 COLOR_SHADER_SET_TYPE,2,
@@ -553,10 +553,10 @@ GB_TUTORIAL_END_PROGRESS,127,GBチュートリアル進行タイプ（GBチュ�
 GB_TUTORIAL_STAMINA_FREE_BATTLE_COUNT,30,チュートリアルステージでユニットスタミナ消費が0になるまでのバトル回数
 GLOBAL_BOTTOM_GACHA_IMAGE_INFO,"{
 ""gachaButton_info"":{
-""normal_name"":""summon/on_footer_button_CrossoverSummon_20261105.png"",
-""pressed_name"":""summon/off_footer_button_CrossoverSummon_20261105.png"",
-""start_time"" : ""2026-11-05 18:00:00"",
-""end_time"" : ""2026-12-24 17:59:59""
+""normal_name"":""summon/on_footer_button_CrossoverSummon_20261224.png"",
+""pressed_name"":""summon/off_footer_button_CrossoverSummon_20261224.png"",
+""start_time"" : ""2026-12-24 18:00:00"",
+""end_time"" : ""2027-02-04 17:59:59""
 }
 }",
 GOOGLEPLAY_URL,https://play.google.com/store/apps/details?id=jp.goodsmile.grandsummonersglobal_android,GooglePlayのURL

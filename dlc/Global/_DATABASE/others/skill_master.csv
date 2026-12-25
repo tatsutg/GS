@@ -2231,6 +2231,24 @@ Reduces enemy's Evasion rate by 10% for 10s.",,,,0,0,0,,0,0,0,
 10850700,Kanshou & Bakuya,1,0,0,3000,300,100,1,1,None,1400,None,None,"3000% Fire DMG (Physical).
 Increases Arts gauge by 20.
 Reduces enemy's Evasion rate by 20% for 10s.",,,,0,0,0,,0,0,0,
+10851600,Sheet Iron,1,0,0,2500,300,100,1,1,None,1400,None,None,"2500% Fire DMG (Physical).
+Increases Arts gauge by 20.",,,,0,0,0,Arts gauge UP,0,0,0,
+10851700,Sheet Iron,1,0,0,3000,500,100,1,1,None,1300,None,None,"3000% Fire DMG (Physical).
+Increases Arts gauge by 40.",,,,0,0,0,Arts gauge UP,0,0,0,
+10852600,Umbreaker,1,1006,10,2500,400,100,4,1,None,1400,None,None,"2500% Light DMG (Physical).
+Increases ATK by 10% & auto-fills Arts gauge by 2 for 10s.",,,,0,0,0,"ATK UP
+Arts gauge auto-fill",0,0,0,
+10852700,Umbreaker,1,1006,20,3000,600,100,4,1,None,1300,None,None,"3000% Light DMG (Physical).
+Increases ATK by 20% & auto-fills Arts gauge by 2 for 10s.",,,,0,0,0,"ATK UP
+Arts gauge auto-fill",0,0,0,
+10853600,Lovely Assistaff,1,2018,10,2500,300,100,2,1,None,1500,None,None,"2500% Water DMG (Physical).
+Reduces enemy's Evasion rate by 10% for 10s.",,,,0,0,0,Evasion rate DOWN,0,0,0,
+10853700,Lovely Assistaff,1,2018,20,3000,500,100,2,1,None,1400,None,None,"3000% Water DMG (Physical).
+Reduces enemy's Evasion rate by 20% for 10s.",,,,0,0,0,Evasion rate DOWN,0,0,0,
+10854600,The Ripper,1,2030,20,5500,300,100,3,1,None,1600,None,None,"5500% Earth DMG (Physical).
+Increases DMG to enemy by 20% for 10s.",,,,0,0,0,DMG to enemy UP,0,0,0,
+10854700,The Ripper,1,2030,30,6000,600,100,3,1,None,1500,None,None,"6000% Earth DMG (Physical).
+Increases DMG to enemy by 30% for 10s.",,,,0,0,0,DMG to enemy UP,0,0,0,
 20001200,Fire Blade,2,2007,100025,7500,2200,100,1,1,100,None,0,None,"7500% Fire DMG (Physical). 
 30% chance of Burning enemy for 10s.",Burn effect,skill_skill1.png,skill_skill_burn.png,0,0,0,Burn,0,0,0,
 20001300,Volcanon Blade,2,2007,100050,7500,2200,100,1,1,100,None,0,None,"7500% Fire DMG (Physical). 
@@ -6763,6 +6781,58 @@ Increases Arts gauge by 50 when Heroic Spirit Emiya is not in Status Ailment.",,
 20851000,Caladbolg II,2,3978,500,250000,1600,100,1,1,300,None,None,None,"250000% Fire DMG (Physical).
 The less enemy's HP the more DMG during Super Arts (MAX 500%).
 Reduces enemy's Physical resistance by 100% for 60s.",,,,0,0,0,,0,0,0,
+20851600,Gris' Amulet,2,2000,0,0,0,100,0,0,100,None,None,None,Negates all allies' DMG taken for a total of 6000 & reduces all allies' DMG taken by 10% for 20s. Increases Human units' MAX HP by 10% for 20s.,,,,0,0,0,"DMG Negation
+DMG taken DOWN",0,0,0,
+20851700,Gris' Amulet,2,2000,0,0,0,100,0,0,100,None,None,None,Negates all allies' DMG taken for a total of 12000 & reduces all allies' DMG taken by 20% for 25s. Increases Human units' MAX HP by 20% for 25s.,,,,0,0,0,"DMG Negation
+DMG taken DOWN",0,0,0,
+20851800,3R,2,1025,30,55000,700,100,1,1,200,None,None,None,"55000% Fire DMG (Physical).
+Increases Equip CT speed by 30% for 30s.
+Adds number of Fire units x10% to Equip CT speed (MAX 40%).",,,,0,0,0,Equip CT speed UP,0,0,0,
+20851900,3R,2,1025,40,90000,1200,100,1,1,200,None,None,None,"90000% Fire DMG (Physical).
+Increases Equip CT speed by 40% for 35s.
+Adds number of Fire units x10% to Equip CT speed (MAX 40%).",,,,0,0,0,Equip CT speed UP,0,0,0,
+20852000,Focused Nailgun Shot,2,1024,100,250000,2000,100,1,1,300,None,None,None,"250000% Fire DMG (Physical).
+Increases CRI rate by 100% during Super Arts & Super CRI rate by 100% to enemy with 50% or less HP.",,,,0,0,0,CRI rate UP,0,0,0,
+20852600,Umbreaker Stab,2,0,0,12000,800,100,4,1,100,None,None,None,"12000% Light DMG (Physical).
+Increases all allies' Arts gauges by 20. Reduces all allies' DMG taken by 10% for 20s, additional 10% for Human units.",,,,0,0,0,"Arts gauge UP
+DMG taken DOWN",0,0,0,
+20852700,Umbreaker Stab,2,0,0,17000,1000,100,4,1,100,None,None,None,"17000% Light DMG (Physical).
+Increases all allies' Arts gauges by 30. Reduces all allies' DMG taken by 20% for 20s, additional 20% for Human units.",,,,0,0,0,"Arts gauge UP
+DMG taken DOWN",0,0,0,
+20852800,Umbreaker Mega Stab,2,0,0,80000,1700,100,4,1,200,None,None,None,"80000% Light DMG (Physical).
+Adds 40000% to this True Arts DMG with each activation from the 2nd onwards (Up to 160000%).",,,,0,0,0,,0,0,0,
+20852900,Umbreaker Mega Stab,2,0,0,150000,1700,100,4,1,200,None,None,None,"150000% Light DMG (Physical).
+Adds 50000% to this True Arts DMG with each activation from the 2nd onwards (Up to 200000%).",,,,0,0,0,,0,0,0,
+20853000,Octashredder,2,2067,100,200000,2400,100,4,1,300,None,None,None,"200000% Light DMG (Physical).
+Reduces enemy's Physical resistance & CRI resistance by 100% for 50s.",,,,0,0,0,"Physical resistance
+CRI resistance",0,0,0,
+20853600,Average Combo,2,-1,0,10000,700,100,2,1,100,None,None,None,"10000% Water DMG (Physical).
+Auto-fills Arts gauge by 1 x Human units for 30s (Stacks).",,,,0,0,0,Arts gauge auto-fill,0,0,0,
+20853700,Average Combo,2,-1,0,15000,1000,100,2,1,100,None,None,None,"15000% Water DMG (Physical).
+Auto-fills Arts gauge by 2 x Human units for 35s (Stacks).",,,,0,0,0,Arts gauge auto-fill,0,0,0,
+20853800,Average Vibration,2,-1,0,80000,1300,100,2,1,200,None,None,None,"80000% Water DMG (Physical).
+Ignores enemy's DEF by 100% during True Arts.
+Reduces enemy's Water resistance by 40% for 60s (Stacks).",,,,0,0,0,,0,0,0,
+20853900,Average Vibration,2,-1,0,100000,1600,100,2,1,200,None,None,None,"100000% Water DMG (Physical).
+Ignores enemy's DEF by 100% during True Arts.
+Reduces enemy's Water resistance by 70% for 70s (Stacks).",,,,0,0,0,,0,0,0,
+20854000,Average Resonance,2,1067,100,150000,2300,100,2,1,300,None,None,None,"150000% Water DMG (Physical).
+Ignores enemy's DEF by 100% during Super Arts. Triples the Super Arts DMG against enemy with 50% or less HP.",,,,0,0,0,Ignores DEF,0,0,0,
+20854600,Hammercock,2,3550,45,13000,700,100,3,1,100,None,None,None,"13000% Earth DMG (Physical).
+Auto-fills all allies' Arts gauges by 3 for 15s.
+Doubles effect if it's not the last wave.",,,,0,0,0,Arts gauge auto-fill,0,0,0,
+20854700,Hammercock,2,3550,60,18000,1000,100,3,1,100,None,None,None,"18000% Earth DMG (Physical).
+Auto-fills all allies' Arts gauges by 4 for 15s.
+Doubles effect if it's not the last wave.",,,,0,0,0,Arts gauge auto-fill,0,0,0,
+20854800,Bolt Action,2,-1,0,100000,1200,100,3,1,200,None,None,None,"100000% Earth DMG (Physical).
+100% chance of Bleeding enemy.
+100% chance of increasing Bleed Lv by 1 when enemy is Bleeding (Up to Lv3).",,,,0,0,0,,0,0,0,
+20854900,Bolt Action,2,-1,0,120000,1500,100,3,1,200,None,None,None,"120000% Earth DMG (Physical).
+100% chance of Bleeding enemy.
+100% chance of increasing Bleed Lv by 1 when enemy is Bleeding (Up to Lv3).",,,,0,0,0,,0,0,0,
+20855000,Muzzle Flash,2,2067,100,250000,2200,100,3,1,300,None,None,None,"250000% Earth DMG (Physical).
+Reduces enemy's Physical resistance by 100% for 25s.
+Reduces extra 100% per Bleed Lv.",,,,0,0,0,Physical resistance DOWN,0,0,0,
 29991400,Azure Dragon Water Sword,2,0,0,7400,1686,100,2,2,100,None,0,None,7400% Water DMG (Magic). ,0,skill_magicskill2.png,,0,0,0,,0,0,0,
 29992400,Elysses,2,0,0,6188,1240,100,1,2,100,None,0,None,61880% Fire DMG (Magic). ,0,skill_magicskill1.png,,0,0,0,,0,0,0,
 29993400,Nagle Kroiz,2,0,0,7352,1570,100,3,2,100,None,0,None,73520% Earth DMG (Magic). ,0,skill_magicskill3.png,,0,0,0,,0,0,0,
@@ -8740,6 +8810,7 @@ Auto-fills Regalia gauge by 2 in Grand Crusade (gauge MAX: 300).",,ability_Azuel
 40308400,Dark Break power UP Lv4,4,3791,40,0,0,100,0,0,None,None,None,None,Dark units' Break power 40% UP (Only Once).,,ability_break_up.png,,0,0,0,,0,0,0,
 40309400,Fine Condition ATK UP Lv4,4,50040,20,0,0,100,0,0,None,None,None,None,ATK 20% UP when HP is 80% or more.,,ability_attackup.png,,0,0,0,,0,0,0,
 40309500,Fine Condition ATK UP Lv5,4,50040,25,0,0,100,0,0,None,None,None,None,ATK 25% UP when HP is 80% or more.,,ability_attackup.png,,0,0,0,,0,0,0,
+40309600,Fine Condition ATK UP Lv6,4,50040,30,0,0,100,0,0,None,None,None,None,ATK 30% UP when HP is 80% or more.,,ability_attackup.png,,0,0,0,,0,0,0,
 40310000,Young Prodigy,4,3792,1,0,0,100,0,0,None,None,None,None,Adds 30s to Magia Drive extension of Arc Lightning.,,ability_haku_002.png,,0,0,0,,0,0,0,
 40310100,Demonic Certitude,4,3793,1,0,0,100,0,0,None,None,None,None,Sets DMG of Schwarzdorn Aufstand to 120000%.,,ability_nyanta02.png,,0,0,0,,0,0,0,
 40310200,Demonic Escalation,4,3794,1,0,0,100,0,0,None,None,None,None,Sets HP cost of Schwarzdorn Aufstand to 3% of MAX HP.,,ability_hpdown.png,,0,0,0,,0,0,0,
@@ -8923,6 +8994,11 @@ Revives Leader unit with 100% HP when they are knocked out (one-time only, Only 
 DMG 50% UP x number of God units.",,ability_miyu_godking.png,,0,0,0,,0,0,0,
 40373500,Demonblood Projection,4,3976,30,0,0,100,0,0,None,None,None,None,Super CRI rate 30% UP during Magia Drive.,,ability_chloe_vox.png,,0,0,0,,0,0,0,
 40373600,Guardian of Mankind,4,3979,100,0,0,100,0,0,None,None,None,None,Ignores enemy's DEF by 100% & Human units' DMG taken 25% DOWN (Only Once).,,ability_sirou_emiya.png,,0,0,0,,0,0,0,
+40374600,Cleaner,4,3989,100,0,0,100,0,0,None,None,None,None,Equip DMG 100% UP when HP is 80% or more.,,ability_rudo.png,,0,0,0,,0,0,0,
+40374700,Person Who Connects Others,4,3990,50,0,0,100,0,0,None,None,None,None,"Human units' Status Ailment resistance 50% UP (Except Faint, Only Once).",,ability_enjin.png,,0,0,0,,0,0,0,
+40374800,Super Average,4,3991,40,0,0,100,0,0,None,None,None,None,DMG 40% UP every time Zanka uses Physical Equip (MAX 400%).,,ability_zanka.png,,0,0,0,,0,0,0,
+40374900,Yikes!,4,3992,3,0,0,100,0,0,None,None,None,None,"Auto-fills Arts gauge by 3 when HP is 80% or more.
+Auto-fills Arts gauge by 2 when Riyo is not in Status Ailment.",,ability_riyou.png,,0,0,0,,0,0,0,
 40375300,Hallowed Halloween,4,3999,100,0,0,100,0,0,None,None,None,None,CRI rate 100% & Super CRI rate 25% x number of Demon units (MAX 100%) UP when HP is 80% or more.,,ability_kaias02.png,,0,0,0,,0,0,0,
 40375500,Revitalize Lv2,4,4000,2,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 2 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
 40375600,Revitalize Lv3,4,4000,3,0,0,100,0,0,None,None,None,None,Recovers all allies' HP by 100% when Near-Death (MAX 3 times).,,ability_deishi01.png,,0,0,0,,0,0,0,
@@ -10688,6 +10764,7 @@ Makes this Equip usable.",,ability_marusekusu01.png,,0,0,0,,0,0,0,
 50328400,Delicate Sense of Smell,4,50704,30,0,0,100,0,0,None,None,None,None,"When equipped by Cha Hae-In, DMG 30% UP & auto-fills Arts gauge by 2 (Only Once).",,ability_t_kousaka.png,,0,0,0,,0,0,0,
 50328500,Flame Guildmaster,4,50695,30,0,0,100,0,0,None,None,None,None,"When equipped by Choi Jong-In, DMG 30% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_mogami.png,,0,0,0,,0,0,0,
 50328600,Shadow Knight,4,50705,30,0,0,100,0,0,None,None,None,None,"When equipped by Igris, DMG 30% UP & Arts gauge 100 UP when quest starts (Only Once).",,ability_t_inglit.png,,0,0,0,,0,0,0,
+50328700,Equip DMG Lv1,4,50697,10,0,0,100,0,0,None,None,None,None,Equip DMG 10% UP.,,ability_continuity.png,,0,0,0,,0,0,0,
 50328800,Equip DMG Lv2,4,50697,20,0,0,100,0,0,None,None,None,None,Equip DMG 20% UP.,,ability_continuity.png,,0,0,0,,0,0,0,
 50329800,Light Breaker Lv2,4,50698,20,0,0,100,0,0,None,None,None,None,Break power against Light units 20% UP.,,ability_break_up.png,,0,0,0,,0,0,0,
 50330800,Dark Breaker Lv2,4,50699,20,0,0,100,0,0,None,None,None,None,Break power against Dark units 20% UP.,,ability_break_up.png,,0,0,0,,0,0,0,
@@ -10702,6 +10779,10 @@ Makes this Equip usable.",,ability_marusekusu01.png,,0,0,0,,0,0,0,
 50333000,Violet Scepter,4,50730,30,0,0,100,0,0,None,None,None,None,"When equipped by Divine Form Miyu, DMG 30% UP & auto-fills Arts gauge by 2 (Only Once).",,ability_t_miyu_godking.png,,0,0,0,,0,0,0,
 50333100,Doubled Judgment,4,50733,10,0,0,100,0,0,None,None,None,None,"When equipped by Templar Form Chloe, Super CRI rate 10% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_chloe_vox.png,,0,0,0,,0,0,0,
 50333200,One for One,4,50734,50,0,0,100,0,0,None,None,None,None,"When equipped by Heroic Spirit Emiya, ATK 50% UP & auto-fills Arts gauge by 1 (Only Once).",,ability_t_sirou_emiya.png,,0,0,0,,0,0,0,
+50334700,Demonstrating Worth,4,50744,2,0,0,100,0,0,None,None,None,None,"When equipped by Rudo, auto-fills Arts gauge by 2 & Equip DMG 30% UP (Only Once).",,ability_t_rudo.png,,0,0,0,,0,0,0,
+50334800,Blade Attachments,4,50745,2,0,0,100,0,0,None,None,None,None,"When equipped by Enjin, auto-fills Arts gauge by 2 & CRI DMG 50% UP (Only Once).",,ability_t_enjin.png,,0,0,0,,0,0,0,
+50334900,Ordinary Stick,4,50751,200,0,0,100,0,0,None,None,None,None,"When equipped by Zanka, Arts gauge 200 UP when quest starts (Only Once).",,ability_t_zanka.png,,0,0,0,,0,0,0,
+50335000,Extensible,4,50752,50,0,0,100,0,0,None,None,None,None,"When equipped by Riyo, ATK 50% UP & will not Flinch (Only Once).",,ability_t_riyou.png,,0,0,0,,0,0,0,
 50335300,Costumed Order,4,50763,3,0,0,100,0,0,None,None,None,None,"When equipped by Glorified Demolisher Juno, auto-fills Arts gauge by 3 (Only Once).",,ability_t_hwjuno.png,,0,0,0,,0,0,0,
 50335400,Curse of the Red Moon,4,50767,30,0,0,100,0,0,None,None,None,None,"When equipped by Final Nocturne Vox, DMG 30% UP & Status Ailment resistance 50% UP (Except Faint, Only Once).",,ability_t_vox.png,,0,0,0,,0,0,0,
 60000100,攻撃力100％UP,4,10011,0,0,0,100,0,0,None,None,None,None,,,,,0,0,0,,0,0,0,
@@ -17018,6 +17099,22 @@ HITに関わらず永続で敵に継続ダメージ（100ダメージ/秒）を�
 88787800,Sonic Polar Dance,1,-1,0,12000,2000,100,2,1,None,None,None,None,12000%の水属性物理ダメージ,,,,0,0,0,,0,0,0,
 88787900,Sengoku Resonance,1,-1,0,8000,2000,100,5,2,None,None,None,None,8000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
 88788000,Violent Shaking,1,-1,0,9000,2000,100,5,2,None,None,None,None,9000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88794200,Justice Is Blind,1,-1,0,4200,2000,100,5,1,None,None,None,None,4200%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+88794300,Justice Is Blind,1,-1,0,6500,2000,100,5,1,None,None,None,None,6500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+88794400,Evil Never Sleeps,1,91,1,8000,2000,100,5,1,None,None,None,None,"8000%の闇属性物理ダメージ
+ヒットに関係なく、10秒間、敵の物理ダメージ10%DOWN",,,,0,0,0,,0,0,0,
+88794500,Tamping Rammer,1,-1,1,16000,2000,100,1,1,None,None,None,None,"16000%の炎属性物理ダメージ
+50%の確率で、30秒間、敵の被ダメージ5%UP×2（重複あり）",,,,0,0,0,,0,0,0,
+88794600,Energy Piledriver,1,92,1,21000,2000,100,1,1,None,None,None,None,"21000%の炎属性物理ダメージ
+100%の確率で、10秒間、敵に継続ダメージ（秒間200）",,,,0,0,0,,0,0,0,
+88794700,Energy Piledriver,1,91,1,27000,2000,100,1,1,None,None,None,None,"27000%の炎属性物理ダメージ
+100%の確率で、15秒間、敵に継続ダメージ（秒間200）",,,,0,0,0,,0,0,0,
+88794800,Bunker Buster,1,92,1,38000,2000,100,1,1,None,None,None,None,38000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+88794900,Gale Breath,1,-1,0,8000,2000,100,3,2,None,None,None,None,8000%の樹属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88795000,Gaia Grief,1,-1,0,9000,2000,100,3,2,None,None,None,None,9000%の樹属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88795100,Reverse Origin,1,-1,0,9000,2000,100,3,2,None,None,None,None,9000%の樹属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88795200,Evil End Roa,1,-1,0,8000,2000,100,5,2,None,None,None,None,8000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+88795300,Dark Schneider,1,-1,0,9000,2000,100,5,2,None,None,None,None,9000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
 88812200,Big Iron Crusher,1,-1,0,3000,2000,100,4,1,None,None,None,None,3000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
 88812300,Overswing Impact,1,-1,0,4500,2000,100,4,1,None,None,None,None,4500%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
 88812400,Big Iron Crusher,1,-1,0,7000,2000,100,4,1,None,None,None,None,7000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
@@ -23380,6 +23477,27 @@ HITに関係なく、敵を猛毒状態にする（effect_value=600、script_val
 98865100,サイス二連斬り,5,-1,0,3500,1000,100,5,1,None,None,None,None,3500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
 98865200,怨念,5,-1,0,4000,1000,100,5,2,None,None,None,None,4000%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
 98865300,地面衝撃,5,-1,0,4500,1000,100,5,2,None,None,None,None,4500%の闇属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98873800,通常攻撃,5,-1,0,500,1000,100,5,1,None,None,None,None,500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98873900,Triple Punishment,5,-1,0,2000,1000,100,5,1,None,None,None,None,2000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874000,Ignorance Is No Excuse,5,90,1,3500,1000,100,5,1,None,None,None,None,"3500%の闇属性物理ダメージ
+10秒間、自身の回避率20%UP",,,,0,0,0,,0,0,0,
+98874100,通常攻撃,5,-1,0,1000,1000,100,5,1,None,None,None,None,1000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874200,Triple Punishment,5,-1,0,2500,1000,100,5,1,None,None,None,None,2500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874300,Ignorance Is No Excuse,5,90,1,4000,1000,100,5,1,None,None,None,None,"4000%の闇属性物理ダメージ
+10秒間、自身の回避率25%UP",,,,0,0,0,,0,0,0,
+98874400,通常攻撃,5,-1,0,2500,1000,100,1,1,None,None,None,None,2500%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874500,All-Purpose Blade Multiple,5,-1,0,4000,1000,100,1,1,None,None,None,None,4000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874600,通常攻撃,5,-1,0,3500,1000,100,1,1,None,None,None,None,3500%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874700,All-Purpose Blade Multiple,5,-1,0,5000,1000,100,1,1,None,None,None,None,5000%の炎属性物理ダメージ,,,,0,0,0,,0,0,0,
+98874800,Tamping Rammer,5,-1,1,8000,1000,100,1,1,None,None,None,None,"8000%の炎属性物理ダメージ
+70%の確率で、30秒間、敵の被ダメージ15%UP×2（重複あり）",,,,0,0,0,,0,0,0,
+98874900,火球,5,-1,0,3000,1000,100,3,2,None,None,None,None,3000%の樹属性魔法ダメージ,,,,0,0,0,,0,0,0,
+98875000,スタンプ,5,-1,0,3500,1000,100,3,1,None,None,None,None,3500%の樹属性物理ダメージ,,,,0,0,0,,0,0,0,
+98875100,噛みつき,5,-1,0,4000,1000,100,3,1,None,None,None,None,4000%の樹属性物理ダメージ,,,,0,0,0,,0,0,0,
+98875200,踏み潰し,5,-1,0,4500,1000,100,3,1,None,None,None,None,4500%の樹属性物理ダメージ,,,,0,0,0,,0,0,0,
+98875300,両足ストンプ,5,-1,0,3000,1000,100,5,1,None,None,None,None,3000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98875400,噛み付き,5,-1,0,4000,1000,100,5,1,None,None,None,None,4000%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
+98875500,片足ストンプ,5,-1,0,4500,1000,100,5,1,None,None,None,None,4500%の闇属性物理ダメージ,,,,0,0,0,,0,0,0,
 98902200,通常攻撃,5,-1,0,1000,1000,100,4,1,None,None,None,None,1000%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
 98902300,Ritual Star,5,-1,0,1500,1000,100,4,1,None,None,None,None,1500%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
 98902400,通常攻撃,5,-1,0,1600,1000,100,4,1,None,None,None,None,1600%の光属性物理ダメージ,,,,0,0,0,,0,0,0,
@@ -58109,6 +58227,204 @@ Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
 301351100,Lyla's Jack-O-Jacket,3,50633,20,0,0,100,0,0,None,None,None,None,"Reduces all allies' Physical DMG taken by 20% for 20s.
 Additional 20% if the allies' element is differ from user's.","All allies' Physical DMG taken DOWN.
 Elements other than user's: Effect UP.",,,0,0,0,,0,0,0,
+301363000,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"3750% Fire DMG (Physical).
+Increases Fire DMG by 100% for 90s (Stacks).","Fire DMG 3750%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363010,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"4125% Fire DMG (Physical).
+Increases Fire DMG by 105% for 90s (Stacks).","Fire DMG 4125%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363020,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"4500% Fire DMG (Physical).
+Increases Fire DMG by 110% for 90s (Stacks).","Fire DMG 4500%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363030,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"4875% Fire DMG (Physical).
+Increases Fire DMG by 115% for 90s (Stacks).","Fire DMG 4875%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363040,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"5250% Fire DMG (Physical).
+Increases Fire DMG by 120% for 90s (Stacks).","Fire DMG 5250%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363050,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"5625% Fire DMG (Physical).
+Increases Fire DMG by 125% for 90s (Stacks).","Fire DMG 5625%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363060,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"6000% Fire DMG (Physical).
+Increases Fire DMG by 130% for 90s (Stacks).","Fire DMG 6000%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363070,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"6375% Fire DMG (Physical).
+Increases Fire DMG by 135% for 90s (Stacks).","Fire DMG 6375%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363080,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"6750% Fire DMG (Physical).
+Increases Fire DMG by 140% for 90s (Stacks).","Fire DMG 6750%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363090,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"7125% Fire DMG (Physical).
+Increases Fire DMG by 145% for 90s (Stacks).","Fire DMG 7125%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301363100,Scrappy Santa Lance,3,-1,0,0,500,100,1,1,None,None,None,None,"7500% Fire DMG (Physical).
+Increases Fire DMG by 150% for 90s (Stacks).","Fire DMG 7500%.
+Fire DMG UP.",,effect/sacred_item_effects/GB_WeaponAura_fire:weapon1:-,0,0,0,Fire DMG UP,0,0,0,
+301364000,Mrs. Claus Blade,3,2069,100,0,700,100,4,1,None,None,None,None,"5000% Light DMG (Physical).
+Increases Physical DMG by 100% for 20s & additional 100% for the First time use .","Light DMG 5000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364010,Mrs. Claus Blade,3,2069,110,0,700,100,4,1,None,None,None,None,"5500% Light DMG (Physical).
+Increases Physical DMG by 110% for 20s & additional 110% for the First time use .","Light DMG 5500%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364020,Mrs. Claus Blade,3,2069,120,0,700,100,4,1,None,None,None,None,"6000% Light DMG (Physical).
+Increases Physical DMG by 120% for 20s & additional 120% for the First time use .","Light DMG 6000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364030,Mrs. Claus Blade,3,2069,130,0,700,100,4,1,None,None,None,None,"6500% Light DMG (Physical).
+Increases Physical DMG by 130% for 20s & additional 130% for the First time use .","Light DMG 6500%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364040,Mrs. Claus Blade,3,2069,140,0,700,100,4,1,None,None,None,None,"7000% Light DMG (Physical).
+Increases Physical DMG by 140% for 20s & additional 140% for the First time use .","Light DMG 7000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364050,Mrs. Claus Blade,3,2069,150,0,700,100,4,1,None,None,None,None,"7500% Light DMG (Physical).
+Increases Physical DMG by 150% for 20s & additional 150% for the First time use .","Light DMG 7500%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364060,Mrs. Claus Blade,3,2069,160,0,700,100,4,1,None,None,None,None,"8000% Light DMG (Physical).
+Increases Physical DMG by 160% for 20s & additional 160% for the First time use .","Light DMG 8000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364070,Mrs. Claus Blade,3,2069,170,0,700,100,4,1,None,None,None,None,"8500% Light DMG (Physical).
+Increases Physical DMG by 170% for 20s & additional 170% for the First time use .","Light DMG 8500%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364080,Mrs. Claus Blade,3,2069,180,0,700,100,4,1,None,None,None,None,"9000% Light DMG (Physical).
+Increases Physical DMG by 180% for 20s & additional 180% for the First time use .","Light DMG 9000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364090,Mrs. Claus Blade,3,2069,190,0,700,100,4,1,None,None,None,None,"9500% Light DMG (Physical).
+Increases Physical DMG by 190% for 20s & additional 190% for the First time use .","Light DMG 9500%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301364100,Mrs. Claus Blade,3,2069,200,0,700,100,4,1,None,None,None,None,"10000% Light DMG (Physical).
+Increases Physical DMG by 200% for 20s & additional 200% for the First time use .","Light DMG 10000%.
+Physical DMG UP.
+Effect UP (First time only).",,effect/sacred_item_effects/GB_WeaponAura_light:weapon1:-,0,0,0,Physical DMG UP,0,0,0,
+301365000,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 1500.
+Auto-revives target with 30% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 30% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365010,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 1650.
+Auto-revives target with 32% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 32% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365020,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 1800.
+Auto-revives target with 34% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 34% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365030,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 1950.
+Auto-revives target with 36% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 36% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365040,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2100.
+Auto-revives target with 38% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 38% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365050,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2250.
+Auto-revives target with 40% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 40% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365060,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2400.
+Auto-revives target with 42% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 42% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365070,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2550.
+Auto-revives target with 44% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 44% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365080,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2700.
+Auto-revives target with 46% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 46% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365090,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 2850.
+Auto-revives target with 48% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 48% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301365100,Bough-of-Holly Sword,3,0,0,0,0,100,0,0,None,None,None,None,"Recovers target's HP by 3000.
+Auto-revives target with 50% HP if target falls for 120s (One time only).","HP recovery.
+Auto-revives target with 50% of HP.",,,0,0,0,"HP recovery
+Auto-revival",0,0,0,
+301366000,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 10.
+Increases Spirit units' DMG by 10% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366010,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 12.
+Increases Spirit units' DMG by 11% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366020,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 14.
+Increases Spirit units' DMG by 12% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366030,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 16.
+Increases Spirit units' DMG by 13% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366040,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 18.
+Increases Spirit units' DMG by 14% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366050,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 20.
+Increases Spirit units' DMG by 15% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366060,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 22.
+Increases Spirit units' DMG by 16% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366070,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 24.
+Increases Spirit units' DMG by 17% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366080,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 26.
+Increases Spirit units' DMG by 18% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366090,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 28.
+Increases Spirit units' DMG by 19% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301366100,Fa-La-Shau-La-La Beam,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauges by 30.
+Increases Spirit units' DMG by 20% for 40s (Stacks).","Arts gauge UP.
+Spirit units' DMG UP.",,,0,0,0,,0,0,0,
+301367000,Donner & Blitzen Knuckles,3,40247,20,0,800,100,1,1,None,None,None,None,"4000% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 20% for 12s.
+If the user is a Fire unit, increases Accuracy by 20% for 12s.","Fire DMG 4000%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367010,Donner & Blitzen Knuckles,3,40247,22,0,800,100,1,1,None,None,None,None,"4400% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 22% for 12s.
+If the user is a Fire unit, increases Accuracy by 22% for 12s.","Fire DMG 4400%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367020,Donner & Blitzen Knuckles,3,40247,24,0,800,100,1,1,None,None,None,None,"4800% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 24% for 12s.
+If the user is a Fire unit, increases Accuracy by 24% for 12s.","Fire DMG 4800%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367030,Donner & Blitzen Knuckles,3,40247,26,0,800,100,1,1,None,None,None,None,"5200% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 26% for 12s.
+If the user is a Fire unit, increases Accuracy by 26% for 12s.","Fire DMG 5200%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367040,Donner & Blitzen Knuckles,3,40247,28,0,800,100,1,1,None,None,None,None,"5600% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 28% for 12s.
+If the user is a Fire unit, increases Accuracy by 28% for 12s.","Fire DMG 5600%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367050,Donner & Blitzen Knuckles,3,40247,30,0,800,100,1,1,None,None,None,None,"6000% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 30% for 12s.
+If the user is a Fire unit, increases Accuracy by 30% for 12s.","Fire DMG 6000%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367060,Donner & Blitzen Knuckles,3,40247,32,0,800,100,1,1,None,None,None,None,"6400% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 32% for 12s.
+If the user is a Fire unit, increases Accuracy by 32% for 12s.","Fire DMG 6400%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367070,Donner & Blitzen Knuckles,3,40247,34,0,800,100,1,1,None,None,None,None,"6800% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 34% for 12s.
+If the user is a Fire unit, increases Accuracy by 34% for 12s.","Fire DMG 6800%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367080,Donner & Blitzen Knuckles,3,40247,36,0,800,100,1,1,None,None,None,None,"7200% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 36% for 12s.
+If the user is a Fire unit, increases Accuracy by 36% for 12s.","Fire DMG 7200%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367090,Donner & Blitzen Knuckles,3,40247,38,0,800,100,1,1,None,None,None,None,"7600% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 38% for 12s.
+If the user is a Fire unit, increases Accuracy by 38% for 12s.","Fire DMG 7600%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
+301367100,Donner & Blitzen Knuckles,3,40247,40,0,800,100,1,1,None,None,None,None,"8000% Fire DMG (Physical).
+Reduces enemy's Fire resistance by 40% for 12s.
+If the user is a Fire unit, increases Accuracy by 40% for 12s.","Fire DMG 8000%.
+Fire resistance DOWN. User Fire: Accuracy UP.",,,0,0,0,,0,0,0,
 301385000,Miranda's Dark Matter,3,2023,80,0,600,100,4,2,None,None,None,None,"1500% Light DMG (Magic).
 50% chance of inflicting Disease on enemy for 6s.","Light DMG 1500%.
 Inflicts Disease.",,,0,0,0,,0,0,0,
@@ -80929,6 +81245,589 @@ Human units' Effect UP.",,,0,0,0,DMG taken DOWN,0,0,0,
 305597100,Heroic Spirit Emiya's Bandana,3,50736,10,0,0,100,0,0,None,None,None,None,"Reduces all allies' DMG taken by 10% for 20s.
 Additional 10% for Human units.","DMG taken DOWN.
 Human units' Effect UP.",,,0,0,0,DMG taken DOWN,0,0,0,
+305598000,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"2000% Fire DMG (Physical).
+Increases Physical DMG by 10% & reduces enemy's Fire resistance by 10% for 30s (Stacks).","Fire DMG 2000%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598010,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"2200% Fire DMG (Physical).
+Increases Physical DMG by 12% & reduces enemy's Fire resistance by 11% for 30s (Stacks).","Fire DMG 2200%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598020,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"2400% Fire DMG (Physical).
+Increases Physical DMG by 14% & reduces enemy's Fire resistance by 12% for 30s (Stacks).","Fire DMG 2400%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598030,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"2600% Fire DMG (Physical).
+Increases Physical DMG by 16% & reduces enemy's Fire resistance by 13% for 30s (Stacks).","Fire DMG 2600%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598040,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"2800% Fire DMG (Physical).
+Increases Physical DMG by 18% & reduces enemy's Fire resistance by 14% for 30s (Stacks).","Fire DMG 2800%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598050,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"3000% Fire DMG (Physical).
+Increases Physical DMG by 20% & reduces enemy's Fire resistance by 15% for 30s (Stacks).","Fire DMG 3000%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598060,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"3200% Fire DMG (Physical).
+Increases Physical DMG by 22% & reduces enemy's Fire resistance by 16% for 30s (Stacks).","Fire DMG 3200%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598070,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"3400% Fire DMG (Physical).
+Increases Physical DMG by 24% & reduces enemy's Fire resistance by 17% for 30s (Stacks).","Fire DMG 3400%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598080,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"3600% Fire DMG (Physical).
+Increases Physical DMG by 26% & reduces enemy's Fire resistance by 18% for 30s (Stacks).","Fire DMG 3600%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598090,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"3800% Fire DMG (Physical).
+Increases Physical DMG by 28% & reduces enemy's Fire resistance by 19% for 30s (Stacks).","Fire DMG 3800%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305598100,"True ""3R""",3,-1,0,0,300,100,1,1,None,None,None,None,"4000% Fire DMG (Physical).
+Increases Physical DMG by 30% & reduces enemy's Fire resistance by 20% for 30s (Stacks).","Fire DMG 4000%.
+Physical DMG UP.
+Fire resistance DOWN.",,,0,0,0,,0,0,0,
+305599000,"True ""Umbreaker""",3,1072,30,0,300,100,4,1,None,None,None,None,"3000% Light DMG (Physical).
+Increases Light DMG by 30% for 10s.
+Increases Arts gauge by 30 (First time Only).","Light DMG 3000%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599010,"True ""Umbreaker""",3,1072,33,0,300,100,4,1,None,None,None,None,"3300% Light DMG (Physical).
+Increases Light DMG by 33% for 10s.
+Increases Arts gauge by 32 (First time Only).","Light DMG 3300%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599020,"True ""Umbreaker""",3,1072,36,0,300,100,4,1,None,None,None,None,"3600% Light DMG (Physical).
+Increases Light DMG by 36% for 10s.
+Increases Arts gauge by 34 (First time Only).","Light DMG 3600%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599030,"True ""Umbreaker""",3,1072,39,0,300,100,4,1,None,None,None,None,"3900% Light DMG (Physical).
+Increases Light DMG by 39% for 10s.
+Increases Arts gauge by 36 (First time Only).","Light DMG 3900%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599040,"True ""Umbreaker""",3,1072,42,0,300,100,4,1,None,None,None,None,"4200% Light DMG (Physical).
+Increases Light DMG by 42% for 10s.
+Increases Arts gauge by 38 (First time Only).","Light DMG 4200%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599050,"True ""Umbreaker""",3,1072,45,0,300,100,4,1,None,None,None,None,"4500% Light DMG (Physical).
+Increases Light DMG by 45% for 10s.
+Increases Arts gauge by 40 (First time Only).","Light DMG 4500%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599060,"True ""Umbreaker""",3,1072,48,0,300,100,4,1,None,None,None,None,"4800% Light DMG (Physical).
+Increases Light DMG by 48% for 10s.
+Increases Arts gauge by 42 (First time Only).","Light DMG 4800%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599070,"True ""Umbreaker""",3,1072,51,0,300,100,4,1,None,None,None,None,"5100% Light DMG (Physical).
+Increases Light DMG by 51% for 10s.
+Increases Arts gauge by 44 (First time Only).","Light DMG 5100%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599080,"True ""Umbreaker""",3,1072,54,0,300,100,4,1,None,None,None,None,"5400% Light DMG (Physical).
+Increases Light DMG by 54% for 10s.
+Increases Arts gauge by 46 (First time Only).","Light DMG 5400%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599090,"True ""Umbreaker""",3,1072,57,0,300,100,4,1,None,None,None,None,"5700% Light DMG (Physical).
+Increases Light DMG by 57% for 10s.
+Increases Arts gauge by 48 (First time Only).","Light DMG 5700%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305599100,"True ""Umbreaker""",3,1072,60,0,300,100,4,1,None,None,None,None,"6000% Light DMG (Physical).
+Increases Light DMG by 60% for 10s.
+Increases Arts gauge by 50 (First time Only).","Light DMG 6000%.
+Light DMG UP.
+Arts gauge UP (First time only).",,,0,0,0,Light DMG UP,0,0,0,
+305600000,3R,3,2030,15,0,500,100,1,1,None,None,None,None,"3000% Fire DMG (Physical).
+Increases DMG to enemy by 15% for 10s.
+If the user is a Fire unit, 15% more.","Fire DMG 3000%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600010,3R,3,2030,16,0,500,100,1,1,None,None,None,None,"3300% Fire DMG (Physical).
+Increases DMG to enemy by 16% for 10s.
+If the user is a Fire unit, 16% more.","Fire DMG 3300%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600020,3R,3,2030,17,0,500,100,1,1,None,None,None,None,"3600% Fire DMG (Physical).
+Increases DMG to enemy by 17% for 10s.
+If the user is a Fire unit, 17% more.","Fire DMG 3600%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600030,3R,3,2030,18,0,500,100,1,1,None,None,None,None,"3900% Fire DMG (Physical).
+Increases DMG to enemy by 18% for 10s.
+If the user is a Fire unit, 18% more.","Fire DMG 3900%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600040,3R,3,2030,19,0,500,100,1,1,None,None,None,None,"4200% Fire DMG (Physical).
+Increases DMG to enemy by 19% for 10s.
+If the user is a Fire unit, 19% more.","Fire DMG 4200%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600050,3R,3,2030,20,0,500,100,1,1,None,None,None,None,"4500% Fire DMG (Physical).
+Increases DMG to enemy by 20% for 10s.
+If the user is a Fire unit, 20% more.","Fire DMG 4500%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600060,3R,3,2030,21,0,500,100,1,1,None,None,None,None,"4800% Fire DMG (Physical).
+Increases DMG to enemy by 21% for 10s.
+If the user is a Fire unit, 21% more.","Fire DMG 4800%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600070,3R,3,2030,22,0,500,100,1,1,None,None,None,None,"5100% Fire DMG (Physical).
+Increases DMG to enemy by 22% for 10s.
+If the user is a Fire unit, 22% more.","Fire DMG 5100%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600080,3R,3,2030,23,0,500,100,1,1,None,None,None,None,"5400% Fire DMG (Physical).
+Increases DMG to enemy by 23% for 10s.
+If the user is a Fire unit, 23% more.","Fire DMG 5400%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600090,3R,3,2030,24,0,500,100,1,1,None,None,None,None,"5700% Fire DMG (Physical).
+Increases DMG to enemy by 24% for 10s.
+If the user is a Fire unit, 24% more.","Fire DMG 5700%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305600100,3R,3,2030,25,0,500,100,1,1,None,None,None,None,"6000% Fire DMG (Physical).
+Increases DMG to enemy by 25% for 10s.
+If the user is a Fire unit, 25% more.","Fire DMG 6000%.
+DMG taken UP.
+User Fire: Effect UP.",,,0,0,0,DMG taken UP,0,0,0,
+305601000,Rudo's Uniform,3,50746,5,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 5% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601010,Rudo's Uniform,3,50746,6,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 6% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601020,Rudo's Uniform,3,50746,7,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 7% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601030,Rudo's Uniform,3,50746,8,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 8% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601040,Rudo's Uniform,3,50746,9,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 9% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601050,Rudo's Uniform,3,50746,10,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 10% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601060,Rudo's Uniform,3,50746,11,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 11% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601070,Rudo's Uniform,3,50746,12,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 12% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601080,Rudo's Uniform,3,50746,13,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 13% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601090,Rudo's Uniform,3,50746,14,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 14% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305601100,Rudo's Uniform,3,50746,15,0,0,100,0,0,None,None,None,None,Reduces all allies' Fire DMG taken by 15% for 15s.,Fire resistance UP.,,,0,0,0,Fire resistance UP,0,0,0,
+305602000,Rudo's Full-Face,3,50747,10,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 10% & increases Fire DMG by 30% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602010,Rudo's Full-Face,3,50747,11,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 11% & increases Fire DMG by 32% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602020,Rudo's Full-Face,3,50747,12,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 12% & increases Fire DMG by 34% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602030,Rudo's Full-Face,3,50747,13,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 13% & increases Fire DMG by 36% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602040,Rudo's Full-Face,3,50747,14,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 14% & increases Fire DMG by 38% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602050,Rudo's Full-Face,3,50747,15,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 15% & increases Fire DMG by 40% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602060,Rudo's Full-Face,3,50747,16,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 16% & increases Fire DMG by 42% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602070,Rudo's Full-Face,3,50747,17,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 17% & increases Fire DMG by 44% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602080,Rudo's Full-Face,3,50747,18,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 18% & increases Fire DMG by 46% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602090,Rudo's Full-Face,3,50747,19,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 19% & increases Fire DMG by 48% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305602100,Rudo's Full-Face,3,50747,20,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 20% & increases Fire DMG by 50% for 15s.,"DMG taken DOWN.
+Fire DMG UP.",,,0,0,0,"DMG taken DOWN
+Fire DMG UP",0,0,0,
+305603000,Umbreaker,3,2064,10,0,700,100,4,1,None,None,None,None,"6500% Light DMG (Physical).
+Reduces enemy's Physical resistance by 10% for 12s.
+If the user is a Light unit, increases Arts gauge by 40.","Light DMG 6500%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603010,Umbreaker,3,2064,11,0,700,100,4,1,None,None,None,None,"7150% Light DMG (Physical).
+Reduces enemy's Physical resistance by 11% for 12s.
+If the user is a Light unit, increases Arts gauge by 44.","Light DMG 7150%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603020,Umbreaker,3,2064,12,0,700,100,4,1,None,None,None,None,"7800% Light DMG (Physical).
+Reduces enemy's Physical resistance by 12% for 12s.
+If the user is a Light unit, increases Arts gauge by 48.","Light DMG 7800%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603030,Umbreaker,3,2064,13,0,700,100,4,1,None,None,None,None,"8450% Light DMG (Physical).
+Reduces enemy's Physical resistance by 13% for 12s.
+If the user is a Light unit, increases Arts gauge by 52.","Light DMG 8450%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603040,Umbreaker,3,2064,14,0,700,100,4,1,None,None,None,None,"9100% Light DMG (Physical).
+Reduces enemy's Physical resistance by 14% for 12s.
+If the user is a Light unit, increases Arts gauge by 56.","Light DMG 9100%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603050,Umbreaker,3,2064,15,0,700,100,4,1,None,None,None,None,"9750% Light DMG (Physical).
+Reduces enemy's Physical resistance by 15% for 12s.
+If the user is a Light unit, increases Arts gauge by 60.","Light DMG 9750%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603060,Umbreaker,3,2064,16,0,700,100,4,1,None,None,None,None,"10400% Light DMG (Physical).
+Reduces enemy's Physical resistance by 16% for 12s.
+If the user is a Light unit, increases Arts gauge by 64.","Light DMG 10400%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603070,Umbreaker,3,2064,17,0,700,100,4,1,None,None,None,None,"11050% Light DMG (Physical).
+Reduces enemy's Physical resistance by 17% for 12s.
+If the user is a Light unit, increases Arts gauge by 68.","Light DMG 11050%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603080,Umbreaker,3,2064,18,0,700,100,4,1,None,None,None,None,"11700% Light DMG (Physical).
+Reduces enemy's Physical resistance by 18% for 12s.
+If the user is a Light unit, increases Arts gauge by 72.","Light DMG 11700%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603090,Umbreaker,3,2064,19,0,700,100,4,1,None,None,None,None,"12350% Light DMG (Physical).
+Reduces enemy's Physical resistance by 19% for 12s.
+If the user is a Light unit, increases Arts gauge by 76.","Light DMG 12350%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305603100,Umbreaker,3,2064,20,0,700,100,4,1,None,None,None,None,"13000% Light DMG (Physical).
+Reduces enemy's Physical resistance by 20% for 12s.
+If the user is a Light unit, increases Arts gauge by 80.","Light DMG 13000%.
+Physical resistance DOWN. User Light: Arts gauge UP.",,,0,0,0,,0,0,0,
+305604000,Enjin's Uniform,3,50748,10,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 10% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604010,Enjin's Uniform,3,50748,12,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 12% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604020,Enjin's Uniform,3,50748,14,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 14% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604030,Enjin's Uniform,3,50748,16,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 16% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604040,Enjin's Uniform,3,50748,18,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 18% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604050,Enjin's Uniform,3,50748,20,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 20% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604060,Enjin's Uniform,3,50748,22,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 22% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604070,Enjin's Uniform,3,50748,24,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 24% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604080,Enjin's Uniform,3,50748,26,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 26% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604090,Enjin's Uniform,3,50748,28,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 28% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305604100,Enjin's Uniform,3,50748,30,0,0,100,0,0,None,None,None,None,Reduces all allies' DMG from Human enemy by 30% for 30s.,DMG from Human enemy DOWN.,,,0,0,0,DMG taken DOWN,0,0,0,
+305605000,Enjin's Full-Face,3,50749,10,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 10% & increases Light DMG by 30% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605010,Enjin's Full-Face,3,50749,11,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 11% & increases Light DMG by 32% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605020,Enjin's Full-Face,3,50749,12,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 12% & increases Light DMG by 34% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605030,Enjin's Full-Face,3,50749,13,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 13% & increases Light DMG by 36% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605040,Enjin's Full-Face,3,50749,14,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 14% & increases Light DMG by 38% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605050,Enjin's Full-Face,3,50749,15,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 15% & increases Light DMG by 40% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605060,Enjin's Full-Face,3,50749,16,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 16% & increases Light DMG by 42% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605070,Enjin's Full-Face,3,50749,17,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 17% & increases Light DMG by 44% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605080,Enjin's Full-Face,3,50749,18,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 18% & increases Light DMG by 46% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605090,Enjin's Full-Face,3,50749,19,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 19% & increases Light DMG by 48% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305605100,Enjin's Full-Face,3,50749,20,0,0,100,0,0,None,None,None,None,Reduces DMG taken by 20% & increases Light DMG by 50% for 15s.,"DMG taken DOWN.
+Light DMG UP.",,,0,0,0,"DMG taken DOWN
+Light DMG UP",0,0,0,
+305606000,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"2500% Water DMG (Physical).
+Reduces enemy's Water resistance by 5% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 1.",Water DMG 2500%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606010,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"2750% Water DMG (Physical).
+Reduces enemy's Water resistance by 6% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 2.",Water DMG 2750%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606020,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"3000% Water DMG (Physical).
+Reduces enemy's Water resistance by 7% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 3.",Water DMG 3000%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606030,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"3250% Water DMG (Physical).
+Reduces enemy's Water resistance by 8% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 4.",Water DMG 3250%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606040,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"3500% Water DMG (Physical).
+Reduces enemy's Water resistance by 9% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 5.",Water DMG 3500%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606050,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"3750% Water DMG (Physical).
+Reduces enemy's Water resistance by 10% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 6.",Water DMG 3750%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606060,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"4000% Water DMG (Physical).
+Reduces enemy's Water resistance by 11% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 7.",Water DMG 4000%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606070,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"4250% Water DMG (Physical).
+Reduces enemy's Water resistance by 12% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 8.",Water DMG 4250%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606080,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"4500% Water DMG (Physical).
+Reduces enemy's Water resistance by 13% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 9.",Water DMG 4500%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606090,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"4750% Water DMG (Physical).
+Reduces enemy's Water resistance by 14% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 10.",Water DMG 4750%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305606100,"True ""Lovely Assistaff""",3,-1,0,0,500,100,2,1,None,None,None,None,"5000% Water DMG (Physical).
+Reduces enemy's Water resistance by 15% for 15s (Stacks).
+If the user is a Human unit, increases Arts gauge by 10.",Water DMG 5000%. Water resistance DOWN. User Human: Arts gauge UP.,,,0,0,0,,0,0,0,
+305607000,"True ""The Ripper""",3,40569,40,0,700,100,3,1,None,None,None,None,"4000% Earth DMG (Physical).
+Increases Earth DMG by 40% for 20s.","Earth DMG 4000%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607010,"True ""The Ripper""",3,40569,43,0,700,100,3,1,None,None,None,None,"4400% Earth DMG (Physical).
+Increases Earth DMG by 43% for 20s.","Earth DMG 4400%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607020,"True ""The Ripper""",3,40569,46,0,700,100,3,1,None,None,None,None,"4800% Earth DMG (Physical).
+Increases Earth DMG by 46% for 20s.","Earth DMG 4800%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607030,"True ""The Ripper""",3,40569,49,0,700,100,3,1,None,None,None,None,"5200% Earth DMG (Physical).
+Increases Earth DMG by 49% for 20s.","Earth DMG 5200%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607040,"True ""The Ripper""",3,40569,52,0,700,100,3,1,None,None,None,None,"5600% Earth DMG (Physical).
+Increases Earth DMG by 52% for 20s.","Earth DMG 5600%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607050,"True ""The Ripper""",3,40569,55,0,700,100,3,1,None,None,None,None,"6000% Earth DMG (Physical).
+Increases Earth DMG by 55% for 20s.","Earth DMG 6000%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607060,"True ""The Ripper""",3,40569,58,0,700,100,3,1,None,None,None,None,"6400% Earth DMG (Physical).
+Increases Earth DMG by 58% for 20s.","Earth DMG 6400%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607070,"True ""The Ripper""",3,40569,61,0,700,100,3,1,None,None,None,None,"6800% Earth DMG (Physical).
+Increases Earth DMG by 61% for 20s.","Earth DMG 6800%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607080,"True ""The Ripper""",3,40569,64,0,700,100,3,1,None,None,None,None,"7200% Earth DMG (Physical).
+Increases Earth DMG by 64% for 20s.","Earth DMG 7200%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607090,"True ""The Ripper""",3,40569,67,0,700,100,3,1,None,None,None,None,"7600% Earth DMG (Physical).
+Increases Earth DMG by 67% for 20s.","Earth DMG 7600%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305607100,"True ""The Ripper""",3,40569,70,0,700,100,3,1,None,None,None,None,"8000% Earth DMG (Physical).
+Increases Earth DMG by 70% for 20s.","Earth DMG 8000%.
+Earth DMG UP.",,,0,0,0,Earth DMG UP,0,0,0,
+305608000,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"2500% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 2500%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608010,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"2750% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 2750%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608020,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"3000% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 3000%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608030,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"3250% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 3250%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608040,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"3500% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 3500%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608050,Lovely Assistaff,3,50753,6,0,500,100,2,1,None,None,None,None,"3750% Water DMG (Physical).
+Auto-fills Arts gauge by 1 for 6s.
+If the user is a Water unit, 1 more.","Water DMG 3750%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608060,Lovely Assistaff,3,50753,12,0,500,100,2,1,None,None,None,None,"4000% Water DMG (Physical).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Water unit, 2 more.","Water DMG 4000%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608070,Lovely Assistaff,3,50753,12,0,500,100,2,1,None,None,None,None,"4250% Water DMG (Physical).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Water unit, 2 more.","Water DMG 4250%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608080,Lovely Assistaff,3,50753,12,0,500,100,2,1,None,None,None,None,"4500% Water DMG (Physical).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Water unit, 2 more.","Water DMG 4500%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608090,Lovely Assistaff,3,50753,12,0,500,100,2,1,None,None,None,None,"4750% Water DMG (Physical).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Water unit, 2 more.","Water DMG 4750%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305608100,Lovely Assistaff,3,50753,12,0,500,100,2,1,None,None,None,None,"5000% Water DMG (Physical).
+Auto-fills Arts gauge by 2 for 6s.
+If the user is a Water unit, 2 more.","Water DMG 5000%.
+Arts gauge auto-fill. User Water: Effect UP.",,,0,0,0,Arts gauge auto-fill,0,0,0,
+305609000,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 10.
+Increases Water units' DMG by 10% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609010,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 12.
+Increases Water units' DMG by 11% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609020,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 14.
+Increases Water units' DMG by 12% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609030,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 16.
+Increases Water units' DMG by 13% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609040,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 18.
+Increases Water units' DMG by 14% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609050,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 20.
+Increases Water units' DMG by 15% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609060,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 22.
+Increases Water units' DMG by 16% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609070,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 24.
+Increases Water units' DMG by 17% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609080,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 26.
+Increases Water units' DMG by 18% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609090,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 28.
+Increases Water units' DMG by 19% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305609100,Zanka's Uniform,3,-1,0,0,0,100,0,0,None,None,None,None,"Increases all allies' Arts gauge by 30.
+Increases Water units' DMG by 20% for 40s (Stacks).","Arts gauge UP.
+Water units' DMG UP.",,,0,0,0,,0,0,0,
+305610000,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 40.
+If the user is a Water unit, increases target's all status by 10% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610010,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 43.
+If the user is a Water unit, increases target's all status by 12% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610020,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 46.
+If the user is a Water unit, increases target's all status by 14% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610030,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 49.
+If the user is a Water unit, increases target's all status by 16% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610040,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 52.
+If the user is a Water unit, increases target's all status by 18% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610050,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 55.
+If the user is a Water unit, increases target's all status by 20% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610060,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 58.
+If the user is a Water unit, increases target's all status by 22% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610070,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 61.
+If the user is a Water unit, increases target's all status by 24% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610080,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 64.
+If the user is a Water unit, increases target's all status by 26% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610090,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 67.
+If the user is a Water unit, increases target's all status by 28% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305610100,Zanka's Full-Face,3,0,0,0,0,100,0,0,None,None,None,None,"Increases target's Arts gauge by 70.
+If the user is a Water unit, increases target's all status by 30% for 20s.","Arts gauge UP.
+User Water: All status UP.",,,0,0,0,Arts gauge UP,0,0,0,
+305611000,The Ripper,3,49644,50,0,500,100,3,1,None,None,None,None,"3750% Earth DMG (Physical).
+Increases ATK by 50% for 10s.
+If the user is an Earth unit, increases Arts gauge by 10.","Earth DMG 3750%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611010,The Ripper,3,49644,55,0,500,100,3,1,None,None,None,None,"4125% Earth DMG (Physical).
+Increases ATK by 55% for 10s.
+If the user is an Earth unit, increases Arts gauge by 12.","Earth DMG 4125%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611020,The Ripper,3,49644,60,0,500,100,3,1,None,None,None,None,"4500% Earth DMG (Physical).
+Increases ATK by 60% for 10s.
+If the user is an Earth unit, increases Arts gauge by 14.","Earth DMG 4500%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611030,The Ripper,3,49644,65,0,500,100,3,1,None,None,None,None,"4875% Earth DMG (Physical).
+Increases ATK by 65% for 10s.
+If the user is an Earth unit, increases Arts gauge by 16.","Earth DMG 4875%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611040,The Ripper,3,49644,70,0,500,100,3,1,None,None,None,None,"5250% Earth DMG (Physical).
+Increases ATK by 70% for 10s.
+If the user is an Earth unit, increases Arts gauge by 18.","Earth DMG 5250%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611050,The Ripper,3,49644,75,0,500,100,3,1,None,None,None,None,"5625% Earth DMG (Physical).
+Increases ATK by 75% for 10s.
+If the user is an Earth unit, increases Arts gauge by 20.","Earth DMG 5625%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611060,The Ripper,3,49644,80,0,500,100,3,1,None,None,None,None,"6000% Earth DMG (Physical).
+Increases ATK by 80% for 10s.
+If the user is an Earth unit, increases Arts gauge by 22.","Earth DMG 6000%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611070,The Ripper,3,49644,85,0,500,100,3,1,None,None,None,None,"6375% Earth DMG (Physical).
+Increases ATK by 85% for 10s.
+If the user is an Earth unit, increases Arts gauge by 24.","Earth DMG 6375%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611080,The Ripper,3,49644,90,0,500,100,3,1,None,None,None,None,"6750% Earth DMG (Physical).
+Increases ATK by 90% for 10s.
+If the user is an Earth unit, increases Arts gauge by 26.","Earth DMG 6750%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611090,The Ripper,3,49644,95,0,500,100,3,1,None,None,None,None,"7125% Earth DMG (Physical).
+Increases ATK by 95% for 10s.
+If the user is an Earth unit, increases Arts gauge by 28.","Earth DMG 7125%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305611100,The Ripper,3,49644,100,0,500,100,3,1,None,None,None,None,"7500% Earth DMG (Physical).
+Increases ATK by 100% for 10s.
+If the user is an Earth unit, increases Arts gauge by 30.","Earth DMG 7500%.
+ATK UP.
+User Earth: Arts gauge UP.",,,0,0,0,ATK UP,0,0,0,
+305612000,Riyo's Uniform,3,1022,40,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 40% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 10% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612010,Riyo's Uniform,3,1022,43,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 43% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 12% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612020,Riyo's Uniform,3,1022,46,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 46% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 14% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612030,Riyo's Uniform,3,1022,49,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 49% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 16% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612040,Riyo's Uniform,3,1022,52,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 52% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 18% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612050,Riyo's Uniform,3,1022,55,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 55% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 20% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612060,Riyo's Uniform,3,1022,58,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 58% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 22% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612070,Riyo's Uniform,3,1022,61,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 61% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 24% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612080,Riyo's Uniform,3,1022,64,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 64% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 26% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612090,Riyo's Uniform,3,1022,67,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 67% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 28% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305612100,Riyo's Uniform,3,1022,70,0,0,100,0,0,None,None,None,None,"Increases target's Skill CT speed by 70% for 10s.
+If the user is an Earth unit, increases target's Accuracy by 30% for 10s.","Skill CT speed UP.
+User Earth: Accuracy UP.",,,0,0,0,Skill CT speed UP,0,0,0,
+305613000,Riyo's Full-Face,3,50754,10,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 10% & reduces all allies' Earth DMG taken by 10% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613010,Riyo's Full-Face,3,50754,11,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 11% & reduces all allies' Earth DMG taken by 11% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613020,Riyo's Full-Face,3,50754,12,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 12% & reduces all allies' Earth DMG taken by 12% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613030,Riyo's Full-Face,3,50754,13,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 13% & reduces all allies' Earth DMG taken by 13% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613040,Riyo's Full-Face,3,50754,14,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 14% & reduces all allies' Earth DMG taken by 14% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613050,Riyo's Full-Face,3,50754,15,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 15% & reduces all allies' Earth DMG taken by 15% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613060,Riyo's Full-Face,3,50754,16,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 16% & reduces all allies' Earth DMG taken by 16% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613070,Riyo's Full-Face,3,50754,17,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 17% & reduces all allies' Earth DMG taken by 17% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613080,Riyo's Full-Face,3,50754,18,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 18% & reduces all allies' Earth DMG taken by 18% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613090,Riyo's Full-Face,3,50754,19,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 19% & reduces all allies' Earth DMG taken by 19% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
+305613100,Riyo's Full-Face,3,50754,20,0,0,100,0,0,None,None,None,None,Increases all allies' Physical DMG by 20% & reduces all allies' Earth DMG taken by 20% for 20s.,"Physical DMG UP.
+Earth resistance UP.",,,0,0,0,"Physical DMG UP
+Earth resistance UP",0,0,0,
 306000000,Blizzard,1,2012,3,1,0,100,2,2,None,None,0,None,0,,,,0,0,0,Freeze Effect,0,0,0,
 306001000,"Super ""Gramlude""",3,0,0,0,200,100,1,2,None,None,None,None,100%の炎属性魔法ダメージ,炎ダメージ100%,,,0,0,0,,0,0,0,
 306002000,"Super ""Cross of Gran Verge""",3,-1,0,0,200,100,4,1,None,None,None,None,"2500%の光属性物理ダメージ

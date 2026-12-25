@@ -1,5 +1,5 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
-local class = summoner.Bootstrap.createUnitClass({label="超ベリック(覚醒)", version=1.3, id=103636112});
+local class = summoner.Bootstrap.createEnemyClass({label="超ベリック(覚醒)", version=1.3, id=103636112});
 class:inheritFromUnit("103637112");
 
 function class:setSurfaceBoxList()

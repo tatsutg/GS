@@ -34,6 +34,7 @@ id,event_id,name,rarity,limit_value,trade_notice_flag,priority
 103201,1032,Crossover True Equip Exchange Ticket,1,99999,None,None
 103301,1033,Crossover True Equip Exchange Ticket,1,99999,None,None
 103401,1034,Crossover True Equip Exchange Ticket,1,99999,None,None
+103501,1035,Crossover True Equip Exchange Ticket,1,99999,None,None
 109001,1090,Sp. Art Exchange Ticket,1,50000,None,None
 1000101,10001,"Hero Gem 
 (Supernova exclusive)",1,50000,None,None
@@ -353,6 +354,8 @@ summon exclusive）",1,99999,None,None
 1030601,10306,Hero Gem (Advent Exclusive),1,99999,None,None
 1030701,10307,Hero Gem (Crossover Exclusive),1,99999,None,None
 1030801,10308,Hero Gem (Halloween Exclusive),1,99999,None,None
+1030901,10309,Hero Gem (Crossover Exclusive),1,99999,None,None
+1031001,10310,Hero Gem (All Star Exclusive),1,99999,None,None
 1088501,10885,"Hero Gem 
 （Hime Exclusive）",1,99999,None,None
 2000101,20001,"Equipment Gem
@@ -492,6 +495,8 @@ Equipment Gem (Vacation Exclusive)",1,50000,None,None
 2009901,20099,Equipment Gem (Crossover Exclusive),1,99999,None,None
 2010001,20100,Equipment Gem (Crossover Exclusive),1,99999,None,None
 2010101,20101,Equipment Gem (Halloween Exclusive),1,99999,None,None
+2010201,20102,Equipment Gem (Crossover Exclusive),1,99999,None,None
+2010301,20103,Equipment Gem (Holiday Exclusive),1,99999,None,None
 2019601,20196,"Equipment Gem 
 （Hime Exclusive）",1,99999,None,None
 3000001,30000,Special Art Ticket,1,50000,None,None
@@ -932,6 +937,7 @@ Equipment Gem (Vacation Exclusive)",1,50000,None,None
 208270001,2082700,Volleyball,1,999999,None,None
 208300001,2083000,Emperor Class Card,1,999999,None,None
 208340001,2083400,Monarch Class Card,1,999999,None,None
+208460001,2084600,Academy Blossom,1,999999,None,None
 208570001,2085700,Halloween Flyer,1,999999,None,None
 208600001,2086000,Halloween Poster,1,999999,None,None
 210010001,2100100,Fake Rose,1,99999,None,None

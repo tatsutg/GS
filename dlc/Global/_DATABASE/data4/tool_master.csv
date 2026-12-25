@@ -116,6 +116,7 @@ id,name,description,type,effect1,effect1_type,effect2,effect2_type,start_at,end_
 110030124,Limited: S Potion,Restore 30% of maximum Energy.,1,30,1,0,0,2023-11-21 18:00:00-08:00,2026-11-30 23:59:59-08:00,0,2,9999,70055,0,0,0,0
 110030125,Limited: S Potion,Restore 30% of maximum Energy.,1,30,1,0,0,2023-11-21 18:00:00-08:00,2026-12-31 23:59:59-08:00,0,2,9999,70055,0,0,0,0
 110030126,Limited: S Potion,Restore 30% of maximum Energy.,1,30,1,0,0,2023-11-21 18:00:00-08:00,2027-01-31 23:59:59-08:00,0,2,9999,70055,0,0,0,0
+110030127,Limited: S Potion,Restore 30% of maximum Energy.,1,30,1,0,0,2023-11-21 18:00:00-08:00,2027-02-28 23:59:59-08:00,0,2,9999,70055,0,0,0,0
 110050000,M Potion,Restore 50% of maximum Energy.,1,50,1,0,0,None,None,1,2,9999,40050,0,0,0,0
 110050001,Sweet Rice Ball,Restore 50% of maximum Energy.,1,50,1,0,0,2017-07-16 23:00:00-08:00,2017-07-31 22:59:59-08:00,0,2,9999,70001,0,0,0,0
 110050002,Pumpkin Cake,Restore 50% of maximum Energy. Good Until: 12/01 0:59(PST),1,50,1,0,0,2018-10-24 18:00:00-08:00,2018-12-01 00:59:59-08:00,0,2,9999,70040,0,0,0,0
@@ -393,3 +394,5 @@ Equip Summon",5,1,1,0,0,2024-01-27 04:00:00-08:00,2024-03-27 17:59:59-08:00,1,5,
 510001216,Crossover Summon Ticket #1,A ticket for Gachiakuta Crossover Summon,5,1,1,0,0,2026-12-19 04:00:00-08:00,2027-02-11 17:59:59-08:00,1,5,9999,10283,0,0,0,0
 510001217,Crossover Equip Summon Ticket #1,A ticket for Gachiakuta Crossover Equip Summon,5,1,1,0,0,2026-12-19 04:00:00-08:00,2027-02-11 17:59:59-08:00,1,5,9999,10282,0,0,0,0
 510001218,★4+ Equip Summon Ticket,A ticket for a ★4+ Equip Ticket Summon,5,1,1,0,0,2026-12-11 00:00:00-08:00,2026-12-27 23:59:59-08:00,1,5,9999,10200,0,0,0,0
+510001219,Dream Ticket,A ticket to a Dream Summon,5,1,1,0,0,2027-01-01 00:00:00-08:00,2027-01-31 23:59:59-08:00,1,5,9999,2,0,0,0,0
+510001220,Dream Equip Ticket,A ticket to a Dream Summon Equip Edition,5,1,1,0,0,2027-01-01 00:00:00-08:00,2027-01-31 23:59:59-08:00,1,5,9999,1,0,0,0,0

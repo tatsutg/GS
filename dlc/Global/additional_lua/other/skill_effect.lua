@@ -4009,6 +4009,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         return 0;
     end
 
+    if script_id == 548 then
+        ---瀕死時回復（効果タイプ181・182）の発動HP・回数は付与成功時（isSuccessfulCondition）に設定する
+        return value;
+    end
+
     if script_id == 545 then
         ---全ステータスアップ専用（392の複製）。392との違いは以下の2点のみ
         ---・付与ディスパッチャは対象ごとに呼ばれるため、使用者(target==caster)の1回だけ処理し、IDも常に固定して重複させない
@@ -7698,6 +7703,12 @@ function isSuccessfulCondition(script_id,caster,target,condition,value,value1,va
         if caster:getLevel() >= value1 and hpRate >= value2 then
             condition:setTime(condition:getTime() * (value3 * 0.01));
         end
+        return value;
+    end
+
+    if script_id == 548 and isSuccessful then
+        condition:setTriggerHPPercent(value1);
+        condition:setCount(value2);
         return value;
     end
 
@@ -15454,6 +15465,11 @@ function id_547(unit,other,condition,value,value1,value2,value3,value4,value5)
     if value4 > 0 and value > value4 then
         value = value4;
     end
+    return value;
+end
+
+--瀕死時回復（効果タイプ181・182）の発動HP・回数を設定する。value1: 発動HP%（このHP%未満で発動） / value2: 発動回数。効果量（回復量%）はそのまま
+function id_548(unit,other,condition,value,value1,value2,value3,value4,value5)
     return value;
 end
 

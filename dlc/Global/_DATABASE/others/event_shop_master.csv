@@ -752,6 +752,10 @@ Target’s Break power 100% UP",1,49,0,None,None,1,0,0
 1034010,"True ""Rem's Spiked Flail""",1034,103401,1,8,155711500,1,1,1,,★5 Physical Equip,1,10,0,2026-11-17 18:00:00-08:00,2026-12-31 17:59:59-08:00,1,0,0
 1034011,"True ""Ice Brand Arts""",1034,103401,1,8,155642500,1,1,1,,★5 Magic Equip,1,11,0,2026-11-05 18:00:00-08:00,2026-12-31 17:59:59-08:00,1,0,0
 1034012,"True ""Dragon Sword Reid""",1034,103401,1,8,155631500,1,1,1,,★5 Physical Equip,1,12,0,2026-11-05 18:00:00-08:00,2026-12-31 17:59:59-08:00,1,0,0
+1035009,"True ""The Ripper""",1035,103501,1,8,156071500,1,1,1,,★5 Physical Equip,1,9,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+1035010,"True ""Lovely Assistaff""",1035,103501,1,8,156061500,1,1,1,,★5 Physical Equip,1,10,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+1035011,"True ""Umbreaker""",1035,103501,1,8,155991500,1,1,1,,★5 Physical Equip,1,11,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+1035012,"True ""3R""",1035,103501,1,8,155981500,1,1,1,,★5 Physical Equip,1,12,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
 1090010,Ultimate Paladin Roy Special Art,1090,109001,2,33,3821,1,1,1,,"Ultimate Paladin Roy Special Art
 *Unit not included.",1,2,0,2025-05-25 21:00:00-08:00,2030-12-31 18:59:59-08:00,1,0,0
 1090020,"Isliid, Human Pinnacle Special Art",1090,109001,2,33,3801,1,1,1,,"Isliid, Human Pinnacle Special Art
@@ -4629,6 +4633,68 @@ Mena Soars High Limited Unit",1,10,0,None,None,0,0,0
 10308016,Festooned Forte,10308,1030801,30,9,103796512,1,1,1,"{""level"":1}",Halloween Majestic Advent Limited Unit,1,20,0,2026-12-10 18:00:00-08:00,2027-01-14 17:59:59-08:00,1,0,0
 10308017,Vestured Valerie,10308,1030801,30,9,103786212,1,1,1,"{""level"":1}",Halloween Majestic Advent Limited Unit,1,21,0,2026-12-10 18:00:00-08:00,2027-01-14 17:59:59-08:00,1,0,0
 10308018,Costumed Charlotte,10308,1030801,30,9,103776112,1,1,1,"{""level"":1}",Halloween Majestic Advent Limited Unit,1,22,0,2026-12-10 18:00:00-08:00,2027-01-14 17:59:59-08:00,1,0,0
+10309001,Alchemy Stones,10309,1030901,1,18,0,500,9999,-1,,Used to exchange for Items or perform Alch Summons.,1,1,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309002,Rainbow Gem,10309,1030901,1,25,0,1,9999,-1,,Used to exchange for True Equips at the Alchemist in Town.,1,2,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309003,Max Elixir,10309,1030901,10,24,400000004,1,1,1,,Raises a unit to its highest form and Level.,1,3,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309018,Riyo,10309,1030901,30,9,108546312,1,1,1,"{""level"":1}",Gachiakuta Crossover Limited Unit,1,18,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309019,Zanka,10309,1030901,30,9,108536212,1,1,1,"{""level"":1}",Gachiakuta Crossover Limited Unit,1,17,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309020,Expert LB Stone,10309,1030901,30,15,2,1,1,1,,Limit Breaks an Ascended unit that has been Limit Broken 5 times or more.,1,21,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309023,Enjin,10309,1030901,30,9,108526412,1,1,1,"{""level"":1}",Gachiakuta Crossover Limited Unit,1,19,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10309024,Rudo,10309,1030901,30,9,108516112,1,1,1,"{""level"":1}",Gachiakuta Crossover Limited Unit,1,20,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+10310017,Alchemy Stones,10310,1031001,1,18,0,500,9999,-1,,Used to exchange for Items or perform Alch Summons.,1,17,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310020,Hotheaded Student Menas,10310,1031001,30,9,104076112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,61,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310021,Sunblocking Beauty Celia,10310,1031001,30,9,104016512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,21,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310022,Coastal Guardian Mira,10310,1031001,30,9,104006212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,22,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310023,Katana God Luahn,10310,1031001,30,9,103996512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,23,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310024,Buccaneer Captain Azel,10310,1031001,30,9,103916112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,24,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310025,Bloodrealm Guide Verzard,10310,1031001,30,9,103906112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,25,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310026,Starblade Valerie,10310,1031001,30,9,103896212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,26,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310027,Elenore,10310,1031001,30,9,103886312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,27,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310029,Valentine Soldier Cestina,10310,1031001,30,9,103866212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,29,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310030,Valentine Witch Liza,10310,1031001,30,9,103856312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,30,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310031,Hollow Sniper Hart,10310,1031001,30,9,103846512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,31,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310032,Crackshot Merlette,10310,1031001,30,9,103836412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,32,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310033,Sainted Garb Roy,10310,1031001,30,9,103826212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,33,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310034,Anti-Heroine Pola,10310,1031001,30,9,103816312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,34,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310035,"Isliid, Defier of Fate",10310,1031001,30,9,103806412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,35,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310036,Festooned Forte,10310,1031001,30,9,103796512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,36,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310037,Vestured Valerie,10310,1031001,30,9,103786212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,37,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310038,Costumed Charlotte,10310,1031001,30,9,103776112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,38,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310039,Celia the Ordained ,10310,1031001,30,9,103766412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,39,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310040,Metal Armored Rosetta,10310,1031001,30,9,103756512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,40,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310041,Salty Sailor Riviera,10310,1031001,30,9,103746112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,41,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310042,Tide Turner Fen,10310,1031001,30,9,103736212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,42,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310043,Fuse-Lighting Iris,10310,1031001,30,9,103726112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,43,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310044,"Canaria, Skulking Tracer",10310,1031001,30,9,103716212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,44,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310045,Quickfang Jay,10310,1031001,30,9,103706212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,45,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310046,Demon Lord Vox,10310,1031001,30,9,103696512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,46,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310047,Aristela Orbis,10310,1031001,30,9,103686212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,47,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310048,Valentine Priscilla,10310,1031001,30,9,103676112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,48,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310049,Valentine Miranda,10310,1031001,30,9,103666412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,49,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310050,Searing Petal Mira,10310,1031001,30,9,103656112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,50,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310051,God Astron Liza,10310,1031001,30,9,103646412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,51,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310052,Demon Edge Berwick,10310,1031001,30,9,103636112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,52,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310053,War Hero Fen,10310,1031001,30,9,103616312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,53,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310054,Calamity Bringer Long,10310,1031001,30,9,103556212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,54,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310055,Flashing Strike Hazuki,10310,1031001,30,9,103546412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,55,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310056,Bewitching Vixen Kokuri,10310,1031001,30,9,103536112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,56,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310057,Oni-Flame Kirisame,10310,1031001,30,9,103526112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,57,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310058,Cursed Maiden Luana,10310,1031001,30,9,103336412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,58,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310061,Young Inheritor Isliid,10310,1031001,30,9,104116412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,75,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310062,Scarlet Enforcer Lark,10310,1031001,30,9,103876112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,74,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310063,Devout Upholder Platina,10310,1031001,30,9,104046412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,73,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310064,Misette,10310,1031001,30,9,104036412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,72,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310065,Orvell D. Gran Verge,10310,1031001,30,9,104066412,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,71,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310066,"Charlotte, Embers of Ambition",10310,1031001,30,9,104026112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,70,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310067,"Selia, Sourcescript Witch",10310,1031001,30,9,104106212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,69,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310068,Star Crest Rosetta,10310,1031001,30,9,104086212,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,68,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310069,Assimilated Soldier Erens,10310,1031001,30,9,104096312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,67,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310070,Gravedigger Simon,10310,1031001,30,9,104306512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,66,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310071,Disciplinary Head Huma,10310,1031001,30,9,104126512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,65,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310072,Veteran Mercenary Natasha,10310,1031001,30,9,104056512,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,64,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310073,Summer Magic Lotte & Valerie,10310,1031001,30,9,104336112,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,63,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310074,Hunting Medium Atra,10310,1031001,30,9,104186312,1,1,1,"{""level"":1}",Majestic Advent All-Star Hero Summons Limited Unit,1,62,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
+10310076,Expert LB Stone,10310,1031001,30,15,2,1,1,1,,Limit Breaks an Ascended unit that has been Limit Broken 5 times or more.,1,76,0,2027-01-01 00:00:00-08:00,2027-01-28 17:59:59-08:00,1,0,0
 10885001,Alchemy Stones,10885,1088501,1,18,0,500,9999,-1,,Used to exchange for Items or perform Alch Summons.,1,1,0,None,None,0,0,0
 10885003,Black Dragon Knight Wargul,10885,1088501,30,9,102455512,1,1,1,"{""level"":1}","Kitsune Hero Fest Adventure
 Limited Unit",1,3,0,None,None,0,0,0
@@ -6834,6 +6900,74 @@ KILL la KILL  Limited Equipment Summon",1,10,0,None,None,0,0,0
 20101049,Thetis Under Wraps,20101,2010101,15,8,114343500,1,1,1,,"""Halloween Equip Summon"" Limited Equip",1,49,0,None,None,0,0,0
 20101050,Berdeus the Burier,20101,2010101,15,8,114332500,1,1,1,,"""Halloween Equip Summon"" Limited Equip",1,50,0,None,None,0,0,0
 20101051,Reanimated Duke,20101,2010101,15,8,114321500,1,1,1,,"""Halloween Equip Summon"" Limited Equip",1,51,0,None,None,0,0,0
+20102001,Alchemy Stones,20102,2010201,1,18,0,300,9999,-1,,Used to exchange for Items or perform Alch Summons.	,1,1,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102022,Riyo's Full-Face,20102,2010201,15,8,156133500,1,1,1,,Gachiakuta Crossover Limited Equip,1,22,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102023,The Ripper,20102,2010201,15,8,156111500,1,1,1,,Gachiakuta Crossover Limited Equip,1,23,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102024,Zanka's Full-Face,20102,2010201,15,8,156105500,1,1,1,,Gachiakuta Crossover Limited Equip,1,24,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102025,Zanka's Uniform,20102,2010201,15,8,156095500,1,1,1,,Gachiakuta Crossover Limited Equip,1,25,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102026,Lovely Assistaff,20102,2010201,15,8,156081500,1,1,1,,Gachiakuta Crossover Limited Equip,1,26,0,2027-01-07 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102027,Enjin's Full-Face,20102,2010201,15,8,156053500,1,1,1,,Gachiakuta Crossover Limited Equip,1,27,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102028,Enjin's Uniform,20102,2010201,15,8,156043500,1,1,1,,Gachiakuta Crossover Limited Equip,1,28,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102029,Umbreaker,20102,2010201,15,8,156031500,1,1,1,,Gachiakuta Crossover Limited Equip,1,29,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102030,Rudo's Full-Face,20102,2010201,15,8,156023500,1,1,1,,Gachiakuta Crossover Limited Equip,1,30,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20102031,3R,20102,2010201,15,8,156001500,1,1,1,,Gachiakuta Crossover Limited Equip,1,31,0,2026-12-24 18:00:00-08:00,2027-02-11 17:59:59-08:00,1,0,0
+20103001,Alchemy Stones,20103,2010301,1,18,0,300,9999,-1,,"Exchange items / Alch Summon
+(at Alchemist)",1,1,0,None,None,0,0,0
+20103002,Toy Santa Ru ,20103,2010301,15,8,104235300,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,2,0,None,None,0,0,0
+20103003,Merry Rolly Hat,20103,2010301,15,8,104253300,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,3,0,None,None,0,0,0
+20103004,Iris' Santa Hat,20103,2010301,15,8,104202400,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,4,0,None,None,0,0,0
+20103005,”Shurahalt” Tree,20103,2010301,15,8,104261400,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,5,0,None,None,0,0,0
+20103006,"""Basilisk"" Wreath ",20103,2010301,15,8,104292500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,6,0,None,None,0,0,0
+20103007,"Holy Night Sword ""Charlotte""",20103,2010301,15,8,104271500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,7,0,None,None,0,0,0
+20103008,Liese' Santa Dress,20103,2010301,15,8,104224500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,8,0,None,None,0,0,0
+20103009,Iris' Santa Dress,20103,2010301,15,8,104213500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,9,0,None,None,0,0,0
+20103010,Merry Liese Doll,20103,2010301,15,8,106154500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,10,0,None,None,0,0,0
+20103011,Ganan Tree Doll,20103,2010301,15,8,106141500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,11,0,None,None,0,0,0
+20103012,Santa Fen Doll,20103,2010301,15,8,106135500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,12,0,None,None,0,0,0
+20103013,Snow-lady Mira Doll,20103,2010301,15,8,106122500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,13,0,None,None,0,0,0
+20103014,Red-Nosed Roy Doll,20103,2010301,15,8,106113500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,14,0,None,None,0,0,0
+20103015,Santa Iris Doll,20103,2010301,15,8,106102500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,15,0,None,None,0,0,0
+20103016,Red-Nosed Rayas Doll,20103,2010301,15,8,106093500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,16,0,None,None,0,0,0
+20103017,Giftbox Leone Plushie,20103,2010301,15,8,107485500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,17,0,None,None,0,0,0
+20103018,Strawberry Cake Rosetta Plushie,20103,2010301,15,8,107475500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,18,0,None,None,0,0,0
+20103019,Dauntless Reindeer Duke Plushie,20103,2010301,15,8,107461500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,19,0,None,None,0,0,0
+20103020,Devoted Reindeer Thetis Plushie,20103,2010301,15,8,107451500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,20,0,None,None,0,0,0
+20103021,Sexy Santa Riviera Plushie,20103,2010301,15,8,107442500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,21,0,None,None,0,0,0
+20103022,Santa Wizard Berwick Plushie,20103,2010301,15,8,107432500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,22,0,None,None,0,0,0
+20103023,Loyal Santa Vox Plushie,20103,2010301,15,8,107425500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,23,0,None,None,0,0,0
+20103024,Jolly Bakoo Doll,20103,2010301,15,8,108594500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,24,0,None,None,0,0,0
+20103025,"Reindeer Eagle, Dutiful Defender",20103,2010301,15,8,108583500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,25,0,None,None,0,0,0
+20103026,"Reindeer Luahn, Finding Bravery",20103,2010301,15,8,108572500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,26,0,None,None,0,0,0
+20103027,"Santa Orvell, Standing Firm",20103,2010301,15,8,108561500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,27,0,None,None,0,0,0
+20103028,"Santa Liza, Seeking Wisdom",20103,2010301,15,8,108555500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,28,0,None,None,0,0,0
+20103029,"Santa Ces, Gifting Justice",20103,2010301,15,8,108541500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,29,0,None,None,0,0,0
+20103030,Dreaming Luana Doll,20103,2010301,15,8,109882500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,30,0,None,None,0,0,0
+20103031,Nostalgic Santa Simon,20103,2010301,15,8,109871500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,31,0,None,None,0,0,0
+20103032,Warm Santa Miranda,20103,2010301,15,8,109863500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,32,0,None,None,0,0,0
+20103033,Dauntless Reindeer Vultee,20103,2010301,15,8,109852500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,33,0,None,None,0,0,0
+20103034,Sweet Snow Priscilla,20103,2010301,15,8,109842500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,34,0,None,None,0,0,0
+20103035,Joyful Santa Hart,20103,2010301,15,8,109835500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,35,0,None,None,0,0,0
+20103036,Restless Reindeer Arcana,20103,2010301,15,8,110965500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,36,0,None,None,0,0,0
+20103037,Serving Serah Doll,20103,2010301,15,8,110954500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,37,0,None,None,0,0,0
+20103038,Lethargic Snow Marika,20103,2010301,15,8,110942500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,38,0,None,None,0,0,0
+20103039,Thoughtful Santa Valerie,20103,2010301,15,8,110931500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,39,0,None,None,0,0,0
+20103040,Innocent Santa Lotte,20103,2010301,15,8,110921500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,40,0,None,None,0,0,0
+20103041,Resolute Reindeer Noel,20103,2010301,15,8,112091500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,41,0,None,None,0,0,0
+20103042,Watchful Reindeer Canaria,20103,2010301,15,8,112133500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,42,0,None,None,0,0,0
+20103043,Hunting Santa Jay,20103,2010301,15,8,112124500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,43,0,None,None,0,0,0
+20103044,Loving Snow Princess,20103,2010301,15,8,112113500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,44,0,None,None,0,0,0
+20103045,Perfect Santa Emperor,20103,2010301,15,8,112105500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,45,0,None,None,0,0,0
+20103090,Donner & Blitzen Knuckles,20103,2010301,15,8,113671500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,53,0,None,None,0,0,0
+20103091,Fa-La-Shau-La-La Beam,20103,2010301,15,8,113665500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,54,0,None,None,0,0,0
+20103092,Bough-of-Holly Sword,20103,2010301,15,8,113654500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,55,0,None,None,0,0,0
+20103093,Mrs. Claus Blade,20103,2010301,30,8,113641600,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,56,0,None,None,0,0,0
+20103094,Scrappy Santa Lance,20103,2010301,30,8,113631600,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,57,0,None,None,0,0,0
+20103095,"Joining Blades ""Snow-city""",20103,2010301,15,8,112811500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,46,0,None,None,0,0,0
+20103096,Holy Sovereign,20103,2010301,15,8,112802500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,47,0,None,None,0,0,0
+20103097,Santa Bunny Luana,20103,2010301,15,8,112792500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,48,0,None,None,0,0,0
+20103098,Fluffy Santa Venna,20103,2010301,15,8,112783500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,49,0,None,None,0,0,0
+20103099,Wild Santa Azel,20103,2010301,15,8,112773500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,50,0,None,None,0,0,0
+20103100,Ordinary Reindeer Firyl,20103,2010301,15,8,112761500,1,1,1,,"""Complete Holiday Equip Summons"" Limited Equip",1,51,0,None,None,0,0,0
 20196001,Alchemy Stones,20196,2019601,1,18,0,300,9999,-1,,Used to exchange for Items or perform Alch Summons.,1,1,0,None,None,0,0,0
 20196004,Crunchyroll-Hime's Cloth,20196,2019601,15,8,150632400,1,1,1,,Limited Equipment from Crunchyroll-Hime Crossover Limited Equipment Summon ,1,4,0,None,None,0,0,0
 20196005,Crunchyroll-Hime's Boots,20196,2019601,15,8,150625500,1,1,1,,Limited Equipment from Crunchyroll-Hime Crossover Limited Equipment Summon ,1,5,0,None,None,0,0,0
@@ -28486,6 +28620,64 @@ All allies' DMG taken DOWN",1,940,0,None,None,0,0,0
 208340997,Crossover Summon Ticket #2,2083400,208340001,8000,24,510001201,1,9999,2,,A Ticket you can use to perform a PRISMA☆ILLYA Crossover Unit Summon #2,1,997,0,None,None,0,0,0
 208340998,Crossover Summon Ticket #2,2083400,208340001,6000,24,510001201,1,9999,1,,A Ticket you can use to perform a PRISMA☆ILLYA Crossover Unit Summon #2,1,998,0,None,None,0,0,0
 208340999,Crossover Summon Ticket #2,2083400,208340001,3000,24,510001201,1,9999,1,,A Ticket you can use to perform a PRISMA☆ILLYA Crossover Unit Summon #2,1,999,0,None,None,0,0,0
+208460039,Awoken Soul,2084600,208460001,4000,5,111350,1,9999,20,,"Awoken Soul is used to evolve ★5 units to ""Awoken"" status.",1,39,0,None,None,0,0,0
+208460040,Awoken Soul,2084600,208460001,2000,5,111350,1,9999,20,,"Awoken Soul is used to evolve ★5 units to ""Awoken"" status.",1,40,0,None,None,0,0,0
+208460100,"Dragon God ""Vajara""",2084600,208460001,100,5,117545,1,9999,2,,Material needed for Unit evolution,1,100,0,None,None,0,0,0
+208460110,"Dragon God ""Arc""",2084600,208460001,100,5,117444,1,9999,2,,Material needed for Unit evolution,1,110,0,None,None,0,0,0
+208460120,"Dragon God ""Romria""",2084600,208460001,100,5,117343,1,9999,2,,Material needed for Unit evolution,1,120,0,None,None,0,0,0
+208460130,"Dragon God ""Ul-Megea""",2084600,208460001,100,5,117242,1,9999,2,,Material needed for Unit evolution,1,130,0,None,None,0,0,0
+208460140,"Dragon God ""Magnid""",2084600,208460001,100,5,117141,1,9999,2,,Material needed for Unit evolution,1,140,0,None,None,0,0,0
+208460150,"Demonstone ""Warg""",2084600,208460001,10,5,117035,1,9999,10,,Material needed for Unit evolution,1,150,0,None,None,0,0,0
+208460160,"Lightstone ""Glimmer""",2084600,208460001,10,5,116934,1,9999,10,,Material needed for Unit evolution,1,160,0,None,None,0,0,0
+208460170,"Foreststone ""Ogole""",2084600,208460001,10,5,116833,1,9999,10,,Material needed for Unit evolution,1,170,0,None,None,0,0,0
+208460180,"Froststone ""Bacura""",2084600,208460001,10,5,116732,1,9999,10,,Material needed for Unit evolution,1,180,0,None,None,0,0,0
+208460190,"Flamestone ""Gavan""",2084600,208460001,10,5,116631,1,9999,10,,Material needed for Unit evolution,1,190,0,None,None,0,0,0
+208460270,Golcat Key,2084600,208460001,20,17,2,1,9999,300,,"Key needed to enter ""Golden Cats of the Exploring""",1,270,0,None,None,0,0,0
+208460280,Metal Chicken Key,2084600,208460001,20,17,1,1,9999,300,,"Key needed to enter ""Silver Bird of the Exploring""",1,280,0,None,None,0,0,0
+208460290,Tasmon Key,2084600,208460001,100,17,3,1,9999,300,,"Key needed to enter ""Spirits of the Exploring""",1,290,0,None,None,0,0,0
+208460350,Shadow Spirit Stone,2084600,208460001,60,5,102155,1,9999,50,,Material needed for enhancing equipment,1,350,0,None,None,0,0,0
+208460360,Brilliance Spirit Stone,2084600,208460001,60,5,102054,1,9999,50,,Material needed for enhancing equipment,1,360,0,None,None,0,0,0
+208460370,Great Oak Spirit Stone,2084600,208460001,60,5,101953,1,9999,50,,Material needed for enhancing equipment,1,370,0,None,None,0,0,0
+208460380,Glacier Spirit Stone,2084600,208460001,60,5,101852,1,9999,50,,Material needed for enhancing equipment,1,380,0,None,None,0,0,0
+208460390,Volcano Spirit Stone,2084600,208460001,60,5,101751,1,9999,50,,Material needed for enhancing equipment,1,390,0,None,None,0,0,0
+208460400,Dark Crystal,2084600,208460001,5,5,101635,1,9999,500,,Material needed for enhancing equipment,1,400,0,None,None,0,0,0
+208460410,Light Crystal,2084600,208460001,5,5,101534,1,9999,500,,Material needed for enhancing equipment,1,410,0,None,None,0,0,0
+208460420,Earth Crystal,2084600,208460001,5,5,101433,1,9999,500,,Material needed for enhancing equipment,1,420,0,None,None,0,0,0
+208460430,Water Crystal,2084600,208460001,5,5,101332,1,9999,500,,Material needed for enhancing equipment,1,430,0,None,None,0,0,0
+208460440,Fire Crystal,2084600,208460001,5,5,101231,1,9999,500,,Material needed for enhancing equipment,1,440,0,None,None,0,0,0
+208460450,Dark Ore,2084600,208460001,1,5,101115,1,9999,1000,,Material needed for enhancing equipment,1,450,0,None,None,0,0,0
+208460460,Light Ore,2084600,208460001,1,5,101014,1,9999,1000,,Material needed for enhancing equipment,1,460,0,None,None,0,0,0
+208460470,Earth Ore,2084600,208460001,1,5,100913,1,9999,1000,,Material needed for enhancing equipment,1,470,0,None,None,0,0,0
+208460480,Water Ore,2084600,208460001,1,5,100812,1,9999,1000,,Material needed for enhancing equipment,1,480,0,None,None,0,0,0
+208460490,Fire Ore,2084600,208460001,1,5,100711,1,9999,1000,,Material needed for enhancing equipment,1,490,0,None,None,0,0,0
+208460796,Equip LB Stone - Support,2084600,208460001,5000,16,5,1,9999,1,,This item can be used in place of an identical Support Equip for Limit Breaks.,1,796,0,None,None,0,0,0
+208460797,Equip LB Stone - Healing,2084600,208460001,5000,16,4,1,9999,1,,This item can be used in place of an identical Heal Equip for Limit Breaks.,1,797,0,None,None,0,0,0
+208460798,Equip LB Stone - Defense,2084600,208460001,5000,16,3,1,9999,1,,This item can be used in place of an identical Defense Equip for Limit Breaks.,1,798,0,None,None,0,0,0
+208460799,Equip LB Stone - Magic,2084600,208460001,5000,16,2,1,9999,1,,This item can be used in place of an identical Magic Equip for Limit Breaks.,1,799,0,None,None,0,0,0
+208460800,Equip LB Stone - Physical,2084600,208460001,5000,16,1,1,9999,1,,This item can be used in place of an identical Physical Equip for Limit Breaks.,1,800,0,None,None,0,0,0
+208460908,Unit LB Stone,2084600,208460001,5000,15,0,1,9999,1,,This item can be used in place of an identical unit for Limit Breaks.,1,908,0,None,None,0,0,0
+208460909,Rudo's Uniform,2084600,208460001,10000,8,156013400,1,9999,5,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,909,0,None,None,0,0,0
+208460910,Rudo's Uniform,2084600,208460001,5000,8,156013400,1,9999,5,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,910,0,None,None,0,0,0
+208460911,Rudo's Uniform,2084600,208460001,4000,8,156013400,1,9999,5,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,911,0,None,None,0,0,0
+208460912,Rudo's Uniform,2084600,208460001,3000,8,156013400,1,9999,3,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,912,0,None,None,0,0,0
+208460913,Rudo's Uniform,2084600,208460001,2000,8,156013400,1,9999,2,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,913,0,None,None,0,0,0
+208460914,Rudo's Uniform,2084600,208460001,1500,8,156013400,1,9999,1,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,914,0,None,None,0,0,0
+208460915,Rudo's Uniform,2084600,208460001,1000,8,156013400,1,9999,1,,"★4 Defense Equip
+All allies' Fire DMG taken DOWN",1,915,0,None,None,0,0,0
+208460948,Limited: S Potion,2084600,208460001,5,24,110030127,1,9999,20,,Restore 30% of maximum Energy. until 2/28 23:59,1,948,0,None,None,0,0,0
+208460993,Lucky Gem,2084600,208460001,10000,5,500001,1,9999,1,,Increases a unit's LUCK by 1 through Limit Break.,1,993,0,None,None,0,0,0
+208460994,Crossover Equip Summon Ticket #1,2084600,208460001,8000,24,510001217,1,9999,3,,A Ticket you can use to perform a Crossover Equip Summon,1,994,0,None,None,0,0,0
+208460995,Crossover Equip Summon Ticket #1,2084600,208460001,6000,24,510001217,1,9999,2,,A Ticket you can use to perform a Crossover Equip Summon,1,995,0,None,None,0,0,0
+208460996,Crossover Equip Summon Ticket #1,2084600,208460001,3000,24,510001217,1,9999,1,,A Ticket you can use to perform a Crossover Equip Summon,1,996,0,None,None,0,0,0
+208460997,Crossover Summon Ticket #1,2084600,208460001,8000,24,510001216,1,9999,2,,A Ticket you can use to perform a Crossover Unit Summon,1,997,0,None,None,0,0,0
+208460998,Crossover Summon Ticket #1,2084600,208460001,6000,24,510001216,1,9999,1,,A Ticket you can use to perform a Crossover Unit Summon,1,998,0,None,None,0,0,0
+208460999,Crossover Summon Ticket #1,2084600,208460001,3000,24,510001216,1,9999,1,,A Ticket you can use to perform a Crossover Unit Summon,1,999,0,None,None,0,0,0
 208570039,Awoken Soul,2085700,208570001,4000,5,111350,1,9999,10,,"Awoken Soul is used to evolve ★5 units to ""Awoken"" status.",1,39,0,None,None,0,0,0
 208570040,Awoken Soul,2085700,208570001,2000,5,111350,1,9999,20,,"Awoken Soul is used to evolve ★5 units to ""Awoken"" status.",1,40,0,None,None,0,0,0
 208570050,Equip LB Stone - Support,2085700,208570001,5000,16,5,1,9999,1,,This item can be used in place of an identical Support Equip for Limit Breaks.,1,50,0,None,None,0,0,0

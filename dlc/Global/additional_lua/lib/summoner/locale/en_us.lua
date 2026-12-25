@@ -3587,6 +3587,15 @@ _M.ENEMIES = {
         TALK4 = "NO WAAAAAAAAAAAAY!"
     },
 
+    [5002200] = {
+        START_MESSAGE1 = "Recovers when HP reaches 1",
+        START_MESSAGE2 = "Survive 60s to clear"
+    },
+    [5002205] = {
+        START_MESSAGE1 = "Super-recovery",
+        START_MESSAGE2 = "Survive 60s to clear"
+    },
+
     [5040900] = {
         HP50_MESSAGE1 = "Evasion rate UP",
         START_MESSAGE1 = "Physical DMG taken DOWN"
@@ -10571,6 +10580,48 @@ _M.ENEMIES = {
     [2086096] = {
         START_MESSAGE1 = "Super-recovery",
         START_MESSAGE2 = "Halloween themed units' DMG UP"
+    },
+
+    [2084660] = {
+        DEAD_MESSAGE1 = "If I fall, then the academy will...",
+        HP50_MESSAGE1 = "Order is all that matters in this world!",
+        SKILL3_MESSAGE1 = "These are the wings of justice!",
+        SKILL3_MESSAGE2 = "Evasion Rate UP for a certain duration",
+        START_MESSAGE1 = "Rules are harder than diamond!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2084670] = {
+        DEAD_MESSAGE1 = "Gaaaaaaah!",
+        HP50_MESSAGE1 = "Regulation Number 100!",
+        SKILL3_MESSAGE1 = "These are the wings of justice!",
+        SKILL3_MESSAGE2 = "Evasion Rate UP for a certain duration",
+        START_MESSAGE1 = "Rules are harder than diamond!",
+        START_MESSAGE2 = "Arts gauge DOWN resistance"
+    },
+    [2084680] = {
+        DEAD_MESSAGE1 = "Crap, you're too much...",
+        HP50_MESSAGE1 = "Your fist isn't pure enough!",
+        START_MESSAGE1 = "Don't you know my name?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Human, Fire, & Light Units UP",
+        START_MESSAGE4 = "Boss' CRI rate UP when Boss is not in Status Ailment",
+        START_MESSAGE5 = "Boss' CRI DMG UP periodically"
+    },
+    [2084690] = {
+        BURN_OFF_MESSAGE1 = "You're good, but it's not over yet!",
+        BURN_OFF_MESSAGE2 = "Burn Cancelled",
+        DEAD_MESSAGE1 = "It's over... I've lost everything...",
+        HP20_MESSAGE1 = "My name's Menas.",
+        HP20_MESSAGE2 = "Don't you dare forget it!",
+        HP20_MESSAGE3 = "Arts gauge filling speed & Super CRI rate UP, and DMG taken significantly reduced during Burn",
+        HP20_MESSAGE4 = "Effect ends with enough DMG or when Burn is canceled",
+        HP50_MESSAGE1 = "Your fist isn't pure enough!",
+        HP50_MESSAGE2 = "CRI rate UP",
+        START_MESSAGE1 = "Don't you know my name?",
+        START_MESSAGE2 = "Reflection, Lifesteal, & Arts gauge DOWN RES.",
+        START_MESSAGE3 = "DMG from Human, Fire, & Light Units UP",
+        START_MESSAGE4 = "Boss' CRI rate UP: CRI rate DOWN when in Status Ailment (Except Burn)",
+        START_MESSAGE5 = "Boss' CRI DMG UP periodically"
     },
 
     [2052200] = {

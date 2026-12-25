@@ -12,4 +12,4 @@ id,name,icon,icon_type,description,param_types,base_unit_ids,priority
 11,超奥義を使う,ai_action_icon_11.png,0,Use Super Arts,,,96
 12,エーテルリキャストを使う,ai_action_icon_1.png,101,Use Ether Recast on {},[32],"[364,848]",87
 13,装備を対象に使う,ai_action_icon_6.png,1202,Use {} on the {} units in rotation,"[1, 33]",,88
-15,Protagonize,ai_action_icon_7.png,0,Protagonize,,"[431,847]",95
+15,Protagonize,ai_action_icon_7.png,0,Protagonize,,"[431,847,851]",95

@@ -1,0 +1,158 @@
+{
+    "ai_preset": {
+        "disp": "Instinct", 
+        "ai_image": "5220", 
+        "version": 4, 
+        "config": [
+            {
+                "act_id": 5, 
+                "num": 1, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            2000001, 
+                            14000001, 
+                            7000100, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 4
+                    }
+                ], 
+                "act_params": [
+                    1000001
+                ]
+            }, 
+            {
+                "act_id": 5, 
+                "num": 2, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            2000001, 
+                            14000002, 
+                            7000100, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 4
+                    }
+                ], 
+                "act_params": [
+                    1000002
+                ]
+            }, 
+            {
+                "act_id": 5, 
+                "num": 3, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            2000001, 
+                            14000003, 
+                            7000100, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 4
+                    }, 
+                    {
+                        "cond_params": [
+                            1003000003
+                        ], 
+                        "num": 2, 
+                        "cond_id": 16
+                    }
+                ], 
+                "act_params": [
+                    1000003
+                ]
+            }, 
+            {
+                "act_id": 3, 
+                "num": 4, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            13000001, 
+                            8000100, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 2
+                    }, 
+                    {
+                        "cond_params": [
+                            31000000
+                        ], 
+                        "num": 2, 
+                        "cond_id": 28
+                    }
+                ], 
+                "act_params": []
+            }, 
+            {
+                "act_id": 4, 
+                "num": 5, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            13000001, 
+                            8000200, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 2
+                    }, 
+                    {
+                        "cond_params": [
+                            31000001
+                        ], 
+                        "num": 2, 
+                        "cond_id": 28
+                    }
+                ], 
+                "act_params": []
+            }, 
+            {
+                "act_id": 11, 
+                "num": 6, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            13000001, 
+                            8000300, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 2
+                    }, 
+                    {
+                        "cond_params": [
+                            31000002
+                        ], 
+                        "num": 2, 
+                        "cond_id": 28
+                    }
+                ], 
+                "act_params": []
+            }, 
+            {
+                "act_id": 2, 
+                "num": 7, 
+                "cond": [
+                    {
+                        "cond_params": [
+                            2000001, 
+                            7000100, 
+                            3000001
+                        ], 
+                        "num": 1, 
+                        "cond_id": 3
+                    }
+                ], 
+                "act_params": []
+            }
+        ]
+    }
+}
