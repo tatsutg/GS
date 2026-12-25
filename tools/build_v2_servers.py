@@ -1,13 +1,14 @@
-"""Which units / equips exist on only one server (dlc/v2_servers.json).
+"""Which units / equips / materials exist on only one server (dlc/v2_servers.json).
 
 The site reads this small index so the EN | JP server switch knows, before it switches, whether the
 open unit or equip exists on the other server (no need to download the other server's detail JSON).
 
     {"units":  {"jpOnly": [base, ...], "glOnly": [base, ...]},
-     "equips": {"jpOnly": [base, ...], "glOnly": [base, ...], "pairs": [[jp base, gl base], ...]}}
+     "equips": {"jpOnly": [base, ...], "glOnly": [base, ...], "pairs": [[jp base, gl base], ...]},
+     "mats": {...}, "mystika": {...}}   item ids of the Items tab's Materials and Mystika
 
 Bases are the family / base ids the V2 tabs use (unitsv2_detail keys, equipsv2_detail equips[].b).
-Run after build_unitsv2_detail.py / build_equipsv2_detail.py (both call it at the end).
+Run after build_unitsv2_detail.py / build_equipsv2_detail.py and build_items_detail.py (they call it at the end).
 """
 import json
 import os
@@ -44,7 +45,16 @@ def gl_skill(sid):
 JA = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
 
 
+# Items tab categories whose ids mean the same item on both servers (event items, tickets ... reuse theirs)
+ITEM_K = {'mats': 'mat', 'mystika': 'crest'}
+# the same material under two ids: the Slime crossover gem (same picture, both raise a Slime unit's LUCK by 1)
+GL_MAT = {500012: 500011}
+
+
 def _bases(kind, region):
+    if kind in ITEM_K:
+        d = _load(region, 'items_detail.json')
+        return None if d is None else {int(x['id']) for x in d['items'] if x['k'] == ITEM_K[kind]}
     if kind == 'units':
         d = _load(region, 'unitsv2_detail.json')
         if d is None:
@@ -59,13 +69,18 @@ def _bases(kind, region):
 
 def main():
     out = {}
-    for kind in ('units', 'equips'):
+    for kind in ('units', 'equips', *ITEM_K):
         gl, jp = _bases(kind, 'Global'), _bases(kind, 'Japan')
         if gl is None or jp is None:
             print(f'v2_servers: {kind} detail missing for a server, skipped')
             return
-        pairs = {j: g for j, g in GL_EQUIP.items() if j in jp and g in gl} if kind == 'equips' else {}
-        out[kind] = {'jpOnly': sorted(j for j in jp if pairs.get(j, j) not in gl),
+        same = {'equips': GL_EQUIP, 'mats': GL_MAT}.get(kind, {})
+        pairs = {j: g for j, g in same.items() if j in jp and g in gl}
+        only = {j for j in jp if pairs.get(j, j) not in gl}
+        if kind in ITEM_K:   # leftovers in JP's data (no drop, shop or use anywhere) are not "on JP" either
+            only &= {int(x['id']) for x in _load('Japan', 'items_detail.json')['items']
+                     if x['k'] == ITEM_K[kind] and (x['src'] or x['use'])}
+        out[kind] = {'jpOnly': sorted(only),
                      'glOnly': sorted(gl - {pairs.get(j, j) for j in jp})}
         if pairs:
             out[kind]['pairs'] = [[j, g] for j, g in pairs.items()]

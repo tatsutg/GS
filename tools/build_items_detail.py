@@ -378,3 +378,5 @@ if __name__ == '__main__':
     main()
     import build_crest_campaigns   # dlc/crest_campaigns.json: the crest campaign line on Items > Crests
     build_crest_campaigns.main()
+    import build_v2_servers   # dlc/v2_servers.json: JP ONLY marks on Items > Materials / Mystika
+    build_v2_servers.main()
