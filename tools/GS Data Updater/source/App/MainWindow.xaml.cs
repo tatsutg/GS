@@ -68,7 +68,7 @@ public partial class MainWindow : Window
     // <Home>\GS Data Updater.exe, <Home>\app\*.dll
     public static readonly string Home = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!;
 
-    enum Mode { Check, Update, Build, Translate }
+    enum Mode { Check, Update, Build, Translate, Push }
 
     readonly Settings settings = Settings.Load();
     readonly Steps steps = new();
@@ -92,6 +92,8 @@ public partial class MainWindow : Window
         Height = Math.Min(960, SystemParameters.WorkArea.Height);
         UpdateRows.ItemsSource = steps.UpdateRows;
         BuildRows.ItemsSource = steps.BuildRows;
+        PushRows.ItemsSource = new[] { steps.PushRow };
+        ShowMessage();
         (ShowGL.DataContext, ShowJP.DataContext) = (lists["GL"], lists["JP"]);
         timer.Tick += (_, _) => Drain();
         ShowRegion();
@@ -130,6 +132,8 @@ public partial class MainWindow : Window
     {
         bool idle = stop == null, ready = idle && !settings.NeedsSetup();
         UpdateButton.IsEnabled = BuildButton.IsEnabled = ready;
+        PushButton.IsEnabled = ready && PushWaits && UpdateMessage != "";
+        PushKind.IsEnabled = PushGame.IsEnabled = PushName.IsEnabled = idle;
         TranslateButton.IsEnabled = ready && TranslateButton.Tag is > 0;
         ChangeButton.IsEnabled = FoldersMenu.IsEnabled = SameDateMenu.IsEnabled = idle;
         StopButton.IsEnabled = !idle && !stop!.IsCancellationRequested;
@@ -144,10 +148,12 @@ public partial class MainWindow : Window
         stop = new();
         mode = what;
         runner = new(settings.From, settings.To);
-        var jobs = what switch { Mode.Check => steps.Check(), Mode.Update => steps.Update(settings.IgnoreSameDate), Mode.Build => steps.Build(), _ => steps.Translate() };
+        var jobs = what switch { Mode.Check => steps.Check(), Mode.Update => steps.Update(settings.IgnoreSameDate), Mode.Build => steps.Build(), Mode.Push => steps.Push(UpdateMessage), _ => steps.Translate() };
+        if (what != Mode.Push) jobs.AddRange(steps.Waiting());
+        steps.PushRow.Clear();
         (jobIndex, jobCount) = (0, jobs.Count);
         bool game = what is Mode.Check or Mode.Update;
-        foreach (var row in game ? steps.UpdateRows : steps.BuildRows) if (what != Mode.Translate || row == steps.TranslateRow) row.Clear();
+        if (what != Mode.Push) foreach (var row in game ? steps.UpdateRows : steps.BuildRows) if (what != Mode.Translate || row == steps.TranslateRow) row.Clear();
         (left, lastLine) = (0, "");
         if (game) foreach (var l in lists.Values) l.Clear();
         Log.Clear();
@@ -160,21 +166,23 @@ public partial class MainWindow : Window
         foreach (var job in jobs)
         {
             if (stop.IsCancellationRequested) break;
-            Status.Text = $"{(what == Mode.Check ? "Checking" : job.Row.Title)}  ·  {job.Region}";
-            Log.AppendText($"===== {job.Region} {job.Row.Title} =====\n");
+            bool waiting = job.Script == Steps.PushScript, pushing = waiting && job.Args[0] == "--message";
+            Status.Text = pushing ? "Commit and push..." : $"{(what == Mode.Check ? "Checking" : job.Row.Title)}  ·  {job.Region}";
+            Log.AppendText(pushing ? $"===== {UpdateMessage} =====\n" : $"===== {job.Region} {job.Row.Title} =====\n");
             if (job.NeedsLuaKey && runner.LuaKey() == null) { job.Cell.Set("skipped, no key", "warn"); skippedLua = true; }
             else
             {
-                job.Cell.Set(what == Mode.Check ? "checking" : "running", "run");
+                job.Cell.Set(pushing ? "pushing" : what == Mode.Check || waiting ? "checking" : "running", "run");
                 result = null;
                 int code;
                 try { code = await runner.Run(job, line => output.Enqueue((job, line)), stop.Token); }
                 catch (Exception ex) when (ex is Win32Exception or IOException or InvalidOperationException) { output.Enqueue((job, ex.Message)); code = -1; }
                 Drain();
                 if (stop.IsCancellationRequested) { job.Cell.Set("stopped", "warn"); break; }
+                if (code != 0 && waiting && !pushing) { job.Cell.Set("not known, see the log", "warn"); Bar.Value = (double)++jobIndex / jobCount; continue; }   // no git: the other steps still work
                 if (code != 0) { job.Cell.Set("FAILED", "bad"); failed = $"{job.Row.Title} ({job.Region})"; break; }
                 string text = result ?? "done";
-                job.Cell.Set(text, text.Contains("FAILED") ? "bad" : what == Mode.Check && text != "no change" ? "todo" : "done");
+                job.Cell.Set(text, text.Contains("FAILED") ? "bad" : waiting ? (text is "nothing to push" or "done" ? "done" : "todo") : what == Mode.Check && text != "no change" ? "todo" : "done");
             }
             Bar.Value = (double)++jobIndex / jobCount;
         }
@@ -185,13 +193,16 @@ public partial class MainWindow : Window
             stopped ? "Stopped. Files written so far are kept." :
             failed != null ? $"{failed} failed. Nothing after it was run. See the log." :
             what == Mode.Check ? (found == 0 ? "No new game files found." : $"{found:N0} new or updated files for the repo.") + (notCompared ? " Files with another date are compared in the update." : "") :
-            what == Mode.Update ? "Done. Next: step 2, then commit and push." + (skippedLua ? " Lua was skipped: put the key in tools\\lua_key.txt." : "") :
-            what == Mode.Translate ? $"Done: {steps.TranslateRow.JP.Text}. Look them over in the JP English tab, then commit and push the repo." :
-            left > 0 ? $"Done, but {left:N0} JP lines have no English yet." : "Done. Commit and push the repo.";
-        if (failed != null && what == Mode.Translate) Status.Text = lastLine;   // says what LM Studio needs
+            what == Mode.Update ? "Done. Next: step 3 to push it. New Japan data: step 2 first." + (skippedLua ? " Lua was skipped: put the key in tools\\lua_key.txt." : "") :
+            what == Mode.Translate ? $"Done: {steps.TranslateRow.JP.Text}. Look them over in the JP English tab, then push in step 3." :
+            what == Mode.Push ? $"Pushed: {UpdateMessage}. GitHub now builds the site data, about 5 to 10 minutes." :
+            left > 0 ? $"Done, but {left:N0} JP lines have no English yet." : "Done. Next: step 3 to push it.";
+        if (failed != null && what is Mode.Translate or Mode.Push) Status.Text = lastLine;   // says what LM Studio needs / why it was not pushed
         if (failed != null) Tabs.SelectedItem = LogTab;
         if (game) await LoadNewest();
-        else await LoadPreview();
+        else if (what != Mode.Push) await LoadPreview();
+        if (what == Mode.Push && failed == null && !stopped) PushName.Text = "";
+        else PickGame();
         notCompared = false;
         stop = null;
         runner = null;
@@ -288,6 +299,37 @@ public partial class MainWindow : Window
 
     async void StartUpdate(object sender, RoutedEventArgs e) => await Run(Mode.Update);
     async void StartBuild(object sender, RoutedEventArgs e) => await Run(Mode.Build);
+
+    // ---- step 3: name the update, commit, push ----
+    bool PushWaits => steps.PushRow.GL.State == "todo" || steps.PushRow.JP.State == "todo";
+    bool OnlyUnpushed => new[] { steps.PushRow.GL, steps.PushRow.JP }.All(c => c.Text is "commit not pushed yet" or "nothing to push");
+    /// <summary>"New update: Gachiakuta (Global)"</summary>
+    string UpdateMessage
+    {
+        get
+        {
+            string kind = PushKind.Text.Trim(), name = PushName.Text.Trim(), what = kind == "" ? name : name == "" ? kind : $"{kind}: {name}";
+            return what == "" ? "" : $"{what} ({PushGame.Text})";
+        }
+    }
+
+    void ShowMessage() => PushText.Text = UpdateMessage == "" ? "Pick or type what is new." : UpdateMessage;
+    void MessageChanged(object sender, RoutedEventArgs e) { if (IsInitialized) Dispatcher.BeginInvoke(() => { ShowMessage(); ShowState(); }); }   // after the box took the pick
+
+    /// <summary>The game with the most waiting files; Japan alone often has a few news files.</summary>
+    void PickGame()
+    {
+        static int Files(StepCell c) => int.TryParse(c.Text.Split(' ')[0], out int n) ? n : 0;
+        int gl = Files(steps.PushRow.GL), jp = Files(steps.PushRow.JP);
+        if (gl + jp > 0) PushGame.SelectedIndex = Math.Min(gl, jp) * 5 > Math.Max(gl, jp) ? 2 : gl >= jp ? 0 : 1;
+    }
+
+    async void StartPush(object sender, RoutedEventArgs e)
+    {
+        string files = OnlyUnpushed ? "The last commit is not on GitHub yet. It will be pushed." : $"{steps.PushRow.Detail}\n\nCommit name: {UpdateMessage}";
+        if (MessageBox.Show(this, files + "\n\nPush it to GitHub? The website will use it.", "Commit and push", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            await Run(Mode.Push);
+    }
     async void CheckAgain(object sender, ExecutedRoutedEventArgs e) => await Run(Mode.Check);
     void CanStart(object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = UpdateButton.IsEnabled;
 

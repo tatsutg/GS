@@ -40,7 +40,7 @@
       </Border>
     </DataTemplate>
     <DataTemplate x:Key="Step">
-      <StackPanel Margin="0,5">
+      <StackPanel Margin="0,3">
         <DockPanel>
           <ContentControl DockPanel.Dock="Right" Content="{Binding JP}" ContentTemplate="{StaticResource Pill}" Focusable="False" />
           <ContentControl DockPanel.Dock="Right" Content="{Binding GL}" ContentTemplate="{StaticResource Pill}" Focusable="False" />
@@ -199,11 +199,11 @@
     <Grid Margin="16,8,16,16">
       <Grid.ColumnDefinitions><ColumnDefinition Width="320" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
 
-      <Border Style="{StaticResource Panel}" CornerRadius="10" Padding="18,16">
+      <Border Style="{StaticResource Panel}" CornerRadius="10" Padding="18,14,6,14">
         <DockPanel>
           <StackPanel DockPanel.Dock="Bottom">
-            <Border Height="1" Margin="0,0,0,12" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
-            <DockPanel>
+            <Border Height="1" Margin="0,0,12,10" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+            <DockPanel Margin="0,0,12,0">
               <Button x:Name="ChangeButton" DockPanel.Dock="Right" Content="Change" Click="ChangeFolders" FontSize="12" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center" />
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="48" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
@@ -216,23 +216,62 @@
             </DockPanel>
           </StackPanel>
           <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
-            <StackPanel>
-              <DockPanel Margin="0,0,0,18">
+            <StackPanel Margin="0,0,12,0">
+              <DockPanel Margin="0,0,0,12">
                 <Image x:Name="Logo" Width="36" Height="36" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
                 <TextBlock Text="GS Data Updater" FontFamily="{x:Static l:Fonts.Title}" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" />
               </DockPanel>
-              <DockPanel Margin="0,0,0,6">
+              <DockPanel Margin="0,0,0,3">
                 <Border Style="{StaticResource Number}"><TextBlock Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
                 <TextBlock Text="Update game data" FontFamily="{x:Static l:Fonts.Title}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
               </DockPanel>
               <ItemsControl x:Name="UpdateRows" Margin="36,0,0,0" ItemTemplate="{StaticResource Step}" Focusable="False" />
-              <Button x:Name="UpdateButton" Content="Update game data" Click="StartUpdate" FontFamily="{x:Static l:Fonts.Title}" FontSize="16" Margin="36,8,0,24" HorizontalAlignment="Stretch" Style="{DynamicResource AccentButtonStyle}" />
-              <DockPanel Margin="0,0,0,6">
+              <Button x:Name="UpdateButton" Content="Update game data" Click="StartUpdate" FontFamily="{x:Static l:Fonts.Title}" FontSize="16" Margin="36,6,0,14" HorizontalAlignment="Stretch" Style="{DynamicResource AccentButtonStyle}" />
+              <DockPanel Margin="0,0,0,3">
                 <Border Style="{StaticResource Number}"><TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
                 <TextBlock Text="Build JP data + English" FontFamily="{x:Static l:Fonts.Title}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
               </DockPanel>
               <ItemsControl x:Name="BuildRows" Margin="36,0,0,0" ItemTemplate="{StaticResource Step}" Focusable="False" />
-              <Button x:Name="BuildButton" Content="Build JP + English" Click="StartBuild" FontFamily="{x:Static l:Fonts.Title}" FontSize="16" Margin="36,8,0,16" HorizontalAlignment="Stretch" />
+              <Button x:Name="BuildButton" Content="Build JP + English" Click="StartBuild" FontFamily="{x:Static l:Fonts.Title}" FontSize="16" Margin="36,6,0,14" HorizontalAlignment="Stretch" />
+              <DockPanel Margin="0,0,0,3">
+                <Border Style="{StaticResource Number}"><TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                <TextBlock Text="Commit + push" FontFamily="{x:Static l:Fonts.Title}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+              </DockPanel>
+              <ItemsControl x:Name="PushRows" Margin="36,0,0,0" ItemTemplate="{StaticResource Step}" Focusable="False" />
+              <StackPanel Margin="36,2,0,4">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="96" /></Grid.ColumnDefinitions>
+                  <ComboBox x:Name="PushKind" SelectedIndex="0" IsEditable="True" FontSize="12" MinWidth="0" Margin="0,0,6,0" SelectionChanged="MessageChanged" TextBoxBase.TextChanged="MessageChanged"
+                            ToolTip="What kind of update. Pick one or type your own" AutomationProperties.Name="Kind of update">
+                    <ComboBoxItem Content="New update" />
+                    <ComboBoxItem Content="New crossover" />
+                    <ComboBoxItem Content="New units" />
+                    <ComboBoxItem Content="New equips" />
+                    <ComboBoxItem Content="New event" />
+                    <ComboBoxItem Content="New summons" />
+                    <ComboBoxItem Content="Balance change" />
+                    <ComboBoxItem Content="English text" />
+                    <ComboBoxItem Content="Data fix" />
+                  </ComboBox>
+                  <ComboBox x:Name="PushGame" Grid.Column="1" SelectedIndex="0" FontSize="12" MinWidth="0" HorizontalAlignment="Stretch" SelectionChanged="MessageChanged"
+                            ToolTip="Which game the update is for" AutomationProperties.Name="Game of the update">
+                    <ComboBoxItem Content="Global" />
+                    <ComboBoxItem Content="Japan" />
+                    <ComboBoxItem Content="Global + Japan" />
+                  </ComboBox>
+                </Grid>
+                <Grid Margin="0,6,0,0">
+                  <TextBox x:Name="PushName" FontSize="12" MaxLength="80" TextChanged="MessageChanged" ToolTip="Name of the update, for example Gachiakuta" AutomationProperties.Name="Name of the update" />
+                  <TextBlock Text="Name, like Gachiakuta" FontSize="12" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
+                    <TextBlock.Style><Style TargetType="TextBlock">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                      <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=PushName}" Value=""><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                    </Style></TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+                <TextBlock x:Name="PushText" Style="{StaticResource Soft}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                <Button x:Name="PushButton" Content="Commit + push" Click="StartPush" FontFamily="{x:Static l:Fonts.Title}" FontSize="16" Margin="0,8,0,0" HorizontalAlignment="Stretch" />
+              </StackPanel>
             </StackPanel>
           </ScrollViewer>
         </DockPanel>

@@ -58,6 +58,12 @@ public class Steps
     public StepRow[] UpdateRows { get; } = [new("Decrypt databases"), new("Sync game files"), new("Decrypt Lua")];
     public StepRow[] BuildRows { get; } = [new("Units"), new("Equips"), new("Summons", false), new("Quests", false), new("English units", false), new("English equips", false), new("Translate new lines", false)];
 
+    public StepRow PushRow { get; } = new("Files to push");
+    /// <summary>How many changed files the repo has; runs after every step.</summary>
+    public List<Job> Waiting() => [.. Regions.Select(r => new Job(PushRow, r.Key, PushScript, ["--status", r.Key]))];
+    public List<Job> Push(string message) => [new(PushRow, "GL", PushScript, ["--message", message]), .. Waiting()];
+    public const string PushScript = "push_update.py";
+
     public List<Job> Update(bool ignoreSameDate)
     {
         string[] all = ignoreSameDate ? [] : ["--all"];
@@ -105,6 +111,7 @@ public partial class ScriptRunner(string gameData, string repo)
     [GeneratedRegex(@"^(?:Global|Japan) (\d+) written, (\d+) unchanged, (\d+) failed")] private static partial Regex LuaLine();
     [GeneratedRegex(@"^(?:\[(?:GL|JP)\]|Global|Japan) (\d+) (?:databases|files) to decrypt")] private static partial Regex WaitLine();
 
+    [GeneratedRegex(@"^\[(?:GL|JP)\] (nothing to push|commit not pushed yet|(\d+ files?) to push)$")] private static partial Regex PushLine();
     [GeneratedRegex(@"^(\d+) lines still Japanese")] private static partial Regex LeftLine();
     [GeneratedRegex(@"^(\d+) translated, (\d+) still Japanese")] private static partial Regex TranslatedLine();
     /// <summary>Lines the English build scripts found no English for.</summary>
@@ -132,6 +139,7 @@ public partial class ScriptRunner(string gameData, string repo)
         if (TranslatedLine().Match(line) is { Success: true } tr) return tr.Groups[1].Value + " translated" + (tr.Groups[2].Value == "0" ? "" : $", {tr.Groups[2].Value} left");
         if (LuaLine().Match(line) is { Success: true } l)
             return (l.Groups[1].Value == "0" ? "no change" : l.Groups[1].Value + " written") + (l.Groups[3].Value == "0" ? "" : $", {l.Groups[3].Value} FAILED");
+        if (PushLine().Match(line) is { Success: true } w) return w.Groups[2].Success ? w.Groups[2].Value : w.Groups[1].Value;
         if (WaitLine().Match(line) is { Success: true } d) return d.Groups[1].Value == "0" ? "no change" : d.Groups[1].Value + " to decrypt";
         int arrow = line.IndexOf(" -> ", StringComparison.Ordinal);   // build scripts: "1234 families -> path (KB)"
         return arrow > 0 && line[0] is not ('[' or '{') ? line[..arrow].Split(',')[0] : null;
