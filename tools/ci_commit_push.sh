@@ -28,6 +28,9 @@ for i in 1 2 3 4 5 6 7 8; do
   for f in "$@"; do
     if [ -e "$keep/$f" ]; then mkdir -p "$(dirname "$f")"; cp "$keep/$f" "$f"; have+=("$f"); fi
   done
+  # this list is made from the unit, equip and item files together: the copy kept above can be older than another
+  # build's push (2026-12-25: Units put back the list from before the Gachiakuta equips), so make it again here
+  case " $* " in *" dlc/v2_servers.json "*) python tools/build_v2_servers.py ;; esac
   [ ${#have[@]} -gt 0 ] && git add -- "${have[@]}"
   if git diff --staged --quiet; then
     echo "No changes in: $*"; out false; exit 0
