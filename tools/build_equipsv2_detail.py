@@ -275,6 +275,19 @@ def main():
         cr = next((craft[x[1]] for x in stages if x[1] in craft), None)
         if cr:
             rec['craft'] = cr
+        # how: where it comes from, by item_master.limited_id. 1 / 4 = equip summons (standard or seasonal / crossover),
+        # 6 / 7 = True equips, the rest is farmed or exchanged; the game's sell price agrees (5 star: 300 vs 10).
+        # std / sea / col = gacha, fsea / fcol = free seasonal / crossover, true; left out = plain free.
+        lim = top['limited_id']
+        season = any(12801 <= t <= 12804 for t in tags)  # tag_master: Valentine, Summer, Halloween, Holiday
+        if lim in (6, 7):
+            rec['how'] = 'true'
+        elif lim in (1, 4):
+            rec['how'] = 'col' if lim == 4 else 'sea' if season else 'std'
+        elif lim == 5 or base >= 5000:  # 5000+ = crossover equips (their crafted EV ones have limited_id 0)
+            rec['how'] = 'fcol'
+        elif season:
+            rec['how'] = 'fsea'
         rels = [rel_by_id[st[2]] for st in stages if st[2] in rel_by_id]
         if rels:
             rec['rel'] = min(rels)
