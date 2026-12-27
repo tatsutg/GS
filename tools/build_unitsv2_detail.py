@@ -127,6 +127,20 @@ def rerun_only(out):
             item['rel'] = '~' + str(g)[:10]
 
 
+def undated_from_true_equip(out):
+    """Crossover summon units with no hand date and no banner in the data yet (second half: Zanka, Riyo): the start of the unit's
+    True Equip exchange, which opens with the unit. Without a date the site would show the unit as released.
+    Crossover only: free units got theirs years later (Awoken Rayas)."""
+    from build_equipsv2_detail import true_shop_dates
+    shop, ban = true_shop_dates(), first_banners(REGION)
+    for k, item in out.items():
+        if item.get('_lim') != 4 or item.get('rel') or int(k) in ban:
+            continue
+        days = [shop[i] for i in map(int, re.findall(r'item_thumbnail_(\d+)', item.get('True Equip', ''))) if i in shop]
+        if days:
+            item['rel'] = min(days)
+
+
 def true_equips(out):
     """'True Equip' on each record from item_master.true_unit_ids (base unit ids): the equip's top-stage
     picture, item_thumbnail_<image_id>.png, comma-separated in item id order."""
@@ -369,6 +383,7 @@ def main():
         out[str(base)] = item
 
     true_equips(out)
+    undated_from_true_equip(out)
     if REGION == 'Japan':
         rerun_only(out)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
