@@ -50,16 +50,32 @@ def clean(text):
 def release_map():
     """stage image id -> release date from release_dates.json (hand-kept, no Google Sheet):
     the 'gl' date on the Global build, the 'jp' date on the Japan build. A value may carry the time
-    ('2026-11-06 15:00', the server's own clock): then 'rel' is an exact timestamp (see stamp())."""
+    ('2026-11-06 15:00', the server's own clock): then 'rel' is an exact timestamp (see stamp()).
+    True equips: the day their Alchemist exchange opened (true_shop_dates()) wins."""
     path = os.path.join(GS, 'release_dates.json')
     if not os.path.exists(path):
-        return {}
+        return true_shop_dates()
     with open(path, encoding='utf-8') as f:
         data = json.load(f)
     section = data.get('equips', {})
     key = 'gl' if REGION == 'Global' else 'jp'
     out = {int(k): stamp(v[key], REGION) for k, v in section.items() if isinstance(v, dict) and v.get(key)}
-    return {k: v for k, v in out.items() if v}
+    return {**{k: v for k, v in out.items() if v}, **true_shop_dates()}
+
+
+def true_shop_dates():
+    """True equips: stage image id -> exact start of their row in the Alchemist's True Equip exchange, which opens with
+    their unit. The first banner can be a rerun a year later (True "Traumerei": Dec 17, 2025, banner Jan 1, 2027).
+    Rows from 2016-01-01 are 'always open', not a date."""
+    base = {i['id']: i['base_item_id'] for i in load('item_master') if i.get('limited_id') in (6, 7)}
+    out = {}
+    for o in load('orb_shop_master'):
+        s = str(o.get('start_at') or '').replace(' ', 'T')
+        if o.get('object_type') == 8 and o['object_id'] in base and s > '2016-01-02':
+            k = int(f"1{base[o['object_id']]:04}1")   # item_thumbnail_<k>
+            out[k] = min(s, out.get(k, s))
+    return out
+
 
 def stamp(v, region):
     """A release_dates.json value -> what the site gets in 'rel':
