@@ -21,7 +21,7 @@ function new(id)
         --連携攻撃発動の主導権を持っているか、あるいは相方がやられて一人になってしまったなら奥義ゲージを増やせる
         if this.initative or not this.isPartnerAlive(this,unit) then
             print("addSP")
-            unit:addSP(this.addSPValue)
+            unit:addSP(this.addPoint)
         end
             return 1;
         end,
@@ -215,7 +215,7 @@ function new(id)
 
             if not this.skillChecker then
                 this.skillChecker = true;
-                if this.isPartnerAlive then
+                if this.isPartnerAlive(this,unit) then
                     if this.initative then
                         this.partner:takeSkill(3);
                     end

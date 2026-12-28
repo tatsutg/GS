@@ -197,6 +197,9 @@ function class:hp60addBuff()
         end
         --ヘイトは全部手動で設定する
         local target = self:checkTargetUnit()
+        if target == nil then
+            return
+        end
         megast.Battle:getInstance():sendEventToLua(self.scriptID,6,target:getIndex())---ゲストにターゲットを送る
         self.gameUnit:setHateTarget(target)
         self.gameUnit:updateHateTarget();
@@ -522,6 +525,9 @@ function class:takeDamageValue(event)
     if megast.Battle:getInstance():isHost() then
         ---ヘイトは全部手動で設定する
         local target = self:checkTargetUnit()
+        if target == nil then
+            return event.value
+        end
         megast.Battle:getInstance():sendEventToLua(self.scriptID,6,target:getIndex())---ゲストにターゲットを送る
         event.unit:setHateTarget(target)
         event.unit:updateHateTarget();

@@ -45,6 +45,7 @@ _M.Smash = require('summoner.Choreo.Components.Smash')        -- 奥義の抽選
 _M.UseSkill = _M.Smash.UseSkill                              -- 任意奥義の強制発動 Action
 _M.Cutin = { Arts = 0, TrueArts = 1, SuperArts = 4 }        -- カットイン種別(BurstType): Arts(奥義)/TrueArts(真奥義)/SuperArts(超覚醒奥義=kBurstType_3)
 _M.Phases = require('summoner.Choreo.Components.Phases')      -- HPフェーズ（HPトリガー）
+_M.DamageStep = require('summoner.Choreo.Components.DamageStep')  -- 自分の与ダメージ N ごとに発動（レイド）
 _M.Defense = require('summoner.Choreo.Components.Defense')    -- 被ダメージ補正(takeDamageValue)
 _M.DamageRate = require('summoner.Choreo.Components.DamageRate')  -- 行動ごとの与ダメ/ブレイクの取り分(オービットへの委譲)
 _M.AnnounceOrbit = require('summoner.Choreo.Components.AnnounceOrbit')  -- 【MEGA_D-9763】奥義ごとの Lua の弾の取り分をボスの技の予告に知らせる（表示専用）
@@ -67,6 +68,7 @@ _M.SetAttackSPGain = _M.AttackSPGain.Set                       -- 通常攻撃�
 _M.Reraise = require('summoner.Choreo.Components.Reraise')    -- 復活/HP0トリガー(dead で死亡を取り消す)
 _M.Dead = require('summoner.Choreo.Components.Dead')          -- 死亡時アクション(clearWave=ボス撃破でクリア)
 _M.OnPartyWipe = require('summoner.Choreo.Components.OnPartyWipe')  -- プレイヤー全滅時アクション(update で判定)
+_M.OnPartySmash = require('summoner.Choreo.Components.OnPartySmash')  -- 味方の奥義で残り回数を減らし、0 でアクション
 _M.NoRevive = require('summoner.Choreo.Components.NoRevive')  -- 味方の蘇生を無効にする(自動蘇生を外し続け、蘇生したら倒し直す)
 _M.Mode = require('summoner.Choreo.Components.Mode')          -- 名前付きサブステート(状態マシン)
 _M.SetMode = _M.Mode.Set

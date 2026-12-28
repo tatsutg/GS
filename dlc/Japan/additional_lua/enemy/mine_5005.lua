@@ -148,6 +148,7 @@ function class:update(event)
     self:checkBoost(event.unit);
     self:HPTriggersCheck(event.unit);
     self:updateGlab(event.unit,event.deltaTime);
+
     for _,marker in pairs(self.hpMarkers) do
         local hpPercent = 100 * event.unit:getHP()/event.unit:getCalcHPMAX();
         if not marker.isUsed and hpPercent < marker.HP then

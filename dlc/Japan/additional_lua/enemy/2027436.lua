@@ -38,16 +38,16 @@ end
 
 function class:setMessageBoxList()
     self.START_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = "全力でいくよ",COLOR = Color.green}),
-        self:setMessageInfo({MESSAGE = "水属性耐性・魔法耐性"})
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE1 or "全力でいくよ",COLOR = Color.green}),
+        self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "水属性耐性・魔法耐性"})
     }
 
     self.HP50_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = "ボクだって負けられない！",COLOR = Color.green})
+        self:setMessageInfo({MESSAGE = self.TEXT.HP50_MESSAGE1 or "ボクだって負けられない！",COLOR = Color.green})
     }
 
     self.DEAD_MESSAGE_LIST = {
-        self:setMessageInfo({MESSAGE = "悔しい…な…",COLOR = Color.green})
+        self:setMessageInfo({MESSAGE = self.TEXT.DEAD_MESSAGE1 or "悔しい…な…",COLOR = Color.green})
     }
 end
 

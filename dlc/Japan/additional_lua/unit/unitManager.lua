@@ -268,42 +268,72 @@ end
 --receive + 番号　という形式で
 --引数にはintが渡る
 function UnitManager_receive1(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive1(intparam);
 end
 
 function UnitManager_receive2(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive2(intparam);
 end
 
 function UnitManager_receive3(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive3(intparam);
 end
 
 function UnitManager_receive4(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive4(intparam);
 end
 
 function UnitManager_receive5(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive5(intparam);
 end
 
 function UnitManager_receive6(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive6(intparam);
 end
 
 function UnitManager_receive7(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive7(intparam);
 end
 
 function UnitManager_receive8(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive8(intparam);
 end
 
 function UnitManager_receive9(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive9(intparam);
 end
 
 function UnitManager_receive10(id,intparam)
+    if allUnits[id] == nil then
+        return 1;
+    end
     return allUnits[id].unitInstance:receive10(intparam);
 end
 

@@ -200,6 +200,12 @@ function new(id)
             if this.glabTrgetIndex ~= nil then
                 local glabTrget = this.utill.getTeamUnitByIndex(this.glabTrgetIndex,true);
 
+                if glabTrget == nil then
+                    this.isGlab = false;
+                    this.glabTrgetIndex = nil;
+                    return 1;
+                end
+
                 local hit = unit:addOrbitSystem("GrowndHit",0);
                 this.myself:takeHitStop(0.5);
                 -- glabTrget:takeHitStop(0.5);

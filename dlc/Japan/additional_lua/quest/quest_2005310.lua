@@ -6,6 +6,7 @@
 --初期化
 function quest_init()
     print("init");
+    skilltimer = 10;
     return 1;
 end
 

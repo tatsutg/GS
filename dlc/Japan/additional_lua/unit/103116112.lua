@@ -86,6 +86,9 @@ end
 
 function class:conditionUpdate(unit,id,cnt)
   local condition = unit:getTeamUnitCondition():findConditionWithID(id);
+  if condition == nil then
+    return;
+  end
 
   local value = self.BUFF_RATE * cnt;
   

@@ -87,6 +87,13 @@ function class:setMessageBoxList()
     self.POWERUP1_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE1 or "被ダメージ軽減・ダメージ無効化無効：気絶・ブレイクで解除"})
     }
+    if Utility.isEN() then
+        -- 海外版は文が長いため2つのinfoに分けて表示する
+        self.POWERUP1_MESSAGE_LIST = {
+            self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE1 or "被ダメージ軽減・ダメージ無効化無効"}),
+            self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE2 or "：気絶・ブレイクで解除"})
+        }
+    end
     self.POWERUP2_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.POWERUP2_MESSAGE1 or "クリティカル率アップ：気絶・ブレイクで解除"})
     }

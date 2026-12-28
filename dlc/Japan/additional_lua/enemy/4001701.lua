@@ -240,7 +240,9 @@ function class:targetReset()
 
     ---ヘイトは全部手動で設定する
     local target = self:checkTargetUnit()
-    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,target:getIndex())---ゲストにターゲットを送る
+    if target ~= nil then
+        megast.Battle:getInstance():sendEventToLua(self.scriptID,6,target:getIndex())---ゲストにターゲットを送る
+    end
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
     ---ターゲットにバフ

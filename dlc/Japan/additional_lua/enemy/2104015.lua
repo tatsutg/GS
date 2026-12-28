@@ -723,14 +723,14 @@ function class:phantasmLock()
     ---ターゲットユニット
     self.gameUnit:updateHateTarget();
     local targetUnit = self.gameUnit:getHateTarget();
-    local targetIndex = targetUnit:getIndex()
-    local targetRace = targetUnit:getRaceType()
 
     local myTeam = megast.Battle:getInstance():getTeam(true);
     local count = 0
 
     ---ターゲットユニットを優先
     if targetUnit ~= nil then
+        local targetIndex = targetUnit:getIndex()
+        local targetRace = targetUnit:getRaceType()
         for i = 1,6 do
             local myTeamUnit = myTeam:getTeamUnit(i)
             if myTeamUnit ~= nil then

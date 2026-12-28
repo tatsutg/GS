@@ -13,6 +13,7 @@ local Json = require("summoner.Json")
 
 local BattleControl = BattleControl
 local megast = megast
+local LuaUtilities = LuaUtilities
 
 local _NAME = "summoner.Utility"
 local _M = {}
@@ -204,6 +205,14 @@ function _M.errorAt(depth)
     local filePath = debug.getinfo(depth, 'S').source
     local lineNumber = debug.getinfo(depth, 'l').currentline
     return filePath .. ': ' .. lineNumber
+end
+
+------
+-- 海外版（en_us）で動いているかを返す。国内と海外で処理を分けるときの判定に使う
+-- @return boolean
+------
+function _M.isEN()
+    return LuaUtilities.getLanguage() == "en_us"
 end
 
 _G.package.loaded[_NAME] = _M

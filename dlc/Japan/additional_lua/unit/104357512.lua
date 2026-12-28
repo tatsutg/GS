@@ -28,9 +28,7 @@ end
 -- startWave
 ---------------------------------------------------------------------------------
 function class:startWave(event)
-    ---前ウェーブのオービットはエンジン側で破棄済みなので参照だけ捨てる
-    self.skill2Orbit = false;
-    self.orbit = {};
+    self:removeTeamBuffOrbit();
     if self.grayLWF then
         self.grayLWF = false;
         megast.Battle:getInstance():resetBackGroundGrayScale();
@@ -43,8 +41,7 @@ end
 -- endWave
 ---------------------------------------------------------------------------------
 function class:endWave(event)
-    self.skill2Orbit = false;
-    self.orbit = {};
+    self:removeTeamBuffOrbit();
     return 1;
 end
 
@@ -55,8 +52,7 @@ function class:update(event)
     ---オービット関連
     --停止系状態異常バフ監視
     if self:findBuff(event.unit) and self.skill2Orbit then
-        self.skill2Orbit = false;
-        self:teamBuffOrbitOff(event.unit);
+        self:removeTeamBuffOrbit();
     end
 
     if self.skill2Orbit then
@@ -108,13 +104,16 @@ end
 ---------------------------------------------------------------------------------
 function class:run(event)
     if event.spineEvent == "Library_skill2_orbit" then
-        self.skill2Orbit = true;
         self:teamBuffOrbit(event.unit);
     end
 
     if event.spineEvent == "orbitEmpty" then
-        self.skill2Orbit = false;
+        ---表示中は今まで通りアニメ終了時にエンジンで破棄させる
+        for _,orbit in pairs(self.orbit) do
+            orbit:setEndAnimationName("");
+        end
         self.orbit = {};
+        self.skill2Orbit = false;
     end
 
     if event.spineEvent == "Magan" then
@@ -140,12 +139,16 @@ function class:run(event)
 end
 
 function class:teamBuffOrbit(unit)
+    self:removeTeamBuffOrbit();
+    self.skill2Orbit = true;
     local targetTeam = self:getMyTeam(unit,true);
     for i = 0,6 do
         local myTeamUnit = targetTeam:getTeamUnit(i);
         if myTeamUnit ~= nil then
             local orbit = unit:addOrbitSystem("skill2_orbit",0);
             if orbit ~= nil then
+                ---非表示中はorbitEmptyが届かないので、エンジンに破棄させずLuaで消す
+                orbit:setEndAnimationName("none");
                 self:setOrbitPosition(orbit,myTeamUnit);
                 self.orbit[myTeamUnit:getIndex()] = orbit;
             end
@@ -153,13 +156,12 @@ function class:teamBuffOrbit(unit)
     end
 end
 
-function class:teamBuffOrbitOff(unit)
+function class:removeTeamBuffOrbit()
     for _,orbit in pairs(self.orbit) do
-        if orbit ~= nil then
-            orbit:takeAnimation(0,"empty",false);
-        end
+        orbit:remove();
     end
     self.orbit = {};
+    self.skill2Orbit = false;
 end
 
 function class:receive4(args)
@@ -177,8 +179,7 @@ end
 -- changeOut
 ---------------------------------------------------------------------------------
 function class:changeOut(event)
-    self.skill2Orbit = false;
-    self.orbit = {};
+    self:removeTeamBuffOrbit();
     if self.grayLWF then
         self.grayLWF = false;
         megast.Battle:getInstance():resetBackGroundGrayScale();
@@ -191,8 +192,7 @@ end
 -- dead
 ---------------------------------------------------------------------------------
 function class:dead(event)
-    self.skill2Orbit = false;
-    self.orbit = {};
+    self:removeTeamBuffOrbit();
     if self.grayLWF then
         self.grayLWF = false;
         megast.Battle:getInstance():resetBackGroundGrayScale();

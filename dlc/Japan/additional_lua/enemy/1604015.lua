@@ -433,10 +433,12 @@ function class:antiProtection()
             local cond = teamUnit:getTeamUnitCondition():findConditionWithType(128);
             if cond ~= nil then
                 local protectTarget = team:getTeamUnit(cond:getProtectTarget());
-                self:execAddBuff(protectTarget,self.ANTI_PROTECTION_BUFF_LIST[1])
-                self:execAddBuff(protectTarget,self.ANTI_PROTECTION_BUFF_LIST[2])
-                self:showMessage(self.ANTI_PROTECTION_MESSAGE_LIST)
-                break
+                if protectTarget ~= nil then
+                    self:execAddBuff(protectTarget,self.ANTI_PROTECTION_BUFF_LIST[1])
+                    self:execAddBuff(protectTarget,self.ANTI_PROTECTION_BUFF_LIST[2])
+                    self:showMessage(self.ANTI_PROTECTION_MESSAGE_LIST)
+                    break
+                end
             end
         end
     end

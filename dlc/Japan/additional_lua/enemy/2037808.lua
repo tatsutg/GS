@@ -108,6 +108,17 @@ function class:setMessageBoxList()
             MESSAGE = self.TEXT.HP20_MESSAGE1 or "カイガン状態：奥義上昇量アップ・ダメージ無効化無効"
         })
     }
+    if Utility.isEN() then
+        -- 海外版は文が長いため2つのinfoに分けて表示する
+        self.HP20_MESSAGE_LIST = {
+            [1] = self:setMessageInfo({
+                MESSAGE = self.TEXT.HP20_MESSAGE1 or "カイガン状態：奥義上昇量アップ"
+            }),
+            [2] = self:setMessageInfo({
+                MESSAGE = self.TEXT.HP20_MESSAGE2 or "ダメージ無効化無効"
+            })
+        }
+    end
 
 end
 

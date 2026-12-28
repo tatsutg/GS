@@ -1,4 +1,4 @@
-local class = summoner.Bootstrap.createUnitClass({label="ラキ", version=1.3, id=102006112});
+local class = summoner.Bootstrap.createUnitClass({label="ラキ", version=1.3, id=102356512});
 
 
 class.ADD_SP_VALUE = 2

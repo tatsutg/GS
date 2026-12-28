@@ -354,9 +354,11 @@ function class:takeAttack(event)
                 self.targetUnitList[index].dps = 0
                 if megast.Battle:getInstance():isHost() then
                     local nextTarget = self:checkTargetUnit()
-                    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
-                    event.unit:setHateTarget(nextTarget)
-                    event.unit:updateHateTarget();
+                    if nextTarget ~= nil then
+                        megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
+                        event.unit:setHateTarget(nextTarget)
+                        event.unit:updateHateTarget();
+                    end
                 end
             end
         end
@@ -511,6 +513,9 @@ function class:receive5(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    if target == nil then
+        return 1
+    end
     ---ターゲットにバフ
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i)

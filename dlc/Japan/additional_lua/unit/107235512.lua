@@ -50,6 +50,9 @@ end
 
 function class:conditionUpdate(unit,id)
   local condition = unit:getTeamUnitCondition():findConditionWithID(id);
+  if condition == nil then
+    return;
+  end
   local time = BattleControl:get():getTime();
     if time > 60 then
         time = 60;

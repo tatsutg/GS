@@ -256,7 +256,8 @@ function class:hp20(status)
         self.gameUnit:setInvincibleTime(10)
         self.spValue = 40;---addSPの量
         self.gameUnit:setAttackDelay(2);---アタックディレイ
-    self:execAddBuff(self.gameUnit,self.HP_BUFF_LIST)
+        self:execAddBuff(self.gameUnit,self.HP_BUFF_LIST)
+        self:showMessage(self.HP20_MESSAGE_LIST)
     end
 end
 
@@ -338,7 +339,9 @@ function class:holdKeep(unit)
     for i = 0, 6 do
         if self.targetList[i] then
             local myTeamUnit = myTeam:getTeamUnit(i)
-            myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            if myTeamUnit ~= nil then
+                myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            end
         end
     end
     return 1

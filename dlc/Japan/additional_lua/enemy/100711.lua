@@ -47,7 +47,7 @@ function class:setMessageBoxList()
          isPlayer = false
       },
       [2] = {
-         MESSAGE = self.TEXT.HP50_MESSAGE1 or "行動速度アップ",
+         MESSAGE = self.TEXT.HP50_MESSAGE2 or "行動速度アップ",
          COLOR = Color.magenta,
          DURATION = 5,
          isPlayer = false

@@ -876,6 +876,9 @@ end
 
 function class:throwEnd(unit)
     self.isGlab = false;
+    if self.glabTargetIndex == nil then
+        return;
+    end
     local glabUnit = self:getUnitByIndex(self.glabTargetIndex);
     self.glabTargetIndex = nil;
     if glabUnit == nil then

@@ -468,12 +468,16 @@ end
 
 ---SX系統用ギミック---
 function class:lock(unit)
+    local target = unit:getTargetUnit()
+    if target == nil then
+        return 1
+    end
     local lock = unit:addOrbitSystem("LockOn")
     lock:setHitCountMax(1)
     local x = unit:getPositionX()
     local y = unit:getPositionY()
     lock:setPosition(x-100,y)
-    local tama = self:setBulletInfo(lock,unit:getTargetUnit():getIndex(),0)
+    local tama = self:setBulletInfo(lock,target:getIndex(),0)
     table.insert(self.bullets,tama)
     return 1;
 end

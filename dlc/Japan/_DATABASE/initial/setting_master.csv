@@ -272,6 +272,10 @@ GACHA_DETAIL_LIMIT_Y_INFO,"{
 },
 ""10848"":{
 ""5"":""300""
+},
+""10856"":{
+""3"":""300"",
+""5"":""300""
 }
 }",
 GACHA_FIRST_MOVIE_RARE_1,20,初獲得限定英雄が1の時に動画前半がレアになる確率
@@ -971,7 +975,7 @@ WEBVIEW_EVENT_PATH,webview/events,webview巨大ボススケジュールのPATH
 WEBVIEW_GACHA_INFO_PATH,web/gacha_info_{0}.html,ガチャ詳細ポップアップURL
 WEBVIEW_HELP_ARENA_PATH,web/help.html?opened=arena,webviewヘルプ（アリーナ）のPATH
 WEBVIEW_HELP_PATH,web/help.html,webviewヘルプのPATH
-WEBVIEW_HELP_RAID_PATH,web/info/20261023_1_rzdv2ocrxd0c/reward.html,
+WEBVIEW_HELP_RAID_PATH,web/info/20261225_2_fikz760hg592/reward.html,
 WEBVIEW_INFORMATION_PATH,webview/information,webviewお知らせTOPのPATH
 WEBVIEW_ITEM_GACHA_DROP_PATH,web/item_gacha.html,宝具召喚ガチャ確率表記ページのポップアップURL
 WEBVIEW_LEGAL_NOTATION_PATH,webview/legal-notation,Webview法令に基づく表記

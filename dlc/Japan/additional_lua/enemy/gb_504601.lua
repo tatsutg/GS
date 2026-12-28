@@ -407,8 +407,10 @@ function class:run(event)
             pile:setBaseHP(hp)
             pile:setHP(hp)
             self:unitTargetCheck(event.unit)
-            self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
-            self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.targetUnit:getElementType()].MESSAGE)
+            if self.targetUnit ~= nil then
+                self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
+                self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.targetUnit:getElementType()].MESSAGE)
+            end
             self:execShowMessage(self.PILE_SET_MESSAGE_LIST[3])
             self:execShowMessage(self.PILE_SET_MESSAGE_LIST[4])
             self:execAddBuff(pile,self.BUFF_BOX_LIST[7])

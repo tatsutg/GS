@@ -503,6 +503,9 @@ function class:receive6(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    if target == nil then
+        return 1
+    end
     ---ターゲットにバフ
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i)

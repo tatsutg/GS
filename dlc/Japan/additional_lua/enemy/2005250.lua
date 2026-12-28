@@ -217,7 +217,7 @@ function class:skillReroll(unit)
   local skillStr = summoner.Random.sampleWeighted(self.SKILL_WEIGHTS);
   local skillIndex = string.gsub(skillStr,"SKILL","");
 
-  if self.isRage then 
+  if self.isRage then
     skillIndex = 3
   end
 
@@ -250,15 +250,15 @@ function class:HPTriggersCheck(unit)
   if not self:getIsHost() then
     return;
   end
-  
+
   local hpRate = summoner.Utility.getUnitHealthRate(unit) * 100;
   local priorityIndex = nil
-  
+
   for index,trigger in pairs(self.HP_TRIGGERS) do
-    if trigger.timing >= hpRate and 
+    if trigger.timing >= hpRate and
       not trigger.used then
-      if priorityIndex == nil then 
-        priorityIndex = index 
+      if priorityIndex == nil then
+        priorityIndex = index
       end
       priorityIndex = self.HP_TRIGGERS[priorityIndex].timing > trigger.timing and index or priorityIndex
     end

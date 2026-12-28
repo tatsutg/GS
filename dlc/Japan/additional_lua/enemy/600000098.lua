@@ -227,7 +227,9 @@ function class:holdKeep(unit)
     for i = 0, 6 do
         if self.targetList[i] then
             local myTeamUnit = myTeam:getTeamUnit(i)
-            myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            if myTeamUnit ~= nil then
+                myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            end
         end
     end
     return 1
@@ -576,6 +578,9 @@ function class:receive5(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    if target == nil then
+        return 1
+    end
     ---ターゲットにバフ
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i)

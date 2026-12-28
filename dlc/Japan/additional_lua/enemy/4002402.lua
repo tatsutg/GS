@@ -1206,6 +1206,10 @@ end
 -- == 壊魂振動(skill2) ==
 --====================================================================================
 function class:skull(event)
+    local target = event.unit:getTargetUnit();
+    if target == nil then
+        return 1;
+    end
     --local hpRatio = event.unit:getHP()/event.unit:getCalcHPMAX();
     --local bulletCount = 4 - hpRatio * 2;
     local bulletCount = 1;
@@ -1224,7 +1228,7 @@ function class:skull(event)
         --s:takeAnimation(0,"skullBase",true);
         s:setOpacity(0);
         s:runAction(cc.FadeIn:create(1));
-        local tama = self.bulletInfo.new(s,event.unit:getTargetUnit():getIndex(),0);
+        local tama = self.bulletInfo.new(s,target:getIndex(),0);
         table.insert(self.bullets,tama);
         s:setBaseHP(self.GD.skill2OrbitHP);
         s:setHP(self.GD.skill2OrbitHP);

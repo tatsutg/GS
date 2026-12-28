@@ -126,17 +126,17 @@ class.RAGE_MESSAGES = {
 
 class.FURY_MESSAGES = {
    {
-      MESSAGE = class.TEXT.mess3 or "防御力アップ",
+      MESSAGE = class.TEXT.mess1 or "防御力アップ",
       COLOR = Color.red,
       DURATION = 5
    },
    {
-      MESSAGE = class.TEXT.mess4 or "回避率アップ",
+      MESSAGE = class.TEXT.mess2 or "回避率アップ",
       COLOR = Color.red,
       DURATION = 5
    },
    {
-      MESSAGE = class.TEXT.mess4 or "攻撃力アップ",
+      MESSAGE = class.TEXT.mess3 or "攻撃力アップ",
       COLOR = Color.red,
       DURATION = 5
    }

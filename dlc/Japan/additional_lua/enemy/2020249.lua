@@ -269,7 +269,7 @@ function class:start(event)
 
     self.BORDER9_MESSAGES = {
         {
-            MESSAGE = self.TEXT.BORDER8_MESSAGE or "エメラルド級の耐久力！！",
+            MESSAGE = self.TEXT.BORDER9_MESSAGE or "エメラルド級の耐久力！！",
             COLOR = Color.green,
             DURATION = 8
         }

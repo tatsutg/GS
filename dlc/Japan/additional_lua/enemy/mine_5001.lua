@@ -120,6 +120,14 @@ function class:start(event)
         }
     }
 
+    self.RAGE_MESSAGES = {
+        {
+            MESSAGE = self.TEXT.RAGE_MESSAGE1 or "怒り状態",
+            COLOR = Color.white,
+            DURATION = 5
+        }
+    }
+
     local floor = megast.Battle:getInstance():getCurrentMineFloor();
     -- 5階層毎にヒットストップ耐性20％上昇(最大100％)
     self.hitStopReduceRate = math.floor((floor - 1) / 5) * 0.2;
@@ -299,7 +307,7 @@ function class:HPTriggersCheck(unit)
 
     if hpRate < self.rage.HP and not self.rage.used then
         self.rage.used = true
-        summoner.Utility.messageByEnemy("怒り状態");
+        self:showMessages(unit,self.RAGE_MESSAGES);
         unit:setParameter("mine_5001_isRage","1")
         self:checkAiDropView(unit,"mine_5001_isRage")
     end

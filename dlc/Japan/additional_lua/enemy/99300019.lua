@@ -114,6 +114,10 @@ function new(id)
 
 
         skull = function (this,unit)
+            local target = unit:getTargetUnit();
+            if target == nil then
+                return 1;
+            end
             local hpratio = this.myself:getHP()/this.myself:getCalcHPMAX();
 
             local bulletCount = 4 - hpratio * 3;
@@ -135,7 +139,7 @@ function new(id)
                 -- s:takeAnimation(0,"skullBase",true);
                 s:setOpacity(0);
                 s:runAction(cc.FadeIn:create(1));
-                local tama = this.bulletinfo.new(s,unit:getTargetUnit():getIndex(),0);
+                local tama = this.bulletinfo.new(s,target:getIndex(),0);
                 table.insert(this.bullets,tama)
             end
             return 1;

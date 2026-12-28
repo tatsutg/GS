@@ -55,7 +55,10 @@ function class:update(event)
         if self.countTimer > self.timer then
             self.countTimer = 0
             local myTeam = self.gameUnit:getTeam()
-            myTeam:getTeamUnit(self.addSpFLG):addSPWithPvpCorrection(50)
+            local target = myTeam:getTeamUnit(self.addSpFLG)
+            if target ~= nil then
+                target:addSPWithPvpCorrection(50)
+            end
             self.addSpFLG = -1
         end
     end
@@ -178,7 +181,11 @@ end
 
 function class:receive1(args)
     local myTeam = self.gameUnit:getTeam()
-    myTeam:getTeamUnit(args.arg):playSpecialBuffEffect('HarimeNui_Gauge',759)
+    local target = myTeam:getTeamUnit(args.arg)
+    if target == nil then
+        return 1;
+    end
+    target:playSpecialBuffEffect('HarimeNui_Gauge',759)
     self.addSpFLG = args.arg
     return 1;
 end

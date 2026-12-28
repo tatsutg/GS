@@ -458,8 +458,10 @@ function class:takeSkill(event)
         self:deBuffRefresh(event.unit)
         self:unitTargetCheck(event.unit)
         event.unit:setInvincibleTime(30)
-        self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
-        self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.targetUnit:getElementType()].MESSAGE)
+        if self.targetUnit ~= nil then
+            self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
+            self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.targetUnit:getElementType()].MESSAGE)
+        end
         self:execShowMessage(self.PILE_SET_MESSAGE_LIST[3])
         self:execShowMessage(self.PILE_SET_MESSAGE_LIST[4])
     elseif event.index == 2 or event.index == 3 then

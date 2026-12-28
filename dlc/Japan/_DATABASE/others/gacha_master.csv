@@ -4795,6 +4795,30 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
         ""unit/with_animation_104137512_500_60_skill3.png"",
         ""unit/with_animation_104137512_500_60_skill5.png""    ]
 }",2026-12-11 15:00:00+09:00,2026-12-15 23:59:59+09:00,,0
+10696,英雄召喚,106961,106962,106963,1,0,summon/banner/10696_summon_banner.png,summon/banner/10696_summon_banner_last.png,"{
+    ""information_image_list"": [
+        ""unit/unit_summon_20270101.png"",
+        ""unit/with_animation_108567412_500_60_bg.png"",
+        ""unit/unit_summon_856_r.png"",
+
+        ""unit/with_animation_108577312_500_60_bg.png"",
+        ""unit/unit_summon_857_r.png""
+
+    ],
+    ""optional_images"": [
+        ""unit/with_animation_108567412_500_60_name.png"",
+        ""unit/with_animation_108567412_500_60_skill1.png"",
+        ""unit/with_animation_108567412_500_60_skill2.png"",
+        ""unit/with_animation_108567412_500_60_skill3.png"",
+        ""unit/with_animation_108567412_500_60_skill5.png"",
+        ""unit/with_animation_108577312_500_60_name.png"",
+        ""unit/with_animation_108577312_500_60_skill1.png"",
+        ""unit/with_animation_108577312_500_60_skill2.png"",
+        ""unit/with_animation_108577312_500_60_skill3.png"",
+        ""unit/with_animation_108577312_500_60_skill5.png""
+    ]
+}",2027-01-01 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
+10697,英雄召喚,106971,106972,106973,1,0,summon/banner/10697_summon_banner.png,summon/banner/10697_summon_banner_last.png,"{""information_image_list"" : [""unit/unit_summon_allstar2027_p.png"",""unit/unit_summon_424_l.png"",""unit/unit_summon_382_l.png"",""unit/unit_summon_431_l.png"",""unit/unit_summon_425_l.png"",""unit/unit_summon_420_l.png"",""unit/unit_summon_417_l.png"",""unit/unit_summon_414_l.png""] }",2027-01-01 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
 10702,英雄召喚,107021,107022,107023,1,0,summon/banner/10702_summon_banner.png,summon/banner/10702_summon_banner_last.png,"{
     ""information_image_list"": [
         ""unit/unit_summon_20261223.png"",
@@ -5569,6 +5593,13 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 20815,宝具召喚,208151,208152,0,2,0,summon/banner/20815_summon_banner.png,summon/banner/20815_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_164_p.png"",""item/item_summon_346_p.png"",""item/item_summon_162_p.png"",""item/item_summon_114_p.png""] }",2026-12-25 00:00:00+09:00,2026-12-31 23:59:59+09:00,,0
 20816,宝具召喚,208161,208162,0,2,0,summon/banner/20816_summon_banner.png,summon/banner/20816_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20261216.png"",""item/item_summon_1447_p.png"",""item/item_summon_1448_p.png"",""item/item_summon_1449_p.png"",""item/item_summon_1450_p.png"",""item/item_summon_1451_p.png"",""item/item_summon_1452_p.png""] }",2026-12-16 00:00:00+09:00,2026-12-31 23:59:59+09:00,,0
 20817,宝具召喚,208171,208172,0,2,0,summon/banner/20817_summon_banner.png,summon/banner/20817_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20261223.png"",""item/item_summon_5616.png"",""item/item_summon_5617.png"",""item/item_summon_5618.png"",""item/item_summon_5619.png"",""item/item_summon_5620.png""] }",2026-12-23 15:00:00+09:00,2027-01-25 23:59:59+09:00,,0
+20818,宝具召喚,208181,208182,0,2,0,summon/banner/20818_summon_banner.png,summon/banner/20818_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_122_p.png"",""item/item_summon_448_p.png"",""item/item_summon_131_p.png"",""item/item_summon_149_p.png""] }",2027-01-01 00:00:00+09:00,2027-01-06 23:59:59+09:00,,0
+20819,宝具召喚,208191,208192,0,2,0,summon/banner/20819_summon_banner.png,summon/banner/20819_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_57_p.png"",""item/item_summon_1144_p.png"",""item/item_summon_33_p.png"",""item/item_summon_54_p.png""] }",2027-01-07 00:00:00+09:00,2027-01-12 23:59:59+09:00,,0
+20820,宝具召喚,208201,208202,0,2,0,summon/banner/20820_summon_banner.png,summon/banner/20820_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_249_p.png"",""item/item_summon_450_p.png"",""item/item_summon_1147_p.png"",""item/item_summon_126_p.png""] }",2027-01-13 00:00:00+09:00,2027-01-18 23:59:59+09:00,,0
+20821,宝具召喚,208211,208212,0,2,0,summon/banner/20821_summon_banner.png,summon/banner/20821_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_64_p.png"",""item/item_summon_331_p.png"",""item/item_summon_127_p.png"",""item/item_summon_115_p.png""] }",2027-01-19 00:00:00+09:00,2027-01-24 23:59:59+09:00,,0
+20822,宝具召喚,208221,208222,0,2,0,summon/banner/20822_summon_banner.png,summon/banner/20822_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_73_p.png"",""item/item_summon_106_p.png"",""item/item_summon_397_p.png"",""item/item_summon_21_p.png""] }",2027-01-25 00:00:00+09:00,2027-01-31 23:59:59+09:00,,0
+20823,宝具召喚,208231,208232,0,2,0,summon/banner/20823_summon_banner.png,summon/banner/20823_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20270101.png"",""item/item_summon_5624.png"",""item/item_summon_5625.png"",""item/item_summon_5626.png"",""item/item_summon_5627.png"",""item/item_summon_5628.png"",""item/item_summon_5629.png""] }",2027-01-01 00:00:00+09:00,2027-01-25 23:59:59+09:00,,0
+20824,宝具召喚,208241,208242,0,2,0,summon/banner/20824_summon_banner.png,summon/banner/20824_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20270101_true.png"",""item/item_summon_1060.png"",""item/item_summon_1205.png"",""item/item_summon_1313.png"",""item/item_summon_1271.png"",""item/item_summon_1274.png"",""item/item_summon_1265.png"",""item/item_summon_1308.png""] }",2027-01-01 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
 30061,錬金召喚,300611,300612,0,3,0,summon/banner/10053_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_175.png"",""unit/unit_summon_4.png"",""unit/unit_summon_5.png""] }",2017-05-06 00:00:00+09:00,2017-09-09 13:59:59+09:00,,0
 30062,錬金召喚,300621,0,0,3,0,summon/banner/30062_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_177.png"",""unit/unit_summon_175.png"",""unit/unit_summon_114.png"",""unit/unit_summon_108.png"",""unit/unit_summon_141.png"",""unit/unit_summon_105.png"",""unit/unit_summon_107.png"",""unit/unit_summon_103.png""] }",2017-06-15 11:00:00+09:00,2017-06-26 23:59:59+09:00,,0
 30063,錬金召喚,300631,0,0,3,0,summon/banner/30063_summon_banner.png,,"{""information_image_list"" : [""unit/unit_summon_178.png"",""unit/unit_summon_177.png"",""unit/unit_summon_175.png"",""unit/unit_summon_140.png"",""unit/unit_summon_108.png"",""unit/unit_summon_107.png"",""unit/unit_summon_105.png"",""unit/unit_summon_103.png""] }",2017-07-17 00:00:00+09:00,2017-07-26 23:59:59+09:00,,0
@@ -7216,9 +7247,13 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 40211,10周年記念 チケット召喚,402111,402112,0,6,0,summon/banner/40211_summon_banner.png,summon/banner/40211_summon_banner_last.png,"{""information_image_list"" :
 [""unit/unit_summon_251_l.png"",""unit/unit_summon_298_l.png"",""unit/unit_summon_327_l.png"",""unit/unit_summon_342_l.png"",""unit/unit_summon_364_l.png"",""unit/unit_summon_382_l.png"",""unit/unit_summon_406_l.png"",""unit/unit_summon_420_l.png""] }",2026-11-30 15:00:00+09:00,2026-12-31 23:59:59+09:00,,0
 40212,宝具召喚,402121,402122,0,7,0,summon/banner/40212_summon_banner.png,summon/banner/40212_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20261211.png"",""item/item_summon_59.png"",""item/item_summon_450.png"",""item/item_summon_1147.png"",""item/item_summon_104.png"",""item/item_summon_105.png""]  }",2026-12-11 00:00:00+09:00,2026-12-25 23:59:59+09:00,,0
+40213,宝具召喚,402131,402132,0,7,0,summon/banner/40213_summon_banner.png,summon/banner/40213_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_20270111.png"",""item/item_summon_59.png"",""item/item_summon_450.png"",""item/item_summon_1147.png"",""item/item_summon_104.png"",""item/item_summon_105.png""]  }",2027-01-11 00:00:00+09:00,2027-01-25 23:59:59+09:00,,0
 40214,コラボ召喚,402141,402142,0,6,0,summon/banner/40214_summon_banner.png,summon/banner/40214_summon_banner_last.png,"{""information_image_list"" :
 [""unit/unit_summon_855_r.png"",""unit/unit_summon_855_b.png"",""unit/unit_summon_858_r.png"",""unit/unit_summon_855_r.png"",""unit/unit_summon_855_b.png"",""unit/unit_summon_858_r.png""] }",2026-12-23 15:00:00+09:00,2027-02-01 23:59:59+09:00,,0
 40215,宝具召喚,402151,402152,0,7,0,summon/banner/40215_summon_banner.png,summon/banner/40215_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_5616.png"",""item/item_summon_5617.png"",""item/item_summon_5618.png"",""item/item_summon_5619.png"",""item/item_summon_5620.png""] }",2026-12-23 15:00:00+09:00,2027-02-01 23:59:59+09:00,,0
+40216,コラボ召喚,402161,402162,0,6,0,summon/banner/40216_summon_banner.png,summon/banner/40216_summon_banner_last.png,"{""information_image_list"" :
+[""unit/unit_summon_856_r.png"",""unit/unit_summon_857_r.png"",""unit/unit_summon_856_r.png"",""unit/unit_summon_857_r.png""] }",2027-01-01 00:00:00+09:00,2027-02-01 23:59:59+09:00,,0
+40217,宝具召喚,402171,402172,0,7,0,summon/banner/40217_summon_banner.png,summon/banner/40217_summon_banner_last.png,"{""information_image_list"":[""item/item_summon_5624.png"",""item/item_summon_5625.png"",""item/item_summon_5626.png"",""item/item_summon_5627.png"",""item/item_summon_5628.png"",""item/item_summon_5629.png""] }",2027-01-01 00:00:00+09:00,2027-02-01 23:59:59+09:00,,0
 50001,英雄召喚,0,0,0,1,1,summon/banner/50001_summon_banner.png,summon/banner/50001_summon_banner_last.png,,2018-06-29 11:00:00+09:00,2018-07-12 13:59:59+09:00,,0
 50002,英雄召喚,0,0,0,1,1,summon/banner/50002_summon_banner.png,summon/banner/50002_summon_banner_last.png,,2018-07-31 14:00:00+09:00,2018-08-10 13:59:59+09:00,,0
 50003,英雄召喚,0,0,0,1,1,summon/banner/50003_summon_banner.png,summon/banner/50003_summon_banner_last.png,,2018-08-31 14:00:00+09:00,2018-09-11 13:59:59+09:00,,0
@@ -7533,11 +7568,16 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 50313,英雄召喚,0,0,0,1,1,summon/banner/50313_summon_banner.png,summon/banner/50313_summon_banner_last.png,,2026-10-03 00:00:00+09:00,2026-10-05 23:59:59+09:00,,0
 50314,英雄召喚,0,0,0,1,1,summon/banner/50314_summon_banner.png,summon/banner/50314_summon_banner_last.png,,2026-10-03 00:00:00+09:00,2026-10-05 23:59:59+09:00,,0
 50315,英雄召喚,0,0,0,1,1,summon/banner/50315_summon_banner.png,summon/banner/50315_summon_banner_last.png,,2026-12-23 15:00:00+09:00,2026-12-31 23:59:59+09:00,,0
+50316,英雄召喚,0,0,0,1,1,summon/banner/50316_summon_banner.png,summon/banner/50316_summon_banner_last.png,,2026-12-28 15:00:00+09:00,2026-12-31 23:59:59+09:00,,0
+50317,英雄召喚,0,0,0,1,1,summon/banner/50317_summon_banner.png,summon/banner/50317_summon_banner_last.png,,2026-12-28 15:00:00+09:00,2026-12-31 23:59:59+09:00,,0
+50318,英雄召喚,0,0,0,1,1,summon/banner/50318_summon_banner.png,summon/banner/50318_summon_banner_last.png,,2027-01-01 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
+50319,英雄召喚,0,0,0,1,1,summon/banner/50319_summon_banner.png,summon/banner/50319_summon_banner_last.png,,2027-01-06 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
+50320,英雄召喚,0,0,0,1,1,summon/banner/50320_summon_banner.png,summon/banner/50320_summon_banner_last.png,,2027-01-06 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0
 60000,宝具召喚,600001,0,0,7,0,summon/banner/60000_summon_banner.png,summon/banner/60000_summon_banner_last.png,"{""information_image_list"":[""item/t_item__summon_20261116.png""]  }",2026-11-16 15:00:00+09:00,2027-01-01 03:59:59+09:00,,0
 60001,メモリアルアート召喚,600011,0,0,14,0,summon/banner/60001_summon_banner.png,summon/banner/60001_summon_banner_last.png,"{""summon_info_wallpaper_id_list"": [1, 2, 3, 4]}",2026-11-16 15:00:00+09:00,2027-01-01 03:59:59+09:00,,0
 60002,宝具召喚,600021,0,0,7,0,summon/banner/60002_summon_banner.png,summon/banner/60002_summon_banner_last.png,"{""information_image_list"":[""item/t_item__summon_20261116.png""]  }",2026-12-01 04:00:00+09:00,2027-02-01 03:59:59+09:00,,0
 60003,メモリアルアート召喚,600031,0,0,14,0,summon/banner/60003_summon_banner.png,summon/banner/60003_summon_banner_last.png,"{""summon_info_wallpaper_id_list"": [1, 2, 3, 4]}",2026-12-01 04:00:00+09:00,2027-02-01 03:59:59+09:00,,0
-60004,宝具召喚,600041,0,0,7,0,summon/banner/60004_summon_banner.png,summon/banner/60004_summon_banner_last.png,"{""information_image_list"":[""item/t_item__summon_20261116.png""]  }",2027-01-01 04:00:00+09:00,2027-03-01 23:59:59+09:00,,0
+60004,宝具召喚,600041,0,0,7,0,summon/banner/60004_summon_banner.png,summon/banner/60004_summon_banner_last.png,"{""information_image_list"":[""item/t_item__summon_20261116.png""]  }",2027-01-01 04:00:00+09:00,2027-03-01 03:59:59+09:00,,0
 60005,メモリアルアート召喚,600051,0,0,14,0,summon/banner/60005_summon_banner.png,summon/banner/60005_summon_banner_last.png,"{""summon_info_wallpaper_id_list"": [1, 2, 3, 4]}",2027-01-01 04:00:00+09:00,2027-03-01 03:59:59+09:00,,0
 60006,宝具召喚,600061,0,0,7,0,summon/banner/60006_summon_banner.png,summon/banner/60006_summon_banner_last.png,"{""information_image_list"":[""item/t_item__summon_20261116.png""]  }",2027-02-01 04:00:00+09:00,2027-04-01 03:59:59+09:00,,0
 60007,メモリアルアート召喚,600071,0,0,14,0,summon/banner/60007_summon_banner.png,summon/banner/60007_summon_banner_last.png,"{""summon_info_wallpaper_id_list"": [1, 2, 3, 4]}",2027-02-01 04:00:00+09:00,2027-04-01 03:59:59+09:00,,0
@@ -7753,3 +7793,6 @@ id,name,gacha_button_id1,gacha_button_id2,gacha_button_id3,gacha_type,gacha_syst
 100100,錬金召喚,1001001,1001002,0,3,0,summon/banner/100100_summon_banner.png,summon/banner/100100_summon_banner.png,"{""information_image_list"" :
 
 [""unit/alch_summon_20261223.png"",""unit/unit_summon_855_r.png"",""unit/unit_summon_855_b.png"",""unit/unit_summon_858_r.png""] }",2026-12-23 15:00:00+09:00,2026-12-31 23:59:59+09:00,,0
+100101,錬金召喚,1001011,1001012,0,3,0,summon/banner/100101_summon_banner.png,summon/banner/100101_summon_banner.png,"{""information_image_list"" :
+
+[""unit/alch_summon_20270101.png"",""unit/unit_summon_855_r.png"",""unit/unit_summon_858_r.png"",""unit/unit_summon_856_r.png"",""unit/unit_summon_857_r.png""] }",2027-01-01 00:00:00+09:00,2027-01-08 14:59:59+09:00,,0

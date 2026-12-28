@@ -362,7 +362,9 @@ function class:run(event)
             pile:setBaseHP(hp)
             pile:setHP(hp)
             self:unitTargetCheck(event.unit)
-            self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
+            if self.targetUnit ~= nil then
+                self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[1],self.targetUnit:getUnitName())
+            end
             --self:showFormatMessage(self.PILE_SET_MESSAGE_LIST[2],self.ELEMENT_MESSAGE_LIST[self.targetUnit:getElementType()].MESSAGE)
             self:execShowMessage(self.PILE_SET_MESSAGE_LIST[2])
             --self:execShowMessage(self.PILE_SET_MESSAGE_LIST[4])

@@ -130,7 +130,7 @@ function class:setMessageBoxList()
             COLOR = Color.red
         }),
         [4] = self:setMessageInfo({
-            MESSAGE = self.TEXT.START_MESSAGE3 or "オルゲス：クリティカル・物理耐性",
+            MESSAGE = self.TEXT.START_MESSAGE4 or "オルゲス：クリティカル・物理耐性",
             COLOR = Color.green
         })
     }
@@ -145,7 +145,7 @@ function class:setMessageBoxList()
     }
     self.HUMMER_LOST_MESSAGE_LIST = {
         [1] = self:setMessageInfo({
-            MESSAGE = self.TEXT.HUMMER_MESSAGE1 or "怒り状態解除！",
+            MESSAGE = self.TEXT.HUMMER_LOST_MESSAGE1 or "怒り状態解除！",
             COLOR = Color.red
         })
     }

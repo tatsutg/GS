@@ -50,6 +50,8 @@
 --                     残量（findConditionValue）をバーへ映す。実効はエンジンが持つ。
 --                     { hp = true } … 自分の HP（getHP ÷ getCalcHPMAX）を映す。HP が 0 になったらバーを消して onBreak。
 --                     出典: enemy/2064571.lua ほか グラーシーザ（設置兵器）の pileSubBarControl（足元の 25 下に HP のバー）。
+--                     { value = function(self) return 残量, 最大値 end } … ほかの部品が持つ量を映す。0 になっても消さない
+--                     （[[DamageStep]] の gauge が使う）。
 --   interval  number  mirror の更新間隔秒（既定 0.2。出典 200360080 の barrierUpdateTimer）
 --   source    string  'break' … **ブレイク値で溜める**（武器の HP）。ShowSubGauge から受けたブレイクダメージ
 --                     （getRecordBreakPoint の増分）で削れ、本体のダメージには一切干渉しない（protect・only・rates は効かない）。
@@ -315,7 +317,9 @@ function makeSubGauge(config)
         if g.timer < (config.interval or 0.2) then return end
         g.timer = 0
         local value
-        if mirror.hp then
+        if mirror.value ~= nil then
+            value, g.max = mirror.value(self)
+        elseif mirror.hp then
             -- 自分の HP を映す（設置兵器のサブの HP バー）。最大は毎回 getCalcHPMAX（召喚の後に setBaseHP されても追う）
             value = unit:getHP()
             g.max = unit:getCalcHPMAX()

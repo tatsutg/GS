@@ -27,13 +27,17 @@ function new(id)
         },
 
         lock = function (this,unit)
+            local target = unit:getTargetUnit();
+            if target == nil then
+                return 1;
+            end
 
             local lock = unit:addOrbitSystem("LockOn")
             lock:setHitCountMax(1)
             local x = unit:getPositionX()
             local y = unit:getPositionY()
             lock:setPosition(x-100,y)
-            local tama = this.bulletinfo.new(lock,unit:getTargetUnit():getIndex(),0)
+            local tama = this.bulletinfo.new(lock,target:getIndex(),0)
 
             table.insert(this.bullets,tama)
             return 1;
@@ -274,6 +278,9 @@ function bulletControll(bulletinstance)
     local ydir = 0;
     print(bulletinstance.posx);
     local bullettarget = megast.Battle:getInstance():getTeam(not bulletinstance.bullet:getTeamUnit():getisPlayer()):getTeamUnit(bulletinstance.targetUnit);
+    if bullettarget == nil then
+        return 1;
+    end
     local reversalFLG = bullettarget:getisPlayer(); 
     if bullettarget ~= nil and bulletinstance.yield then
         local thisx = currentbullet:getPositionX();

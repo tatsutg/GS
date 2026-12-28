@@ -119,6 +119,11 @@ function class:setMessageBoxList()
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE2 or "反射・HP吸収・奥義ゲージ低下耐性"}),
         self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "魔族からのダメージ・状態異常中のダメージを軽減"})
     }
+    if Utility.isEN() then
+        -- 海外版は文が長いため2つのinfoに分けて表示する
+        self.START_MESSAGE_LIST[3] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE4 or "魔族からのダメージを軽減"})
+        self.START_MESSAGE_LIST[4] = self:setMessageInfo({MESSAGE = self.TEXT.START_MESSAGE5 or "状態異常中のダメージを軽減"})
+    end
     self.HP20_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.HP20_MESSAGE1 or "奥義上昇量・与ダメージ・クリティカル耐性アップ"})
     }
@@ -277,7 +282,9 @@ function class:holdKeep(unit)
     for i = 0, 6 do
         if self.targetList[i] then
             local myTeamUnit = myTeam:getTeamUnit(i)
-            myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            if myTeamUnit ~= nil then
+                myTeamUnit:setPosition((x + (xb/2) + (5*i)),(y + yb + (5*i)))
+            end
         end
     end
     return 1

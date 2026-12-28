@@ -125,7 +125,7 @@ function class:start(event)
     --怒り時のメッセージ
     self.HP80_MESSAGES = {
         [0] = {
-            MESSAGE = self.TEXTHP80_MESSAGE1 or "我が鎌ハ決して曇らぬ…",
+            MESSAGE = self.TEXT.TEXTHP80_MESSAGE1 or "我が鎌ハ決して曇らぬ…",
             COLOR = Color.yellow,
             DURATION = 10
         }
@@ -134,7 +134,7 @@ function class:start(event)
 
     self.HP15_MESSAGES = {
         [0] = {
-            MESSAGE = self.TEXTHP15_MESSAGE1 or "絶望セヨ…我が鎌ハ全ての魂を破壊スル",
+            MESSAGE = self.TEXT.TEXTHP15_MESSAGE1 or "絶望セヨ…我が鎌ハ全ての魂を破壊スル",
             COLOR = Color.magenta,
             DURATION = 10
         }

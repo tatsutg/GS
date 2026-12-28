@@ -1,7 +1,6 @@
 local Bootstrap, Color, Random, Utility = summoner.import("Bootstrap", "Color", "Random", "Utility")
 local class = summoner.Bootstrap.createEnemyClass({label="狐タマエ", version=1.8, id=2016259})
 class:inheritFromUnit("unitBossBase");
-
 --使用する通常攻撃とその確率
 class.ATTACK_WEIGHTS = {
     ATTACK1 = 50,

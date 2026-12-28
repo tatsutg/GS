@@ -87,6 +87,13 @@ function class:setMessageBoxList()
     self.POWERUP1_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE1 or "奥義ゲージをダメージアップに変換：麻痺・氷結・気絶・ブレイクで解除"})
     }
+    if Utility.isEN() then
+        -- 海外版は文が長いため2つのinfoに分けて表示する
+        self.POWERUP1_MESSAGE_LIST = {
+            self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE1 or "奥義ゲージをダメージアップに変換"}),
+            self:setMessageInfo({MESSAGE = self.TEXT.POWERUP1_MESSAGE2 or "：麻痺・氷結・気絶・ブレイクで解除"})
+        }
+    end
     self.STAN_MESSAGE_LIST = {
         self:setMessageInfo({MESSAGE = self.TEXT.STAN_MESSAGE1 or "気絶でパワーアップモード解除成功！"})
     }

@@ -195,6 +195,35 @@ function class:setMessageBoxList()
             COLOR = Color.red
         })
     }
+    if Utility.isEN() then
+        -- 海外版は文が長いため武器の行（1〜3）と全体効果の行（4〜6）に分けて表示する
+        self.WEAPON_MESSAGE_LIST = {
+            [1] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE1 or "スカイライト：神族の奥義ゲージ低下",
+                COLOR = Color.red
+            }),
+            [2] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE2 or "グランヴィス：人族の奥義ゲージ低下",
+                COLOR = Color.red
+            }),
+            [3] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE3 or "ダークブリンガー：魔族の奥義ゲージ低下",
+                COLOR = Color.red
+            }),
+            [4] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE4 or "　全体命中率低下",
+                COLOR = Color.red
+            }),
+            [5] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE5 or "　全体被ダメージ上昇",
+                COLOR = Color.red
+            }),
+            [6] = self:setMessageInfo({
+                MESSAGE = self.TEXT.WEAPON_MESSAGE6 or "　全体持続ダメージ",
+                COLOR = Color.red
+            })
+        }
+    end
 
     self.HP75_MESSAGE_LIST = {
         [1] = self:setMessageInfo({
@@ -490,9 +519,11 @@ function class:takeAttack(event)
                 self.targetUnitList[index].dps = 0
                 if megast.Battle:getInstance():isHost() then
                     local nextTarget = self:checkTargetUnit()
-                    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
-                    event.unit:setHateTarget(nextTarget)
-                    event.unit:updateHateTarget();
+                    if nextTarget ~= nil then
+                        megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
+                        event.unit:setHateTarget(nextTarget)
+                        event.unit:updateHateTarget();
+                    end
                 end
             end
         end
@@ -559,6 +590,9 @@ function class:takeSkill(event)
         ---バフ付与
         self:teamAddBuff(event.index)
         self:execShowMessage(self.WEAPON_MESSAGE_LIST[weaponNum])
+        if self.WEAPON_MESSAGE_LIST[weaponNum + 3] then
+            self:execShowMessage(self.WEAPON_MESSAGE_LIST[weaponNum + 3])
+        end
     end
     event.unit:setNextAnimationName("skill3_"..weaponNum)
     event.unit:setNextAnimationEffectName("2-skill3_"..weaponNum)
@@ -666,6 +700,9 @@ function class:receive5(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    if target == nil then
+        return 1
+    end
     ---ターゲットにバフ
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i)

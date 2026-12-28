@@ -27,6 +27,10 @@ function new(id)
         },
 
         lock = function (this,unit)
+            local target = unit:getTargetUnit();
+            if target == nil then
+                return 1;
+            end
 
 
             local lock = unit:addOrbitSystem("LockOn")
@@ -34,7 +38,7 @@ function new(id)
             local x = unit:getPositionX()
             local y = unit:getPositionY()
             lock:setPosition(x-100,y)
-            local tama = this.bulletinfo.new(lock,unit:getTargetUnit():getIndex(),0)
+            local tama = this.bulletinfo.new(lock,target:getIndex(),0)
 
             table.insert(this.bullets,tama)
             return 1;

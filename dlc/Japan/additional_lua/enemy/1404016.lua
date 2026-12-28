@@ -411,14 +411,18 @@ function class:takeAttack(event)
             self.burstPoint = 0
             ---ターゲット初期化
             local target = self:checkTargetUnit()
-            local index = target:getIndex() + (target:getBaseID3() * 10)
-            self.targetUnitList[index].dps = 0
+            if target ~= nil then
+                local index = target:getIndex() + (target:getBaseID3() * 10)
+                self.targetUnitList[index].dps = 0
+            end
             ---ホストのみ
             if megast.Battle:getInstance():isHost() then
                 local nextTarget = self:checkTargetUnit()
-                megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
-                event.unit:setHateTarget(nextTarget)
-                event.unit:updateHateTarget();
+                if nextTarget ~= nil then
+                    megast.Battle:getInstance():sendEventToLua(self.scriptID,6,nextTarget:getIndex())---ゲストにターゲットを送る
+                    event.unit:setHateTarget(nextTarget)
+                    event.unit:updateHateTarget();
+                end
             end
             self.isInvincible = false---無敵解除
         end
@@ -565,6 +569,9 @@ function class:receive5(args)
     local target = myTeam:getTeamUnit(args.arg)
     self.gameUnit:setHateTarget(target)
     self.gameUnit:updateHateTarget();
+    if target == nil then
+        return 1
+    end
     ---ターゲットにバフ
     for i = 0,3 do
         local myTeamUnit = myTeam:getTeamUnit(i)

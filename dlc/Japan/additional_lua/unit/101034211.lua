@@ -38,6 +38,12 @@ function new(id)
             local sp = 25;
             local speedOrigin = 25;
             local bullettarget = megast.Battle:getInstance():getTeam(not this.isPlayerUnit):getTeamUnit(bulletinstance.targetUnit);
+            if bullettarget == nil then
+                this.moveFlag = false;
+                this.selfBullet = nil;
+                this.myself:resumeUnit();
+                return 0;
+            end
             local bulletx = bulletinstance.bullet:getPositionX() + this.muki * (bulletinstance.bullet:getSkeleton():getBoneWorldPositionX("MAIN"));
             local bullety = bulletinstance.bullet:getPositionY();
             local targetx = bullettarget:getPositionX() - this.muki * (bullettarget:getSkeleton():getBoneWorldPositionX("MAIN"));

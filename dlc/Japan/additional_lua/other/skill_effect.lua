@@ -1993,8 +1993,11 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
     end
 
     if script_id == 235 then
-        local race = caster:getParentTeamUnit():getRaceType();
-        local parentUnit = caster:getParentTeamUnit();
+        if caster == nil then
+            return 0;
+        end
+        local parentUnit = getAncestorUnit(caster);
+        local race = parentUnit:getRaceType();
         if value1 ~= 0 and race ~= value1 then
             return 0;
         end
@@ -6020,6 +6023,22 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             return 0;
         end
 
+        --value4 = 1: 相手チームにボスがいるときだけ（重複判定用バフを付ける前に見る）
+        if value4 == 1 then
+            local enemyTeam = megast.Battle:getInstance():getTeam(not target:getisPlayer());
+            local isBossWave = false;
+            for i = 0,7 do
+                local enemyUnit = enemyTeam:getTeamUnit(i);
+                if enemyUnit ~= nil and enemyUnit:getIsBoss() then
+                    isBossWave = true;
+                    break;
+                end
+            end
+            if not isBossWave then
+                return 0;
+            end
+        end
+
         --wave更新されたら動く（Wave判定は重複判定用バフごとに持つ）
         local flg = false;
         local nowWave = megast.Battle:getInstance():getWaveNum();
@@ -6639,6 +6658,7 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         ---発動するたびにダメージ%を value1 ずつ積み上げる（初回は基準値）。戻り値はダメージ%÷100（CHANGE_DAMAGE_RATE の絶対値）
         ---回数は非表示のマーカーConditionのNumberに持つ。戦闘不能時に removeAllCondition で消えるので復活後はリセットされる（企画指示）
         ---tumbnail_name にアイコンを設定すると、加算が乗った回数をそのアイコンで出す（2回目の発動から表示・value2 回で MAX）。245 は Condition を積まないので効果行のアイコンは出ない
+        ---value3: 1 でアイコンに発動回数を出す（1回目の発動から表示・倍率が最大になる value2+1 回目で MAX）
         local owner = getAncestorUnit(caster);
         local markID = 5400000 + owner:getIndex();
         local mark = owner:getTeamUnitCondition():findConditionWithID(markID);
@@ -6660,7 +6680,18 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
         if condition ~= nil then
             icon = condition:getThumbnailID();
         end
-        if icon ~= 0 and stack > 0 then
+        local viewNumber = stack;
+        local maxNumber = 100;
+        if value2 > 0 then
+            maxNumber = value2;
+        end
+        if value3 == 1 then
+            viewNumber = count + 1;
+            if value2 > 0 then
+                maxNumber = value2 + 1;
+            end
+        end
+        if icon ~= 0 and viewNumber > 0 then
             ---表示はマーカーと別の Condition に出す（マーカーの Number は発動回数のままユニット Lua が読む）
             local viewID = 5400100 + owner:getIndex();
             local view = owner:getTeamUnitCondition():findConditionWithID(viewID);
@@ -6669,12 +6700,8 @@ function addCondition(script_id,caster,target,condition,value,value1,value2,valu
             end
             if view ~= nil then
                 ---Number が MaxConditionIconNumber 以上だと MAX 表示。上限なしは2桁まで数字で出す
-                local maxNumber = 100;
-                if value2 > 0 then
-                    maxNumber = value2;
-                end
                 view:setMaxConditionIconNumber(maxNumber);
-                view:setNumber(stack);
+                view:setNumber(viewNumber);
                 ---Number を書き換えただけでは表示が更新されない
                 megast.Battle:getInstance():updateConditionView();
             end
@@ -8040,6 +8067,10 @@ function id_14(unit,other,condition,value,value1,value2,value3)
     end
 
     if value2 == 7 and (skill:isBurst2() == false or type ~= 2) then
+        return 0;
+    end
+
+    if other == nil then
         return 0;
     end
 
@@ -12732,6 +12763,10 @@ function id_333(unit,other,condition,value,value1,value2,value3,value4,value5)
         targetUnit = unit
     else
         targetUnit = other
+    end
+
+    if targetUnit == nil then
+        return 0;
     end
 
     local unit = getAncestorUnit(targetUnit)
