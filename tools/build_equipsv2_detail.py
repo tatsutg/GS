@@ -40,6 +40,15 @@ def load(name, folder='others'):
         return json.load(f)
 
 
+def other_album():
+    """base ids with an album number on the other server"""
+    path = os.path.join(GS, 'dlc', 'Japan' if REGION == 'Global' else 'Global', '_DATABASE', 'others', 'item_master.json')
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as f:
+        return {x['base_item_id'] for x in json.load(f) if x.get('album_id')}
+
+
 def clean(text):
     """Sheet text is one line; the site re-breaks sentences itself."""
     if not text or text == 'None':
@@ -234,6 +243,7 @@ def main():
                 ing.append(['m', mid, val])
         craft[r['created_item_id']] = [num(r.get('need_coin')), ing]
 
+    there = other_album()
     out = []
     for base, xs in fam.items():
         xs.sort(key=lambda r: (r['evolution_stage'], r['id']))
@@ -245,6 +255,12 @@ def main():
         name = clean(top['name'])
         if not name or JP.search(name) or max(by_stage) < 5:
             continue   # enemy-only / test items
+        # The other server's equip, only a leftover row here: no album number, no source and no release date on this
+        # server (JP 5166 / 5167 Miku, marked "overseas" in JP's data; Global 1056 Soaring Z)
+        if base in there and not any(x['album_id'] for x in xs) and not src.get(base) \
+                and not any(x['image_id'] in rel_by_id for x in xs):
+            print(f'not on {REGION}: {base} {name}')
+            continue
         # stage row: [stage, item id, image id, HP, ATK, DEF, skill id, [ability ids], sell coin, sell orb, enhance cost]
         # enhance cost (to reach the next stage): [coin, [[material id, count], ...]] or 0 at max
         stages = []

@@ -193,6 +193,11 @@ def main():
     GSKILLS = G.get('skills', {})   # shared skill map in the detail file: id -> [name, text, break, fx]
     JSKILLS = J.get('skills', {})
     GEQ = {e['b']: e for e in G['equips']}
+    listed = set(GEQ)
+    # equips Global's build leaves out (not on that server: 1056 Soaring Z) still have Global's own text in its DB
+    for x in sorted(load(os.path.join(OTH('Global'), 'item_master.json')), key=lambda x: x['evolution_stage']):
+        if x['item_skill_id'] and x['base_item_id'] not in listed:
+            GEQ.setdefault(x['base_item_id'], {'b': x['base_item_id'], 'lore': norm(x.get('description') or '')})['n'] = x['name']
     for j, g in new_pairs(J['equips'], G['equips']):
         print(f"Same equip, two ids: JP {j['b']} {j['n']} = Global {g['b']} {g['n']} -> add to GL_EQUIP in tools/build_v2_servers.py")
 
