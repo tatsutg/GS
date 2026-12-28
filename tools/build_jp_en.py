@@ -80,6 +80,7 @@ RULES = [
     (r'^(\d{1,2}/\d{1,2}) (.+)$', '{1} {t2}'),
     (r'^(.+) exchange$', '{t1} exchange'),
     (r'^(.+?)交換所$', '{t1} Exchange'),
+    (r'^(.+?)\s*のレシピ$', '{t1} Recipe'),
     (r'^【(.+?)】\s*(.+)$', '【{1}】{t2}'),   # tier tags stay (the Quests tab reads them)
     (r'^(.+?)\s*前編$', '{t1} Part 1'),
     (r'^(.+?)\s*中編$', '{t1} Part 2'),

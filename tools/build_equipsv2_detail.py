@@ -148,6 +148,7 @@ def main():
     dungeons = load('dungeon_master')
     dname = {d['id']: d['name'] for d in dungeons}
     ev_name = {}
+    ev_start = {e['id']: str(e.get('start_at') or '') for e in load('event_master')}
     for d in sorted(dungeons, key=lambda d: d['id']):
         if d['event_id'] and d['name'] and not JP.search(d['name']):
             ev_name.setdefault(d['event_id'], d['name'])
@@ -179,11 +180,14 @@ def main():
                 b = id2base.get(num(q.get(k + '_reward_id')))
                 what = 'Clear reward' if k == 'complete' else 'Mission reward'
                 add(b, 'quest', f"{place} > {q['name']}" if place and place != q['name'] else q['name'], what, num(q.get('dungeon_id')))
+    raids = {r['event_id'] for r in load('raid_master', 'data4')}
+    sold_at = defaultdict(set)   # base id -> events whose exchange has it
     for s in load('event_shop_master'):
         if s['object_type'] in (7, 8):
             b = id2base.get(s['object_id'])
+            sold_at[b].add(s['event_id'])
             cur = ev_items.get(s['need_item_id'], '')
-            where = ev_name.get(s['event_id']) or 'Event shop'
+            where = ev_name.get(s['event_id']) or ('Raid exchange' if s['event_id'] in raids else 'Event shop')
             add(b, 'shop', where, f"{s['need_count']:,} × {cur}" if cur else f"{s['need_count']:,} event items")
     for s in load('orb_shop_master'):
         if s['object_type'] in (7, 8):
@@ -323,6 +327,12 @@ def main():
         rels = [rel_by_id[st[2]] for st in stages if st[2] in rel_by_id]
         if rels:
             rec['rel'] = min(rels)
+        elif REGION == 'Japan' and sold_at[base] and sold_at[base] <= raids and all(x['n'] == 'Raid exchange' for x in rec['src']):
+            # only ever sold in raids: out when the first of them opened. Not on Global: its raids bring back older
+            # equips. Keep the date in release_dates.json too, so it stays when the game drops an old raid's rows
+            at = min((ev_start[e] for e in sold_at[base] if ev_start.get(e)), default='')
+            if at:
+                rec['rel'] = at.replace(' ', 'T')
         out.append(rec)
     out.sort(key=lambda r: r['b'])
     # ability icon per ability id (stage row index 7 lists them): skill_master.tumbnail_name1, a file in
