@@ -42,6 +42,15 @@ REC = {'translate': 'ff', 'matrix': 'ffffff', 'color': 'ffff', 'alphaTransform':
        'stringData': 'ii'}
 
 
+# as the game's engine blends them (libcocos2dcpp.so 0x2c6a904): 1 add, 5 multiply, 6 screen, 7 subtract
+BLEND_OP = {
+    BLEND_ADD: lambda base, rgb, _a: ImageChops.add(base, rgb),
+    5: lambda base, rgb, a: ImageChops.add(ImageChops.multiply(base, rgb), ImageChops.multiply(base, Image.merge('RGB', [ImageChops.invert(a)] * 3))),
+    6: lambda base, rgb, _a: ImageChops.screen(base, rgb),
+    7: lambda base, rgb, _a: ImageChops.subtract(base, rgb),
+}
+
+
 def load(path):
     b = open(path, 'rb').read()
     if b[:3] != b'LWF':
@@ -130,6 +139,8 @@ def render(d, atlas):
     tex_scale = {i: t[4] or 1.0 for i, t in enumerate(d['texture'])}
 
     def draw_bitmap(bm_mid, frag_id, m, alpha, blend):
+        if frag_id < 0:   # -1 = no picture
+            return
         _sid, tid, rot, x, y, u, v, w, h, _ow, _oh = d['textureFragment'][frag_id]
         if w <= 0 or h <= 0:
             return
@@ -153,11 +164,11 @@ def render(d, atlas):
             al = layer.getchannel('A').point(lambda p: int(p * max(0.0, alpha)))
             layer.putalpha(al)
         nonlocal canvas
-        if blend == BLEND_ADD:
+        if blend in BLEND_OP:
             rgb = Image.composite(layer, Image.new('RGBA', (W, H), (0, 0, 0, 0)), layer).convert('RGB')
             rgb = ImageChops.multiply(rgb, Image.merge('RGB', [layer.getchannel('A')] * 3))
             base = canvas.convert('RGB')
-            out = ImageChops.add(base, rgb)
+            out = BLEND_OP[blend](base, rgb, layer.getchannel('A'))
             out.putalpha(canvas.getchannel('A'))
             canvas = out
         else:
@@ -193,8 +204,8 @@ def render(d, atlas):
     return canvas
 
 
-def crop_scene(img, fill=0.9, min_rows=240):
-    """The longest run of rows that are >= fill opaque: the scene itself, without layers parked below it.
+def scene_rows(img, fill=0.9, min_rows=240):
+    """(first, last + 1) of the longest run of rows that are >= fill opaque: the scene itself, without layers parked below it.
     None when there is no such run (an effect-only layer such as falling snow)."""
     a = img.getchannel('A')
     W, H = img.size
@@ -211,7 +222,12 @@ def crop_scene(img, fill=0.9, min_rows=240):
             start = None
     if best[1] - best[0] < min_rows:
         return None
-    return img.crop((0, best[0], W, best[1]))
+    return best
+
+
+def crop_scene(img):
+    rows = scene_rows(img)
+    return rows and img.crop((0, rows[0], img.width, rows[1]))
 
 
 def main():
