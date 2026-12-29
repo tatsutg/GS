@@ -16,7 +16,8 @@ Pools for the simulator:
   units 5★ / 4★  the standard Hero Summon pool (STD_U5 / STD_U4 below, from the in-game rates page), no 3★
   equips 5★  every equip featured on an Equip Summon (gacha_type 2) at least once
 
-Output: {"built", "banners": [{id, n, t: 'unit'|'equip', s, e, img, feat: [key], su: 1 STEP-UP, tk: 1 ticket summon}],
+Output: {"built", "banners": [{id, n, t: 'unit'|'equip', s, e, img, feat: [key], su: 1 STEP-UP, tk: 1 ticket summon,
+                       sl: [slide pictures, see main()]}],
          "units": {base: [summoned form name, its thumb, top rarity, summoned rarity, top form name]}, "equips": {base: [name, thumb]},
          "pool": {"u5": [...], "u4": [...], "u3": [...], "e5": [...]}}
 
@@ -157,6 +158,12 @@ def main():
         banners.append({'id': g['id'], 'n': g['name'], 't': kind, 's': g['start_at'], 'e': g['end_at'],
                         'img': f'{REGION}/summon/banner/{bg}' if bg and os.path.exists(os.path.join(DLC, REGION, 'summon', 'banner', bg)) else '',
                         'feat': feat})
+        # the banner's slides in game order (paths under dlc/<region>/summon/, no .png): only pictures we have, the
+        # game deletes old ones. with_animation_* is just the floor a moving unit is drawn on, not a slide by itself
+        slides = [p[:-4] for p in dict.fromkeys(imgs) if p.endswith('.png') and 'with_animation' not in p
+                  and os.path.exists(os.path.join(DLC, REGION, 'summon', *p.split('/')))]
+        if slides:
+            banners[-1]['sl'] = slides
         # no free first multi on STEP-UP (gacha_system_type 1) or ticket banners
         if g.get('gacha_system_type') == 1 or 'STEP-UP' in (g['name'] or ''):
             banners[-1]['su'] = 1
