@@ -21,6 +21,8 @@ import sys
 from datetime import date
 from collections import defaultdict
 
+from equip_fx import effects
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 GS = os.path.dirname(HERE)
 REGION = os.environ.get('GS_REGION', 'Global')  # 'Global' or 'Japan'
@@ -318,6 +320,8 @@ def main():
             rec['craft'] = cr
         if base in rand_pool:   # crafting rolls one of these as a 2nd ability (same ids as in the stage rows)
             rec['rand'] = [skill_ref(k) for k in rand_pool[base]]
+        top_skill = stages[-1][6]   # what the skill does, for Similar (js/equipsim.js)
+        rec['fx'] = effects([fx_row[i] for i in fx.get(top_skill, [])], num((skills.get(top_skill) or {}).get('element')))
         # how: where it comes from, by item_master.limited_id. 1 / 4 = equip summons (standard or seasonal / crossover),
         # 6 / 7 = True equips, the rest is farmed or exchanged; the game's sell price agrees (5 star: 300 vs 10).
         # std / sea / col = gacha, fsea / fcol = free seasonal / crossover, true; left out = plain free.
