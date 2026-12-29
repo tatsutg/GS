@@ -228,6 +228,11 @@ def main():
                 best[key] = r['skill_id']
         return [skill_ref(v) for v in best.values()]
 
+    rand_pool = defaultdict(list)   # base id -> the 6 abilities a crafted equip can roll, in the game's order
+    for r in sorted(load('skill_rand_relation_master', 'data2'), key=lambda r: r['id']):
+        if r['relation_type'] == 1 and r['skill_id'] in skills:
+            rand_pool[r['relation_id']].append(r['skill_id'])
+
     # crafted equips (EV ...): item_recipe_master rows whose first ingredient is an equip (type 8, the precursor at
     # max level and max limit break). The crafted item is already max, so it has no enhance / limit break of its own.
     base_of = {x['id']: x['base_item_id'] for x in items}
@@ -311,6 +316,8 @@ def main():
         cr = next((craft[x[1]] for x in stages if x[1] in craft), None)
         if cr:
             rec['craft'] = cr
+        if base in rand_pool:   # crafting rolls one of these as a 2nd ability (same ids as in the stage rows)
+            rec['rand'] = [skill_ref(k) for k in rand_pool[base]]
         # how: where it comes from, by item_master.limited_id. 1 / 4 = equip summons (standard or seasonal / crossover),
         # 6 / 7 = True equips, the rest is farmed or exchanged; the game's sell price agrees (5 star: 300 vs 10).
         # std / sea / col = gacha, fsea / fcol = free seasonal / crossover, true; left out = plain free.
@@ -340,7 +347,7 @@ def main():
     ab_icons = {}
     for rec in out:
         for st in rec['st']:
-            for pid in st[7] or []:
+            for pid in (st[7] or []) + rec.get('rand', []):
                 pic = (skills.get(pid) or {}).get('tumbnail_name1')
                 if pic and pic != 'None':
                     ab_icons[str(pid)] = pic
